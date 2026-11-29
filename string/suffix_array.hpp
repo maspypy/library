@@ -2,8 +2,8 @@
 #include "ds/index_compression.hpp"
 #include "alg/monoid/min.hpp"
 #include "ds/sparse_table/sparse_table.hpp"
-#include "ds/segtree/segtree.hpp"
 #include "ds/static_range_product.hpp"
+#include "ds/segtree/range_min.hpp"
 
 // 辞書順 i 番目の suffix が j 文字目始まりであるとき、
 // SA[i] = j, ISA[j] = i
@@ -15,7 +15,7 @@ struct Suffix_Array {
   vc<int> ISA;
   vc<int> LCP;
   using Mono = Monoid_Min<int>;
-  using SEG0 = SegTree<Mono>;
+  using SEG0 = Range_Min<int>;
   using SEG1 = Sparse_Table<Mono>;
   using SEG2 = Static_Range_Product<Mono, Sparse_Table<Mono>, 4>;
   static_assert(SEG_TYPE == 0 || SEG_TYPE == 1 || SEG_TYPE == 2);

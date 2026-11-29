@@ -10,17 +10,8 @@ struct Fast_LCA {
   vc<int> pos;
 
   Fast_LCA(TREE& tree) : tree(tree) {
-    int N = tree.N;
-    pos.resize(N);
-    vc<int> dat(2 * N);
-    FOR(v, N) {
-      int a = tree.ELID(v);
-      int b = tree.ERID(v);
-      pos[v] = a;
-      dat[a] = tree.LID[v];
-      dat[b] = (v == tree.V[0] ? -1 : tree.LID[tree.parent[v]]);
-    }
-    seg.build(dat);
+    seg.build(tree.N - 1,
+        [&](int i) -> int { return tree.LID[tree.parent[tree.V[i + 1]]]; });
   }
 
   int dist(int a, int b) const {
@@ -36,8 +27,9 @@ struct Fast_LCA {
   }
 
   int LCA(int a, int b) const {
-    int p = pos[a], q = pos[b];
-    if (p > q) swap(p, q);
-    return tree.V[seg.prod(p, q + 1)];
+    if (a == b) return a;
+    int l = tree.LID[a], r = tree.LID[b];
+    if (l > r) swap(l, r);
+    return tree.V[seg.prod(l, r)];
   }
 };
