@@ -23,6 +23,7 @@ void solve() {
     if ('a' <= x && x <= 'z') x ^= 32;
   }
   vc<int> Z = z_algorithm(B + "." + A);
+  POP(Z);
   Z = {Z.end() - N, Z.end()};
 
   ll ANS = 0;
