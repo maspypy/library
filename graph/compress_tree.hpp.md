@@ -575,44 +575,43 @@ data:
     \ R));\n      if (bl) ok = k;\n      if (!bl) ng = k;\n    }\n    return ok;\n\
     \  }\n};\n#line 5 \"graph/fast_lca.hpp\"\n\ntemplate <typename TREE>\nstruct Fast_LCA\
     \ {\n  TREE& tree;\n  Sparse_Table<Monoid_Min<int>> seg;\n  vc<int> pos;\n\n \
-    \ Fast_LCA(TREE& tree) : tree(tree) {\n    int N = tree.N;\n    pos.resize(N);\n\
-    \    vc<int> dat(2 * N);\n    FOR(v, N) {\n      int a = tree.ELID(v);\n     \
-    \ int b = tree.ERID(v);\n      pos[v] = a;\n      dat[a] = tree.LID[v];\n    \
-    \  dat[b] = (v == tree.V[0] ? -1 : tree.LID[tree.parent[v]]);\n    }\n    seg.build(dat);\n\
-    \  }\n\n  int dist(int a, int b) const {\n    int c = LCA(a, b);\n    return tree.depth[a]\
-    \ + tree.depth[b] - 2 * tree.depth[c];\n  }\n\n  using WT = typename TREE::WT;\n\
-    \  WT dist_weighted(int a, int b) const {\n    int c = LCA(a, b);\n    return\
-    \ tree.depth_weighted[a] + tree.depth_weighted[b] -\n           2 * tree.depth_weighted[c];\n\
-    \  }\n\n  int LCA(int a, int b) const {\n    int p = pos[a], q = pos[b];\n   \
-    \ if (p > q) swap(p, q);\n    return tree.V[seg.prod(p, q + 1)];\n  }\n};\n#line\
-    \ 5 \"graph/compress_tree.hpp\"\n\ntemplate <typename TREE>\nstruct Compress_Tree\
-    \ {\n  FastSet FS;\n  TREE& tree;\n  Compress_Tree(TREE& tree) : tree(tree) {}\n\
-    \n  using GT = typename TREE::Graph_type;\n  using WT = typename GT::cost_type;\n\
-    \n  pair<vc<int>, GT> compress(vc<int>& V, bool sorted = false) {\n    return\
-    \ compress_impl(\n        V, sorted, [&](int a, int b) -> int { return tree.LCA(a,\
-    \ b); });\n  }\n\n  pair<vc<int>, GT> compress_fast(\n      vc<int>& V, Fast_LCA<TREE>&\
-    \ LCA, bool sorted = false) {\n    return compress_impl(\n        V, sorted, [&](int\
-    \ a, int b) -> int { return LCA.LCA(a, b); });\n  }\n\n  void sort_vertices(vc<int>&\
-    \ V) {\n    int N = tree.N;\n    if (len(FS) == 0) FS.build(N);\n    for (int\
-    \ v : V) FS.insert(tree.LID[v]);\n    int k = 0;\n    FS.enumerate(0, N, [&](int\
-    \ i, bool) -> void {\n      FS.erase(i);\n      V[k++] = tree.V[i];\n    });\n\
-    \    V.resize(k);\n  }\n\n  template <typename F>\n  pair<vc<int>, GT> compress_impl(vc<int>\
-    \ V, bool sorted, F&& get_lca) {\n    assert(!V.empty());\n    if (!sorted) sort_vertices(V);\n\
-    \    int n = len(V);\n    int root = get_lca(V[0], V.back());\n    vc<int> key\
-    \ = move(V);\n    V.clear();\n    V.reserve(2 * n);\n\n    // \u5727\u7E2E\u6728\
-    \u4E0A\u306E\u89AA\u756A\u53F7\n    vc<int> par;\n    par.reserve(2 * n);\n\n\
-    \    auto add = [&](int v) -> int {\n      int k = len(V);\n      V.eb(v), par.eb(-1);\n\
-    \      return k;\n    };\n\n    add(root);\n    vc<int> st = {0};\n    st.reserve(2\
-    \ * n);\n\n    for (int v : key) {\n      if (v == root) continue;\n      int\
-    \ l = get_lca(V[st.back()], v);\n      while (len(st) >= 2 && tree.depth[V[st[len(st)\
-    \ - 2]]] >= tree.depth[l]) {\n        int a = st[len(st) - 2];\n        int b\
-    \ = POP(st);\n        par[b] = a;\n      }\n      if (V[st.back()] != l) {\n \
-    \       int a = add(l);\n        par[st.back()] = a;\n        st.back() = a;\n\
-    \      }\n      st.eb(add(v));\n    }\n\n    while (len(st) >= 2) {\n      int\
-    \ a = st[len(st) - 2], b = POP(st);\n      par[b] = a;\n    }\n\n    GT G(len(V));\n\
-    \    FOR(v, 1, len(V)) {\n      int p = par[v];\n      WT d = tree.depth_weighted[V[v]]\
-    \ - tree.depth_weighted[V[p]];\n      G.add(p, v, d);\n    }\n    G.build();\n\
-    \    return {move(V), move(G)};\n  }\n};\n"
+    \ Fast_LCA(TREE& tree) : tree(tree) {\n    seg.build(tree.N - 1,\n        [&](int\
+    \ i) -> int { return tree.LID[tree.parent[tree.V[i + 1]]]; });\n  }\n\n  int dist(int\
+    \ a, int b) const {\n    int c = LCA(a, b);\n    return tree.depth[a] + tree.depth[b]\
+    \ - 2 * tree.depth[c];\n  }\n\n  using WT = typename TREE::WT;\n  WT dist_weighted(int\
+    \ a, int b) const {\n    int c = LCA(a, b);\n    return tree.depth_weighted[a]\
+    \ + tree.depth_weighted[b] -\n           2 * tree.depth_weighted[c];\n  }\n\n\
+    \  int LCA(int a, int b) const {\n    if (a == b) return a;\n    int l = tree.LID[a],\
+    \ r = tree.LID[b];\n    if (l > r) swap(l, r);\n    return tree.V[seg.prod(l,\
+    \ r)];\n  }\n};\n#line 5 \"graph/compress_tree.hpp\"\n\ntemplate <typename TREE>\n\
+    struct Compress_Tree {\n  FastSet FS;\n  TREE& tree;\n  Compress_Tree(TREE& tree)\
+    \ : tree(tree) {}\n\n  using GT = typename TREE::Graph_type;\n  using WT = typename\
+    \ GT::cost_type;\n\n  pair<vc<int>, GT> compress(vc<int>& V, bool sorted = false)\
+    \ {\n    return compress_impl(\n        V, sorted, [&](int a, int b) -> int {\
+    \ return tree.LCA(a, b); });\n  }\n\n  pair<vc<int>, GT> compress_fast(\n    \
+    \  vc<int>& V, Fast_LCA<TREE>& LCA, bool sorted = false) {\n    return compress_impl(\n\
+    \        V, sorted, [&](int a, int b) -> int { return LCA.LCA(a, b); });\n  }\n\
+    \n  void sort_vertices(vc<int>& V) {\n    int N = tree.N;\n    if (len(FS) ==\
+    \ 0) FS.build(N);\n    for (int v : V) FS.insert(tree.LID[v]);\n    int k = 0;\n\
+    \    FS.enumerate(0, N, [&](int i, bool) -> void {\n      FS.erase(i);\n     \
+    \ V[k++] = tree.V[i];\n    });\n    V.resize(k);\n  }\n\n  template <typename\
+    \ F>\n  pair<vc<int>, GT> compress_impl(vc<int> V, bool sorted, F&& get_lca) {\n\
+    \    assert(!V.empty());\n    if (!sorted) sort_vertices(V);\n    int n = len(V);\n\
+    \    int root = get_lca(V[0], V.back());\n    vc<int> key = move(V);\n    V.clear();\n\
+    \    V.reserve(2 * n);\n\n    // \u5727\u7E2E\u6728\u4E0A\u306E\u89AA\u756A\u53F7\
+    \n    vc<int> par;\n    par.reserve(2 * n);\n\n    auto add = [&](int v) -> int\
+    \ {\n      int k = len(V);\n      V.eb(v), par.eb(-1);\n      return k;\n    };\n\
+    \n    add(root);\n    vc<int> st = {0};\n    st.reserve(2 * n);\n\n    for (int\
+    \ v : key) {\n      if (v == root) continue;\n      int l = get_lca(V[st.back()],\
+    \ v);\n      while (len(st) >= 2 && tree.depth[V[st[len(st) - 2]]] >= tree.depth[l])\
+    \ {\n        int a = st[len(st) - 2];\n        int b = POP(st);\n        par[b]\
+    \ = a;\n      }\n      if (V[st.back()] != l) {\n        int a = add(l);\n   \
+    \     par[st.back()] = a;\n        st.back() = a;\n      }\n      st.eb(add(v));\n\
+    \    }\n\n    while (len(st) >= 2) {\n      int a = st[len(st) - 2], b = POP(st);\n\
+    \      par[b] = a;\n    }\n\n    GT G(len(V));\n    FOR(v, 1, len(V)) {\n    \
+    \  int p = par[v];\n      WT d = tree.depth_weighted[V[v]] - tree.depth_weighted[V[p]];\n\
+    \      G.add(p, v, d);\n    }\n    G.build();\n    return {move(V), move(G)};\n\
+    \  }\n};\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/graph/compress_tree.hpp\n\
     #include \"graph/tree.hpp\"\n#include \"ds/fastset.hpp\"\n#include \"graph/fast_lca.hpp\"\
     \n\ntemplate <typename TREE>\nstruct Compress_Tree {\n  FastSet FS;\n  TREE& tree;\n\
@@ -654,7 +653,7 @@ data:
   isVerificationFile: false
   path: graph/compress_tree.hpp
   requiredBy: []
-  timestamp: '2026-11-24 18:43:02+09:00'
+  timestamp: '2026-11-29 17:22:34+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: graph/compress_tree.hpp

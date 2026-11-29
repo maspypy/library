@@ -643,19 +643,17 @@ data:
     \ R));\n      if (bl) ok = k;\n      if (!bl) ng = k;\n    }\n    return ok;\n\
     \  }\n};\n#line 5 \"graph/fast_lca.hpp\"\n\ntemplate <typename TREE>\nstruct Fast_LCA\
     \ {\n  TREE& tree;\n  Sparse_Table<Monoid_Min<int>> seg;\n  vc<int> pos;\n\n \
-    \ Fast_LCA(TREE& tree) : tree(tree) {\n    int N = tree.N;\n    pos.resize(N);\n\
-    \    vc<int> dat(2 * N);\n    FOR(v, N) {\n      int a = tree.ELID(v);\n     \
-    \ int b = tree.ERID(v);\n      pos[v] = a;\n      dat[a] = tree.LID[v];\n    \
-    \  dat[b] = (v == tree.V[0] ? -1 : tree.LID[tree.parent[v]]);\n    }\n    seg.build(dat);\n\
-    \  }\n\n  int dist(int a, int b) const {\n    int c = LCA(a, b);\n    return tree.depth[a]\
-    \ + tree.depth[b] - 2 * tree.depth[c];\n  }\n\n  using WT = typename TREE::WT;\n\
-    \  WT dist_weighted(int a, int b) const {\n    int c = LCA(a, b);\n    return\
-    \ tree.depth_weighted[a] + tree.depth_weighted[b] -\n           2 * tree.depth_weighted[c];\n\
-    \  }\n\n  int LCA(int a, int b) const {\n    int p = pos[a], q = pos[b];\n   \
-    \ if (p > q) swap(p, q);\n    return tree.V[seg.prod(p, q + 1)];\n  }\n};\n#line\
-    \ 7 \"test/2_library_checker/tree/lca_fast.test.cpp\"\n\nvoid solve() {\n  INT(N,\
-    \ Q);\n  Graph<int, 1> G(N);\n  FOR(v, 1, N) {\n    INT(p);\n    G.add(p, v);\n\
-    \  }\n  G.build();\n\n  Tree<decltype(G)> tree(G);\n  Fast_LCA<decltype(tree)>\
+    \ Fast_LCA(TREE& tree) : tree(tree) {\n    seg.build(tree.N - 1,\n        [&](int\
+    \ i) -> int { return tree.LID[tree.parent[tree.V[i + 1]]]; });\n  }\n\n  int dist(int\
+    \ a, int b) const {\n    int c = LCA(a, b);\n    return tree.depth[a] + tree.depth[b]\
+    \ - 2 * tree.depth[c];\n  }\n\n  using WT = typename TREE::WT;\n  WT dist_weighted(int\
+    \ a, int b) const {\n    int c = LCA(a, b);\n    return tree.depth_weighted[a]\
+    \ + tree.depth_weighted[b] -\n           2 * tree.depth_weighted[c];\n  }\n\n\
+    \  int LCA(int a, int b) const {\n    if (a == b) return a;\n    int l = tree.LID[a],\
+    \ r = tree.LID[b];\n    if (l > r) swap(l, r);\n    return tree.V[seg.prod(l,\
+    \ r)];\n  }\n};\n#line 7 \"test/2_library_checker/tree/lca_fast.test.cpp\"\n\n\
+    void solve() {\n  INT(N, Q);\n  Graph<int, 1> G(N);\n  FOR(v, 1, N) {\n    INT(p);\n\
+    \    G.add(p, v);\n  }\n  G.build();\n\n  Tree<decltype(G)> tree(G);\n  Fast_LCA<decltype(tree)>\
     \ LCA(tree);\n\n  FOR(Q) {\n    INT(a, b);\n    print(LCA.LCA(a, b));\n  }\n}\n\
     \nsigned main() {\n  solve();\n  return 0;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/lca\"\n#include \"my_template.hpp\"\
@@ -676,7 +674,7 @@ data:
   isVerificationFile: true
   path: test/2_library_checker/tree/lca_fast.test.cpp
   requiredBy: []
-  timestamp: '2026-11-18 15:44:25+09:00'
+  timestamp: '2026-11-29 17:22:34+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/2_library_checker/tree/lca_fast.test.cpp

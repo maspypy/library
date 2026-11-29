@@ -8,8 +8,8 @@ data:
     path: ds/index_compression.hpp
     title: ds/index_compression.hpp
   - icon: ':heavy_check_mark:'
-    path: ds/segtree/segtree.hpp
-    title: ds/segtree/segtree.hpp
+    path: ds/segtree/range_min.hpp
+    title: ds/segtree/range_min.hpp
   - icon: ':heavy_check_mark:'
     path: ds/sparse_table/disjoint_sparse_table.hpp
     title: ds/sparse_table/disjoint_sparse_table.hpp
@@ -355,63 +355,7 @@ data:
     \ check(MX::id()));\n    if (R == 0) return 0;\n    int ok = R, ng = -1;\n   \
     \ while (ng + 1 < ok) {\n      int k = (ok + ng) / 2;\n      bool bl = check(prod(k,\
     \ R));\n      if (bl) ok = k;\n      if (!bl) ng = k;\n    }\n    return ok;\n\
-    \  }\n};\n#line 1 \"ds/segtree/segtree.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/segtree/segtree.hpp\n\
-    \ntemplate <class Monoid>\nstruct SegTree {\n  using MX = Monoid;\n  using X =\
-    \ typename MX::value_type;\n  using value_type = X;\n  vc<X> dat;\n  int n, log,\
-    \ size;\n\n  SegTree() {}\n  SegTree(int n) { build(n); }\n  template <typename\
-    \ F>\n  SegTree(int n, F f) {\n    build(n, f);\n  }\n  SegTree(const vc<X>& v)\
-    \ { build(v); }\n\n  void build(int m) {\n    build(m, [](int i) -> X { return\
-    \ MX::id(); });\n  }\n  void build(const vc<X>& v) {\n    build(len(v), [&](int\
-    \ i) -> X { return v[i]; });\n  }\n  template <typename F>\n  void build(int m,\
-    \ F f) {\n    n = m, log = 0;\n    while ((1 << log) < n) ++log;\n    size = 1\
-    \ << log;\n    dat.assign(size << 1, MX::id());\n    FOR(i, n) dat[size + i] =\
-    \ f(i);\n    FOR_R(i, 1, size) update(i);\n  }\n\n  X get(int i) const { return\
-    \ dat[size + i]; }\n  vc<X> get_all() const { return {dat.begin() + size, dat.begin()\
-    \ + size + n}; }\n\n  void update(int i) { dat[i] = Monoid::op(dat[2 * i], dat[2\
-    \ * i + 1]); }\n  void set(int i, const X& x) {\n    assert(0 <= i && i < n);\n\
-    \    dat[i += size] = x;\n    while (i >>= 1) update(i);\n  }\n\n  void multiply(int\
-    \ i, const X& x) {\n    assert(0 <= i && i < n);\n    i += size;\n    dat[i] =\
-    \ Monoid::op(dat[i], x);\n    while (i >>= 1) update(i);\n  }\n\n  X prod(int\
-    \ L, int R) const {\n    assert(0 <= L && L <= R && R <= n);\n    X vl = Monoid::id(),\
-    \ vr = Monoid::id();\n    L += size, R += size;\n    while (L < R) {\n      if\
-    \ (L & 1) vl = Monoid::op(vl, dat[L++]);\n      if (R & 1) vr = Monoid::op(dat[--R],\
-    \ vr);\n      L >>= 1, R >>= 1;\n    }\n    return Monoid::op(vl, vr);\n  }\n\n\
-    \  vc<int> prod_ids(int L, int R) const {\n    assert(0 <= L && L <= R && R <=\
-    \ n);\n    vc<int> I, J;\n    L += size, R += size;\n    while (L < R) {\n   \
-    \   if (L & 1) I.eb(L++);\n      if (R & 1) J.eb(--R);\n      L >>= 1, R >>= 1;\n\
-    \    }\n    reverse(all(J));\n    concat(I, J);\n    return I;\n  }\n\n  X prod_all()\
-    \ const { return dat[1]; }\n\n  template <class F>\n  int max_right(F check, int\
-    \ L) const {\n    assert(0 <= L && L <= n && check(Monoid::id()));\n    if (L\
-    \ == n) return n;\n    L += size;\n    X sm = Monoid::id();\n    do {\n      while\
-    \ (L % 2 == 0) L >>= 1;\n      if (!check(Monoid::op(sm, dat[L]))) {\n       \
-    \ while (L < size) {\n          L = 2 * L;\n          if (check(Monoid::op(sm,\
-    \ dat[L]))) {\n            sm = Monoid::op(sm, dat[L++]);\n          }\n     \
-    \   }\n        return L - size;\n      }\n      sm = Monoid::op(sm, dat[L++]);\n\
-    \    } while ((L & -L) != L);\n    return n;\n  }\n\n  template <class F>\n  int\
-    \ min_left(F check, int R) const {\n    assert(0 <= R && R <= n && check(Monoid::id()));\n\
-    \    if (R == 0) return 0;\n    R += size;\n    X sm = Monoid::id();\n    do {\n\
-    \      --R;\n      while (R > 1 && (R % 2)) R >>= 1;\n      if (!check(Monoid::op(dat[R],\
-    \ sm))) {\n        while (R < size) {\n          R = 2 * R + 1;\n          if\
-    \ (check(Monoid::op(dat[R], sm))) {\n            sm = Monoid::op(dat[R--], sm);\n\
-    \          }\n        }\n        return R + 1 - size;\n      }\n      sm = Monoid::op(dat[R],\
-    \ sm);\n    } while ((R & -R) != R);\n    return 0;\n  }\n\n  // prod_{l<=i<r}\
-    \ A[i xor x]\n  X xor_prod(int l, int r, int xor_val) const {\n    static_assert(Monoid::commute);\n\
-    \    X x = Monoid::id();\n    for (int k = 0; k < log + 1; ++k) {\n      if (l\
-    \ >= r) break;\n      if (l & 1) {\n        x = Monoid::op(x, dat[(size >> k)\
-    \ + ((l++) ^ xor_val)]);\n      }\n      if (r & 1) {\n        x = Monoid::op(x,\
-    \ dat[(size >> k) + ((--r) ^ xor_val)]);\n      }\n      l /= 2, r /= 2, xor_val\
-    \ /= 2;\n    }\n    return x;\n  }\n\n  // f(i), i in I\n  // \u8FD1\u3044\u30A4\
-    \u30F3\u30C7\u30C3\u30AF\u30B9\u3092\u5927\u91CF\u306B\u540C\u6642\u66F4\u65B0\
-    \u3057\u305F\u3044\u3068\u304D\u306B\u52B9\u7387\u304C\u826F\u304F\u306A\u308B\
-    \u3068\u3044\u3046\u72D9\u3044\n  template <typename F>\n  void set_many_sorted(vc<int>\
-    \ I, F f) {\n    if (I.empty()) return;\n\n    FOR(k, len(I)) {\n      assert(0\
-    \ <= I[k] && I[k] < n);\n      if (k) assert(I[k - 1] < I[k]);\n    }\n\n    FOR(k,\
-    \ len(I)) {\n      int i = I[k];\n      dat[size + i] = f(i);\n      I[k] += size;\n\
-    \    }\n\n    int m = len(I);\n    while (I[0] > 1) {\n      int nxt = 0;\n  \
-    \    int last = -1;\n      FOR(k, m) {\n        int p = I[k] >> 1;\n        if\
-    \ (p == last) continue;\n        update(p);\n        I[nxt++] = p;\n        last\
-    \ = p;\n      }\n      m = nxt;\n    }\n  }\n};\n#line 1 \"ds/static_range_product.hpp\"\
-    \n// Source: https://github.com/maspypy/library/blob/main/ds/static_range_product.hpp\n\
+    \  }\n};\n#line 1 \"ds/static_range_product.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/static_range_product.hpp\n\
     #line 1 \"ds/sparse_table/sparse_table.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/sparse_table/sparse_table.hpp\n\
     \n// \u51AA\u7B49\u306A\u30E2\u30CE\u30A4\u30C9\u3067\u3042\u308B\u3053\u3068\u3092\
     \u4EEE\u5B9A\u3002disjoint sparse table \u3088\u308A x \u500D\u9AD8\u901F\ntemplate\
@@ -495,59 +439,180 @@ data:
     \ R <= N && check(MX::id()));\n    if (R == 0) return 0;\n    int ok = R, ng =\
     \ -1;\n    while (ng + 1 < ok) {\n      int k = (ok + ng) / 2;\n      bool bl\
     \ = check(prod(k, R));\n      if (bl) ok = k;\n      if (!bl) ng = k;\n    }\n\
-    \    return ok;\n  }\n};\n#line 7 \"string/suffix_array.hpp\"\n\n// \u8F9E\u66F8\
-    \u9806 i \u756A\u76EE\u306E suffix \u304C j \u6587\u5B57\u76EE\u59CB\u307E\u308A\
-    \u3067\u3042\u308B\u3068\u304D\u3001\n// SA[i] = j, ISA[j] = i\n// |S|>0 \u3092\
-    \u524D\u63D0\uFF08\u305D\u3046\u3067\u306A\u3044\u5834\u5408 dummy \u6587\u5B57\
-    \u3092\u8FFD\u52A0\u3057\u3066\u5229\u7528\u305B\u3088\uFF09\n// SEG_TYPE=0: SegTree,\
-    \ 1: SparseTable, 2: StaticRangeProduct\ntemplate <int SEG_TYPE = 0>\nstruct Suffix_Array\
-    \ {\n  vc<int> SA;\n  vc<int> ISA;\n  vc<int> LCP;\n  using Mono = Monoid_Min<int>;\n\
-    \  using SEG0 = SegTree<Mono>;\n  using SEG1 = Sparse_Table<Mono>;\n  using SEG2\
-    \ = Static_Range_Product<Mono, Sparse_Table<Mono>, 4>;\n  static_assert(SEG_TYPE\
-    \ == 0 || SEG_TYPE == 1 || SEG_TYPE == 2);\n  using SegType = conditional_t<SEG_TYPE\
-    \ == 0, SEG0,\n      conditional_t<SEG_TYPE == 1, SEG1, SEG2> >;\n  SegType seg;\n\
-    \  bool build_seg;\n\n  Suffix_Array() {}\n\n  template <typename STRING>\n  Suffix_Array(const\
-    \ STRING& s) {\n    assert(!s.empty());\n    build_seg = 0;\n    auto a = to_compressed_vector(s);\n\
-    \    SA = SA_IS(a);\n    calc_LCP(a);\n  }\n\n  vc<int> to_compressed_vector(const\
-    \ string& s) {\n    vc<int> a(len(s));\n    FOR(i, len(s)) a[i] = (unsigned char)s[i];\n\
-    \    Index_Compression<int, 1, 1> I;\n    return I.build(a);\n  }\n\n  vc<int>\
-    \ to_compressed_vector(const vc<int>& s) {\n    Index_Compression<int, 1, 0> I;\n\
-    \    return I.build(s);\n  }\n\n  // lcp(S[i:], S[j:])\n  int lcp(int i, int j)\
-    \ {\n    if (!build_seg) {\n      build_seg = true;\n      seg.build(LCP);\n \
-    \   }\n    int n = len(SA);\n    assert(0 <= i && i <= n);\n    assert(0 <= j\
-    \ && j <= n);\n    if (i == n || j == n) return 0;\n    if (i == j) return n -\
-    \ i;\n    i = ISA[i], j = ISA[j];\n    if (i > j) swap(i, j);\n    return seg.prod(i,\
-    \ j);\n  }\n\n  // S[i:] \u3068\u306E lcp \u304C n \u4EE5\u4E0A\u3067\u3042\u308B\
-    \u3088\u3046\u306A\u534A\u958B\u533A\u9593\n  pair<int, int> lcp_range(int i,\
-    \ int n) {\n    assert(0 <= i && i < len(SA));\n    assert(0 <= n);\n    if (!build_seg)\
-    \ {\n      build_seg = true;\n      seg.build(LCP);\n    }\n    i = ISA[i];\n\
-    \    int a = seg.min_left([&](auto e) -> bool { return e >= n; }, i);\n    int\
-    \ b = seg.max_right([&](auto e) -> bool { return e >= n; }, i);\n    return {a,\
-    \ b + 1};\n  }\n\n  // -1: S[L1:R1) < S[L2, R2)\n  //  0: S[L1:R1) = S[L2, R2)\n\
-    \  // +1: S[L1:R1) > S[L2, R2)\n  int compare(int L1, int R1, int L2, int R2)\
-    \ {\n    int N = len(SA);\n    assert(0 <= L1 && L1 <= R1 && R1 <= N);\n    assert(0\
-    \ <= L2 && L2 <= R2 && R2 <= N);\n    int n1 = R1 - L1, n2 = R2 - L2;\n    int\
-    \ n = lcp(L1, L2);\n    chmin(n, n1);\n    chmin(n, n2);\n    if (n == n1 && n\
-    \ == n2) return 0;\n    if (n == n1) return -1;\n    if (n == n2) return 1;\n\
-    \    return (ISA[L1 + n] > ISA[L2 + n] ? 1 : -1);\n  }\n\n private:\n  void induced_sort(const\
-    \ vc<int>& vect, int val_range, vc<int>& SA,\n      const vc<bool>& sl, const\
-    \ vc<int>& lms_idx) {\n    vc<int> l(val_range, 0), r(val_range, 0);\n    for\
-    \ (int c : vect) {\n      if (c + 1 < val_range) ++l[c + 1];\n      ++r[c];\n\
-    \    }\n    partial_sum(l.begin(), l.end(), l.begin());\n    partial_sum(r.begin(),\
-    \ r.end(), r.begin());\n    fill(SA.begin(), SA.end(), -1);\n    for (int i =\
-    \ (int)lms_idx.size() - 1; i >= 0; --i)\n      SA[--r[vect[lms_idx[i]]]] = lms_idx[i];\n\
-    \    for (int i : SA)\n      if (i >= 1 && sl[i - 1]) SA[l[vect[i - 1]]++] = i\
-    \ - 1;\n    fill(r.begin(), r.end(), 0);\n    for (int c : vect) ++r[c];\n   \
-    \ partial_sum(r.begin(), r.end(), r.begin());\n    for (int k = (int)SA.size()\
-    \ - 1, i = SA[k]; k >= 1; --k, i = SA[k])\n      if (i >= 1 && !sl[i - 1]) {\n\
-    \        SA[--r[vect[i - 1]]] = i - 1;\n      }\n  }\n\n  vc<int> SA_IS(vc<int>\
-    \ vect) {\n    for (auto& x : vect) ++x;\n    vect.eb(0);\n    int val_range =\
-    \ MAX(vect) + 1;\n    const int n = vect.size();\n    vc<int> SA(n), lms_idx;\n\
-    \    vc<bool> sl(n);\n    sl[n - 1] = false;\n    for (int i = n - 2; i >= 0;\
-    \ --i) {\n      sl[i] = (vect[i] > vect[i + 1] || (vect[i] == vect[i + 1] && sl[i\
-    \ + 1]));\n      if (sl[i] && !sl[i + 1]) lms_idx.push_back(i + 1);\n    }\n \
-    \   reverse(lms_idx.begin(), lms_idx.end());\n    induced_sort(vect, val_range,\
-    \ SA, sl, lms_idx);\n    vc<int> new_lms_idx(lms_idx.size()), lms_vec(lms_idx.size());\n\
+    \    return ok;\n  }\n};\n#line 1 \"ds/segtree/range_min.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/segtree/range_min.hpp\n\
+    \n#line 1 \"alg/monoid/min.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/alg/monoid/min.hpp\n\
+    // require: all values x satisfy x < infty<E>\ntemplate <typename E>\nstruct Monoid_Min\
+    \ {\n  using X = E;\n  using value_type = X;\n  static constexpr X op(const X\
+    \ &x, const X &y) noexcept { return min(x, y); }\n  static constexpr X id() {\
+    \ return infty<E>; }\n  static constexpr bool commute = true;\n};\n#line 4 \"\
+    ds/segtree/range_min.hpp\"\n\n// 2026/11/04 AI generated.\n\n#if defined(__x86_64__)\
+    \ && (defined(__GNUC__) || defined(__clang__))\n#include <immintrin.h>\n#define\
+    \ RANGE_MIN_AVX2 1\n#else\n#define RANGE_MIN_AVX2 0\n#endif\n\ntemplate <typename\
+    \ T>\nstruct Range_Min {\n  static_assert(is_same_v<T, int> || is_same_v<T, ll>);\n\
+    \  using value_type = T;\n  using MX = Monoid_Min<T>;\n\n  static constexpr T\
+    \ INF = infty<T>;\n  static constexpr int B = 64 / sizeof(T);\n\n  struct alignas(64)\
+    \ Block {\n    T a[B];\n  };\n  static_assert(sizeof(Block) == 64);\n\n  int n\
+    \ = 0;\n\n private:\n  vc<vc<Block>> dat;\n  bool use_avx2 = false;\n\n  static\
+    \ T reduce_scalar(const T* p) {\n    T x = INF;\n    for (int j = 0; j < B; ++j)\
+    \ x = min(x, p[j]);\n    return x;\n  }\n\n  static T range_scalar(const T* p,\
+    \ int l, int r) {\n    T x = INF;\n    for (int j = l; j < r; ++j) x = min(x,\
+    \ p[j]);\n    return x;\n  }\n\n#if RANGE_MIN_AVX2\n  __attribute__((target(\"\
+    avx2\"))) static __m256i min64(__m256i a, __m256i b) {\n    return _mm256_blendv_epi8(a,\
+    \ b, _mm256_cmpgt_epi64(a, b));\n  }\n\n  __attribute__((target(\"avx2\"))) static\
+    \ T reduce_avx2(const T* p) {\n    if constexpr (is_same_v<T, int>) {\n      __m256i\
+    \ a = _mm256_loadu_si256((const __m256i*)p);\n      __m256i b = _mm256_loadu_si256((const\
+    \ __m256i*)(p + 8));\n      a = _mm256_min_epi32(a, b);\n      a = _mm256_min_epi32(a,\
+    \ _mm256_permute2x128_si256(a, a, 1));\n      a = _mm256_min_epi32(a, _mm256_shuffle_epi32(a,\
+    \ 0x4e));\n      a = _mm256_min_epi32(a, _mm256_shuffle_epi32(a, 0xb1));\n   \
+    \   return _mm256_extract_epi32(a, 0);\n    } else {\n      __m256i a = _mm256_loadu_si256((const\
+    \ __m256i*)p);\n      __m256i b = _mm256_loadu_si256((const __m256i*)(p + 4));\n\
+    \      a = min64(a, b);\n      a = min64(a, _mm256_permute4x64_epi64(a, 0x4e));\n\
+    \      a = min64(a, _mm256_permute4x64_epi64(a, 0xb1));\n      return (T)_mm256_extract_epi64(a,\
+    \ 0);\n    }\n  }\n\n  __attribute__((target(\"avx2\"))) static T range_avx2(\n\
+    \      const T* p, int l, int r) {\n    if constexpr (is_same_v<T, int>) {\n \
+    \     __m256i lo = _mm256_set1_epi32(l - 1);\n      __m256i hi = _mm256_set1_epi32(r);\n\
+    \      __m256i x = _mm256_setr_epi32(0, 1, 2, 3, 4, 5, 6, 7);\n      __m256i y\
+    \ = _mm256_setr_epi32(8, 9, 10, 11, 12, 13, 14, 15);\n      __m256i mx = _mm256_and_si256(\n\
+    \          _mm256_cmpgt_epi32(x, lo), _mm256_cmpgt_epi32(hi, x));\n      __m256i\
+    \ my = _mm256_and_si256(\n          _mm256_cmpgt_epi32(y, lo), _mm256_cmpgt_epi32(hi,\
+    \ y));\n      __m256i inf = _mm256_set1_epi32(INF);\n      __m256i a =\n     \
+    \     _mm256_blendv_epi8(inf, _mm256_loadu_si256((const __m256i*)p), mx);\n  \
+    \    __m256i b = _mm256_blendv_epi8(\n          inf, _mm256_loadu_si256((const\
+    \ __m256i*)(p + 8)), my);\n      a = _mm256_min_epi32(a, b);\n      a = _mm256_min_epi32(a,\
+    \ _mm256_permute2x128_si256(a, a, 1));\n      a = _mm256_min_epi32(a, _mm256_shuffle_epi32(a,\
+    \ 0x4e));\n      a = _mm256_min_epi32(a, _mm256_shuffle_epi32(a, 0xb1));\n   \
+    \   return _mm256_extract_epi32(a, 0);\n    } else {\n      __m256i lo = _mm256_set1_epi64x(l\
+    \ - 1);\n      __m256i hi = _mm256_set1_epi64x(r);\n      __m256i x = _mm256_setr_epi64x(0,\
+    \ 1, 2, 3);\n      __m256i y = _mm256_setr_epi64x(4, 5, 6, 7);\n      __m256i\
+    \ mx = _mm256_and_si256(\n          _mm256_cmpgt_epi64(x, lo), _mm256_cmpgt_epi64(hi,\
+    \ x));\n      __m256i my = _mm256_and_si256(\n          _mm256_cmpgt_epi64(y,\
+    \ lo), _mm256_cmpgt_epi64(hi, y));\n      __m256i inf = _mm256_set1_epi64x(INF);\n\
+    \      __m256i a =\n          _mm256_blendv_epi8(inf, _mm256_loadu_si256((const\
+    \ __m256i*)p), mx);\n      __m256i b = _mm256_blendv_epi8(\n          inf, _mm256_loadu_si256((const\
+    \ __m256i*)(p + 4)), my);\n      a = min64(a, b);\n      a = min64(a, _mm256_permute4x64_epi64(a,\
+    \ 0x4e));\n      a = min64(a, _mm256_permute4x64_epi64(a, 0xb1));\n      return\
+    \ (T)_mm256_extract_epi64(a, 0);\n    }\n  }\n#endif\n\n  // min \u56FA\u6709\u306E\
+    \u66F4\u65B0\u6700\u9069\u5316\n  template <typename F>\n  void set_by(int i,\
+    \ T x, F reduce) {\n    T& a = dat[0][i / B].a[i % B];\n    T old = a;\n    if\
+    \ (old == x) return;\n    a = x;\n\n    for (int k = 0; k + 1 < (int)dat.size();\
+    \ ++k) {\n      int b = i / B;\n      T& p = dat[k + 1][b / B].a[b % B];\n   \
+    \   T old_p = p;\n      T new_p;\n\n      if (x < old) {\n        new_p = min(old_p,\
+    \ x);\n      } else {\n        if (old > old_p) break;\n        new_p = reduce(dat[k][b].a);\n\
+    \      }\n\n      if (new_p == old_p) break;\n      p = new_p;\n      old = old_p;\n\
+    \      x = new_p;\n      i = b;\n    }\n  }\n\n  template <typename F>\n  T prod_by(int\
+    \ l, int r, F reduce) const {\n    T ans = INF;\n    for (const auto& level :\
+    \ dat) {\n      if (l >= r) break;\n      int a = l / B, b = (r - 1) / B;\n  \
+    \    if (a == b) {\n        return min(ans, reduce(level[a].a, l % B, (r - 1)\
+    \ % B + 1));\n      }\n      if (l % B) {\n        ans = min(ans, reduce(level[a].a,\
+    \ l % B, B));\n        l = (a + 1) * B;\n      }\n      if (r % B) {\n       \
+    \ ans = min(ans, reduce(level[b].a, 0, r % B));\n        r = b * B;\n      }\n\
+    \      l /= B;\n      r /= B;\n    }\n    return ans;\n  }\n\n#if RANGE_MIN_AVX2\n\
+    \  __attribute__((target(\"avx2\"))) void set_avx2(int i, T x) {\n    set_by(i,\
+    \ x, reduce_avx2);\n  }\n\n  __attribute__((target(\"avx2\"))) T prod_avx2(int\
+    \ l, int r) const {\n    return prod_by(l, r, range_avx2);\n  }\n#endif\n\n  //\
+    \ k \u6BB5\u76EE\u306E\u5931\u6557\u3057\u305F\u8981\u7D20\u304B\u3089\u8449\u3078\
+    \u964D\u308A\u308B\n  template <typename F>\n  int descend_right(int k, int i,\
+    \ T sm, F& check) const {\n    for (--k; k >= 0; --k) {\n      const auto& v =\
+    \ dat[k][i].a;\n      for (int j = 0; j < B; ++j) {\n        T y = min(sm, v[j]);\n\
+    \        if (!check(y)) {\n          i = B * i + j;\n          break;\n      \
+    \  }\n        sm = y;\n      }\n    }\n    return min(i, n);\n  }\n\n  template\
+    \ <typename F>\n  int descend_left(int k, int i, T sm, F& check) const {\n   \
+    \ for (--k; k >= 0; --k) {\n      const auto& v = dat[k][i].a;\n      for (int\
+    \ j = B - 1; j >= 0; --j) {\n        T y = min(v[j], sm);\n        if (!check(y))\
+    \ {\n          i = B * i + j;\n          break;\n        }\n        sm = y;\n\
+    \      }\n    }\n    return min(i + 1, n);\n  }\n\n public:\n  Range_Min() { build(0);\
+    \ }\n  Range_Min(int m) { build(m); }\n  Range_Min(const vc<T>& a) { build(a);\
+    \ }\n\n  template <typename F>\n  Range_Min(int m, F f) {\n    build(m, f);\n\
+    \  }\n\n  void build(int m) {\n    build(m, [](int) -> T { return INF; });\n \
+    \ }\n\n  void build(const vc<T>& a) {\n    build((int)a.size(), [&](int i) ->\
+    \ T { return a[i]; });\n  }\n\n  template <typename F>\n  void build(int m, F\
+    \ f) {\n    assert(m >= 0);\n    n = m;\n    vc<T> cur(max(m, 1));\n    for (int\
+    \ i = 0; i < m; ++i) cur[i] = f(i);\n    if (!m) cur[0] = INF;\n\n    dat.clear();\n\
+    \    while (true) {\n      int sz = ((int)cur.size() + B - 1) / B;\n      dat.emplace_back(sz);\n\
+    \      vc<T> nxt(sz);\n\n      for (int b = 0; b < sz; ++b) {\n        T* p =\
+    \ dat.back()[b].a;\n        fill(p, p + B, INF);\n        for (int j = 0; j <\
+    \ B && b * B + j < (int)cur.size(); ++j) {\n          p[j] = cur[b * B + j];\n\
+    \        }\n        nxt[b] = reduce_scalar(p);\n      }\n      if (cur.size()\
+    \ == 1) break;\n      cur.swap(nxt);\n    }\n\n    use_avx2 = false;\n#if RANGE_MIN_AVX2\n\
+    \    __builtin_cpu_init();\n    use_avx2 = __builtin_cpu_supports(\"avx2\");\n\
+    #endif\n  }\n\n  T get(int i) const {\n    assert(0 <= i && i < n);\n    return\
+    \ dat[0][i / B].a[i % B];\n  }\n\n  vc<T> get_all() const {\n    vc<T> a(n);\n\
+    \    for (int i = 0; i < n; ++i) {\n      a[i] = dat[0][i / B].a[i % B];\n   \
+    \ }\n    return a;\n  }\n\n  void set(int i, const T& x) {\n    assert(0 <= i\
+    \ && i < n);\n#if RANGE_MIN_AVX2\n    if (use_avx2) return set_avx2(i, x);\n#endif\n\
+    \    set_by(i, x, reduce_scalar);\n  }\n\n  void multiply(int i, const T& x) {\
+    \ set(i, min(get(i), x)); }\n\n  T prod(int l, int r) const {\n    assert(0 <=\
+    \ l && l <= r && r <= n);\n#if RANGE_MIN_AVX2\n    if (use_avx2) return prod_avx2(l,\
+    \ r);\n#endif\n    return prod_by(l, r, range_scalar);\n  }\n\n  T prod_all()\
+    \ const { return dat.back()[0].a[0]; }\n\n  template <typename F>\n  int max_right(F\
+    \ check, int L) const {\n    assert(0 <= L && L <= n && check(INF));\n    if (L\
+    \ == n) return n;\n    T sm = INF;\n    int i = L;\n\n    for (int k = 0; k <\
+    \ (int)dat.size(); ++k) {\n      if (i % B || k + 1 == (int)dat.size()) {\n  \
+    \      int b = i / B;\n        for (int j = i % B; j < B; ++j) {\n          T\
+    \ y = min(sm, dat[k][b].a[j]);\n          if (!check(y)) {\n            return\
+    \ descend_right(k, b * B + j, sm, check);\n          }\n          sm = y;\n  \
+    \      }\n        i = b + 1;\n      } else {\n        i /= B;\n      }\n    }\n\
+    \    return n;\n  }\n\n  template <typename F>\n  int min_left(F check, int R)\
+    \ const {\n    assert(0 <= R && R <= n && check(INF));\n    if (R == 0) return\
+    \ 0;\n    T sm = INF;\n    int i = R;\n\n    for (int k = 0; k < (int)dat.size();\
+    \ ++k) {\n      if (i % B || k + 1 == (int)dat.size()) {\n        if (i == 0)\
+    \ return 0;\n        int b = (i - 1) / B;\n        for (int j = (i - 1) % B; j\
+    \ >= 0; --j) {\n          T y = min(dat[k][b].a[j], sm);\n          if (!check(y))\
+    \ {\n            return descend_left(k, b * B + j, sm, check);\n          }\n\
+    \          sm = y;\n        }\n        i = b;\n      } else {\n        i /= B;\n\
+    \      }\n    }\n    return 0;\n  }\n};\n\n#undef RANGE_MIN_AVX2\n#line 7 \"string/suffix_array.hpp\"\
+    \n\n// \u8F9E\u66F8\u9806 i \u756A\u76EE\u306E suffix \u304C j \u6587\u5B57\u76EE\
+    \u59CB\u307E\u308A\u3067\u3042\u308B\u3068\u304D\u3001\n// SA[i] = j, ISA[j] =\
+    \ i\n// |S|>0 \u3092\u524D\u63D0\uFF08\u305D\u3046\u3067\u306A\u3044\u5834\u5408\
+    \ dummy \u6587\u5B57\u3092\u8FFD\u52A0\u3057\u3066\u5229\u7528\u305B\u3088\uFF09\
+    \n// SEG_TYPE=0: SegTree, 1: SparseTable, 2: StaticRangeProduct\ntemplate <int\
+    \ SEG_TYPE = 0>\nstruct Suffix_Array {\n  vc<int> SA;\n  vc<int> ISA;\n  vc<int>\
+    \ LCP;\n  using Mono = Monoid_Min<int>;\n  using SEG0 = Range_Min<int>;\n  using\
+    \ SEG1 = Sparse_Table<Mono>;\n  using SEG2 = Static_Range_Product<Mono, Sparse_Table<Mono>,\
+    \ 4>;\n  static_assert(SEG_TYPE == 0 || SEG_TYPE == 1 || SEG_TYPE == 2);\n  using\
+    \ SegType = conditional_t<SEG_TYPE == 0, SEG0,\n      conditional_t<SEG_TYPE ==\
+    \ 1, SEG1, SEG2> >;\n  SegType seg;\n  bool build_seg;\n\n  Suffix_Array() {}\n\
+    \n  template <typename STRING>\n  Suffix_Array(const STRING& s) {\n    assert(!s.empty());\n\
+    \    build_seg = 0;\n    auto a = to_compressed_vector(s);\n    SA = SA_IS(a);\n\
+    \    calc_LCP(a);\n  }\n\n  vc<int> to_compressed_vector(const string& s) {\n\
+    \    vc<int> a(len(s));\n    FOR(i, len(s)) a[i] = (unsigned char)s[i];\n    Index_Compression<int,\
+    \ 1, 1> I;\n    return I.build(a);\n  }\n\n  vc<int> to_compressed_vector(const\
+    \ vc<int>& s) {\n    Index_Compression<int, 1, 0> I;\n    return I.build(s);\n\
+    \  }\n\n  // lcp(S[i:], S[j:])\n  int lcp(int i, int j) {\n    if (!build_seg)\
+    \ {\n      build_seg = true;\n      seg.build(LCP);\n    }\n    int n = len(SA);\n\
+    \    assert(0 <= i && i <= n);\n    assert(0 <= j && j <= n);\n    if (i == n\
+    \ || j == n) return 0;\n    if (i == j) return n - i;\n    i = ISA[i], j = ISA[j];\n\
+    \    if (i > j) swap(i, j);\n    return seg.prod(i, j);\n  }\n\n  // S[i:] \u3068\
+    \u306E lcp \u304C n \u4EE5\u4E0A\u3067\u3042\u308B\u3088\u3046\u306A\u534A\u958B\
+    \u533A\u9593\n  pair<int, int> lcp_range(int i, int n) {\n    assert(0 <= i &&\
+    \ i < len(SA));\n    assert(0 <= n);\n    if (!build_seg) {\n      build_seg =\
+    \ true;\n      seg.build(LCP);\n    }\n    i = ISA[i];\n    int a = seg.min_left([&](auto\
+    \ e) -> bool { return e >= n; }, i);\n    int b = seg.max_right([&](auto e) ->\
+    \ bool { return e >= n; }, i);\n    return {a, b + 1};\n  }\n\n  // -1: S[L1:R1)\
+    \ < S[L2, R2)\n  //  0: S[L1:R1) = S[L2, R2)\n  // +1: S[L1:R1) > S[L2, R2)\n\
+    \  int compare(int L1, int R1, int L2, int R2) {\n    int N = len(SA);\n    assert(0\
+    \ <= L1 && L1 <= R1 && R1 <= N);\n    assert(0 <= L2 && L2 <= R2 && R2 <= N);\n\
+    \    int n1 = R1 - L1, n2 = R2 - L2;\n    int n = lcp(L1, L2);\n    chmin(n, n1);\n\
+    \    chmin(n, n2);\n    if (n == n1 && n == n2) return 0;\n    if (n == n1) return\
+    \ -1;\n    if (n == n2) return 1;\n    return (ISA[L1 + n] > ISA[L2 + n] ? 1 :\
+    \ -1);\n  }\n\n private:\n  void induced_sort(const vc<int>& vect, int val_range,\
+    \ vc<int>& SA,\n      const vc<bool>& sl, const vc<int>& lms_idx) {\n    vc<int>\
+    \ l(val_range, 0), r(val_range, 0);\n    for (int c : vect) {\n      if (c + 1\
+    \ < val_range) ++l[c + 1];\n      ++r[c];\n    }\n    partial_sum(l.begin(), l.end(),\
+    \ l.begin());\n    partial_sum(r.begin(), r.end(), r.begin());\n    fill(SA.begin(),\
+    \ SA.end(), -1);\n    for (int i = (int)lms_idx.size() - 1; i >= 0; --i)\n   \
+    \   SA[--r[vect[lms_idx[i]]]] = lms_idx[i];\n    for (int i : SA)\n      if (i\
+    \ >= 1 && sl[i - 1]) SA[l[vect[i - 1]]++] = i - 1;\n    fill(r.begin(), r.end(),\
+    \ 0);\n    for (int c : vect) ++r[c];\n    partial_sum(r.begin(), r.end(), r.begin());\n\
+    \    for (int k = (int)SA.size() - 1, i = SA[k]; k >= 1; --k, i = SA[k])\n   \
+    \   if (i >= 1 && !sl[i - 1]) {\n        SA[--r[vect[i - 1]]] = i - 1;\n     \
+    \ }\n  }\n\n  vc<int> SA_IS(vc<int> vect) {\n    for (auto& x : vect) ++x;\n \
+    \   vect.eb(0);\n    int val_range = MAX(vect) + 1;\n    const int n = vect.size();\n\
+    \    vc<int> SA(n), lms_idx;\n    vc<bool> sl(n);\n    sl[n - 1] = false;\n  \
+    \  for (int i = n - 2; i >= 0; --i) {\n      sl[i] = (vect[i] > vect[i + 1] ||\
+    \ (vect[i] == vect[i + 1] && sl[i + 1]));\n      if (sl[i] && !sl[i + 1]) lms_idx.push_back(i\
+    \ + 1);\n    }\n    reverse(lms_idx.begin(), lms_idx.end());\n    induced_sort(vect,\
+    \ val_range, SA, sl, lms_idx);\n    vc<int> new_lms_idx(lms_idx.size()), lms_vec(lms_idx.size());\n\
     \    for (int i = 0, k = 0; i < n; ++i)\n      if (!sl[SA[i]] && SA[i] >= 1 &&\
     \ sl[SA[i] - 1]) {\n        new_lms_idx[k++] = SA[i];\n      }\n    int cur =\
     \ 0;\n    SA[n - 1] = cur;\n    for (size_t k = 1; k < new_lms_idx.size(); ++k)\
@@ -586,13 +651,13 @@ data:
   - ds/index_compression.hpp
   - alg/monoid/min.hpp
   - ds/sparse_table/sparse_table.hpp
-  - ds/segtree/segtree.hpp
   - ds/static_range_product.hpp
   - ds/sparse_table/disjoint_sparse_table.hpp
+  - ds/segtree/range_min.hpp
   isVerificationFile: true
   path: test/2_library_checker/string/suffix_array_vec.test.cpp
   requiredBy: []
-  timestamp: '2026-11-24 17:55:07+09:00'
+  timestamp: '2026-11-29 17:22:34+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/2_library_checker/string/suffix_array_vec.test.cpp

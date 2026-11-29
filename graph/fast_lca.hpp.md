@@ -291,30 +291,27 @@ data:
     \ R));\n      if (bl) ok = k;\n      if (!bl) ng = k;\n    }\n    return ok;\n\
     \  }\n};\n#line 5 \"graph/fast_lca.hpp\"\n\ntemplate <typename TREE>\nstruct Fast_LCA\
     \ {\n  TREE& tree;\n  Sparse_Table<Monoid_Min<int>> seg;\n  vc<int> pos;\n\n \
-    \ Fast_LCA(TREE& tree) : tree(tree) {\n    int N = tree.N;\n    pos.resize(N);\n\
-    \    vc<int> dat(2 * N);\n    FOR(v, N) {\n      int a = tree.ELID(v);\n     \
-    \ int b = tree.ERID(v);\n      pos[v] = a;\n      dat[a] = tree.LID[v];\n    \
-    \  dat[b] = (v == tree.V[0] ? -1 : tree.LID[tree.parent[v]]);\n    }\n    seg.build(dat);\n\
-    \  }\n\n  int dist(int a, int b) const {\n    int c = LCA(a, b);\n    return tree.depth[a]\
-    \ + tree.depth[b] - 2 * tree.depth[c];\n  }\n\n  using WT = typename TREE::WT;\n\
-    \  WT dist_weighted(int a, int b) const {\n    int c = LCA(a, b);\n    return\
-    \ tree.depth_weighted[a] + tree.depth_weighted[b] -\n           2 * tree.depth_weighted[c];\n\
-    \  }\n\n  int LCA(int a, int b) const {\n    int p = pos[a], q = pos[b];\n   \
-    \ if (p > q) swap(p, q);\n    return tree.V[seg.prod(p, q + 1)];\n  }\n};\n"
+    \ Fast_LCA(TREE& tree) : tree(tree) {\n    seg.build(tree.N - 1,\n        [&](int\
+    \ i) -> int { return tree.LID[tree.parent[tree.V[i + 1]]]; });\n  }\n\n  int dist(int\
+    \ a, int b) const {\n    int c = LCA(a, b);\n    return tree.depth[a] + tree.depth[b]\
+    \ - 2 * tree.depth[c];\n  }\n\n  using WT = typename TREE::WT;\n  WT dist_weighted(int\
+    \ a, int b) const {\n    int c = LCA(a, b);\n    return tree.depth_weighted[a]\
+    \ + tree.depth_weighted[b] -\n           2 * tree.depth_weighted[c];\n  }\n\n\
+    \  int LCA(int a, int b) const {\n    if (a == b) return a;\n    int l = tree.LID[a],\
+    \ r = tree.LID[b];\n    if (l > r) swap(l, r);\n    return tree.V[seg.prod(l,\
+    \ r)];\n  }\n};\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/graph/fast_lca.hpp\n\
     #include \"graph/tree.hpp\"\n#include \"alg/monoid/min.hpp\"\n#include \"ds/sparse_table/sparse_table.hpp\"\
     \n\ntemplate <typename TREE>\nstruct Fast_LCA {\n  TREE& tree;\n  Sparse_Table<Monoid_Min<int>>\
-    \ seg;\n  vc<int> pos;\n\n  Fast_LCA(TREE& tree) : tree(tree) {\n    int N = tree.N;\n\
-    \    pos.resize(N);\n    vc<int> dat(2 * N);\n    FOR(v, N) {\n      int a = tree.ELID(v);\n\
-    \      int b = tree.ERID(v);\n      pos[v] = a;\n      dat[a] = tree.LID[v];\n\
-    \      dat[b] = (v == tree.V[0] ? -1 : tree.LID[tree.parent[v]]);\n    }\n   \
-    \ seg.build(dat);\n  }\n\n  int dist(int a, int b) const {\n    int c = LCA(a,\
-    \ b);\n    return tree.depth[a] + tree.depth[b] - 2 * tree.depth[c];\n  }\n\n\
-    \  using WT = typename TREE::WT;\n  WT dist_weighted(int a, int b) const {\n \
-    \   int c = LCA(a, b);\n    return tree.depth_weighted[a] + tree.depth_weighted[b]\
-    \ -\n           2 * tree.depth_weighted[c];\n  }\n\n  int LCA(int a, int b) const\
-    \ {\n    int p = pos[a], q = pos[b];\n    if (p > q) swap(p, q);\n    return tree.V[seg.prod(p,\
-    \ q + 1)];\n  }\n};\n"
+    \ seg;\n  vc<int> pos;\n\n  Fast_LCA(TREE& tree) : tree(tree) {\n    seg.build(tree.N\
+    \ - 1,\n        [&](int i) -> int { return tree.LID[tree.parent[tree.V[i + 1]]];\
+    \ });\n  }\n\n  int dist(int a, int b) const {\n    int c = LCA(a, b);\n    return\
+    \ tree.depth[a] + tree.depth[b] - 2 * tree.depth[c];\n  }\n\n  using WT = typename\
+    \ TREE::WT;\n  WT dist_weighted(int a, int b) const {\n    int c = LCA(a, b);\n\
+    \    return tree.depth_weighted[a] + tree.depth_weighted[b] -\n           2 *\
+    \ tree.depth_weighted[c];\n  }\n\n  int LCA(int a, int b) const {\n    if (a ==\
+    \ b) return a;\n    int l = tree.LID[a], r = tree.LID[b];\n    if (l > r) swap(l,\
+    \ r);\n    return tree.V[seg.prod(l, r)];\n  }\n};\n"
   dependsOn:
   - graph/tree.hpp
   - graph/base.hpp
@@ -325,7 +322,7 @@ data:
   path: graph/fast_lca.hpp
   requiredBy:
   - graph/compress_tree.hpp
-  timestamp: '2026-11-16 13:02:54+09:00'
+  timestamp: '2026-11-29 17:22:34+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/2_library_checker/tree/lca_fast.test.cpp
