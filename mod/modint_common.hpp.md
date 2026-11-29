@@ -128,7 +128,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: mod/modfast.hpp
     title: mod/modfast.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: mod/modint.hpp
     title: mod/modint.hpp
   - icon: ':heavy_check_mark:'
@@ -1365,7 +1365,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/2626.test.cpp
     title: test/3_yukicoder/2626.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/2626_2.test.cpp
     title: test/3_yukicoder/2626_2.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1443,9 +1443,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/matrix_mul_rectangular_boundaries.test.cpp
     title: test/5_ai_generated_test/matrix_mul_rectangular_boundaries.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/mod/modint_common.hpp
@@ -1685,7 +1685,7 @@ data:
   - string/wildcard_pattern_matching.hpp
   - random/random_matrix.hpp
   timestamp: '2026-10-15 19:54:56+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/fps_inv_dispatch_boundaries.test.cpp
   - test/5_ai_generated_test/matrix_mul_rectangular_boundaries.test.cpp

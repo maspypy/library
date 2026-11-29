@@ -7,7 +7,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: ds/segtree/range_minmax.hpp
     title: ds/segtree/range_minmax.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []
