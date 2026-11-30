@@ -31,7 +31,7 @@ struct My_Multiset {
     ll key =
         seg.max_right(c, [&](auto e) -> bool { return e.fi <= k; }, -infty<ll>);
     tie(cnt, sm) = seg.prod(c, -infty<ll>, key);
-    return {key, sm + key * (k - cnt)};
+    return {key, sm + i128(key) * (k - cnt)};
   }
 
   // (k-th val or -infty), sum

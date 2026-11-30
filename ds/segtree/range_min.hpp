@@ -43,6 +43,21 @@ struct Range_Min {
     return x;
   }
 
+  template <bool tie_is_left>
+  static int find_equal_scalar(const T* p, int l, int r, T x) {
+    if constexpr (tie_is_left) {
+      for (int j = l; j < r; ++j) {
+        if (p[j] == x) return j;
+      }
+    } else {
+      for (int j = r - 1; j >= l; --j) {
+        if (p[j] == x) return j;
+      }
+    }
+    assert(false);
+    return -1;
+  }
+
 #if RANGE_MIN_AVX2
   __attribute__((target("avx2"))) static __m256i min64(__m256i a, __m256i b) {
     return _mm256_blendv_epi8(a, b, _mm256_cmpgt_epi64(a, b));
@@ -108,6 +123,32 @@ struct Range_Min {
       return (T)_mm256_extract_epi64(a, 0);
     }
   }
+
+  template <bool tie_is_left>
+  __attribute__((target("avx2"))) static int find_equal_avx2(
+      const T* p, int l, int r, T x) {
+    if (r - l == 1) return l;
+    __m256i a = _mm256_loadu_si256((const __m256i*)p);
+    __m256i b = _mm256_loadu_si256((const __m256i*)(p + B / 2));
+    unsigned mask;
+    if constexpr (is_same_v<T, int>) {
+      __m256i v = _mm256_set1_epi32(x);
+      mask = _mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpeq_epi32(a, v)));
+      mask |= unsigned(_mm256_movemask_ps(
+                  _mm256_castsi256_ps(_mm256_cmpeq_epi32(b, v))))
+              << 8;
+    } else {
+      __m256i v = _mm256_set1_epi64x(x);
+      mask = _mm256_movemask_pd(_mm256_castsi256_pd(_mm256_cmpeq_epi64(a, v)));
+      mask |= unsigned(_mm256_movemask_pd(
+                  _mm256_castsi256_pd(_mm256_cmpeq_epi64(b, v))))
+              << 4;
+    }
+    mask &= (1u << r) - (1u << l);
+    assert(mask);
+    if constexpr (tie_is_left) return __builtin_ctz(mask);
+    return 31 - __builtin_clz(mask);
+  }
 #endif
 
   // min 固有の更新最適化
@@ -162,6 +203,56 @@ struct Range_Min {
     return ans;
   }
 
+  template <bool tie_is_left, typename F, typename G>
+  pair<T, int> min_idx_by(int l, int r, F reduce, G find_equal) const {
+    if (l == r) return {INF, -1};
+    if (r - l == 1) return {get(l), l};
+
+    struct Candidate {
+      T x;
+      int k, b, l, r;
+    };
+    Candidate a{INF, -1, 0, 0, 0}, b = a;
+
+    // Left chunks arrive left-to-right, right chunks right-to-left.
+    auto add = [&](Candidate& c, int k, int b, int l, int r, bool replace_tie) {
+      T x = reduce(dat[k][b].a, l, r);
+      if (c.k == -1 || x < c.x || (replace_tie && x == c.x)) {
+        c = {x, k, b, l, r};
+      }
+    };
+
+    for (int k = 0; k < (int)dat.size() && l < r; ++k) {
+      int p = l / B, q = (r - 1) / B;
+      if (p == q) {
+        add(a, k, p, l % B, (r - 1) % B + 1, !tie_is_left);
+        break;
+      }
+      if (l % B) {
+        add(a, k, p, l % B, B, !tie_is_left);
+        l = (p + 1) * B;
+      }
+      if (r % B) {
+        add(b, k, q, 0, r % B, tie_is_left);
+        r = q * B;
+      }
+      l /= B;
+      r /= B;
+    }
+
+    // Every left candidate precedes every right candidate.
+    const Candidate& c =
+        (b.k == -1 || (a.k != -1 && (a.x < b.x || (tie_is_left && a.x == b.x))))
+            ? a
+            : b;
+    assert(c.k >= 0);
+    int i = B * c.b + find_equal(dat[c.k][c.b].a, c.l, c.r, c.x);
+    for (int k = c.k - 1; k >= 0; --k) {
+      i = B * i + find_equal(dat[k][i].a, 0, B, c.x);
+    }
+    return {c.x, i};
+  }
+
 #if RANGE_MIN_AVX2
   __attribute__((target("avx2"))) void set_avx2(int i, T x) {
     set_by(i, x, reduce_avx2);
@@ -169,6 +260,13 @@ struct Range_Min {
 
   __attribute__((target("avx2"))) T prod_avx2(int l, int r) const {
     return prod_by(l, r, range_avx2);
+  }
+
+  template <bool tie_is_left>
+  __attribute__((target("avx2"))) pair<T, int> min_idx_avx2(
+      int l, int r) const {
+    return min_idx_by<tie_is_left>(
+        l, r, range_avx2, find_equal_avx2<tie_is_left>);
   }
 #endif
 
@@ -285,6 +383,18 @@ struct Range_Min {
     if (use_avx2) return prod_avx2(l, r);
 #endif
     return prod_by(l, r, range_scalar);
+  }
+
+  // {minimum, index}; empty interval returns {INF, -1}.
+  // tie_is_left = false selects the rightmost minimum.
+  template <bool tie_is_left = true>
+  pair<T, int> min_idx(int l, int r) const {
+    assert(0 <= l && l <= r && r <= n);
+#if RANGE_MIN_AVX2
+    if (use_avx2) return min_idx_avx2<tie_is_left>(l, r);
+#endif
+    return min_idx_by<tie_is_left>(
+        l, r, range_scalar, find_equal_scalar<tie_is_left>);
   }
 
   T prod_all() const { return dat.back()[0].a[0]; }

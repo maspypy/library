@@ -320,7 +320,10 @@ vc<T> rearrange(const vc<T> &A, const vc<int> &I) {
 
 template <typename T, typename... Vectors>
 void concat(vc<T> &first, const Vectors &...others) {
-  first.reserve(first.size() + (others.size() + ... + 0));
+  size_t n = first.size() + (others.size() + ... + 0);
+  if (n > first.capacity()) {
+    first.reserve(max(n, 2 * first.capacity()));
+  }
   (first.insert(first.end(), others.begin(), others.end()), ...);
 }
 

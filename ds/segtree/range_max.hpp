@@ -42,6 +42,13 @@ struct Range_Max {
 
   T prod(int l, int r) const { return -seg.prod(l, r); }
 
+  // {maximum, index}; empty interval returns {-infty<T>, -1}.
+  template <bool tie_is_left = true>
+  pair<T, int> max_idx(int l, int r) const {
+    auto [x, i] = seg.template min_idx<tie_is_left>(l, r);
+    return {-x, i};
+  }
+
   T prod_all() const { return -seg.prod_all(); }
 
   template <typename F>

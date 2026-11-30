@@ -44,7 +44,9 @@ struct Redundant_Binary_Number_Fast {
 
   string to_string() {
     string ANS;
-    for (auto& x: dat) { ANS += (x == 0 ? '0' : (x == 1 ? '+' : '-')); }
+    for (auto& x : dat) {
+      ANS += (x == 0 ? '0' : (x == 1 ? '+' : '-'));
+    }
     return ANS;
   }
 };
@@ -83,10 +85,10 @@ struct Redundant_Binary_Number {
   }
 
   // 2^k を足す
-  void add(T k) { add_inner(k, 1); }
-  void sub(T k) { add_inner(k, -1); }
+  void add(T k) { add(k, 1); }
+  void sub(T k) { add(k, -1); }
 
-private:
+ private:
   pair<T, char> prev(T k) {
     while (1) {
       auto it = dat.upper_bound(k);

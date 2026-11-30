@@ -137,7 +137,7 @@ vc<int> restore_euler_tour(int N, vc<int> A) {
 
   if (A[0] == -1) {
     vc<int> I;
-    FS.enumerate(0, len(A), [&](int i) -> void { I.eb(i); });
+    FS.enumerate(0, len(A), [&](int i, bool) -> void { I.eb(i); });
     vc<int> B = rearrange(A, I);
     solve_local_2(B);
     FOR(i, len(I)) A[I[i]] = B[i];

@@ -54,7 +54,7 @@ struct Range_Add_Range_MinIdx {
   }
 
   pair<T, int> prod(int L, int R) {
-    if (L == R) return {-infty<T>, -1};
+    if (L == R) return {infty<T>, -1};
     Data x = seg.prod(L, R);
     T ans = x.min;
     L += seg.size;
@@ -84,7 +84,7 @@ struct Range_Add_Range_MinIdx {
   // [i,n)
   void apply_suffix(int i, T x) {
     if (i == n) return;
-    T t = seg.get(i).max + x;
+    T t = seg.get(i).min + x;
     seg.set(i, {t, t, i});
   }
   void apply_all(T x) { lazy += x; }

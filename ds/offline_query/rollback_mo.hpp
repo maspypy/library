@@ -17,7 +17,7 @@ struct Rollback_Mo {
     int N = 1;
     for (auto &&[L, R] : LR) chmax(N, R);
     const int b_num = sqrt(Q);
-    const int b_sz = ceil(N, b_num);
+    const int b_sz = max<int>(1, ceil(N, b_num));
     vvc<int> QID((N - 1) / b_sz + 1);
     // 左端の属するブロックで分類
     // 左端と右端が同じブロックに属するものは、先に処理してしまう。

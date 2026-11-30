@@ -74,6 +74,7 @@ struct Point_Set_Range_Sum_Sqrt {
   }
 
   void add(int k, E x) { multiply(k, x); }
+
   void multiply(int k, E x) {
     assert(0 <= k && k < n);
     total = G::op(total, x);

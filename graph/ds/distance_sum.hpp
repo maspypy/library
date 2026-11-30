@@ -12,11 +12,11 @@ struct Distance_Sum {
   };
   static Data rake(Data& L, Data& R) {
     return {L.ans + R.ans + L.cnt * R.a + R.cnt * L.a, L.cnt + R.cnt, L.a + R.a,
-            L.b + R.a + L.c * R.cnt, L.c};
+        L.b + R.a + L.c * R.cnt, L.c};
   }
   static Data compress(Data& L, Data& R) {
     return {L.ans + R.ans + L.cnt * R.a + R.cnt * L.b, L.cnt + R.cnt,
-            L.a + R.a + R.cnt * L.c, L.b + R.b + L.cnt * R.c, L.c + R.c};
+        L.a + R.a + R.cnt * L.c, L.b + R.b + L.cnt * R.c, L.c + R.c};
   }
   static Data single(T d, T cnt) { return {0, cnt, d * cnt, 0, d}; }
 
@@ -33,8 +33,8 @@ struct Distance_Sum {
     }
   }
   T edge_len(int v) {
-    if (v == 0) return 0;
     int p = STT.tree.parent[v];
+    if (p == -1) return 0;
     return STT.tree.depth_weighted[v] - STT.tree.depth_weighted[p];
   }
   void set(int v, T x) {

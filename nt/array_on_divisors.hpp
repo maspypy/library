@@ -41,7 +41,7 @@ struct Array_on_Divisors {
     dat.reserve(len(divs));
     dat = {T(1)};
     for (auto&& [p, e] : pf) {
-      int n = len(divs);
+      int n = len(dat);
       FOR(k, 1, e + 1) { FOR(i, n) dat.eb(dat[i] * f(p, k)); }
     }
   }

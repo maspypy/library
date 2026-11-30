@@ -37,11 +37,15 @@ struct Sortable_SegTree {
   X prod_all() { return seg.prod_all(); }
 
   X prod(int l, int r) {
+    assert(0 <= l && l <= r && r <= N);
+    if (l == r) return MX::id();
     split_at(l), split_at(r);
     return seg.prod(l, r);
   }
 
   void sort_inc(int l, int r) {
+    assert(0 <= l && l <= r && r <= N);
+    if (l == r) return;
     split_at(l), split_at(r);
     while (1) {
       np c = root[l];
@@ -54,6 +58,8 @@ struct Sortable_SegTree {
   };
 
   void sort_dec(int l, int r) {
+    assert(0 <= l && l <= r && r <= N);
+    if (l == r) return;
     sort_inc(l, r), rev[l] = 1;
     seg.set(l, root[l]->rev_x);
   };
