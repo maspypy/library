@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/segtree/dynamic_segtree_sparse.hpp
     title: ds/segtree/dynamic_segtree_sparse.hpp
   _extendedRequiredBy: []
@@ -110,8 +110,8 @@ data:
     \ sum\n  pair<ll, i128> prefix_kth(int c, ll k) {\n    auto [cnt, sm] = seg.prod_all(c);\n\
     \    assert(k <= cnt);\n    if (k == cnt) return {infty<ll>, sm};\n    ll key\
     \ =\n        seg.max_right(c, [&](auto e) -> bool { return e.fi <= k; }, -infty<ll>);\n\
-    \    tie(cnt, sm) = seg.prod(c, -infty<ll>, key);\n    return {key, sm + key *\
-    \ (k - cnt)};\n  }\n\n  // (k-th val or -infty), sum\n  pair<ll, i128> suffix_kth(int\
+    \    tie(cnt, sm) = seg.prod(c, -infty<ll>, key);\n    return {key, sm + i128(key)\
+    \ * (k - cnt)};\n  }\n\n  // (k-th val or -infty), sum\n  pair<ll, i128> suffix_kth(int\
     \ c, ll k) {\n    auto [cnt, sm] = seg.prod_all(c);\n    assert(k <= cnt);\n \
     \   if (k == cnt) return {-infty<ll>, sm};\n    auto [a, b] = prefix_kth(c, cnt\
     \ - 1 - k);\n    return {a, sm - b - a};\n  }\n};\n"
@@ -130,8 +130,8 @@ data:
     \ sm] = seg.prod_all(c);\n    assert(k <= cnt);\n    if (k == cnt) return {infty<ll>,\
     \ sm};\n    ll key =\n        seg.max_right(c, [&](auto e) -> bool { return e.fi\
     \ <= k; }, -infty<ll>);\n    tie(cnt, sm) = seg.prod(c, -infty<ll>, key);\n  \
-    \  return {key, sm + key * (k - cnt)};\n  }\n\n  // (k-th val or -infty), sum\n\
-    \  pair<ll, i128> suffix_kth(int c, ll k) {\n    auto [cnt, sm] = seg.prod_all(c);\n\
+    \  return {key, sm + i128(key) * (k - cnt)};\n  }\n\n  // (k-th val or -infty),\
+    \ sum\n  pair<ll, i128> suffix_kth(int c, ll k) {\n    auto [cnt, sm] = seg.prod_all(c);\n\
     \    assert(k <= cnt);\n    if (k == cnt) return {-infty<ll>, sm};\n    auto [a,\
     \ b] = prefix_kth(c, cnt - 1 - k);\n    return {a, sm - b - a};\n  }\n};"
   dependsOn:
@@ -139,7 +139,7 @@ data:
   isVerificationFile: false
   path: ds/my_multiset.hpp
   requiredBy: []
-  timestamp: '2026-11-25 17:20:30+09:00'
+  timestamp: '2026-11-30 13:11:39+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: ds/my_multiset.hpp

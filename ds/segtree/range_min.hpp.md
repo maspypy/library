@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: alg/monoid/min.hpp
     title: alg/monoid/min.hpp
   _extendedRequiredBy:
@@ -17,7 +17,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: string/lex_max_suffix_for_all_prefix.hpp
     title: string/lex_max_suffix_for_all_prefix.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: string/longest_common_substring.hpp
     title: string/longest_common_substring.hpp
   - icon: ':warning:'
@@ -29,13 +29,13 @@ data:
   - icon: ':warning:'
     path: string/substring_shortest_border.hpp
     title: string/substring_shortest_border.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: string/suffix_array.hpp
     title: string/suffix_array.hpp
   - icon: ':heavy_check_mark:'
     path: string/suffix_lcp_change.hpp
     title: string/suffix_lcp_change.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: string/suffix_tree.hpp
     title: string/suffix_tree.hpp
   _extendedVerifiedWith:
@@ -51,27 +51,27 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/data_structure/staticrmq_simd.test.cpp
     title: test/2_library_checker/data_structure/staticrmq_simd.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/2_library_checker/string/longest_common_substring.test.cpp
     title: test/2_library_checker/string/longest_common_substring.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/2_library_checker/string/number_of_substrings.test.cpp
     title: test/2_library_checker/string/number_of_substrings.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/2_library_checker/string/suffix_array.test.cpp
     title: test/2_library_checker/string/suffix_array.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/2_library_checker/string/suffix_array_vec.test.cpp
     title: test/2_library_checker/string/suffix_array_vec.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/3_yukicoder/2361.test.cpp
     title: test/3_yukicoder/2361.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
     title: test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/ds/segtree/range_min.hpp
@@ -92,18 +92,23 @@ data:
     \ T reduce_scalar(const T* p) {\n    T x = INF;\n    for (int j = 0; j < B; ++j)\
     \ x = min(x, p[j]);\n    return x;\n  }\n\n  static T range_scalar(const T* p,\
     \ int l, int r) {\n    T x = INF;\n    for (int j = l; j < r; ++j) x = min(x,\
-    \ p[j]);\n    return x;\n  }\n\n#if RANGE_MIN_AVX2\n  __attribute__((target(\"\
-    avx2\"))) static __m256i min64(__m256i a, __m256i b) {\n    return _mm256_blendv_epi8(a,\
-    \ b, _mm256_cmpgt_epi64(a, b));\n  }\n\n  __attribute__((target(\"avx2\"))) static\
-    \ T reduce_avx2(const T* p) {\n    if constexpr (is_same_v<T, int>) {\n      __m256i\
-    \ a = _mm256_loadu_si256((const __m256i*)p);\n      __m256i b = _mm256_loadu_si256((const\
-    \ __m256i*)(p + 8));\n      a = _mm256_min_epi32(a, b);\n      a = _mm256_min_epi32(a,\
-    \ _mm256_permute2x128_si256(a, a, 1));\n      a = _mm256_min_epi32(a, _mm256_shuffle_epi32(a,\
-    \ 0x4e));\n      a = _mm256_min_epi32(a, _mm256_shuffle_epi32(a, 0xb1));\n   \
-    \   return _mm256_extract_epi32(a, 0);\n    } else {\n      __m256i a = _mm256_loadu_si256((const\
-    \ __m256i*)p);\n      __m256i b = _mm256_loadu_si256((const __m256i*)(p + 4));\n\
-    \      a = min64(a, b);\n      a = min64(a, _mm256_permute4x64_epi64(a, 0x4e));\n\
-    \      a = min64(a, _mm256_permute4x64_epi64(a, 0xb1));\n      return (T)_mm256_extract_epi64(a,\
+    \ p[j]);\n    return x;\n  }\n\n  template <bool tie_is_left>\n  static int find_equal_scalar(const\
+    \ T* p, int l, int r, T x) {\n    if constexpr (tie_is_left) {\n      for (int\
+    \ j = l; j < r; ++j) {\n        if (p[j] == x) return j;\n      }\n    } else\
+    \ {\n      for (int j = r - 1; j >= l; --j) {\n        if (p[j] == x) return j;\n\
+    \      }\n    }\n    assert(false);\n    return -1;\n  }\n\n#if RANGE_MIN_AVX2\n\
+    \  __attribute__((target(\"avx2\"))) static __m256i min64(__m256i a, __m256i b)\
+    \ {\n    return _mm256_blendv_epi8(a, b, _mm256_cmpgt_epi64(a, b));\n  }\n\n \
+    \ __attribute__((target(\"avx2\"))) static T reduce_avx2(const T* p) {\n    if\
+    \ constexpr (is_same_v<T, int>) {\n      __m256i a = _mm256_loadu_si256((const\
+    \ __m256i*)p);\n      __m256i b = _mm256_loadu_si256((const __m256i*)(p + 8));\n\
+    \      a = _mm256_min_epi32(a, b);\n      a = _mm256_min_epi32(a, _mm256_permute2x128_si256(a,\
+    \ a, 1));\n      a = _mm256_min_epi32(a, _mm256_shuffle_epi32(a, 0x4e));\n   \
+    \   a = _mm256_min_epi32(a, _mm256_shuffle_epi32(a, 0xb1));\n      return _mm256_extract_epi32(a,\
+    \ 0);\n    } else {\n      __m256i a = _mm256_loadu_si256((const __m256i*)p);\n\
+    \      __m256i b = _mm256_loadu_si256((const __m256i*)(p + 4));\n      a = min64(a,\
+    \ b);\n      a = min64(a, _mm256_permute4x64_epi64(a, 0x4e));\n      a = min64(a,\
+    \ _mm256_permute4x64_epi64(a, 0xb1));\n      return (T)_mm256_extract_epi64(a,\
     \ 0);\n    }\n  }\n\n  __attribute__((target(\"avx2\"))) static T range_avx2(\n\
     \      const T* p, int l, int r) {\n    if constexpr (is_same_v<T, int>) {\n \
     \     __m256i lo = _mm256_set1_epi32(l - 1);\n      __m256i hi = _mm256_set1_epi32(r);\n\
@@ -127,31 +132,64 @@ data:
     \ __m256i*)p), mx);\n      __m256i b = _mm256_blendv_epi8(\n          inf, _mm256_loadu_si256((const\
     \ __m256i*)(p + 4)), my);\n      a = min64(a, b);\n      a = min64(a, _mm256_permute4x64_epi64(a,\
     \ 0x4e));\n      a = min64(a, _mm256_permute4x64_epi64(a, 0xb1));\n      return\
-    \ (T)_mm256_extract_epi64(a, 0);\n    }\n  }\n#endif\n\n  // min \u56FA\u6709\u306E\
-    \u66F4\u65B0\u6700\u9069\u5316\n  template <typename F>\n  void set_by(int i,\
-    \ T x, F reduce) {\n    T& a = dat[0][i / B].a[i % B];\n    T old = a;\n    if\
-    \ (old == x) return;\n    a = x;\n\n    for (int k = 0; k + 1 < (int)dat.size();\
-    \ ++k) {\n      int b = i / B;\n      T& p = dat[k + 1][b / B].a[b % B];\n   \
-    \   T old_p = p;\n      T new_p;\n\n      if (x < old) {\n        new_p = min(old_p,\
-    \ x);\n      } else {\n        if (old > old_p) break;\n        new_p = reduce(dat[k][b].a);\n\
-    \      }\n\n      if (new_p == old_p) break;\n      p = new_p;\n      old = old_p;\n\
-    \      x = new_p;\n      i = b;\n    }\n  }\n\n  template <typename F>\n  T prod_by(int\
-    \ l, int r, F reduce) const {\n    T ans = INF;\n    for (const auto& level :\
-    \ dat) {\n      if (l >= r) break;\n      int a = l / B, b = (r - 1) / B;\n  \
-    \    if (a == b) {\n        return min(ans, reduce(level[a].a, l % B, (r - 1)\
-    \ % B + 1));\n      }\n      if (l % B) {\n        ans = min(ans, reduce(level[a].a,\
-    \ l % B, B));\n        l = (a + 1) * B;\n      }\n      if (r % B) {\n       \
-    \ ans = min(ans, reduce(level[b].a, 0, r % B));\n        r = b * B;\n      }\n\
-    \      l /= B;\n      r /= B;\n    }\n    return ans;\n  }\n\n#if RANGE_MIN_AVX2\n\
-    \  __attribute__((target(\"avx2\"))) void set_avx2(int i, T x) {\n    set_by(i,\
-    \ x, reduce_avx2);\n  }\n\n  __attribute__((target(\"avx2\"))) T prod_avx2(int\
-    \ l, int r) const {\n    return prod_by(l, r, range_avx2);\n  }\n#endif\n\n  //\
-    \ k \u6BB5\u76EE\u306E\u5931\u6557\u3057\u305F\u8981\u7D20\u304B\u3089\u8449\u3078\
-    \u964D\u308A\u308B\n  template <typename F>\n  int descend_right(int k, int i,\
-    \ T sm, F& check) const {\n    for (--k; k >= 0; --k) {\n      const auto& v =\
-    \ dat[k][i].a;\n      for (int j = 0; j < B; ++j) {\n        T y = min(sm, v[j]);\n\
-    \        if (!check(y)) {\n          i = B * i + j;\n          break;\n      \
-    \  }\n        sm = y;\n      }\n    }\n    return min(i, n);\n  }\n\n  template\
+    \ (T)_mm256_extract_epi64(a, 0);\n    }\n  }\n\n  template <bool tie_is_left>\n\
+    \  __attribute__((target(\"avx2\"))) static int find_equal_avx2(\n      const\
+    \ T* p, int l, int r, T x) {\n    if (r - l == 1) return l;\n    __m256i a = _mm256_loadu_si256((const\
+    \ __m256i*)p);\n    __m256i b = _mm256_loadu_si256((const __m256i*)(p + B / 2));\n\
+    \    unsigned mask;\n    if constexpr (is_same_v<T, int>) {\n      __m256i v =\
+    \ _mm256_set1_epi32(x);\n      mask = _mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpeq_epi32(a,\
+    \ v)));\n      mask |= unsigned(_mm256_movemask_ps(\n                  _mm256_castsi256_ps(_mm256_cmpeq_epi32(b,\
+    \ v))))\n              << 8;\n    } else {\n      __m256i v = _mm256_set1_epi64x(x);\n\
+    \      mask = _mm256_movemask_pd(_mm256_castsi256_pd(_mm256_cmpeq_epi64(a, v)));\n\
+    \      mask |= unsigned(_mm256_movemask_pd(\n                  _mm256_castsi256_pd(_mm256_cmpeq_epi64(b,\
+    \ v))))\n              << 4;\n    }\n    mask &= (1u << r) - (1u << l);\n    assert(mask);\n\
+    \    if constexpr (tie_is_left) return __builtin_ctz(mask);\n    return 31 - __builtin_clz(mask);\n\
+    \  }\n#endif\n\n  // min \u56FA\u6709\u306E\u66F4\u65B0\u6700\u9069\u5316\n  template\
+    \ <typename F>\n  void set_by(int i, T x, F reduce) {\n    T& a = dat[0][i / B].a[i\
+    \ % B];\n    T old = a;\n    if (old == x) return;\n    a = x;\n\n    for (int\
+    \ k = 0; k + 1 < (int)dat.size(); ++k) {\n      int b = i / B;\n      T& p = dat[k\
+    \ + 1][b / B].a[b % B];\n      T old_p = p;\n      T new_p;\n\n      if (x < old)\
+    \ {\n        new_p = min(old_p, x);\n      } else {\n        if (old > old_p)\
+    \ break;\n        new_p = reduce(dat[k][b].a);\n      }\n\n      if (new_p ==\
+    \ old_p) break;\n      p = new_p;\n      old = old_p;\n      x = new_p;\n    \
+    \  i = b;\n    }\n  }\n\n  template <typename F>\n  T prod_by(int l, int r, F\
+    \ reduce) const {\n    T ans = INF;\n    for (const auto& level : dat) {\n   \
+    \   if (l >= r) break;\n      int a = l / B, b = (r - 1) / B;\n      if (a ==\
+    \ b) {\n        return min(ans, reduce(level[a].a, l % B, (r - 1) % B + 1));\n\
+    \      }\n      if (l % B) {\n        ans = min(ans, reduce(level[a].a, l % B,\
+    \ B));\n        l = (a + 1) * B;\n      }\n      if (r % B) {\n        ans = min(ans,\
+    \ reduce(level[b].a, 0, r % B));\n        r = b * B;\n      }\n      l /= B;\n\
+    \      r /= B;\n    }\n    return ans;\n  }\n\n  template <bool tie_is_left, typename\
+    \ F, typename G>\n  pair<T, int> min_idx_by(int l, int r, F reduce, G find_equal)\
+    \ const {\n    if (l == r) return {INF, -1};\n    if (r - l == 1) return {get(l),\
+    \ l};\n\n    struct Candidate {\n      T x;\n      int k, b, l, r;\n    };\n \
+    \   Candidate a{INF, -1, 0, 0, 0}, b = a;\n\n    // Left chunks arrive left-to-right,\
+    \ right chunks right-to-left.\n    auto add = [&](Candidate& c, int k, int b,\
+    \ int l, int r, bool replace_tie) {\n      T x = reduce(dat[k][b].a, l, r);\n\
+    \      if (c.k == -1 || x < c.x || (replace_tie && x == c.x)) {\n        c = {x,\
+    \ k, b, l, r};\n      }\n    };\n\n    for (int k = 0; k < (int)dat.size() &&\
+    \ l < r; ++k) {\n      int p = l / B, q = (r - 1) / B;\n      if (p == q) {\n\
+    \        add(a, k, p, l % B, (r - 1) % B + 1, !tie_is_left);\n        break;\n\
+    \      }\n      if (l % B) {\n        add(a, k, p, l % B, B, !tie_is_left);\n\
+    \        l = (p + 1) * B;\n      }\n      if (r % B) {\n        add(b, k, q, 0,\
+    \ r % B, tie_is_left);\n        r = q * B;\n      }\n      l /= B;\n      r /=\
+    \ B;\n    }\n\n    // Every left candidate precedes every right candidate.\n \
+    \   const Candidate& c =\n        (b.k == -1 || (a.k != -1 && (a.x < b.x || (tie_is_left\
+    \ && a.x == b.x))))\n            ? a\n            : b;\n    assert(c.k >= 0);\n\
+    \    int i = B * c.b + find_equal(dat[c.k][c.b].a, c.l, c.r, c.x);\n    for (int\
+    \ k = c.k - 1; k >= 0; --k) {\n      i = B * i + find_equal(dat[k][i].a, 0, B,\
+    \ c.x);\n    }\n    return {c.x, i};\n  }\n\n#if RANGE_MIN_AVX2\n  __attribute__((target(\"\
+    avx2\"))) void set_avx2(int i, T x) {\n    set_by(i, x, reduce_avx2);\n  }\n\n\
+    \  __attribute__((target(\"avx2\"))) T prod_avx2(int l, int r) const {\n    return\
+    \ prod_by(l, r, range_avx2);\n  }\n\n  template <bool tie_is_left>\n  __attribute__((target(\"\
+    avx2\"))) pair<T, int> min_idx_avx2(\n      int l, int r) const {\n    return\
+    \ min_idx_by<tie_is_left>(\n        l, r, range_avx2, find_equal_avx2<tie_is_left>);\n\
+    \  }\n#endif\n\n  // k \u6BB5\u76EE\u306E\u5931\u6557\u3057\u305F\u8981\u7D20\u304B\
+    \u3089\u8449\u3078\u964D\u308A\u308B\n  template <typename F>\n  int descend_right(int\
+    \ k, int i, T sm, F& check) const {\n    for (--k; k >= 0; --k) {\n      const\
+    \ auto& v = dat[k][i].a;\n      for (int j = 0; j < B; ++j) {\n        T y = min(sm,\
+    \ v[j]);\n        if (!check(y)) {\n          i = B * i + j;\n          break;\n\
+    \        }\n        sm = y;\n      }\n    }\n    return min(i, n);\n  }\n\n  template\
     \ <typename F>\n  int descend_left(int k, int i, T sm, F& check) const {\n   \
     \ for (--k; k >= 0; --k) {\n      const auto& v = dat[k][i].a;\n      for (int\
     \ j = B - 1; j >= 0; --j) {\n        T y = min(v[j], sm);\n        if (!check(y))\
@@ -179,24 +217,29 @@ data:
     \    set_by(i, x, reduce_scalar);\n  }\n\n  void multiply(int i, const T& x) {\
     \ set(i, min(get(i), x)); }\n\n  T prod(int l, int r) const {\n    assert(0 <=\
     \ l && l <= r && r <= n);\n#if RANGE_MIN_AVX2\n    if (use_avx2) return prod_avx2(l,\
-    \ r);\n#endif\n    return prod_by(l, r, range_scalar);\n  }\n\n  T prod_all()\
-    \ const { return dat.back()[0].a[0]; }\n\n  template <typename F>\n  int max_right(F\
-    \ check, int L) const {\n    assert(0 <= L && L <= n && check(INF));\n    if (L\
-    \ == n) return n;\n    T sm = INF;\n    int i = L;\n\n    for (int k = 0; k <\
+    \ r);\n#endif\n    return prod_by(l, r, range_scalar);\n  }\n\n  // {minimum,\
+    \ index}; empty interval returns {INF, -1}.\n  // tie_is_left = false selects\
+    \ the rightmost minimum.\n  template <bool tie_is_left = true>\n  pair<T, int>\
+    \ min_idx(int l, int r) const {\n    assert(0 <= l && l <= r && r <= n);\n#if\
+    \ RANGE_MIN_AVX2\n    if (use_avx2) return min_idx_avx2<tie_is_left>(l, r);\n\
+    #endif\n    return min_idx_by<tie_is_left>(\n        l, r, range_scalar, find_equal_scalar<tie_is_left>);\n\
+    \  }\n\n  T prod_all() const { return dat.back()[0].a[0]; }\n\n  template <typename\
+    \ F>\n  int max_right(F check, int L) const {\n    assert(0 <= L && L <= n &&\
+    \ check(INF));\n    if (L == n) return n;\n    T sm = INF;\n    int i = L;\n\n\
+    \    for (int k = 0; k < (int)dat.size(); ++k) {\n      if (i % B || k + 1 ==\
+    \ (int)dat.size()) {\n        int b = i / B;\n        for (int j = i % B; j <\
+    \ B; ++j) {\n          T y = min(sm, dat[k][b].a[j]);\n          if (!check(y))\
+    \ {\n            return descend_right(k, b * B + j, sm, check);\n          }\n\
+    \          sm = y;\n        }\n        i = b + 1;\n      } else {\n        i /=\
+    \ B;\n      }\n    }\n    return n;\n  }\n\n  template <typename F>\n  int min_left(F\
+    \ check, int R) const {\n    assert(0 <= R && R <= n && check(INF));\n    if (R\
+    \ == 0) return 0;\n    T sm = INF;\n    int i = R;\n\n    for (int k = 0; k <\
     \ (int)dat.size(); ++k) {\n      if (i % B || k + 1 == (int)dat.size()) {\n  \
-    \      int b = i / B;\n        for (int j = i % B; j < B; ++j) {\n          T\
-    \ y = min(sm, dat[k][b].a[j]);\n          if (!check(y)) {\n            return\
-    \ descend_right(k, b * B + j, sm, check);\n          }\n          sm = y;\n  \
-    \      }\n        i = b + 1;\n      } else {\n        i /= B;\n      }\n    }\n\
-    \    return n;\n  }\n\n  template <typename F>\n  int min_left(F check, int R)\
-    \ const {\n    assert(0 <= R && R <= n && check(INF));\n    if (R == 0) return\
-    \ 0;\n    T sm = INF;\n    int i = R;\n\n    for (int k = 0; k < (int)dat.size();\
-    \ ++k) {\n      if (i % B || k + 1 == (int)dat.size()) {\n        if (i == 0)\
-    \ return 0;\n        int b = (i - 1) / B;\n        for (int j = (i - 1) % B; j\
-    \ >= 0; --j) {\n          T y = min(dat[k][b].a[j], sm);\n          if (!check(y))\
-    \ {\n            return descend_left(k, b * B + j, sm, check);\n          }\n\
-    \          sm = y;\n        }\n        i = b;\n      } else {\n        i /= B;\n\
-    \      }\n    }\n    return 0;\n  }\n};\n\n#undef RANGE_MIN_AVX2\n"
+    \      if (i == 0) return 0;\n        int b = (i - 1) / B;\n        for (int j\
+    \ = (i - 1) % B; j >= 0; --j) {\n          T y = min(dat[k][b].a[j], sm);\n  \
+    \        if (!check(y)) {\n            return descend_left(k, b * B + j, sm, check);\n\
+    \          }\n          sm = y;\n        }\n        i = b;\n      } else {\n \
+    \       i /= B;\n      }\n    }\n    return 0;\n  }\n};\n\n#undef RANGE_MIN_AVX2\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/ds/segtree/range_min.hpp\n\
     \n#include \"alg/monoid/min.hpp\"\n\n// 2026/11/04 AI generated.\n\n#if defined(__x86_64__)\
     \ && (defined(__GNUC__) || defined(__clang__))\n#include <immintrin.h>\n#define\
@@ -209,18 +252,23 @@ data:
     \ T reduce_scalar(const T* p) {\n    T x = INF;\n    for (int j = 0; j < B; ++j)\
     \ x = min(x, p[j]);\n    return x;\n  }\n\n  static T range_scalar(const T* p,\
     \ int l, int r) {\n    T x = INF;\n    for (int j = l; j < r; ++j) x = min(x,\
-    \ p[j]);\n    return x;\n  }\n\n#if RANGE_MIN_AVX2\n  __attribute__((target(\"\
-    avx2\"))) static __m256i min64(__m256i a, __m256i b) {\n    return _mm256_blendv_epi8(a,\
-    \ b, _mm256_cmpgt_epi64(a, b));\n  }\n\n  __attribute__((target(\"avx2\"))) static\
-    \ T reduce_avx2(const T* p) {\n    if constexpr (is_same_v<T, int>) {\n      __m256i\
-    \ a = _mm256_loadu_si256((const __m256i*)p);\n      __m256i b = _mm256_loadu_si256((const\
-    \ __m256i*)(p + 8));\n      a = _mm256_min_epi32(a, b);\n      a = _mm256_min_epi32(a,\
-    \ _mm256_permute2x128_si256(a, a, 1));\n      a = _mm256_min_epi32(a, _mm256_shuffle_epi32(a,\
-    \ 0x4e));\n      a = _mm256_min_epi32(a, _mm256_shuffle_epi32(a, 0xb1));\n   \
-    \   return _mm256_extract_epi32(a, 0);\n    } else {\n      __m256i a = _mm256_loadu_si256((const\
-    \ __m256i*)p);\n      __m256i b = _mm256_loadu_si256((const __m256i*)(p + 4));\n\
-    \      a = min64(a, b);\n      a = min64(a, _mm256_permute4x64_epi64(a, 0x4e));\n\
-    \      a = min64(a, _mm256_permute4x64_epi64(a, 0xb1));\n      return (T)_mm256_extract_epi64(a,\
+    \ p[j]);\n    return x;\n  }\n\n  template <bool tie_is_left>\n  static int find_equal_scalar(const\
+    \ T* p, int l, int r, T x) {\n    if constexpr (tie_is_left) {\n      for (int\
+    \ j = l; j < r; ++j) {\n        if (p[j] == x) return j;\n      }\n    } else\
+    \ {\n      for (int j = r - 1; j >= l; --j) {\n        if (p[j] == x) return j;\n\
+    \      }\n    }\n    assert(false);\n    return -1;\n  }\n\n#if RANGE_MIN_AVX2\n\
+    \  __attribute__((target(\"avx2\"))) static __m256i min64(__m256i a, __m256i b)\
+    \ {\n    return _mm256_blendv_epi8(a, b, _mm256_cmpgt_epi64(a, b));\n  }\n\n \
+    \ __attribute__((target(\"avx2\"))) static T reduce_avx2(const T* p) {\n    if\
+    \ constexpr (is_same_v<T, int>) {\n      __m256i a = _mm256_loadu_si256((const\
+    \ __m256i*)p);\n      __m256i b = _mm256_loadu_si256((const __m256i*)(p + 8));\n\
+    \      a = _mm256_min_epi32(a, b);\n      a = _mm256_min_epi32(a, _mm256_permute2x128_si256(a,\
+    \ a, 1));\n      a = _mm256_min_epi32(a, _mm256_shuffle_epi32(a, 0x4e));\n   \
+    \   a = _mm256_min_epi32(a, _mm256_shuffle_epi32(a, 0xb1));\n      return _mm256_extract_epi32(a,\
+    \ 0);\n    } else {\n      __m256i a = _mm256_loadu_si256((const __m256i*)p);\n\
+    \      __m256i b = _mm256_loadu_si256((const __m256i*)(p + 4));\n      a = min64(a,\
+    \ b);\n      a = min64(a, _mm256_permute4x64_epi64(a, 0x4e));\n      a = min64(a,\
+    \ _mm256_permute4x64_epi64(a, 0xb1));\n      return (T)_mm256_extract_epi64(a,\
     \ 0);\n    }\n  }\n\n  __attribute__((target(\"avx2\"))) static T range_avx2(\n\
     \      const T* p, int l, int r) {\n    if constexpr (is_same_v<T, int>) {\n \
     \     __m256i lo = _mm256_set1_epi32(l - 1);\n      __m256i hi = _mm256_set1_epi32(r);\n\
@@ -244,31 +292,64 @@ data:
     \ __m256i*)p), mx);\n      __m256i b = _mm256_blendv_epi8(\n          inf, _mm256_loadu_si256((const\
     \ __m256i*)(p + 4)), my);\n      a = min64(a, b);\n      a = min64(a, _mm256_permute4x64_epi64(a,\
     \ 0x4e));\n      a = min64(a, _mm256_permute4x64_epi64(a, 0xb1));\n      return\
-    \ (T)_mm256_extract_epi64(a, 0);\n    }\n  }\n#endif\n\n  // min \u56FA\u6709\u306E\
-    \u66F4\u65B0\u6700\u9069\u5316\n  template <typename F>\n  void set_by(int i,\
-    \ T x, F reduce) {\n    T& a = dat[0][i / B].a[i % B];\n    T old = a;\n    if\
-    \ (old == x) return;\n    a = x;\n\n    for (int k = 0; k + 1 < (int)dat.size();\
-    \ ++k) {\n      int b = i / B;\n      T& p = dat[k + 1][b / B].a[b % B];\n   \
-    \   T old_p = p;\n      T new_p;\n\n      if (x < old) {\n        new_p = min(old_p,\
-    \ x);\n      } else {\n        if (old > old_p) break;\n        new_p = reduce(dat[k][b].a);\n\
-    \      }\n\n      if (new_p == old_p) break;\n      p = new_p;\n      old = old_p;\n\
-    \      x = new_p;\n      i = b;\n    }\n  }\n\n  template <typename F>\n  T prod_by(int\
-    \ l, int r, F reduce) const {\n    T ans = INF;\n    for (const auto& level :\
-    \ dat) {\n      if (l >= r) break;\n      int a = l / B, b = (r - 1) / B;\n  \
-    \    if (a == b) {\n        return min(ans, reduce(level[a].a, l % B, (r - 1)\
-    \ % B + 1));\n      }\n      if (l % B) {\n        ans = min(ans, reduce(level[a].a,\
-    \ l % B, B));\n        l = (a + 1) * B;\n      }\n      if (r % B) {\n       \
-    \ ans = min(ans, reduce(level[b].a, 0, r % B));\n        r = b * B;\n      }\n\
-    \      l /= B;\n      r /= B;\n    }\n    return ans;\n  }\n\n#if RANGE_MIN_AVX2\n\
-    \  __attribute__((target(\"avx2\"))) void set_avx2(int i, T x) {\n    set_by(i,\
-    \ x, reduce_avx2);\n  }\n\n  __attribute__((target(\"avx2\"))) T prod_avx2(int\
-    \ l, int r) const {\n    return prod_by(l, r, range_avx2);\n  }\n#endif\n\n  //\
-    \ k \u6BB5\u76EE\u306E\u5931\u6557\u3057\u305F\u8981\u7D20\u304B\u3089\u8449\u3078\
-    \u964D\u308A\u308B\n  template <typename F>\n  int descend_right(int k, int i,\
-    \ T sm, F& check) const {\n    for (--k; k >= 0; --k) {\n      const auto& v =\
-    \ dat[k][i].a;\n      for (int j = 0; j < B; ++j) {\n        T y = min(sm, v[j]);\n\
-    \        if (!check(y)) {\n          i = B * i + j;\n          break;\n      \
-    \  }\n        sm = y;\n      }\n    }\n    return min(i, n);\n  }\n\n  template\
+    \ (T)_mm256_extract_epi64(a, 0);\n    }\n  }\n\n  template <bool tie_is_left>\n\
+    \  __attribute__((target(\"avx2\"))) static int find_equal_avx2(\n      const\
+    \ T* p, int l, int r, T x) {\n    if (r - l == 1) return l;\n    __m256i a = _mm256_loadu_si256((const\
+    \ __m256i*)p);\n    __m256i b = _mm256_loadu_si256((const __m256i*)(p + B / 2));\n\
+    \    unsigned mask;\n    if constexpr (is_same_v<T, int>) {\n      __m256i v =\
+    \ _mm256_set1_epi32(x);\n      mask = _mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpeq_epi32(a,\
+    \ v)));\n      mask |= unsigned(_mm256_movemask_ps(\n                  _mm256_castsi256_ps(_mm256_cmpeq_epi32(b,\
+    \ v))))\n              << 8;\n    } else {\n      __m256i v = _mm256_set1_epi64x(x);\n\
+    \      mask = _mm256_movemask_pd(_mm256_castsi256_pd(_mm256_cmpeq_epi64(a, v)));\n\
+    \      mask |= unsigned(_mm256_movemask_pd(\n                  _mm256_castsi256_pd(_mm256_cmpeq_epi64(b,\
+    \ v))))\n              << 4;\n    }\n    mask &= (1u << r) - (1u << l);\n    assert(mask);\n\
+    \    if constexpr (tie_is_left) return __builtin_ctz(mask);\n    return 31 - __builtin_clz(mask);\n\
+    \  }\n#endif\n\n  // min \u56FA\u6709\u306E\u66F4\u65B0\u6700\u9069\u5316\n  template\
+    \ <typename F>\n  void set_by(int i, T x, F reduce) {\n    T& a = dat[0][i / B].a[i\
+    \ % B];\n    T old = a;\n    if (old == x) return;\n    a = x;\n\n    for (int\
+    \ k = 0; k + 1 < (int)dat.size(); ++k) {\n      int b = i / B;\n      T& p = dat[k\
+    \ + 1][b / B].a[b % B];\n      T old_p = p;\n      T new_p;\n\n      if (x < old)\
+    \ {\n        new_p = min(old_p, x);\n      } else {\n        if (old > old_p)\
+    \ break;\n        new_p = reduce(dat[k][b].a);\n      }\n\n      if (new_p ==\
+    \ old_p) break;\n      p = new_p;\n      old = old_p;\n      x = new_p;\n    \
+    \  i = b;\n    }\n  }\n\n  template <typename F>\n  T prod_by(int l, int r, F\
+    \ reduce) const {\n    T ans = INF;\n    for (const auto& level : dat) {\n   \
+    \   if (l >= r) break;\n      int a = l / B, b = (r - 1) / B;\n      if (a ==\
+    \ b) {\n        return min(ans, reduce(level[a].a, l % B, (r - 1) % B + 1));\n\
+    \      }\n      if (l % B) {\n        ans = min(ans, reduce(level[a].a, l % B,\
+    \ B));\n        l = (a + 1) * B;\n      }\n      if (r % B) {\n        ans = min(ans,\
+    \ reduce(level[b].a, 0, r % B));\n        r = b * B;\n      }\n      l /= B;\n\
+    \      r /= B;\n    }\n    return ans;\n  }\n\n  template <bool tie_is_left, typename\
+    \ F, typename G>\n  pair<T, int> min_idx_by(int l, int r, F reduce, G find_equal)\
+    \ const {\n    if (l == r) return {INF, -1};\n    if (r - l == 1) return {get(l),\
+    \ l};\n\n    struct Candidate {\n      T x;\n      int k, b, l, r;\n    };\n \
+    \   Candidate a{INF, -1, 0, 0, 0}, b = a;\n\n    // Left chunks arrive left-to-right,\
+    \ right chunks right-to-left.\n    auto add = [&](Candidate& c, int k, int b,\
+    \ int l, int r, bool replace_tie) {\n      T x = reduce(dat[k][b].a, l, r);\n\
+    \      if (c.k == -1 || x < c.x || (replace_tie && x == c.x)) {\n        c = {x,\
+    \ k, b, l, r};\n      }\n    };\n\n    for (int k = 0; k < (int)dat.size() &&\
+    \ l < r; ++k) {\n      int p = l / B, q = (r - 1) / B;\n      if (p == q) {\n\
+    \        add(a, k, p, l % B, (r - 1) % B + 1, !tie_is_left);\n        break;\n\
+    \      }\n      if (l % B) {\n        add(a, k, p, l % B, B, !tie_is_left);\n\
+    \        l = (p + 1) * B;\n      }\n      if (r % B) {\n        add(b, k, q, 0,\
+    \ r % B, tie_is_left);\n        r = q * B;\n      }\n      l /= B;\n      r /=\
+    \ B;\n    }\n\n    // Every left candidate precedes every right candidate.\n \
+    \   const Candidate& c =\n        (b.k == -1 || (a.k != -1 && (a.x < b.x || (tie_is_left\
+    \ && a.x == b.x))))\n            ? a\n            : b;\n    assert(c.k >= 0);\n\
+    \    int i = B * c.b + find_equal(dat[c.k][c.b].a, c.l, c.r, c.x);\n    for (int\
+    \ k = c.k - 1; k >= 0; --k) {\n      i = B * i + find_equal(dat[k][i].a, 0, B,\
+    \ c.x);\n    }\n    return {c.x, i};\n  }\n\n#if RANGE_MIN_AVX2\n  __attribute__((target(\"\
+    avx2\"))) void set_avx2(int i, T x) {\n    set_by(i, x, reduce_avx2);\n  }\n\n\
+    \  __attribute__((target(\"avx2\"))) T prod_avx2(int l, int r) const {\n    return\
+    \ prod_by(l, r, range_avx2);\n  }\n\n  template <bool tie_is_left>\n  __attribute__((target(\"\
+    avx2\"))) pair<T, int> min_idx_avx2(\n      int l, int r) const {\n    return\
+    \ min_idx_by<tie_is_left>(\n        l, r, range_avx2, find_equal_avx2<tie_is_left>);\n\
+    \  }\n#endif\n\n  // k \u6BB5\u76EE\u306E\u5931\u6557\u3057\u305F\u8981\u7D20\u304B\
+    \u3089\u8449\u3078\u964D\u308A\u308B\n  template <typename F>\n  int descend_right(int\
+    \ k, int i, T sm, F& check) const {\n    for (--k; k >= 0; --k) {\n      const\
+    \ auto& v = dat[k][i].a;\n      for (int j = 0; j < B; ++j) {\n        T y = min(sm,\
+    \ v[j]);\n        if (!check(y)) {\n          i = B * i + j;\n          break;\n\
+    \        }\n        sm = y;\n      }\n    }\n    return min(i, n);\n  }\n\n  template\
     \ <typename F>\n  int descend_left(int k, int i, T sm, F& check) const {\n   \
     \ for (--k; k >= 0; --k) {\n      const auto& v = dat[k][i].a;\n      for (int\
     \ j = B - 1; j >= 0; --j) {\n        T y = min(v[j], sm);\n        if (!check(y))\
@@ -296,24 +377,29 @@ data:
     \    set_by(i, x, reduce_scalar);\n  }\n\n  void multiply(int i, const T& x) {\
     \ set(i, min(get(i), x)); }\n\n  T prod(int l, int r) const {\n    assert(0 <=\
     \ l && l <= r && r <= n);\n#if RANGE_MIN_AVX2\n    if (use_avx2) return prod_avx2(l,\
-    \ r);\n#endif\n    return prod_by(l, r, range_scalar);\n  }\n\n  T prod_all()\
-    \ const { return dat.back()[0].a[0]; }\n\n  template <typename F>\n  int max_right(F\
-    \ check, int L) const {\n    assert(0 <= L && L <= n && check(INF));\n    if (L\
-    \ == n) return n;\n    T sm = INF;\n    int i = L;\n\n    for (int k = 0; k <\
+    \ r);\n#endif\n    return prod_by(l, r, range_scalar);\n  }\n\n  // {minimum,\
+    \ index}; empty interval returns {INF, -1}.\n  // tie_is_left = false selects\
+    \ the rightmost minimum.\n  template <bool tie_is_left = true>\n  pair<T, int>\
+    \ min_idx(int l, int r) const {\n    assert(0 <= l && l <= r && r <= n);\n#if\
+    \ RANGE_MIN_AVX2\n    if (use_avx2) return min_idx_avx2<tie_is_left>(l, r);\n\
+    #endif\n    return min_idx_by<tie_is_left>(\n        l, r, range_scalar, find_equal_scalar<tie_is_left>);\n\
+    \  }\n\n  T prod_all() const { return dat.back()[0].a[0]; }\n\n  template <typename\
+    \ F>\n  int max_right(F check, int L) const {\n    assert(0 <= L && L <= n &&\
+    \ check(INF));\n    if (L == n) return n;\n    T sm = INF;\n    int i = L;\n\n\
+    \    for (int k = 0; k < (int)dat.size(); ++k) {\n      if (i % B || k + 1 ==\
+    \ (int)dat.size()) {\n        int b = i / B;\n        for (int j = i % B; j <\
+    \ B; ++j) {\n          T y = min(sm, dat[k][b].a[j]);\n          if (!check(y))\
+    \ {\n            return descend_right(k, b * B + j, sm, check);\n          }\n\
+    \          sm = y;\n        }\n        i = b + 1;\n      } else {\n        i /=\
+    \ B;\n      }\n    }\n    return n;\n  }\n\n  template <typename F>\n  int min_left(F\
+    \ check, int R) const {\n    assert(0 <= R && R <= n && check(INF));\n    if (R\
+    \ == 0) return 0;\n    T sm = INF;\n    int i = R;\n\n    for (int k = 0; k <\
     \ (int)dat.size(); ++k) {\n      if (i % B || k + 1 == (int)dat.size()) {\n  \
-    \      int b = i / B;\n        for (int j = i % B; j < B; ++j) {\n          T\
-    \ y = min(sm, dat[k][b].a[j]);\n          if (!check(y)) {\n            return\
-    \ descend_right(k, b * B + j, sm, check);\n          }\n          sm = y;\n  \
-    \      }\n        i = b + 1;\n      } else {\n        i /= B;\n      }\n    }\n\
-    \    return n;\n  }\n\n  template <typename F>\n  int min_left(F check, int R)\
-    \ const {\n    assert(0 <= R && R <= n && check(INF));\n    if (R == 0) return\
-    \ 0;\n    T sm = INF;\n    int i = R;\n\n    for (int k = 0; k < (int)dat.size();\
-    \ ++k) {\n      if (i % B || k + 1 == (int)dat.size()) {\n        if (i == 0)\
-    \ return 0;\n        int b = (i - 1) / B;\n        for (int j = (i - 1) % B; j\
-    \ >= 0; --j) {\n          T y = min(dat[k][b].a[j], sm);\n          if (!check(y))\
-    \ {\n            return descend_left(k, b * B + j, sm, check);\n          }\n\
-    \          sm = y;\n        }\n        i = b;\n      } else {\n        i /= B;\n\
-    \      }\n    }\n    return 0;\n  }\n};\n\n#undef RANGE_MIN_AVX2\n"
+    \      if (i == 0) return 0;\n        int b = (i - 1) / B;\n        for (int j\
+    \ = (i - 1) % B; j >= 0; --j) {\n          T y = min(dat[k][b].a[j], sm);\n  \
+    \        if (!check(y)) {\n            return descend_left(k, b * B + j, sm, check);\n\
+    \          }\n          sm = y;\n        }\n        i = b;\n      } else {\n \
+    \       i /= B;\n      }\n    }\n    return 0;\n  }\n};\n\n#undef RANGE_MIN_AVX2\n"
   dependsOn:
   - alg/monoid/min.hpp
   isVerificationFile: false
@@ -330,8 +416,8 @@ data:
   - string/sort_substrings.hpp
   - string/substring_shortest_border.hpp
   - string/suffix_tree.hpp
-  timestamp: '2026-11-13 14:14:25+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-11-30 13:11:39+09:00'
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
   - test/1_mytest/lex_minmax_suffix.test.cpp

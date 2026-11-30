@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/segtree/segtree.hpp
     title: ds/segtree/segtree.hpp
   _extendedRequiredBy: []
@@ -87,7 +87,7 @@ data:
     \ <typename F>\n  void build(int m, F f) {\n    lazy = 0;\n    n = m;\n    T pre\
     \ = 0;\n    seg.build(n, [&](int i) -> Data {\n      T t = f(i) - pre;\n     \
     \ pre += t;\n      return Data{t, t, i};\n    });\n  }\n\n  pair<T, int> prod(int\
-    \ L, int R) {\n    if (L == R) return {-infty<T>, -1};\n    Data x = seg.prod(L,\
+    \ L, int R) {\n    if (L == R) return {infty<T>, -1};\n    Data x = seg.prod(L,\
     \ R);\n    T ans = x.min;\n    L += seg.size;\n    for (; L > 0; L /= 2) {\n \
     \     if (L & 1) ans += seg.dat[--L].sum;\n    }\n    return {ans + lazy, x.idx};\n\
     \  }\n\n  pair<T, int> prod_all() { return prod(0, n); }\n\n  // \u57FA\u672C\u30C7\
@@ -97,7 +97,7 @@ data:
     \  }\n\n  void apply(int L, int R, T x) { apply_suffix(L, x), apply_suffix(R,\
     \ -x); }\n\n  // [0,i)\n  void apply_prefix(int i, T x) {\n    lazy += x;\n  \
     \  apply_suffix(i, -x);\n  }\n\n  // [i,n)\n  void apply_suffix(int i, T x) {\n\
-    \    if (i == n) return;\n    T t = seg.get(i).max + x;\n    seg.set(i, {t, t,\
+    \    if (i == n) return;\n    T t = seg.get(i).min + x;\n    seg.set(i, {t, t,\
     \ i});\n  }\n  void apply_all(T x) { lazy += x; }\n\n  void set(int i, T x) {\n\
     \    T now = prod(i, i + 1).fi;\n    apply(i, i + 1, x - now);\n  }\n\n  void\
     \ multiply(int i, T x) {\n    T now = prod(i, i + 1).fi;\n    if (now < x) apply(i,\
@@ -121,7 +121,7 @@ data:
     \ });\n  }\n  template <typename F>\n  void build(int m, F f) {\n    lazy = 0;\n\
     \    n = m;\n    T pre = 0;\n    seg.build(n, [&](int i) -> Data {\n      T t\
     \ = f(i) - pre;\n      pre += t;\n      return Data{t, t, i};\n    });\n  }\n\n\
-    \  pair<T, int> prod(int L, int R) {\n    if (L == R) return {-infty<T>, -1};\n\
+    \  pair<T, int> prod(int L, int R) {\n    if (L == R) return {infty<T>, -1};\n\
     \    Data x = seg.prod(L, R);\n    T ans = x.min;\n    L += seg.size;\n    for\
     \ (; L > 0; L /= 2) {\n      if (L & 1) ans += seg.dat[--L].sum;\n    }\n    return\
     \ {ans + lazy, x.idx};\n  }\n\n  pair<T, int> prod_all() { return prod(0, n);\
@@ -131,7 +131,7 @@ data:
     \    return ANS;\n  }\n\n  void apply(int L, int R, T x) { apply_suffix(L, x),\
     \ apply_suffix(R, -x); }\n\n  // [0,i)\n  void apply_prefix(int i, T x) {\n  \
     \  lazy += x;\n    apply_suffix(i, -x);\n  }\n\n  // [i,n)\n  void apply_suffix(int\
-    \ i, T x) {\n    if (i == n) return;\n    T t = seg.get(i).max + x;\n    seg.set(i,\
+    \ i, T x) {\n    if (i == n) return;\n    T t = seg.get(i).min + x;\n    seg.set(i,\
     \ {t, t, i});\n  }\n  void apply_all(T x) { lazy += x; }\n\n  void set(int i,\
     \ T x) {\n    T now = prod(i, i + 1).fi;\n    apply(i, i + 1, x - now);\n  }\n\
     \n  void multiply(int i, T x) {\n    T now = prod(i, i + 1).fi;\n    if (now <\
@@ -141,7 +141,7 @@ data:
   isVerificationFile: false
   path: ds/rmq/range_add_range_minidx.hpp
   requiredBy: []
-  timestamp: '2026-10-15 19:54:56+09:00'
+  timestamp: '2026-11-30 13:11:39+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: ds/rmq/range_add_range_minidx.hpp

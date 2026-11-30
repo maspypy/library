@@ -4,7 +4,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: ds/decremental_fastset.hpp
     title: ds/decremental_fastset.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/unionfind/unionfind.hpp
     title: ds/unionfind/unionfind.hpp
   _extendedRequiredBy: []
@@ -106,8 +106,8 @@ data:
     \ POP(I);\n        }\n        elif (A[a] != -1 && A[b] != -1 && A[c] == -1) {\n\
     \          A[c] = A[a];\n          POP(I), POP(I);\n        }\n        else break;\n\
     \      }\n    }\n    assert(len(I) == 3);\n    A[0] = A[N - 1] = A[I[1]];\n  };\n\
-    \n  if (A[0] == -1) {\n    vc<int> I;\n    FS.enumerate(0, len(A), [&](int i)\
-    \ -> void { I.eb(i); });\n    vc<int> B = rearrange(A, I);\n    solve_local_2(B);\n\
+    \n  if (A[0] == -1) {\n    vc<int> I;\n    FS.enumerate(0, len(A), [&](int i,\
+    \ bool) -> void { I.eb(i); });\n    vc<int> B = rearrange(A, I);\n    solve_local_2(B);\n\
     \    FOR(i, len(I)) A[I[i]] = B[i];\n  }\n\n  // check\n  if (MAX(A) >= N) return\
     \ {};\n  if (MIN(A) == -1) return {};\n  vc<int> vis(N);\n  vc<int> path = {A[0]};\n\
     \  FOR(i, 1, len(A)) {\n    int v = A[i];\n    if (len(path) >= 2 && path[len(path)\
@@ -165,8 +165,8 @@ data:
     \ POP(I);\n        }\n        elif (A[a] != -1 && A[b] != -1 && A[c] == -1) {\n\
     \          A[c] = A[a];\n          POP(I), POP(I);\n        }\n        else break;\n\
     \      }\n    }\n    assert(len(I) == 3);\n    A[0] = A[N - 1] = A[I[1]];\n  };\n\
-    \n  if (A[0] == -1) {\n    vc<int> I;\n    FS.enumerate(0, len(A), [&](int i)\
-    \ -> void { I.eb(i); });\n    vc<int> B = rearrange(A, I);\n    solve_local_2(B);\n\
+    \n  if (A[0] == -1) {\n    vc<int> I;\n    FS.enumerate(0, len(A), [&](int i,\
+    \ bool) -> void { I.eb(i); });\n    vc<int> B = rearrange(A, I);\n    solve_local_2(B);\n\
     \    FOR(i, len(I)) A[I[i]] = B[i];\n  }\n\n  // check\n  if (MAX(A) >= N) return\
     \ {};\n  if (MIN(A) == -1) return {};\n  vc<int> vis(N);\n  vc<int> path = {A[0]};\n\
     \  FOR(i, 1, len(A)) {\n    int v = A[i];\n    if (len(path) >= 2 && path[len(path)\
@@ -179,7 +179,7 @@ data:
   isVerificationFile: false
   path: graph/restore_euler_tour.hpp
   requiredBy: []
-  timestamp: '2026-11-16 13:02:54+09:00'
+  timestamp: '2026-11-30 13:11:39+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: graph/restore_euler_tour.hpp

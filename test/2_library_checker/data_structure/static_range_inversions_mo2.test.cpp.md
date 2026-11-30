@@ -1,19 +1,19 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: alg/monoid/add.hpp
     title: alg/monoid/add.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/fenwicktree/fenwicktree.hpp
     title: ds/fenwicktree/fenwicktree.hpp
   - icon: ':heavy_check_mark:'
     path: ds/offline_query/rollback_mo.hpp
     title: ds/offline_query/rollback_mo.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: other/io.hpp
     title: other/io.hpp
   _extendedRequiredBy: []
@@ -138,9 +138,10 @@ data:
     \ j : A[i] < A[j]); });\n  return ids;\n}\n\n// A[I[0]], A[I[1]], ...\ntemplate\
     \ <typename T>\nvc<T> rearrange(const vc<T> &A, const vc<int> &I) {\n  vc<T> B(len(I));\n\
     \  FOR(i, len(I)) B[i] = A[I[i]];\n  return B;\n}\n\ntemplate <typename T, typename...\
-    \ Vectors>\nvoid concat(vc<T> &first, const Vectors &...others) {\n  first.reserve(first.size()\
-    \ + (others.size() + ... + 0));\n  (first.insert(first.end(), others.begin(),\
-    \ others.end()), ...);\n}\n\n// i128\ntemplate <class T, enable_if_t<is_same_v<T,\
+    \ Vectors>\nvoid concat(vc<T> &first, const Vectors &...others) {\n  size_t n\
+    \ = first.size() + (others.size() + ... + 0);\n  if (n > first.capacity()) {\n\
+    \    first.reserve(max(n, 2 * first.capacity()));\n  }\n  (first.insert(first.end(),\
+    \ others.begin(), others.end()), ...);\n}\n\n// i128\ntemplate <class T, enable_if_t<is_same_v<T,\
     \ i128>, int> = 0>\nconstexpr i128 abs(T x) {\n  return x < 0 ? -x : x;\n}\n\n\
     constexpr i128 gcd(i128 a, i128 b) {\n  while (b != 0) {\n    i128 c = a % b;\n\
     \    a = b, b = c;\n  }\n  return abs(a);\n}\n#endif  // MASPY_TEMPLATE_BODY\n\
@@ -347,23 +348,23 @@ data:
     \      AL add_left, AR add_right, F1 reset, F2 save, F3 rollback, O query) {\n\
     \    const int Q = len(LR);\n    if (Q == 0) return;\n    int N = 1;\n    for\
     \ (auto &&[L, R] : LR) chmax(N, R);\n    const int b_num = sqrt(Q);\n    const\
-    \ int b_sz = ceil(N, b_num);\n    vvc<int> QID((N - 1) / b_sz + 1);\n    // \u5DE6\
-    \u7AEF\u306E\u5C5E\u3059\u308B\u30D6\u30ED\u30C3\u30AF\u3067\u5206\u985E\n   \
-    \ // \u5DE6\u7AEF\u3068\u53F3\u7AEF\u304C\u540C\u3058\u30D6\u30ED\u30C3\u30AF\u306B\
-    \u5C5E\u3059\u308B\u3082\u306E\u306F\u3001\u5148\u306B\u51E6\u7406\u3057\u3066\
-    \u3057\u307E\u3046\u3002\n    auto naive = [&](int qid) -> void {\n      save();\n\
-    \      auto [L, R] = LR[qid];\n      FOR(i, L, R) add_right(i);\n      query(qid);\n\
-    \      rollback();\n    };\n\n    FOR(qid, Q) {\n      auto [L, R] = LR[qid];\n\
-    \      int iL = L / b_sz, iR = R / b_sz;\n      if (iL == iR) {\n        naive(qid);\n\
-    \        continue;\n      }\n      QID[iL].eb(qid);\n    }\n\n    FOR(iL, len(QID))\
-    \ {\n      auto &I = QID[iL];\n      if (I.empty()) continue;\n      sort(all(I),\n\
-    \          [&](auto &a, auto &b) -> bool { return LR[a].se < LR[b].se; });\n \
-    \     int LMAX = 0;\n      for (auto &&qid : I) {\n        auto [L, R] = LR[qid];\n\
-    \        chmax(LMAX, L);\n      }\n      reset();\n      int l = LMAX, r = LMAX;\n\
-    \      for (auto &&qid : I) {\n        auto [L, R] = LR[qid];\n        while (r\
-    \ < R) add_right(r++);\n        save();\n        while (L < l) add_left(--l);\n\
-    \        query(qid);\n        rollback();\n        l = LMAX;\n      }\n    }\n\
-    \  }\n};\n#line 7 \"test/2_library_checker/data_structure/static_range_inversions_mo2.test.cpp\"\
+    \ int b_sz = max<int>(1, ceil(N, b_num));\n    vvc<int> QID((N - 1) / b_sz + 1);\n\
+    \    // \u5DE6\u7AEF\u306E\u5C5E\u3059\u308B\u30D6\u30ED\u30C3\u30AF\u3067\u5206\
+    \u985E\n    // \u5DE6\u7AEF\u3068\u53F3\u7AEF\u304C\u540C\u3058\u30D6\u30ED\u30C3\
+    \u30AF\u306B\u5C5E\u3059\u308B\u3082\u306E\u306F\u3001\u5148\u306B\u51E6\u7406\
+    \u3057\u3066\u3057\u307E\u3046\u3002\n    auto naive = [&](int qid) -> void {\n\
+    \      save();\n      auto [L, R] = LR[qid];\n      FOR(i, L, R) add_right(i);\n\
+    \      query(qid);\n      rollback();\n    };\n\n    FOR(qid, Q) {\n      auto\
+    \ [L, R] = LR[qid];\n      int iL = L / b_sz, iR = R / b_sz;\n      if (iL ==\
+    \ iR) {\n        naive(qid);\n        continue;\n      }\n      QID[iL].eb(qid);\n\
+    \    }\n\n    FOR(iL, len(QID)) {\n      auto &I = QID[iL];\n      if (I.empty())\
+    \ continue;\n      sort(all(I),\n          [&](auto &a, auto &b) -> bool { return\
+    \ LR[a].se < LR[b].se; });\n      int LMAX = 0;\n      for (auto &&qid : I) {\n\
+    \        auto [L, R] = LR[qid];\n        chmax(LMAX, L);\n      }\n      reset();\n\
+    \      int l = LMAX, r = LMAX;\n      for (auto &&qid : I) {\n        auto [L,\
+    \ R] = LR[qid];\n        while (r < R) add_right(r++);\n        save();\n    \
+    \    while (L < l) add_left(--l);\n        query(qid);\n        rollback();\n\
+    \        l = LMAX;\n      }\n    }\n  }\n};\n#line 7 \"test/2_library_checker/data_structure/static_range_inversions_mo2.test.cpp\"\
     \n\nvoid solve() {\n  LL(N, Q);\n  VEC(ll, A, N);\n  vi key = A;\n  UNIQUE(key);\n\
     \n  for (auto&& x: A) x = LB(key, x);\n  ll K = len(key);\n  FenwickTree<Monoid_Add<int>>\
     \ bit(K);\n\n  Rollback_Mo mo;\n  vi ANS(Q);\n  FOR(Q) {\n    LL(L, R);\n    mo.add(L,\
@@ -406,7 +407,7 @@ data:
   isVerificationFile: true
   path: test/2_library_checker/data_structure/static_range_inversions_mo2.test.cpp
   requiredBy: []
-  timestamp: '2026-11-18 15:44:25+09:00'
+  timestamp: '2026-11-30 13:11:39+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/2_library_checker/data_structure/static_range_inversions_mo2.test.cpp

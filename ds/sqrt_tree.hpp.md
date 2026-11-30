@@ -6,12 +6,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/data_structure/staticrmq_sqrt_tree.test.cpp
     title: test/2_library_checker/data_structure/staticrmq_sqrt_tree.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/5_ai_generated_test/sqrt_tree_rebuild_affine.test.cpp
     title: test/5_ai_generated_test/sqrt_tree_rebuild_affine.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/ds/sqrt_tree.hpp
@@ -108,7 +108,7 @@ data:
   path: ds/sqrt_tree.hpp
   requiredBy: []
   timestamp: '2026-11-24 17:55:07+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - test/5_ai_generated_test/sqrt_tree_rebuild_affine.test.cpp
   - test/2_library_checker/data_structure/staticrmq_sqrt_tree.test.cpp

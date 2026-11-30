@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: alg/monoid/add.hpp
     title: alg/monoid/add.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
     title: test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/ds/point_set_range_sum_sqrt.hpp
@@ -49,7 +49,7 @@ data:
     \  if (b2 - b1 <= b_num / 2) {\n      FOR(b, b1, b2) add = G::op(add, B[b]);\n\
     \    } else {\n      add = G::op(add, total);\n      FOR(b, b1) sub = G::op(sub,\
     \ B[b]);\n      FOR(b, b2, b_num) sub = G::op(sub, B[b]);\n    }\n    return G::op(add,\
-    \ G::inverse(sub));\n  }\n\n  void add(int k, E x) { multiply(k, x); }\n  void\
+    \ G::inverse(sub));\n  }\n\n  void add(int k, E x) { multiply(k, x); }\n\n  void\
     \ multiply(int k, E x) {\n    assert(0 <= k && k < n);\n    total = G::op(total,\
     \ x);\n    A[k] = G::op(A[k], x), B[k / b_sz] = G::op(B[k / b_sz], x);\n  }\n\
     \  void set(int k, E x) {\n    assert(0 <= k && k < n);\n    x = G::op(x, G::inverse(A[k]));\n\
@@ -82,18 +82,18 @@ data:
     \ 2) {\n      FOR(b, b1, b2) add = G::op(add, B[b]);\n    } else {\n      add\
     \ = G::op(add, total);\n      FOR(b, b1) sub = G::op(sub, B[b]);\n      FOR(b,\
     \ b2, b_num) sub = G::op(sub, B[b]);\n    }\n    return G::op(add, G::inverse(sub));\n\
-    \  }\n\n  void add(int k, E x) { multiply(k, x); }\n  void multiply(int k, E x)\
-    \ {\n    assert(0 <= k && k < n);\n    total = G::op(total, x);\n    A[k] = G::op(A[k],\
-    \ x), B[k / b_sz] = G::op(B[k / b_sz], x);\n  }\n  void set(int k, E x) {\n  \
-    \  assert(0 <= k && k < n);\n    x = G::op(x, G::inverse(A[k]));\n    add(k, x);\n\
-    \  }\n};"
+    \  }\n\n  void add(int k, E x) { multiply(k, x); }\n\n  void multiply(int k, E\
+    \ x) {\n    assert(0 <= k && k < n);\n    total = G::op(total, x);\n    A[k] =\
+    \ G::op(A[k], x), B[k / b_sz] = G::op(B[k / b_sz], x);\n  }\n  void set(int k,\
+    \ E x) {\n    assert(0 <= k && k < n);\n    x = G::op(x, G::inverse(A[k]));\n\
+    \    add(k, x);\n  }\n};"
   dependsOn:
   - alg/monoid/add.hpp
   isVerificationFile: false
   path: ds/point_set_range_sum_sqrt.hpp
   requiredBy: []
-  timestamp: '2026-10-15 19:54:56+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-11-30 13:11:39+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
 documentation_of: ds/point_set_range_sum_sqrt.hpp

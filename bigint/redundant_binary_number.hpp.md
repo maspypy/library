@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/fastset.hpp
     title: ds/fastset.hpp
   _extendedRequiredBy: []
@@ -82,10 +82,10 @@ data:
     \ dat[k] = x % 2;\n      if (dat[k] == 0) {\n        S.erase(k);\n      } else\
     \ {\n        S.insert(k);\n      }\n      ++k, x /= 2;\n    }\n  }\n\n  // 2^k\
     \ \u3092\u8DB3\u3059\n  void add(int k) { add(k, 1); }\n  void sub(int k) { add(k,\
-    \ -1); }\n\n  string to_string() {\n    string ANS;\n    for (auto& x: dat) {\
-    \ ANS += (x == 0 ? '0' : (x == 1 ? '+' : '-')); }\n    return ANS;\n  }\n};\n\n\
-    // 2^i \u3092\u8DB3\u3057\u305F\u308A\u5F15\u3044\u305F\u308A. k-th digit \u306E\
-    \u53D6\u5F97.\ntemplate <typename KETA_TYPE = int>\nstruct Redundant_Binary_Number\
+    \ -1); }\n\n  string to_string() {\n    string ANS;\n    for (auto& x : dat) {\n\
+    \      ANS += (x == 0 ? '0' : (x == 1 ? '+' : '-'));\n    }\n    return ANS;\n\
+    \  }\n};\n\n// 2^i \u3092\u8DB3\u3057\u305F\u308A\u5F15\u3044\u305F\u308A. k-th\
+    \ digit \u306E\u53D6\u5F97.\ntemplate <typename KETA_TYPE = int>\nstruct Redundant_Binary_Number\
     \ {\n  using T = KETA_TYPE;\n  map<T, char> dat;\n  Redundant_Binary_Number()\
     \ {}\n\n  int sgn() {\n    auto [k, x] = prev(infty<T>);\n    return x;\n  }\n\
     \n  // k-th bit in [0,1]\n  int kth(T k) {\n    int x = (dat.count(k) ? dat[k]\
@@ -94,10 +94,10 @@ data:
     \ add(T k, ll x) {\n    while (x) {\n      x += dat[k];\n      if (x % 2 == 0)\
     \ {\n        dat.erase(k);\n      } else {\n        dat[k] = x % 2;\n      }\n\
     \      ++k, x /= 2;\n    }\n  }\n\n  // 2^k \u3092\u8DB3\u3059\n  void add(T k)\
-    \ { add_inner(k, 1); }\n  void sub(T k) { add_inner(k, -1); }\n\nprivate:\n  pair<T,\
-    \ char> prev(T k) {\n    while (1) {\n      auto it = dat.upper_bound(k);\n  \
-    \    if (it == dat.begin()) return {-1, 0};\n      it = ::prev(it);\n      return\
-    \ *it;\n    }\n  }\n};\n"
+    \ { add(k, 1); }\n  void sub(T k) { add(k, -1); }\n\n private:\n  pair<T, char>\
+    \ prev(T k) {\n    while (1) {\n      auto it = dat.upper_bound(k);\n      if\
+    \ (it == dat.begin()) return {-1, 0};\n      it = ::prev(it);\n      return *it;\n\
+    \    }\n  }\n};\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/bigint/redundant_binary_number.hpp\n\
     #include \"ds/fastset.hpp\"\n\n// 2^i \u3092\u8DB3\u3057\u305F\u308A\u5F15\u3044\
     \u305F\u308A. k-th digit \u306E\u53D6\u5F97.\n// fastset \u4F7F\u7528\u7248.\n\
@@ -112,27 +112,27 @@ data:
     \ S.erase(k);\n      } else {\n        S.insert(k);\n      }\n      ++k, x /=\
     \ 2;\n    }\n  }\n\n  // 2^k \u3092\u8DB3\u3059\n  void add(int k) { add(k, 1);\
     \ }\n  void sub(int k) { add(k, -1); }\n\n  string to_string() {\n    string ANS;\n\
-    \    for (auto& x: dat) { ANS += (x == 0 ? '0' : (x == 1 ? '+' : '-')); }\n  \
-    \  return ANS;\n  }\n};\n\n// 2^i \u3092\u8DB3\u3057\u305F\u308A\u5F15\u3044\u305F\
-    \u308A. k-th digit \u306E\u53D6\u5F97.\ntemplate <typename KETA_TYPE = int>\n\
-    struct Redundant_Binary_Number {\n  using T = KETA_TYPE;\n  map<T, char> dat;\n\
-    \  Redundant_Binary_Number() {}\n\n  int sgn() {\n    auto [k, x] = prev(infty<T>);\n\
+    \    for (auto& x : dat) {\n      ANS += (x == 0 ? '0' : (x == 1 ? '+' : '-'));\n\
+    \    }\n    return ANS;\n  }\n};\n\n// 2^i \u3092\u8DB3\u3057\u305F\u308A\u5F15\
+    \u3044\u305F\u308A. k-th digit \u306E\u53D6\u5F97.\ntemplate <typename KETA_TYPE\
+    \ = int>\nstruct Redundant_Binary_Number {\n  using T = KETA_TYPE;\n  map<T, char>\
+    \ dat;\n  Redundant_Binary_Number() {}\n\n  int sgn() {\n    auto [k, x] = prev(infty<T>);\n\
     \    return x;\n  }\n\n  // k-th bit in [0,1]\n  int kth(T k) {\n    int x = (dat.count(k)\
     \ ? dat[k] : 0);\n    int y = prev(k - 1).se;\n    if (x == 0) return (y >= 0\
     \ ? 0 : 1);\n    return (y >= 0 ? 1 : 0);\n  }\n\n  // 2^k * x \u3092\u8DB3\u3059\
     \n  void add(T k, ll x) {\n    while (x) {\n      x += dat[k];\n      if (x %\
     \ 2 == 0) {\n        dat.erase(k);\n      } else {\n        dat[k] = x % 2;\n\
     \      }\n      ++k, x /= 2;\n    }\n  }\n\n  // 2^k \u3092\u8DB3\u3059\n  void\
-    \ add(T k) { add_inner(k, 1); }\n  void sub(T k) { add_inner(k, -1); }\n\nprivate:\n\
-    \  pair<T, char> prev(T k) {\n    while (1) {\n      auto it = dat.upper_bound(k);\n\
-    \      if (it == dat.begin()) return {-1, 0};\n      it = ::prev(it);\n      return\
+    \ add(T k) { add(k, 1); }\n  void sub(T k) { add(k, -1); }\n\n private:\n  pair<T,\
+    \ char> prev(T k) {\n    while (1) {\n      auto it = dat.upper_bound(k);\n  \
+    \    if (it == dat.begin()) return {-1, 0};\n      it = ::prev(it);\n      return\
     \ *it;\n    }\n  }\n};\n"
   dependsOn:
   - ds/fastset.hpp
   isVerificationFile: false
   path: bigint/redundant_binary_number.hpp
   requiredBy: []
-  timestamp: '2026-11-16 16:23:07+09:00'
+  timestamp: '2026-11-30 13:11:39+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: bigint/redundant_binary_number.hpp

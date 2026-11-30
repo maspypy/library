@@ -1,13 +1,13 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/fastset.hpp
     title: ds/fastset.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/node_pool.hpp
     title: ds/node_pool.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/segtree/segtree.hpp
     title: ds/segtree/segtree.hpp
   _extendedRequiredBy: []
@@ -178,25 +178,27 @@ data:
     \ dat);\n  }\n  void set(int i, int key, const X& x) {\n    assert(key < KEY_MAX);\n\
     \    split_at(i), split_at(i + 1);\n    rev[i] = 0, root[i] = new_node();\n  \
     \  set_rec(root[i], 0, KEY_MAX, key, x);\n    seg.set(i, x);\n  }\n\n  X prod_all()\
-    \ { return seg.prod_all(); }\n\n  X prod(int l, int r) {\n    split_at(l), split_at(r);\n\
-    \    return seg.prod(l, r);\n  }\n\n  void sort_inc(int l, int r) {\n    split_at(l),\
-    \ split_at(r);\n    while (1) {\n      np c = root[l];\n      int i = ss.next(l\
-    \ + 1);\n      if (i == r) break;\n      root[l] = merge(c, root[i]);\n      ss.erase(i),\
-    \ seg.set(i, MX::id());\n    }\n    rev[l] = 0, seg.set(l, root[l]->x);\n  };\n\
-    \n  void sort_dec(int l, int r) {\n    sort_inc(l, r), rev[l] = 1;\n    seg.set(l,\
-    \ root[l]->rev_x);\n  };\n\n  pair<vc<int>, vc<X>> get_all() {\n    vector<int>\
-    \ key;\n    vector<X> dat;\n    key.reserve(N);\n    dat.reserve(N);\n    auto\
-    \ dfs = [&](auto& dfs, np n, int l, int r, bool rev) -> void {\n      if (!n)\
-    \ return;\n      if (r == l + 1) {\n        key.eb(l), dat.eb(n->x);\n       \
-    \ return;\n      }\n      int m = (l + r) / 2;\n      if (!rev) {\n        dfs(dfs,\
-    \ n->l, l, m, rev), dfs(dfs, n->r, m, r, rev);\n      }\n      if (rev) {\n  \
-    \      dfs(dfs, n->r, m, r, rev), dfs(dfs, n->l, l, m, rev);\n      }\n    };\n\
-    \    for (int i = 0; i < N; ++i) {\n      if (ss[i]) dfs(dfs, root[i], 0, KEY_MAX,\
-    \ rev[i]);\n    }\n    return {key, dat};\n  }\n\n private:\n  void init(vector<int>&\
-    \ key, vector<X>& dat) {\n    rev.assign(N, 0), root.clear(), root.reserve(N);\n\
-    \    seg.build(N, [&](int i) -> X { return dat[i]; });\n    for (int i = 0; i\
-    \ < N; ++i) {\n      ss.insert(i);\n      root.eb(new_node(MX::id()));\n     \
-    \ assert(key[i] < KEY_MAX);\n      set_rec(root[i], 0, KEY_MAX, key[i], dat[i]);\n\
+    \ { return seg.prod_all(); }\n\n  X prod(int l, int r) {\n    assert(0 <= l &&\
+    \ l <= r && r <= N);\n    if (l == r) return MX::id();\n    split_at(l), split_at(r);\n\
+    \    return seg.prod(l, r);\n  }\n\n  void sort_inc(int l, int r) {\n    assert(0\
+    \ <= l && l <= r && r <= N);\n    if (l == r) return;\n    split_at(l), split_at(r);\n\
+    \    while (1) {\n      np c = root[l];\n      int i = ss.next(l + 1);\n     \
+    \ if (i == r) break;\n      root[l] = merge(c, root[i]);\n      ss.erase(i), seg.set(i,\
+    \ MX::id());\n    }\n    rev[l] = 0, seg.set(l, root[l]->x);\n  };\n\n  void sort_dec(int\
+    \ l, int r) {\n    assert(0 <= l && l <= r && r <= N);\n    if (l == r) return;\n\
+    \    sort_inc(l, r), rev[l] = 1;\n    seg.set(l, root[l]->rev_x);\n  };\n\n  pair<vc<int>,\
+    \ vc<X>> get_all() {\n    vector<int> key;\n    vector<X> dat;\n    key.reserve(N);\n\
+    \    dat.reserve(N);\n    auto dfs = [&](auto& dfs, np n, int l, int r, bool rev)\
+    \ -> void {\n      if (!n) return;\n      if (r == l + 1) {\n        key.eb(l),\
+    \ dat.eb(n->x);\n        return;\n      }\n      int m = (l + r) / 2;\n      if\
+    \ (!rev) {\n        dfs(dfs, n->l, l, m, rev), dfs(dfs, n->r, m, r, rev);\n  \
+    \    }\n      if (rev) {\n        dfs(dfs, n->r, m, r, rev), dfs(dfs, n->l, l,\
+    \ m, rev);\n      }\n    };\n    for (int i = 0; i < N; ++i) {\n      if (ss[i])\
+    \ dfs(dfs, root[i], 0, KEY_MAX, rev[i]);\n    }\n    return {key, dat};\n  }\n\
+    \n private:\n  void init(vector<int>& key, vector<X>& dat) {\n    rev.assign(N,\
+    \ 0), root.clear(), root.reserve(N);\n    seg.build(N, [&](int i) -> X { return\
+    \ dat[i]; });\n    for (int i = 0; i < N; ++i) {\n      ss.insert(i);\n      root.eb(new_node(MX::id()));\n\
+    \      assert(key[i] < KEY_MAX);\n      set_rec(root[i], 0, KEY_MAX, key[i], dat[i]);\n\
     \    }\n  }\n\n  // x \u304C\u5DE6\u7AEF\u306B\u306A\u308B\u3088\u3046\u306B\u3059\
     \u308B\n  void split_at(int x) {\n    if (x == N || ss[x]) return;\n    int a\
     \ = ss.prev(x), b = ss.next(a + 1);\n    ss.insert(x);\n    if (!rev[a]) {\n \
@@ -242,25 +244,27 @@ data:
     \ dat);\n  }\n  void set(int i, int key, const X& x) {\n    assert(key < KEY_MAX);\n\
     \    split_at(i), split_at(i + 1);\n    rev[i] = 0, root[i] = new_node();\n  \
     \  set_rec(root[i], 0, KEY_MAX, key, x);\n    seg.set(i, x);\n  }\n\n  X prod_all()\
-    \ { return seg.prod_all(); }\n\n  X prod(int l, int r) {\n    split_at(l), split_at(r);\n\
-    \    return seg.prod(l, r);\n  }\n\n  void sort_inc(int l, int r) {\n    split_at(l),\
-    \ split_at(r);\n    while (1) {\n      np c = root[l];\n      int i = ss.next(l\
-    \ + 1);\n      if (i == r) break;\n      root[l] = merge(c, root[i]);\n      ss.erase(i),\
-    \ seg.set(i, MX::id());\n    }\n    rev[l] = 0, seg.set(l, root[l]->x);\n  };\n\
-    \n  void sort_dec(int l, int r) {\n    sort_inc(l, r), rev[l] = 1;\n    seg.set(l,\
-    \ root[l]->rev_x);\n  };\n\n  pair<vc<int>, vc<X>> get_all() {\n    vector<int>\
-    \ key;\n    vector<X> dat;\n    key.reserve(N);\n    dat.reserve(N);\n    auto\
-    \ dfs = [&](auto& dfs, np n, int l, int r, bool rev) -> void {\n      if (!n)\
-    \ return;\n      if (r == l + 1) {\n        key.eb(l), dat.eb(n->x);\n       \
-    \ return;\n      }\n      int m = (l + r) / 2;\n      if (!rev) {\n        dfs(dfs,\
-    \ n->l, l, m, rev), dfs(dfs, n->r, m, r, rev);\n      }\n      if (rev) {\n  \
-    \      dfs(dfs, n->r, m, r, rev), dfs(dfs, n->l, l, m, rev);\n      }\n    };\n\
-    \    for (int i = 0; i < N; ++i) {\n      if (ss[i]) dfs(dfs, root[i], 0, KEY_MAX,\
-    \ rev[i]);\n    }\n    return {key, dat};\n  }\n\n private:\n  void init(vector<int>&\
-    \ key, vector<X>& dat) {\n    rev.assign(N, 0), root.clear(), root.reserve(N);\n\
-    \    seg.build(N, [&](int i) -> X { return dat[i]; });\n    for (int i = 0; i\
-    \ < N; ++i) {\n      ss.insert(i);\n      root.eb(new_node(MX::id()));\n     \
-    \ assert(key[i] < KEY_MAX);\n      set_rec(root[i], 0, KEY_MAX, key[i], dat[i]);\n\
+    \ { return seg.prod_all(); }\n\n  X prod(int l, int r) {\n    assert(0 <= l &&\
+    \ l <= r && r <= N);\n    if (l == r) return MX::id();\n    split_at(l), split_at(r);\n\
+    \    return seg.prod(l, r);\n  }\n\n  void sort_inc(int l, int r) {\n    assert(0\
+    \ <= l && l <= r && r <= N);\n    if (l == r) return;\n    split_at(l), split_at(r);\n\
+    \    while (1) {\n      np c = root[l];\n      int i = ss.next(l + 1);\n     \
+    \ if (i == r) break;\n      root[l] = merge(c, root[i]);\n      ss.erase(i), seg.set(i,\
+    \ MX::id());\n    }\n    rev[l] = 0, seg.set(l, root[l]->x);\n  };\n\n  void sort_dec(int\
+    \ l, int r) {\n    assert(0 <= l && l <= r && r <= N);\n    if (l == r) return;\n\
+    \    sort_inc(l, r), rev[l] = 1;\n    seg.set(l, root[l]->rev_x);\n  };\n\n  pair<vc<int>,\
+    \ vc<X>> get_all() {\n    vector<int> key;\n    vector<X> dat;\n    key.reserve(N);\n\
+    \    dat.reserve(N);\n    auto dfs = [&](auto& dfs, np n, int l, int r, bool rev)\
+    \ -> void {\n      if (!n) return;\n      if (r == l + 1) {\n        key.eb(l),\
+    \ dat.eb(n->x);\n        return;\n      }\n      int m = (l + r) / 2;\n      if\
+    \ (!rev) {\n        dfs(dfs, n->l, l, m, rev), dfs(dfs, n->r, m, r, rev);\n  \
+    \    }\n      if (rev) {\n        dfs(dfs, n->r, m, r, rev), dfs(dfs, n->l, l,\
+    \ m, rev);\n      }\n    };\n    for (int i = 0; i < N; ++i) {\n      if (ss[i])\
+    \ dfs(dfs, root[i], 0, KEY_MAX, rev[i]);\n    }\n    return {key, dat};\n  }\n\
+    \n private:\n  void init(vector<int>& key, vector<X>& dat) {\n    rev.assign(N,\
+    \ 0), root.clear(), root.reserve(N);\n    seg.build(N, [&](int i) -> X { return\
+    \ dat[i]; });\n    for (int i = 0; i < N; ++i) {\n      ss.insert(i);\n      root.eb(new_node(MX::id()));\n\
+    \      assert(key[i] < KEY_MAX);\n      set_rec(root[i], 0, KEY_MAX, key[i], dat[i]);\n\
     \    }\n  }\n\n  // x \u304C\u5DE6\u7AEF\u306B\u306A\u308B\u3088\u3046\u306B\u3059\
     \u308B\n  void split_at(int x) {\n    if (x == N || ss[x]) return;\n    int a\
     \ = ss.prev(x), b = ss.next(a + 1);\n    ss.insert(x);\n    if (!rev[a]) {\n \
@@ -298,7 +302,7 @@ data:
   isVerificationFile: false
   path: ds/segtree/sortable_segtree.hpp
   requiredBy: []
-  timestamp: '2026-11-16 16:23:07+09:00'
+  timestamp: '2026-11-30 13:11:39+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/2_library_checker/data_structure/sort_segtree_1.test.cpp

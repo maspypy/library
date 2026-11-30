@@ -1,31 +1,31 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: alg/monoid/affine.hpp
     title: alg/monoid/affine.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/fastset.hpp
     title: ds/fastset.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/node_pool.hpp
     title: ds/node_pool.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/segtree/segtree.hpp
     title: ds/segtree/segtree.hpp
   - icon: ':heavy_check_mark:'
     path: ds/segtree/sortable_segtree.hpp
     title: ds/segtree/sortable_segtree.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: mod/modint.hpp
     title: mod/modint.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: mod/modint_common.hpp
     title: mod/modint_common.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: other/io.hpp
     title: other/io.hpp
   _extendedRequiredBy: []
@@ -150,9 +150,10 @@ data:
     \ j : A[i] < A[j]); });\n  return ids;\n}\n\n// A[I[0]], A[I[1]], ...\ntemplate\
     \ <typename T>\nvc<T> rearrange(const vc<T> &A, const vc<int> &I) {\n  vc<T> B(len(I));\n\
     \  FOR(i, len(I)) B[i] = A[I[i]];\n  return B;\n}\n\ntemplate <typename T, typename...\
-    \ Vectors>\nvoid concat(vc<T> &first, const Vectors &...others) {\n  first.reserve(first.size()\
-    \ + (others.size() + ... + 0));\n  (first.insert(first.end(), others.begin(),\
-    \ others.end()), ...);\n}\n\n// i128\ntemplate <class T, enable_if_t<is_same_v<T,\
+    \ Vectors>\nvoid concat(vc<T> &first, const Vectors &...others) {\n  size_t n\
+    \ = first.size() + (others.size() + ... + 0);\n  if (n > first.capacity()) {\n\
+    \    first.reserve(max(n, 2 * first.capacity()));\n  }\n  (first.insert(first.end(),\
+    \ others.begin(), others.end()), ...);\n}\n\n// i128\ntemplate <class T, enable_if_t<is_same_v<T,\
     \ i128>, int> = 0>\nconstexpr i128 abs(T x) {\n  return x < 0 ? -x : x;\n}\n\n\
     constexpr i128 gcd(i128 a, i128 b) {\n  while (b != 0) {\n    i128 c = a % b;\n\
     \    a = b, b = c;\n  }\n  return abs(a);\n}\n#endif  // MASPY_TEMPLATE_BODY\n\
@@ -436,25 +437,27 @@ data:
     \ dat);\n  }\n  void set(int i, int key, const X& x) {\n    assert(key < KEY_MAX);\n\
     \    split_at(i), split_at(i + 1);\n    rev[i] = 0, root[i] = new_node();\n  \
     \  set_rec(root[i], 0, KEY_MAX, key, x);\n    seg.set(i, x);\n  }\n\n  X prod_all()\
-    \ { return seg.prod_all(); }\n\n  X prod(int l, int r) {\n    split_at(l), split_at(r);\n\
-    \    return seg.prod(l, r);\n  }\n\n  void sort_inc(int l, int r) {\n    split_at(l),\
-    \ split_at(r);\n    while (1) {\n      np c = root[l];\n      int i = ss.next(l\
-    \ + 1);\n      if (i == r) break;\n      root[l] = merge(c, root[i]);\n      ss.erase(i),\
-    \ seg.set(i, MX::id());\n    }\n    rev[l] = 0, seg.set(l, root[l]->x);\n  };\n\
-    \n  void sort_dec(int l, int r) {\n    sort_inc(l, r), rev[l] = 1;\n    seg.set(l,\
-    \ root[l]->rev_x);\n  };\n\n  pair<vc<int>, vc<X>> get_all() {\n    vector<int>\
-    \ key;\n    vector<X> dat;\n    key.reserve(N);\n    dat.reserve(N);\n    auto\
-    \ dfs = [&](auto& dfs, np n, int l, int r, bool rev) -> void {\n      if (!n)\
-    \ return;\n      if (r == l + 1) {\n        key.eb(l), dat.eb(n->x);\n       \
-    \ return;\n      }\n      int m = (l + r) / 2;\n      if (!rev) {\n        dfs(dfs,\
-    \ n->l, l, m, rev), dfs(dfs, n->r, m, r, rev);\n      }\n      if (rev) {\n  \
-    \      dfs(dfs, n->r, m, r, rev), dfs(dfs, n->l, l, m, rev);\n      }\n    };\n\
-    \    for (int i = 0; i < N; ++i) {\n      if (ss[i]) dfs(dfs, root[i], 0, KEY_MAX,\
-    \ rev[i]);\n    }\n    return {key, dat};\n  }\n\n private:\n  void init(vector<int>&\
-    \ key, vector<X>& dat) {\n    rev.assign(N, 0), root.clear(), root.reserve(N);\n\
-    \    seg.build(N, [&](int i) -> X { return dat[i]; });\n    for (int i = 0; i\
-    \ < N; ++i) {\n      ss.insert(i);\n      root.eb(new_node(MX::id()));\n     \
-    \ assert(key[i] < KEY_MAX);\n      set_rec(root[i], 0, KEY_MAX, key[i], dat[i]);\n\
+    \ { return seg.prod_all(); }\n\n  X prod(int l, int r) {\n    assert(0 <= l &&\
+    \ l <= r && r <= N);\n    if (l == r) return MX::id();\n    split_at(l), split_at(r);\n\
+    \    return seg.prod(l, r);\n  }\n\n  void sort_inc(int l, int r) {\n    assert(0\
+    \ <= l && l <= r && r <= N);\n    if (l == r) return;\n    split_at(l), split_at(r);\n\
+    \    while (1) {\n      np c = root[l];\n      int i = ss.next(l + 1);\n     \
+    \ if (i == r) break;\n      root[l] = merge(c, root[i]);\n      ss.erase(i), seg.set(i,\
+    \ MX::id());\n    }\n    rev[l] = 0, seg.set(l, root[l]->x);\n  };\n\n  void sort_dec(int\
+    \ l, int r) {\n    assert(0 <= l && l <= r && r <= N);\n    if (l == r) return;\n\
+    \    sort_inc(l, r), rev[l] = 1;\n    seg.set(l, root[l]->rev_x);\n  };\n\n  pair<vc<int>,\
+    \ vc<X>> get_all() {\n    vector<int> key;\n    vector<X> dat;\n    key.reserve(N);\n\
+    \    dat.reserve(N);\n    auto dfs = [&](auto& dfs, np n, int l, int r, bool rev)\
+    \ -> void {\n      if (!n) return;\n      if (r == l + 1) {\n        key.eb(l),\
+    \ dat.eb(n->x);\n        return;\n      }\n      int m = (l + r) / 2;\n      if\
+    \ (!rev) {\n        dfs(dfs, n->l, l, m, rev), dfs(dfs, n->r, m, r, rev);\n  \
+    \    }\n      if (rev) {\n        dfs(dfs, n->r, m, r, rev), dfs(dfs, n->l, l,\
+    \ m, rev);\n      }\n    };\n    for (int i = 0; i < N; ++i) {\n      if (ss[i])\
+    \ dfs(dfs, root[i], 0, KEY_MAX, rev[i]);\n    }\n    return {key, dat};\n  }\n\
+    \n private:\n  void init(vector<int>& key, vector<X>& dat) {\n    rev.assign(N,\
+    \ 0), root.clear(), root.reserve(N);\n    seg.build(N, [&](int i) -> X { return\
+    \ dat[i]; });\n    for (int i = 0; i < N; ++i) {\n      ss.insert(i);\n      root.eb(new_node(MX::id()));\n\
+    \      assert(key[i] < KEY_MAX);\n      set_rec(root[i], 0, KEY_MAX, key[i], dat[i]);\n\
     \    }\n  }\n\n  // x \u304C\u5DE6\u7AEF\u306B\u306A\u308B\u3088\u3046\u306B\u3059\
     \u308B\n  void split_at(int x) {\n    if (x == N || ss[x]) return;\n    int a\
     \ = ss.prev(x), b = ss.next(a + 1);\n    ss.insert(x);\n    if (!rev[a]) {\n \
@@ -628,7 +631,7 @@ data:
   isVerificationFile: true
   path: test/2_library_checker/data_structure/sort_segtree_1.test.cpp
   requiredBy: []
-  timestamp: '2026-11-23 02:04:21+09:00'
+  timestamp: '2026-11-30 13:11:39+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/2_library_checker/data_structure/sort_segtree_1.test.cpp

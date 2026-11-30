@@ -1,23 +1,23 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: alg/monoid/add.hpp
     title: alg/monoid/add.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: alg/monoid/xor.hpp
     title: alg/monoid/xor.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: ds/point_set_range_sum_sqrt.hpp
     title: ds/point_set_range_sum_sqrt.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     links: []
@@ -131,9 +131,10 @@ data:
     \ j : A[i] < A[j]); });\n  return ids;\n}\n\n// A[I[0]], A[I[1]], ...\ntemplate\
     \ <typename T>\nvc<T> rearrange(const vc<T> &A, const vc<int> &I) {\n  vc<T> B(len(I));\n\
     \  FOR(i, len(I)) B[i] = A[I[i]];\n  return B;\n}\n\ntemplate <typename T, typename...\
-    \ Vectors>\nvoid concat(vc<T> &first, const Vectors &...others) {\n  first.reserve(first.size()\
-    \ + (others.size() + ... + 0));\n  (first.insert(first.end(), others.begin(),\
-    \ others.end()), ...);\n}\n\n// i128\ntemplate <class T, enable_if_t<is_same_v<T,\
+    \ Vectors>\nvoid concat(vc<T> &first, const Vectors &...others) {\n  size_t n\
+    \ = first.size() + (others.size() + ... + 0);\n  if (n > first.capacity()) {\n\
+    \    first.reserve(max(n, 2 * first.capacity()));\n  }\n  (first.insert(first.end(),\
+    \ others.begin(), others.end()), ...);\n}\n\n// i128\ntemplate <class T, enable_if_t<is_same_v<T,\
     \ i128>, int> = 0>\nconstexpr i128 abs(T x) {\n  return x < 0 ? -x : x;\n}\n\n\
     constexpr i128 gcd(i128 a, i128 b) {\n  while (b != 0) {\n    i128 c = a % b;\n\
     \    a = b, b = c;\n  }\n  return abs(a);\n}\n#endif  // MASPY_TEMPLATE_BODY\n\
@@ -171,7 +172,7 @@ data:
     \  if (b2 - b1 <= b_num / 2) {\n      FOR(b, b1, b2) add = G::op(add, B[b]);\n\
     \    } else {\n      add = G::op(add, total);\n      FOR(b, b1) sub = G::op(sub,\
     \ B[b]);\n      FOR(b, b2, b_num) sub = G::op(sub, B[b]);\n    }\n    return G::op(add,\
-    \ G::inverse(sub));\n  }\n\n  void add(int k, E x) { multiply(k, x); }\n  void\
+    \ G::inverse(sub));\n  }\n\n  void add(int k, E x) { multiply(k, x); }\n\n  void\
     \ multiply(int k, E x) {\n    assert(0 <= k && k < n);\n    total = G::op(total,\
     \ x);\n    A[k] = G::op(A[k], x), B[k / b_sz] = G::op(B[k / b_sz], x);\n  }\n\
     \  void set(int k, E x) {\n    assert(0 <= k && k < n);\n    x = G::op(x, G::inverse(A[k]));\n\
@@ -351,8 +352,8 @@ data:
   isVerificationFile: true
   path: test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
   requiredBy: []
-  timestamp: '2026-11-18 16:13:39+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-11-30 13:11:39+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
 layout: document
