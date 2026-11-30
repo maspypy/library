@@ -2583,7 +2583,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
     title: test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/binary_trie_compressed_full_width.test.cpp
     title: test/5_ai_generated_test/binary_trie_compressed_full_width.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2610,7 +2610,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
     title: test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/dominator_tree_vertex_deletion.test.cpp
     title: test/5_ai_generated_test/dominator_tree_vertex_deletion.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2625,7 +2625,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/factor_known_large_products.test.cpp
     title: test/5_ai_generated_test/factor_known_large_products.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
     title: test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2709,7 +2709,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/static_range_product_group_noncommutative.test.cpp
     title: test/5_ai_generated_test/static_range_product_group_noncommutative.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
     title: test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2718,15 +2718,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/suffix_min.test.cpp
     title: test/5_ai_generated_test/suffix_min.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
     title: test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/xor_disjoint_sparse_table_rebuild.test.cpp
     title: test/5_ai_generated_test/xor_disjoint_sparse_table_rebuild.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/my_template.hpp
@@ -2974,7 +2974,7 @@ data:
   - other/mhc_template_directory/para.cpp
   - other/mhc_template_directory/para2.cpp
   timestamp: '2026-11-30 13:11:39+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/manacher_centers_match.test.cpp
   - test/5_ai_generated_test/sliding_window_aggregation.test.cpp

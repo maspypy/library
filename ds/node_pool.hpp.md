@@ -11,7 +11,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: ds/binary_trie.hpp
     title: ds/binary_trie.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: ds/binary_trie_compressed.hpp
     title: ds/binary_trie_compressed.hpp
   - icon: ':heavy_check_mark:'
@@ -264,7 +264,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/1508_2.test.cpp
     title: test/4_aoj/1508_2.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/binary_trie_compressed_full_width.test.cpp
     title: test/5_ai_generated_test/binary_trie_compressed_full_width.test.cpp
   - icon: ':heavy_check_mark:'
@@ -279,9 +279,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
     title: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/ds/node_pool.hpp
@@ -381,7 +381,7 @@ data:
   - ds/randomized_bst/rbst_acted_monoid.hpp
   - string/aho_corasick_for_general_trie.hpp
   timestamp: '2026-10-15 19:54:56+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
   - test/5_ai_generated_test/binary_trie_persistent_xor.test.cpp
