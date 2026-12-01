@@ -277,6 +277,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: convex/smawk.hpp
       title: convex/smawk.hpp
+    - icon: ':warning:'
+      path: convex/static_segment_cht.hpp
+      title: convex/static_segment_cht.hpp
   - name: convex/monge
     pages:
     - icon: ':heavy_check_mark:'
@@ -898,6 +901,9 @@ data:
     - icon: ':warning:'
       path: geo/convex_polygon_edge_voronoi.hpp
       title: geo/convex_polygon_edge_voronoi.hpp
+    - icon: ':warning:'
+      path: geo/convex_polygon_maximum_incircle.hpp
+      title: geo/convex_polygon_maximum_incircle.hpp
     - icon: ':warning:'
       path: geo/convex_polygon_union_area.hpp
       title: geo/convex_polygon_union_area.hpp

@@ -4,7 +4,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/base.hpp
     title: geo/base.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: geo/convex_polygon_maximum_incircle.hpp
+    title: geo/convex_polygon_maximum_incircle.hpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -204,7 +207,8 @@ data:
   - geo/base.hpp
   isVerificationFile: false
   path: geo/convex_polygon_edge_voronoi.hpp
-  requiredBy: []
+  requiredBy:
+  - geo/convex_polygon_maximum_incircle.hpp
   timestamp: '2026-10-27 15:41:25+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -45,6 +45,9 @@ data:
     path: geo/convex_polygon_edge_voronoi.hpp
     title: geo/convex_polygon_edge_voronoi.hpp
   - icon: ':warning:'
+    path: geo/convex_polygon_maximum_incircle.hpp
+    title: geo/convex_polygon_maximum_incircle.hpp
+  - icon: ':warning:'
     path: geo/convex_polygon_union_area.hpp
     title: geo/convex_polygon_union_area.hpp
   - icon: ':heavy_check_mark:'
@@ -363,6 +366,7 @@ data:
   - geo/convex_layers.hpp
   - geo/rotating_swaps.hpp
   - geo/convex_polygon.hpp
+  - geo/convex_polygon_maximum_incircle.hpp
   - geo/delaunay_triangulation_of_convex_polygon.hpp
   - geo/angle_sort.hpp
   - geo/convex_hull.hpp
