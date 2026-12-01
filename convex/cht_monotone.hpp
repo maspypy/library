@@ -15,13 +15,10 @@ struct CHT_Monotone {
   void clear() { H.clear(); }
 
   inline int sgn(T x) { return x == 0 ? 0 : (x < 0 ? -1 : 1); }
-  using D = long double;
-  inline bool check(const Line &a, const Line &b, const Line &c) {
-    if (b.b == a.b || c.b == b.b)
-      return sgn(b.a - a.a) * sgn(c.b - b.b) >= sgn(c.a - b.a) * sgn(b.b - a.b);
-    // return (b.a-a.a)*(c.b-b.b) >= (b.b-a.b)*(c.a-b.a);
-    return D(b.a - a.a) * sgn(c.b - b.b) / D(abs(b.b - a.b)) >=
-           D(c.a - b.a) * sgn(b.b - a.b) / D(abs(c.b - b.b));
+  using D = conditional_t<is_same_v<T, ll>, i128, long double>;
+
+  inline bool check(const Line& a, const Line& b, const Line& c) {
+    return (D(b.a) - a.a) * (D(c.b) - b.b) >= (D(b.b) - a.b) * (D(c.a) - b.a);
   }
 
   void add(T a, T b, int idx = -1) {
@@ -54,7 +51,7 @@ struct CHT_Monotone {
     }
   }
 
-  inline T get_y(const Line &a, const T &x) { return a.a * x + a.b; }
+  inline T get_y(const Line& a, const T& x) { return a.a * x + a.b; }
 
   pair<T, int> query(T x) {
     assert(!empty());
