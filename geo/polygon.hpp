@@ -137,7 +137,7 @@ struct Polygon {
       });
     }
 
-    vc<Segment<REAL>> ANS;
+    vc<pair<RP, RP>> ANS;
     int in = 0;
 
     if (allow_perimeter) {

@@ -79,15 +79,15 @@ struct Suffix_Tree {
 
   // S[i:N) に対応するノード番号を返す
   // https://codeforces.com/problemset/problem/1098/F
-  vc<int> get_suffix_positions(Graph<int, 1>& G,
-                               vc<tuple<int, int, int, int>>& dat) {
+  vc<int> get_suffix_positions(
+      Graph<int, 1>& G, vc<tuple<int, int, int, int>>& dat) {
     int N = len(S);
     FastSet FS(N);
     FOR(i, N) FS.insert(i);
     vc<int> ANS(N);
     FOR_R(v, len(dat)) {
       auto [a, b, c, d] = dat[v];
-      FS.enumerate(a, b, [&](int i) -> void {
+      FS.enumerate(a, b, [&](int i, bool) -> void {
         FS.erase(i);
         ANS[X.SA[i]] = v;
       });
@@ -99,7 +99,7 @@ struct Suffix_Tree {
   // (node, length)
   // 行き過ぎ：(-1,0)
   pair<int, int> next(Graph<int, 1>& G, vc<tuple<int, int, int, int>>& dat,
-                      pair<int, int> p, int ch) {
+      pair<int, int> p, int ch) {
     auto [node, length] = p;
     if (node == -1) return {-1, 0};
     auto [l, r, a, b] = dat[node];
