@@ -5,7 +5,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: ds/rmq/range_add_range_max.hpp
     title: ds/rmq/range_add_range_max.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: ds/rmq/range_add_range_maxidx.hpp
     title: ds/rmq/range_add_range_maxidx.hpp
   - icon: ':heavy_check_mark:'
@@ -135,6 +135,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/ITP2_3_B.test.cpp
     title: test/4_aoj/ITP2_3_B.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_add_range_maxidx_mixed_updates.test.cpp
+    title: test/5_ai_generated_test/range_add_range_maxidx_mixed_updates.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
     title: test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
@@ -275,6 +278,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
+  - test/5_ai_generated_test/range_add_range_maxidx_mixed_updates.test.cpp
   - test/4_aoj/GRL_2_A.test.cpp
   - test/4_aoj/ITP2_3_B.test.cpp
   - test/1_mytest/mo_on_tree.test.cpp

@@ -8,10 +8,13 @@ data:
     path: ds/segtree/range_min.hpp
     title: ds/segtree/range_min.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
+    title: test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/ds/range_mex_change.hpp
@@ -217,8 +220,9 @@ data:
   path: ds/range_mex_change.hpp
   requiredBy: []
   timestamp: '2026-11-30 13:11:39+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
 documentation_of: ds/range_mex_change.hpp
 layout: document
 redirect_from:

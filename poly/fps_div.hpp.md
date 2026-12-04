@@ -1,34 +1,34 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: mod/crt3.hpp
     title: mod/crt3.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: mod/mod_inv.hpp
     title: mod/mod_inv.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: mod/modint.hpp
     title: mod/modint.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: mod/modint_common.hpp
     title: mod/modint_common.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: poly/convolution.hpp
     title: poly/convolution.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: poly/convolution_karatsuba.hpp
     title: poly/convolution_karatsuba.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: poly/convolution_naive.hpp
     title: poly/convolution_naive.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: poly/count_terms.hpp
     title: poly/count_terms.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: poly/fps_inv.hpp
     title: poly/fps_inv.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: poly/ntt.hpp
     title: poly/ntt.hpp
   _extendedRequiredBy:
@@ -59,7 +59,7 @@ data:
   - icon: ':warning:'
     path: poly/coef_of_rational_fps_2d.hpp
     title: poly/coef_of_rational_fps_2d.hpp
-  - icon: ':warning:'
+  - icon: ':x:'
     path: poly/composed_product.hpp
     title: poly/composed_product.hpp
   - icon: ':warning:'
@@ -95,7 +95,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: poly/slice_rational_fps.hpp
     title: poly/slice_rational_fps.hpp
-  - icon: ':warning:'
+  - icon: ':question:'
     path: poly/sum_of_power_of_roots.hpp
     title: poly/sum_of_power_of_roots.hpp
   - icon: ':heavy_check_mark:'
@@ -291,9 +291,18 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/579.test.cpp
     title: test/3_yukicoder/579.test.cpp
-  _isVerificationFailed: false
+  - icon: ':x:'
+    path: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+    title: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+    title: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
+    title: test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/poly/fps_div.hpp
@@ -666,8 +675,11 @@ data:
   - poly/composition_f_log_1_minus_x.hpp
   - poly/multipoint.hpp
   timestamp: '2026-11-23 02:04:21+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
+  - test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+  - test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+  - test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
   - test/1_mytest/coef_of_rational.test.cpp
   - test/1_mytest/lattice_point_sum_polynomial.test.cpp
   - test/1_mytest/count_labeled_bridgeless.test.cpp

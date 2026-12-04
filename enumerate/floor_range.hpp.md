@@ -30,6 +30,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/4954.test.cpp
     title: test/3_yukicoder/4954.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
+    title: test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -71,6 +74,7 @@ data:
   timestamp: '2026-11-16 15:34:21+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
   - test/1_mytest/floor_ceil_ranges.test.cpp
   - test/3_yukicoder/1276.test.cpp
   - test/3_yukicoder/2266.test.cpp

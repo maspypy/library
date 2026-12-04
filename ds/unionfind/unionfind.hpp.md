@@ -295,8 +295,17 @@ data:
     path: test/4_aoj/GRL_2_A.test.cpp
     title: test/4_aoj/GRL_2_A.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
+    title: test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
     title: test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/incremental_bridge_connectivity_prefixes.test.cpp
+    title: test/5_ai_generated_test/incremental_bridge_connectivity_prefixes.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_parallel_unionfind_callbacks_and_components.test.cpp
+    title: test/5_ai_generated_test/range_parallel_unionfind_callbacks_and_components.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/suffix_min.test.cpp
     title: test/5_ai_generated_test/suffix_min.test.cpp
@@ -371,8 +380,11 @@ data:
   timestamp: '2026-10-22 01:32:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/incremental_bridge_connectivity_prefixes.test.cpp
   - test/5_ai_generated_test/suffix_min.test.cpp
   - test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
+  - test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
+  - test/5_ai_generated_test/range_parallel_unionfind_callbacks_and_components.test.cpp
   - test/4_aoj/2251_2.test.cpp
   - test/4_aoj/1566.test.cpp
   - test/4_aoj/GRL_2_A.test.cpp

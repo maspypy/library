@@ -1,20 +1,26 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: geo/base.hpp
     title: geo/base.hpp
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: geo/convex_layers.hpp
     title: geo/convex_layers.hpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/geometry/convex_layers.test.cpp
     title: test/2_library_checker/geometry/convex_layers.test.cpp
-  _isVerificationFailed: false
+  - icon: ':x:'
+    path: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+    title: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+    title: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://codeforces.com/blog/entry/75929
@@ -200,8 +206,10 @@ data:
   requiredBy:
   - geo/convex_layers.hpp
   timestamp: '2026-10-27 15:41:25+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
+  - test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+  - test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
   - test/2_library_checker/geometry/convex_layers.test.cpp
 documentation_of: geo/dynamic_upper_hull.hpp
 layout: document

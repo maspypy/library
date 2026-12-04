@@ -7,10 +7,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: ds/fastset.hpp
     title: ds/fastset.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/hashmap.hpp
     title: ds/hashmap.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: graph/base.hpp
     title: graph/base.hpp
   - icon: ':heavy_check_mark:'
@@ -20,10 +20,13 @@ data:
     path: string/trie.hpp
     title: string/trie.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+    title: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/string/enumerate_occurrences.hpp
@@ -409,8 +412,9 @@ data:
   path: string/enumerate_occurrences.hpp
   requiredBy: []
   timestamp: '2026-11-16 16:23:07+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
 documentation_of: string/enumerate_occurrences.hpp
 layout: document
 redirect_from:

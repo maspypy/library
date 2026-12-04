@@ -277,7 +277,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: convex/smawk.hpp
       title: convex/smawk.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: convex/static_segment_cht.hpp
       title: convex/static_segment_cht.hpp
   - name: convex/monge
@@ -321,7 +321,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: ds/binary_trie_compressed.hpp
       title: ds/binary_trie_compressed.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: ds/bit_array.hpp
       title: ds/bit_array.hpp
     - icon: ':heavy_check_mark:'
@@ -354,7 +354,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: ds/fastset.hpp
       title: ds/fastset.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: ds/hashmap.hpp
       title: ds/hashmap.hpp
     - icon: ':warning:'
@@ -402,7 +402,7 @@ data:
     - icon: ':warning:'
       path: ds/range_max_change.hpp
       title: ds/range_max_change.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: ds/range_mex_change.hpp
       title: ds/range_mex_change.hpp
     - icon: ':warning:'
@@ -529,7 +529,7 @@ data:
       title: ds/offline_query/static_monoid_products.hpp
   - name: ds/piecewise_constant
     pages:
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: ds/piecewise_constant/piecewise_constant.hpp
       title: ds/piecewise_constant/piecewise_constant.hpp
     - icon: ':warning:'
@@ -538,7 +538,7 @@ data:
     - icon: ':warning:'
       path: ds/piecewise_constant/piecewise_constant_acted_RMQ.hpp
       title: ds/piecewise_constant/piecewise_constant_acted_RMQ.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: ds/piecewise_constant/piecewise_constant_basic.hpp
       title: ds/piecewise_constant/piecewise_constant_basic.hpp
   - name: ds/randomized_bst
@@ -563,7 +563,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: ds/rmq/range_add_range_max.hpp
       title: ds/rmq/range_add_range_max.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: ds/rmq/range_add_range_maxidx.hpp
       title: ds/rmq/range_add_range_maxidx.hpp
     - icon: ':heavy_check_mark:'
@@ -637,7 +637,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: ds/segtree/range_assignment_segtree.hpp
       title: ds/segtree/range_assignment_segtree.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: ds/segtree/range_max.hpp
       title: ds/segtree/range_max.hpp
     - icon: ':heavy_check_mark:'
@@ -877,10 +877,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: geo/angle_sort.hpp
       title: geo/angle_sort.hpp
-    - icon: ':warning:'
+    - icon: ':x:'
       path: geo/apollonian_circle.hpp
       title: geo/apollonian_circle.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: geo/base.hpp
       title: geo/base.hpp
     - icon: ':heavy_check_mark:'
@@ -889,7 +889,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: geo/convex_hull.hpp
       title: geo/convex_hull.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: geo/convex_layers.hpp
       title: geo/convex_layers.hpp
     - icon: ':heavy_check_mark:'
@@ -898,10 +898,10 @@ data:
     - icon: ':warning:'
       path: geo/convex_polygon_dp_order.hpp
       title: geo/convex_polygon_dp_order.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: geo/convex_polygon_edge_voronoi.hpp
       title: geo/convex_polygon_edge_voronoi.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: geo/convex_polygon_maximum_incircle.hpp
       title: geo/convex_polygon_maximum_incircle.hpp
     - icon: ':warning:'
@@ -910,7 +910,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: geo/count_points_in_triangles.hpp
       title: geo/count_points_in_triangles.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: geo/cross_point.hpp
       title: geo/cross_point.hpp
     - icon: ':heavy_check_mark:'
@@ -925,7 +925,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: geo/distance.hpp
       title: geo/distance.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: geo/dynamic_upper_hull.hpp
       title: geo/dynamic_upper_hull.hpp
     - icon: ':heavy_check_mark:'
@@ -961,7 +961,7 @@ data:
     - icon: ':warning:'
       path: geo/minimum_three_distance_sum.hpp
       title: geo/minimum_three_distance_sum.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: geo/minkowski_sum.hpp
       title: geo/minkowski_sum.hpp
     - icon: ':warning:'
@@ -970,13 +970,13 @@ data:
     - icon: ':heavy_check_mark:'
       path: geo/outcircle.hpp
       title: geo/outcircle.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: geo/perpendicular_bisector.hpp
       title: geo/perpendicular_bisector.hpp
     - icon: ':heavy_check_mark:'
       path: geo/pick_formula.hpp
       title: geo/pick_formula.hpp
-    - icon: ':warning:'
+    - icon: ':x:'
       path: geo/polygon.hpp
       title: geo/polygon.hpp
     - icon: ':heavy_check_mark:'
@@ -1013,7 +1013,7 @@ data:
     - icon: ':warning:'
       path: graph/annulus_walk_generating_function.hpp
       title: graph/annulus_walk_generating_function.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: graph/base.hpp
       title: graph/base.hpp
     - icon: ':warning:'
@@ -1061,7 +1061,7 @@ data:
     - icon: ':warning:'
       path: graph/decompose_complete.hpp
       title: graph/decompose_complete.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: graph/degree_sequence.hpp
       title: graph/degree_sequence.hpp
     - icon: ':heavy_check_mark:'
@@ -1088,7 +1088,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: graph/find_even_cycle.hpp
       title: graph/find_even_cycle.hpp
-    - icon: ':warning:'
+    - icon: ':x:'
       path: graph/find_nontransitive_triple.hpp
       title: graph/find_nontransitive_triple.hpp
     - icon: ':heavy_check_mark:'
@@ -1387,7 +1387,7 @@ data:
     - icon: ':warning:'
       path: graph/ds/grid_decremental_connectivity.hpp
       title: graph/ds/grid_decremental_connectivity.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: graph/ds/incremental_bridge_connectivity.hpp
       title: graph/ds/incremental_bridge_connectivity.hpp
     - icon: ':heavy_check_mark:'
@@ -1659,7 +1659,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: mod/O1_inverse.hpp
       title: mod/O1_inverse.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: mod/all_inverse.hpp
       title: mod/all_inverse.hpp
     - icon: ':heavy_check_mark:'
@@ -1671,7 +1671,7 @@ data:
     - icon: ':warning:'
       path: mod/binomial_u64.hpp
       title: mod/binomial_u64.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: mod/crt3.hpp
       title: mod/crt3.hpp
     - icon: ':heavy_check_mark:'
@@ -1710,7 +1710,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: mod/min_of_linear_segments.hpp
       title: mod/min_of_linear_segments.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: mod/mod_inv.hpp
       title: mod/mod_inv.hpp
     - icon: ':warning:'
@@ -1740,7 +1740,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: mod/modfast.hpp
       title: mod/modfast.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: mod/modint.hpp
       title: mod/modint.hpp
     - icon: ':heavy_check_mark:'
@@ -1749,13 +1749,13 @@ data:
     - icon: ':warning:'
       path: mod/modint_64bit.hpp
       title: mod/modint_64bit.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: mod/modint_common.hpp
       title: mod/modint_common.hpp
     - icon: ':heavy_check_mark:'
       path: mod/modular_subset_sum.hpp
       title: mod/modular_subset_sum.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: mod/montgomery_modint.hpp
       title: mod/montgomery_modint.hpp
     - icon: ':heavy_check_mark:'
@@ -1773,7 +1773,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: mod/primitive_root.hpp
       title: mod/primitive_root.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: mod/q_analogue.hpp
       title: mod/q_analogue.hpp
     - icon: ':warning:'
@@ -1787,7 +1787,7 @@ data:
       title: mod/tetration.hpp
   - name: .
     pages:
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: my_template.hpp
       title: my_template.hpp
   - name: new_poly
@@ -1845,13 +1845,13 @@ data:
     - icon: ':heavy_check_mark:'
       path: nt/ext_gcd.hpp
       title: nt/ext_gcd.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: nt/factor.hpp
       title: nt/factor.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: nt/factor_interval.hpp
       title: nt/factor_interval.hpp
-    - icon: ':warning:'
+    - icon: ':x:'
       path: nt/find_coprime_pair.hpp
       title: nt/find_coprime_pair.hpp
     - icon: ':heavy_check_mark:'
@@ -1869,7 +1869,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: nt/integer_kth_root.hpp
       title: nt/integer_kth_root.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: nt/is_prime.hpp
       title: nt/is_prime.hpp
     - icon: ':heavy_check_mark:'
@@ -1896,7 +1896,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: nt/prime_sum_mod6.hpp
       title: nt/prime_sum_mod6.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: nt/prime_table.hpp
       title: nt/prime_table.hpp
     - icon: ':heavy_check_mark:'
@@ -1914,7 +1914,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: nt/sigma_0_sum.hpp
       title: nt/sigma_0_sum.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: nt/spf_table.hpp
       title: nt/spf_table.hpp
     - icon: ':heavy_check_mark:'
@@ -1993,7 +1993,7 @@ data:
     - icon: ':warning:'
       path: other/greedy_coin_counter_example.hpp
       title: other/greedy_coin_counter_example.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: other/io.hpp
       title: other/io.hpp
     - icon: ':heavy_check_mark:'
@@ -2095,7 +2095,7 @@ data:
     - icon: ':warning:'
       path: poly/coef_of_rational_fps_2d.hpp
       title: poly/coef_of_rational_fps_2d.hpp
-    - icon: ':warning:'
+    - icon: ':x:'
       path: poly/composed_product.hpp
       title: poly/composed_product.hpp
     - icon: ':warning:'
@@ -2131,7 +2131,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: poly/compositional_inverse_old.hpp
       title: poly/compositional_inverse_old.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: poly/convolution.hpp
       title: poly/convolution.hpp
     - icon: ':heavy_check_mark:'
@@ -2143,7 +2143,7 @@ data:
     - icon: ':warning:'
       path: poly/convolution_huge.hpp
       title: poly/convolution_huge.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: poly/convolution_karatsuba.hpp
       title: poly/convolution_karatsuba.hpp
     - icon: ':heavy_check_mark:'
@@ -2152,16 +2152,16 @@ data:
     - icon: ':warning:'
       path: poly/convolution_mod_2.hpp
       title: poly/convolution_mod_2.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: poly/convolution_naive.hpp
       title: poly/convolution_naive.hpp
     - icon: ':heavy_check_mark:'
       path: poly/convolution_u64.hpp
       title: poly/convolution_u64.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: poly/count_terms.hpp
       title: poly/count_terms.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: poly/differentiate.hpp
       title: poly/differentiate.hpp
     - icon: ':warning:'
@@ -2173,13 +2173,13 @@ data:
     - icon: ':heavy_check_mark:'
       path: poly/find_roots_of_polynomial.hpp
       title: poly/find_roots_of_polynomial.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: poly/fps_div.hpp
       title: poly/fps_div.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: poly/fps_exp.hpp
       title: poly/fps_exp.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: poly/fps_inv.hpp
       title: poly/fps_inv.hpp
     - icon: ':heavy_check_mark:'
@@ -2194,7 +2194,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: poly/from_log_differentiation.hpp
       title: poly/from_log_differentiation.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: poly/integrate.hpp
       title: poly/integrate.hpp
     - icon: ':heavy_check_mark:'
@@ -2215,7 +2215,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: poly/multivar_convolution_cyclic.hpp
       title: poly/multivar_convolution_cyclic.hpp
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: poly/ntt.hpp
       title: poly/ntt.hpp
     - icon: ':heavy_check_mark:'
@@ -2272,7 +2272,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: poly/sum_of_exp_bx.hpp
       title: poly/sum_of_exp_bx.hpp
-    - icon: ':warning:'
+    - icon: ':question:'
       path: poly/sum_of_power_of_roots.hpp
       title: poly/sum_of_power_of_roots.hpp
     - icon: ':warning:'
@@ -2303,7 +2303,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: poly/online/online_convolution.hpp
       title: poly/online/online_convolution.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: poly/online/online_convolution_garner.hpp
       title: poly/online/online_convolution_garner.hpp
     - icon: ':heavy_check_mark:'
@@ -2329,7 +2329,7 @@ data:
       title: poly/online/online_square.hpp
   - name: random
     pages:
-    - icon: ':heavy_check_mark:'
+    - icon: ':question:'
       path: random/base.hpp
       title: random/base.hpp
     - icon: ':heavy_check_mark:'
@@ -2608,7 +2608,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: string/edit_distance.hpp
       title: string/edit_distance.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: string/enumerate_occurrences.hpp
       title: string/enumerate_occurrences.hpp
     - icon: ':heavy_check_mark:'
@@ -2620,7 +2620,7 @@ data:
     - icon: ':warning:'
       path: string/inverse_manacher.hpp
       title: string/inverse_manacher.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: string/inverse_suffix_array.hpp
       title: string/inverse_suffix_array.hpp
     - icon: ':warning:'
@@ -2671,7 +2671,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: string/palindromic_tree.hpp
       title: string/palindromic_tree.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: string/periods.hpp
       title: string/periods.hpp
     - icon: ':heavy_check_mark:'
@@ -2698,7 +2698,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: string/substring_abundant_string.hpp
       title: string/substring_abundant_string.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: string/substring_shortest_border.hpp
       title: string/substring_shortest_border.hpp
     - icon: ':heavy_check_mark:'
@@ -2716,7 +2716,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: string/trie.hpp
       title: string/trie.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: string/trie_map.hpp
       title: string/trie_map.hpp
     - icon: ':heavy_check_mark:'
@@ -5366,6 +5366,12 @@ data:
       title: test/4_aoj/NTL_2_C.test.cpp
   - name: test/5_ai_generated_test
     pages:
+    - icon: ':x:'
+      path: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
+      title: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/array_on_divisors_transform_directions.test.cpp
+      title: test/5_ai_generated_test/array_on_divisors_transform_directions.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
       title: test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
@@ -5379,20 +5385,41 @@ data:
       path: test/5_ai_generated_test/binary_trie_persistent_xor.test.cpp
       title: test/5_ai_generated_test/binary_trie_persistent_xor.test.cpp
     - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
+      title: test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/bit_vector_rank_reset.test.cpp
       title: test/5_ai_generated_test/bit_vector_rank_reset.test.cpp
     - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
+      title: test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
       title: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
+    - icon: ':x:'
+      path: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+      title: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/convex_floor_sum_rational_polynomials.test.cpp
+      title: test/5_ai_generated_test/convex_floor_sum_rational_polynomials.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
       title: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
+    - icon: ':x:'
+      path: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+      title: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
+      title: test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/count_subsequence.test.cpp
       title: test/5_ai_generated_test/count_subsequence.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/crt_small_bruteforce.test.cpp
       title: test/5_ai_generated_test/crt_small_bruteforce.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
+      title: test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
       title: test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
@@ -5406,14 +5433,41 @@ data:
       path: test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
       title: test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
     - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
+      title: test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
       title: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
+      title: test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
+      title: test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
+    - icon: ':x:'
+      path: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+      title: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+      title: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
+      title: test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/factor_known_large_products.test.cpp
       title: test/5_ai_generated_test/factor_known_large_products.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
       title: test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
+      title: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
+    - icon: ':x:'
+      path: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+      title: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+    - icon: ':x:'
+      path: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
+      title: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
       title: test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
@@ -5427,14 +5481,26 @@ data:
       path: test/5_ai_generated_test/incircle_tangency_permutations.test.cpp
       title: test/5_ai_generated_test/incircle_tangency_permutations.test.cpp
     - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/incremental_bridge_connectivity_prefixes.test.cpp
+      title: test/5_ai_generated_test/incremental_bridge_connectivity_prefixes.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/inside_polygon_concave_segment_clipping.test.cpp
+      title: test/5_ai_generated_test/inside_polygon_concave_segment_clipping.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/intervals_fast.test.cpp
       title: test/5_ai_generated_test/intervals_fast.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/intervals_map.test.cpp
       title: test/5_ai_generated_test/intervals_map.test.cpp
     - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/inverse_suffix_array_lexicographic_minimum.test.cpp
+      title: test/5_ai_generated_test/inverse_suffix_array_lexicographic_minimum.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/link_cut_tree_ordered_prefix.test.cpp
       title: test/5_ai_generated_test/link_cut_tree_ordered_prefix.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/lis_endpoint_lengths_and_weak_witness.test.cpp
+      title: test/5_ai_generated_test/lis_endpoint_lengths_and_weak_witness.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/lower_bound_flow_enumeration.test.cpp
       title: test/5_ai_generated_test/lower_bound_flow_enumeration.test.cpp
@@ -5451,6 +5517,9 @@ data:
       path: test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
       title: test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
     - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
+      title: test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/min_cost_flow_dag_negative_slope_red.test.cpp
       title: test/5_ai_generated_test/min_cost_flow_dag_negative_slope_red.test.cpp
     - icon: ':heavy_check_mark:'
@@ -5460,17 +5529,71 @@ data:
       path: test/5_ai_generated_test/min_cost_flow_nonnegative_enumeration.test.cpp
       title: test/5_ai_generated_test/min_cost_flow_nonnegative_enumeration.test.cpp
     - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/minkowski_sum_parallel_edges.test.cpp
+      title: test/5_ai_generated_test/minkowski_sum_parallel_edges.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
+      title: test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/online_convolution_ntt_alternate_primes.test.cpp
+      title: test/5_ai_generated_test/online_convolution_ntt_alternate_primes.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/online_z_prefix_queries_notifications.test.cpp
+      title: test/5_ai_generated_test/online_z_prefix_queries_notifications.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
+      title: test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/periods_partial_and_divisor.test.cpp
+      title: test/5_ai_generated_test/periods_partial_and_divisor.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
+      title: test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
       title: test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
     - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
+      title: test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
       title: test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
+    - icon: ':x:'
+      path: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
+      title: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+      title: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
+      title: test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
+      title: test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
+    - icon: ':x:'
+      path: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+      title: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/range_add_range_maxidx_mixed_updates.test.cpp
+      title: test/5_ai_generated_test/range_add_range_maxidx_mixed_updates.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/range_add_range_sum_groups.test.cpp
       title: test/5_ai_generated_test/range_add_range_sum_groups.test.cpp
     - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/range_extremum_indices.test.cpp
+      title: test/5_ai_generated_test/range_extremum_indices.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
+      title: test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/range_minmax.test.cpp
       title: test/5_ai_generated_test/range_minmax.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/range_parallel_unionfind_callbacks_and_components.test.cpp
+      title: test/5_ai_generated_test/range_parallel_unionfind_callbacks_and_components.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
+      title: test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/rollback_lazy_segtree_snapshot.test.cpp
       title: test/5_ai_generated_test/rollback_lazy_segtree_snapshot.test.cpp
@@ -5484,6 +5607,9 @@ data:
       path: test/5_ai_generated_test/segtree_2d_dense_rectangles.test.cpp
       title: test/5_ai_generated_test/segtree_2d_dense_rectangles.test.cpp
     - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/sigma_0_sum_dispatch_square_boundaries.test.cpp
+      title: test/5_ai_generated_test/sigma_0_sum_dispatch_square_boundaries.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/slide_split_sum.test.cpp
       title: test/5_ai_generated_test/slide_split_sum.test.cpp
     - icon: ':heavy_check_mark:'
@@ -5496,6 +5622,12 @@ data:
       path: test/5_ai_generated_test/static_range_product_group_noncommutative.test.cpp
       title: test/5_ai_generated_test/static_range_product_group_noncommutative.test.cpp
     - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/static_segment_cht_sparse_dense_ranges.test.cpp
+      title: test/5_ai_generated_test/static_segment_cht_sparse_dense_ranges.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
+      title: test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
       title: test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
     - icon: ':heavy_check_mark:'
@@ -5505,11 +5637,23 @@ data:
       path: test/5_ai_generated_test/suffix_min.test.cpp
       title: test/5_ai_generated_test/suffix_min.test.cpp
     - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
+      title: test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/trie_map_prefix_reuse.test.cpp
+      title: test/5_ai_generated_test/trie_map_prefix_reuse.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/trie_suffix_multiplicity_and_fallback.test.cpp
+      title: test/5_ai_generated_test/trie_suffix_multiplicity_and_fallback.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
       title: test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/xor_disjoint_sparse_table_rebuild.test.cpp
       title: test/5_ai_generated_test/xor_disjoint_sparse_table_rebuild.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
+      title: test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
 layout: toppage
 ---
 ライブラリ整備を支援する / Support developping this library

@@ -5,10 +5,13 @@ data:
     path: ds/segtree/segtree.hpp
     title: ds/segtree/segtree.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_add_range_maxidx_mixed_updates.test.cpp
+    title: test/5_ai_generated_test/range_add_range_maxidx_mixed_updates.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/ds/rmq/range_add_range_maxidx.hpp
@@ -142,8 +145,9 @@ data:
   path: ds/rmq/range_add_range_maxidx.hpp
   requiredBy: []
   timestamp: '2026-10-15 19:54:56+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/range_add_range_maxidx_mixed_updates.test.cpp
 documentation_of: ds/rmq/range_add_range_maxidx.hpp
 layout: document
 redirect_from:

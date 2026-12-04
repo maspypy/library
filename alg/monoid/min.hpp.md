@@ -17,10 +17,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: alg/acted_monoid/min_min.hpp
     title: alg/acted_monoid/min_min.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: ds/range_mex_change.hpp
     title: ds/range_mex_change.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: ds/segtree/range_max.hpp
     title: ds/segtree/range_max.hpp
   - icon: ':heavy_check_mark:'
@@ -59,7 +59,7 @@ data:
   - icon: ':warning:'
     path: string/sort_substrings.hpp
     title: string/sort_substrings.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: string/substring_shortest_border.hpp
     title: string/substring_shortest_border.hpp
   - icon: ':heavy_check_mark:'
@@ -199,6 +199,15 @@ data:
     path: test/4_aoj/GRL_2_A.test.cpp
     title: test/4_aoj/GRL_2_A.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_extremum_indices.test.cpp
+    title: test/5_ai_generated_test/range_extremum_indices.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
+    title: test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
+    title: test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
     title: test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
   _isVerificationFailed: false
@@ -247,6 +256,9 @@ data:
   timestamp: '2026-10-24 10:08:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
+  - test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
+  - test/5_ai_generated_test/range_extremum_indices.test.cpp
   - test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
   - test/4_aoj/DSL_2_F.test.cpp
   - test/4_aoj/1508_2.test.cpp

@@ -23,7 +23,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/angle_sort.hpp
     title: geo/angle_sort.hpp
-  - icon: ':warning:'
+  - icon: ':x:'
     path: geo/apollonian_circle.hpp
     title: geo/apollonian_circle.hpp
   - icon: ':heavy_check_mark:'
@@ -32,7 +32,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/convex_hull.hpp
     title: geo/convex_hull.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: geo/convex_layers.hpp
     title: geo/convex_layers.hpp
   - icon: ':heavy_check_mark:'
@@ -41,10 +41,10 @@ data:
   - icon: ':warning:'
     path: geo/convex_polygon_dp_order.hpp
     title: geo/convex_polygon_dp_order.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: geo/convex_polygon_edge_voronoi.hpp
     title: geo/convex_polygon_edge_voronoi.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: geo/convex_polygon_maximum_incircle.hpp
     title: geo/convex_polygon_maximum_incircle.hpp
   - icon: ':warning:'
@@ -53,7 +53,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/count_points_in_triangles.hpp
     title: geo/count_points_in_triangles.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: geo/cross_point.hpp
     title: geo/cross_point.hpp
   - icon: ':warning:'
@@ -65,7 +65,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/distance.hpp
     title: geo/distance.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: geo/dynamic_upper_hull.hpp
     title: geo/dynamic_upper_hull.hpp
   - icon: ':heavy_check_mark:'
@@ -86,16 +86,16 @@ data:
   - icon: ':warning:'
     path: geo/minimum_three_distance_sum.hpp
     title: geo/minimum_three_distance_sum.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: geo/minkowski_sum.hpp
     title: geo/minkowski_sum.hpp
   - icon: ':heavy_check_mark:'
     path: geo/outcircle.hpp
     title: geo/outcircle.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: geo/perpendicular_bisector.hpp
     title: geo/perpendicular_bisector.hpp
-  - icon: ':warning:'
+  - icon: ':x:'
     path: geo/polygon.hpp
     title: geo/polygon.hpp
   - icon: ':heavy_check_mark:'
@@ -207,18 +207,42 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/CGL_7_C.test.cpp
     title: test/4_aoj/CGL_7_C.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
+    title: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
     title: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+    title: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
+    title: test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+    title: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/incircle_tangency_permutations.test.cpp
     title: test/5_ai_generated_test/incircle_tangency_permutations.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/inside_polygon_concave_segment_clipping.test.cpp
+    title: test/5_ai_generated_test/inside_polygon_concave_segment_clipping.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/minkowski_sum_parallel_edges.test.cpp
+    title: test/5_ai_generated_test/minkowski_sum_parallel_edges.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
+    title: test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
     title: test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
-  _isVerificationFailed: false
+  - icon: ':x:'
+    path: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
+    title: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/geo/base.hpp
@@ -377,11 +401,19 @@ data:
   - graph/planar_graph.hpp
   - random/random_polygon.hpp
   timestamp: '2026-10-27 15:41:25+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
+  - test/5_ai_generated_test/minkowski_sum_parallel_edges.test.cpp
+  - test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+  - test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
+  - test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
   - test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
+  - test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
   - test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
+  - test/5_ai_generated_test/inside_polygon_concave_segment_clipping.test.cpp
   - test/5_ai_generated_test/incircle_tangency_permutations.test.cpp
+  - test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
+  - test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
   - test/4_aoj/CGL_1_B.test.cpp
   - test/4_aoj/CGL_2_A.test.cpp
   - test/4_aoj/CGL_2_D.test.cpp

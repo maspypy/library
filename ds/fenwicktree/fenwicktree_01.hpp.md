@@ -63,6 +63,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/ALDS1_5.test.cpp
     title: test/4_aoj/ALDS1_5.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
+    title: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -241,6 +244,7 @@ data:
   timestamp: '2026-10-25 14:30:37+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
   - test/4_aoj/ALDS1_2_A.test.cpp
   - test/4_aoj/ALDS1_5.test.cpp
   - test/1_mytest/polygon_triangulation.test.cpp

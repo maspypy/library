@@ -1957,8 +1957,14 @@ data:
     path: test/5_ai_generated_test/bit_vector_rank_reset.test.cpp
     title: test/5_ai_generated_test/bit_vector_rank_reset.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
+    title: test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
     title: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+    title: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/count_subsequence.test.cpp
     title: test/5_ai_generated_test/count_subsequence.test.cpp
@@ -1980,6 +1986,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
     title: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
+    title: test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+    title: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
     title: test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
@@ -2020,8 +2032,23 @@ data:
     path: test/5_ai_generated_test/min_cost_flow_nonnegative_enumeration.test.cpp
     title: test/5_ai_generated_test/min_cost_flow_nonnegative_enumeration.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
+    title: test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
+    title: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
+    title: test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/range_add_range_sum_groups.test.cpp
     title: test/5_ai_generated_test/range_add_range_sum_groups.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_extremum_indices.test.cpp
+    title: test/5_ai_generated_test/range_extremum_indices.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
+    title: test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/rollback_lazy_segtree_snapshot.test.cpp
     title: test/5_ai_generated_test/rollback_lazy_segtree_snapshot.test.cpp
@@ -2044,11 +2071,17 @@ data:
     path: test/5_ai_generated_test/suffix_min.test.cpp
     title: test/5_ai_generated_test/suffix_min.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/trie_map_prefix_reuse.test.cpp
+    title: test/5_ai_generated_test/trie_map_prefix_reuse.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
     title: test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
-  _isVerificationFailed: false
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
+    title: test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/other/io.hpp
@@ -2314,16 +2347,22 @@ data:
   - other/mhc_template_directory/para.cpp
   - other/mhc_template_directory/para2.cpp
   timestamp: '2026-10-15 19:54:56+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
+  - test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
   - test/5_ai_generated_test/min_cost_flow_dag_negative_slope_red.test.cpp
   - test/5_ai_generated_test/doubling_noncommutative.test.cpp
   - test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
   - test/5_ai_generated_test/crt_small_bruteforce.test.cpp
+  - test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
+  - test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
   - test/5_ai_generated_test/rollback_potentialized_permutation.test.cpp
   - test/5_ai_generated_test/min_cost_flow_nonnegative_enumeration.test.cpp
   - test/5_ai_generated_test/intervals_map.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
+  - test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+  - test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
+  - test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
   - test/5_ai_generated_test/binary_trie_persistent_xor.test.cpp
   - test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
   - test/5_ai_generated_test/range_add_range_sum_groups.test.cpp
@@ -2331,9 +2370,12 @@ data:
   - test/5_ai_generated_test/count_subsequence.test.cpp
   - test/5_ai_generated_test/intervals_fast.test.cpp
   - test/5_ai_generated_test/slide_split_sum.test.cpp
+  - test/5_ai_generated_test/range_extremum_indices.test.cpp
   - test/5_ai_generated_test/static_range_product_group_noncommutative.test.cpp
   - test/5_ai_generated_test/gomory_hu_all_pairs_cuts.test.cpp
+  - test/5_ai_generated_test/trie_map_prefix_reuse.test.cpp
   - test/5_ai_generated_test/maxflow_capacity_change_cut.test.cpp
+  - test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
   - test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
   - test/5_ai_generated_test/segtree_2d_dense_rectangles.test.cpp
   - test/5_ai_generated_test/suffix_min.test.cpp
@@ -2343,10 +2385,12 @@ data:
   - test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
   - test/5_ai_generated_test/link_cut_tree_ordered_prefix.test.cpp
   - test/5_ai_generated_test/bit_vector_rank_reset.test.cpp
+  - test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
   - test/5_ai_generated_test/lower_bound_flow_enumeration.test.cpp
   - test/5_ai_generated_test/rollback_lazy_segtree_snapshot.test.cpp
   - test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
+  - test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
   - test/5_ai_generated_test/min_cost_flow_dag_slope_enumeration.test.cpp
   - test/5_ai_generated_test/suffix_automaton_occ_next.test.cpp
   - test/4_aoj/GRL_6_A.test.cpp

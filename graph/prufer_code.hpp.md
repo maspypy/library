@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/hashmap.hpp
     title: ds/hashmap.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: graph/base.hpp
     title: graph/base.hpp
   _extendedRequiredBy:
@@ -18,6 +18,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/prufer.test.cpp
     title: test/1_mytest/prufer.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
+    title: test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -174,6 +177,7 @@ data:
   timestamp: '2026-11-16 12:41:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
   - test/1_mytest/prufer.test.cpp
   - test/1_mytest/enumerate_labeled_tree.test.cpp
 documentation_of: graph/prufer_code.hpp

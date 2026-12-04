@@ -10,7 +10,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: ds/point_set_range_sum_sqrt.hpp
     title: ds/point_set_range_sum_sqrt.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []

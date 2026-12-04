@@ -9,6 +9,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/data_structure/range_affine_range_sum_large_2.test.cpp
     title: test/2_library_checker/data_structure/range_affine_range_sum_large_2.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
+    title: test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -340,6 +343,7 @@ data:
   timestamp: '2026-11-27 17:01:09+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
   - test/2_library_checker/data_structure/range_affine_range_sum_large_2.test.cpp
 documentation_of: ds/segtree/dynamic_lazy_segtree_sparse.hpp
 layout: document

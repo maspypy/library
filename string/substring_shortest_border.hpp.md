@@ -23,10 +23,13 @@ data:
     path: string/suffix_array.hpp
     title: string/suffix_array.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
+    title: test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://codeforces.com/contest/1043/problem/G
@@ -477,8 +480,9 @@ data:
   path: string/substring_shortest_border.hpp
   requiredBy: []
   timestamp: '2026-11-30 13:11:39+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
 documentation_of: string/substring_shortest_border.hpp
 layout: document
 redirect_from:

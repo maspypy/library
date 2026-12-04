@@ -5,10 +5,13 @@ data:
     path: string/z_algorithm.hpp
     title: string/z_algorithm.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/periods_partial_and_divisor.test.cpp
+    title: test/5_ai_generated_test/periods_partial_and_divisor.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/string/periods.hpp
@@ -35,8 +38,9 @@ data:
   path: string/periods.hpp
   requiredBy: []
   timestamp: '2026-11-29 04:16:05+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/periods_partial_and_divisor.test.cpp
 documentation_of: string/periods.hpp
 layout: document
 redirect_from:

@@ -38,10 +38,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: nt/euler_phi.hpp
     title: nt/euler_phi.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: nt/factor_interval.hpp
     title: nt/factor_interval.hpp
-  - icon: ':warning:'
+  - icon: ':x:'
     path: nt/find_coprime_pair.hpp
     title: nt/find_coprime_pair.hpp
   - icon: ':heavy_check_mark:'
@@ -71,7 +71,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: nt/range_rational_count.hpp
     title: nt/range_rational_count.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: nt/spf_table.hpp
     title: nt/spf_table.hpp
   - icon: ':heavy_check_mark:'
@@ -309,9 +309,21 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/NTL_1_D.test.cpp
     title: test/4_aoj/NTL_1_D.test.cpp
-  _isVerificationFailed: false
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
+    title: test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+    title: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+    title: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
+    title: test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/nt/prime_table.hpp
@@ -388,8 +400,12 @@ data:
   - nt/zeta.hpp
   - nt/lcm_convolution.hpp
   timestamp: '2026-10-24 09:51:44+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
+  - test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
+  - test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+  - test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+  - test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
   - test/4_aoj/NTL_1_D.test.cpp
   - test/1_mytest/modfast.test.cpp
   - test/1_mytest/qoj5443.test.cpp

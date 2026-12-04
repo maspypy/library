@@ -32,7 +32,7 @@ data:
   - icon: ':warning:'
     path: string/sort_substrings.hpp
     title: string/sort_substrings.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: string/substring_shortest_border.hpp
     title: string/substring_shortest_border.hpp
   - icon: ':heavy_check_mark:'
@@ -120,6 +120,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/ALDS1_5.test.cpp
     title: test/4_aoj/ALDS1_5.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
+    title: test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
     title: test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
@@ -234,6 +237,7 @@ data:
   timestamp: '2026-11-06 18:54:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
   - test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
   - test/4_aoj/ALDS1_2_A.test.cpp
   - test/4_aoj/ALDS1_5.test.cpp

@@ -4,7 +4,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: ds/node_pool.hpp
     title: ds/node_pool.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: ds/piecewise_constant/piecewise_constant.hpp
     title: ds/piecewise_constant/piecewise_constant.hpp
   - icon: ':heavy_check_mark:'

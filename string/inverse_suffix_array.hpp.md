@@ -2,10 +2,13 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/inverse_suffix_array_lexicographic_minimum.test.cpp
+    title: test/5_ai_generated_test/inverse_suffix_array_lexicographic_minimum.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://atcoder.jp/contests/arc044/tasks/arc044_d
@@ -29,8 +32,9 @@ data:
   path: string/inverse_suffix_array.hpp
   requiredBy: []
   timestamp: '2026-10-15 19:54:56+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/inverse_suffix_array_lexicographic_minimum.test.cpp
 documentation_of: string/inverse_suffix_array.hpp
 layout: document
 redirect_from:

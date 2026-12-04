@@ -16,7 +16,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: nt/mobius_table.hpp
     title: nt/mobius_table.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: nt/prime_table.hpp
     title: nt/prime_table.hpp
   - icon: ':heavy_check_mark:'
@@ -27,6 +27,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/2266.test.cpp
     title: test/3_yukicoder/2266.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
+    title: test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -172,6 +175,7 @@ data:
   timestamp: '2026-11-17 03:35:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
   - test/3_yukicoder/2266.test.cpp
 documentation_of: nt/range_rational_count.hpp
 layout: document

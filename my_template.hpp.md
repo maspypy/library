@@ -2580,6 +2580,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/NTL_2_C.test.cpp
     title: test/4_aoj/NTL_2_C.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
+    title: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/array_on_divisors_transform_directions.test.cpp
+    title: test/5_ai_generated_test/array_on_divisors_transform_directions.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
     title: test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
@@ -2593,20 +2599,41 @@ data:
     path: test/5_ai_generated_test/binary_trie_persistent_xor.test.cpp
     title: test/5_ai_generated_test/binary_trie_persistent_xor.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
+    title: test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/bit_vector_rank_reset.test.cpp
     title: test/5_ai_generated_test/bit_vector_rank_reset.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
+    title: test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
     title: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+    title: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/convex_floor_sum_rational_polynomials.test.cpp
+    title: test/5_ai_generated_test/convex_floor_sum_rational_polynomials.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
     title: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+    title: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
+    title: test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/count_subsequence.test.cpp
     title: test/5_ai_generated_test/count_subsequence.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/crt_small_bruteforce.test.cpp
     title: test/5_ai_generated_test/crt_small_bruteforce.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
+    title: test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
     title: test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
@@ -2620,14 +2647,41 @@ data:
     path: test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
     title: test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
+    title: test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
     title: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
+    title: test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
+    title: test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+    title: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+    title: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
+    title: test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/factor_known_large_products.test.cpp
     title: test/5_ai_generated_test/factor_known_large_products.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
     title: test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
+    title: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+    title: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
+    title: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
     title: test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
@@ -2641,14 +2695,26 @@ data:
     path: test/5_ai_generated_test/incircle_tangency_permutations.test.cpp
     title: test/5_ai_generated_test/incircle_tangency_permutations.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/incremental_bridge_connectivity_prefixes.test.cpp
+    title: test/5_ai_generated_test/incremental_bridge_connectivity_prefixes.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/inside_polygon_concave_segment_clipping.test.cpp
+    title: test/5_ai_generated_test/inside_polygon_concave_segment_clipping.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/intervals_fast.test.cpp
     title: test/5_ai_generated_test/intervals_fast.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/intervals_map.test.cpp
     title: test/5_ai_generated_test/intervals_map.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/inverse_suffix_array_lexicographic_minimum.test.cpp
+    title: test/5_ai_generated_test/inverse_suffix_array_lexicographic_minimum.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/link_cut_tree_ordered_prefix.test.cpp
     title: test/5_ai_generated_test/link_cut_tree_ordered_prefix.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/lis_endpoint_lengths_and_weak_witness.test.cpp
+    title: test/5_ai_generated_test/lis_endpoint_lengths_and_weak_witness.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/lower_bound_flow_enumeration.test.cpp
     title: test/5_ai_generated_test/lower_bound_flow_enumeration.test.cpp
@@ -2665,6 +2731,9 @@ data:
     path: test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
     title: test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
+    title: test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/min_cost_flow_dag_negative_slope_red.test.cpp
     title: test/5_ai_generated_test/min_cost_flow_dag_negative_slope_red.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2674,17 +2743,71 @@ data:
     path: test/5_ai_generated_test/min_cost_flow_nonnegative_enumeration.test.cpp
     title: test/5_ai_generated_test/min_cost_flow_nonnegative_enumeration.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/minkowski_sum_parallel_edges.test.cpp
+    title: test/5_ai_generated_test/minkowski_sum_parallel_edges.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
+    title: test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/online_convolution_ntt_alternate_primes.test.cpp
+    title: test/5_ai_generated_test/online_convolution_ntt_alternate_primes.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/online_z_prefix_queries_notifications.test.cpp
+    title: test/5_ai_generated_test/online_z_prefix_queries_notifications.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
+    title: test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/periods_partial_and_divisor.test.cpp
+    title: test/5_ai_generated_test/periods_partial_and_divisor.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
+    title: test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
     title: test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
+    title: test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
     title: test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
+    title: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+    title: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
+    title: test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
+    title: test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+    title: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_add_range_maxidx_mixed_updates.test.cpp
+    title: test/5_ai_generated_test/range_add_range_maxidx_mixed_updates.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/range_add_range_sum_groups.test.cpp
     title: test/5_ai_generated_test/range_add_range_sum_groups.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_extremum_indices.test.cpp
+    title: test/5_ai_generated_test/range_extremum_indices.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
+    title: test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/range_minmax.test.cpp
     title: test/5_ai_generated_test/range_minmax.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_parallel_unionfind_callbacks_and_components.test.cpp
+    title: test/5_ai_generated_test/range_parallel_unionfind_callbacks_and_components.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
+    title: test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/rollback_lazy_segtree_snapshot.test.cpp
     title: test/5_ai_generated_test/rollback_lazy_segtree_snapshot.test.cpp
@@ -2698,6 +2821,9 @@ data:
     path: test/5_ai_generated_test/segtree_2d_dense_rectangles.test.cpp
     title: test/5_ai_generated_test/segtree_2d_dense_rectangles.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/sigma_0_sum_dispatch_square_boundaries.test.cpp
+    title: test/5_ai_generated_test/sigma_0_sum_dispatch_square_boundaries.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/slide_split_sum.test.cpp
     title: test/5_ai_generated_test/slide_split_sum.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2710,6 +2836,12 @@ data:
     path: test/5_ai_generated_test/static_range_product_group_noncommutative.test.cpp
     title: test/5_ai_generated_test/static_range_product_group_noncommutative.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/static_segment_cht_sparse_dense_ranges.test.cpp
+    title: test/5_ai_generated_test/static_segment_cht_sparse_dense_ranges.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
+    title: test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
     title: test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2719,14 +2851,26 @@ data:
     path: test/5_ai_generated_test/suffix_min.test.cpp
     title: test/5_ai_generated_test/suffix_min.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
+    title: test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/trie_map_prefix_reuse.test.cpp
+    title: test/5_ai_generated_test/trie_map_prefix_reuse.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/trie_suffix_multiplicity_and_fallback.test.cpp
+    title: test/5_ai_generated_test/trie_suffix_multiplicity_and_fallback.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
     title: test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/xor_disjoint_sparse_table_rebuild.test.cpp
     title: test/5_ai_generated_test/xor_disjoint_sparse_table_rebuild.test.cpp
-  _isVerificationFailed: false
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
+    title: test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/my_template.hpp
@@ -2974,19 +3118,34 @@ data:
   - other/mhc_template_directory/para.cpp
   - other/mhc_template_directory/para2.cpp
   timestamp: '2026-11-30 13:11:39+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
+  - test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
   - test/5_ai_generated_test/manacher_centers_match.test.cpp
   - test/5_ai_generated_test/sliding_window_aggregation.test.cpp
   - test/5_ai_generated_test/min_cost_flow_dag_negative_slope_red.test.cpp
+  - test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
   - test/5_ai_generated_test/doubling_noncommutative.test.cpp
+  - test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+  - test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
+  - test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
   - test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
+  - test/5_ai_generated_test/minkowski_sum_parallel_edges.test.cpp
   - test/5_ai_generated_test/crt_small_bruteforce.test.cpp
+  - test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
+  - test/5_ai_generated_test/incremental_bridge_connectivity_prefixes.test.cpp
   - test/5_ai_generated_test/factor_known_large_products.test.cpp
+  - test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
   - test/5_ai_generated_test/rollback_potentialized_permutation.test.cpp
+  - test/5_ai_generated_test/periods_partial_and_divisor.test.cpp
+  - test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
   - test/5_ai_generated_test/min_cost_flow_nonnegative_enumeration.test.cpp
   - test/5_ai_generated_test/intervals_map.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
+  - test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+  - test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
+  - test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
+  - test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
   - test/5_ai_generated_test/binary_trie_persistent_xor.test.cpp
   - test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
   - test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
@@ -2995,32 +3154,65 @@ data:
   - test/5_ai_generated_test/count_subsequence.test.cpp
   - test/5_ai_generated_test/intervals_fast.test.cpp
   - test/5_ai_generated_test/slide_split_sum.test.cpp
+  - test/5_ai_generated_test/range_extremum_indices.test.cpp
+  - test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
   - test/5_ai_generated_test/xor_disjoint_sparse_table_rebuild.test.cpp
+  - test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
   - test/5_ai_generated_test/static_range_product_group_noncommutative.test.cpp
+  - test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+  - test/5_ai_generated_test/online_convolution_ntt_alternate_primes.test.cpp
+  - test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
   - test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
+  - test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+  - test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+  - test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
+  - test/5_ai_generated_test/sigma_0_sum_dispatch_square_boundaries.test.cpp
   - test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
+  - test/5_ai_generated_test/lis_endpoint_lengths_and_weak_witness.test.cpp
   - test/5_ai_generated_test/sqrt_tree_rebuild_affine.test.cpp
+  - test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
+  - test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
   - test/5_ai_generated_test/gomory_hu_all_pairs_cuts.test.cpp
+  - test/5_ai_generated_test/trie_map_prefix_reuse.test.cpp
+  - test/5_ai_generated_test/inside_polygon_concave_segment_clipping.test.cpp
+  - test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
   - test/5_ai_generated_test/maxflow_capacity_change_cut.test.cpp
+  - test/5_ai_generated_test/static_segment_cht_sparse_dense_ranges.test.cpp
+  - test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
+  - test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
   - test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
   - test/5_ai_generated_test/incircle_tangency_permutations.test.cpp
   - test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
   - test/5_ai_generated_test/segtree_2d_dense_rectangles.test.cpp
   - test/5_ai_generated_test/range_minmax.test.cpp
+  - test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
   - test/5_ai_generated_test/suffix_min.test.cpp
+  - test/5_ai_generated_test/convex_floor_sum_rational_polynomials.test.cpp
   - test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
+  - test/5_ai_generated_test/online_z_prefix_queries_notifications.test.cpp
+  - test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
+  - test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
   - test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
+  - test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
+  - test/5_ai_generated_test/inverse_suffix_array_lexicographic_minimum.test.cpp
   - test/5_ai_generated_test/dominator_tree_vertex_deletion.test.cpp
   - test/5_ai_generated_test/rollback_unionfind.test.cpp
   - test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
   - test/5_ai_generated_test/link_cut_tree_ordered_prefix.test.cpp
   - test/5_ai_generated_test/bit_vector_rank_reset.test.cpp
+  - test/5_ai_generated_test/trie_suffix_multiplicity_and_fallback.test.cpp
   - test/5_ai_generated_test/matrix_mul_rectangular_boundaries.test.cpp
+  - test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
+  - test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
   - test/5_ai_generated_test/lower_bound_flow_enumeration.test.cpp
+  - test/5_ai_generated_test/range_add_range_maxidx_mixed_updates.test.cpp
   - test/5_ai_generated_test/binary_trie_compressed_full_width.test.cpp
+  - test/5_ai_generated_test/array_on_divisors_transform_directions.test.cpp
+  - test/5_ai_generated_test/range_parallel_unionfind_callbacks_and_components.test.cpp
   - test/5_ai_generated_test/rollback_lazy_segtree_snapshot.test.cpp
   - test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
+  - test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
   - test/5_ai_generated_test/min_cost_flow_dag_slope_enumeration.test.cpp
   - test/5_ai_generated_test/binary_trie_compressed_split.test.cpp
   - test/5_ai_generated_test/suffix_automaton_occ_next.test.cpp

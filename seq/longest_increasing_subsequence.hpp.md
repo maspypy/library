@@ -12,6 +12,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/DPL_1_D.test.cpp
     title: test/4_aoj/DPL_1_D.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/lis_endpoint_lengths_and_weak_witness.test.cpp
+    title: test/5_ai_generated_test/lis_endpoint_lengths_and_weak_witness.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -53,6 +56,7 @@ data:
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/lis_endpoint_lengths_and_weak_witness.test.cpp
   - test/4_aoj/DPL_1_D.test.cpp
   - test/3_yukicoder/2230.test.cpp
   - test/2_library_checker/other/longest_increasing_subsequence.test.cpp

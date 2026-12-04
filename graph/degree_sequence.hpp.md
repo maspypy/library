@@ -5,10 +5,13 @@ data:
     path: ds/csr.hpp
     title: ds/csr.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
+    title: test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://codeforces.com/contest/134/problem/C
@@ -99,8 +102,9 @@ data:
   path: graph/degree_sequence.hpp
   requiredBy: []
   timestamp: '2026-10-15 19:54:56+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
 documentation_of: graph/degree_sequence.hpp
 layout: document
 redirect_from:

@@ -24,6 +24,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/DPL_3_C.test.cpp
     title: test/4_aoj/DPL_3_C.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
+    title: test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -93,6 +96,7 @@ data:
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
   - test/4_aoj/DPL_3_C.test.cpp
   - test/4_aoj/DPL_3_B.test.cpp
   - test/3_yukicoder/2361.test.cpp

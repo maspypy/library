@@ -1,17 +1,20 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: geo/base.hpp
     title: geo/base.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: geo/cross_point.hpp
     title: geo/cross_point.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _extendedVerifiedWith:
+  - icon: ':x:'
+    path: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
+    title: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
     - https://atcoder.jp/contests/JAG2014Spring/tasks/icpc2014spring_f
@@ -318,8 +321,9 @@ data:
   path: geo/polygon.hpp
   requiredBy: []
   timestamp: '2026-11-18 16:40:02+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_WA
+  verifiedWith:
+  - test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
 documentation_of: geo/polygon.hpp
 layout: document
 redirect_from:

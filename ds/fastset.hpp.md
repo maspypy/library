@@ -44,7 +44,7 @@ data:
   - icon: ':warning:'
     path: other/cuboid_union_volume.hpp
     title: other/cuboid_union_volume.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: string/enumerate_occurrences.hpp
     title: string/enumerate_occurrences.hpp
   - icon: ':heavy_check_mark:'
@@ -87,6 +87,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/2636.test.cpp
     title: test/4_aoj/2636.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+    title: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
     title: test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
@@ -239,6 +242,7 @@ data:
   verifiedWith:
   - test/5_ai_generated_test/intervals_map.test.cpp
   - test/5_ai_generated_test/intervals_fast.test.cpp
+  - test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
   - test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
   - test/4_aoj/2636.test.cpp
   - test/4_aoj/2251_1.test.cpp

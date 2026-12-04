@@ -1,0 +1,249 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':question:'
+    path: my_template.hpp
+    title: my_template.hpp
+  - icon: ':heavy_check_mark:'
+    path: nt/convex_floor_sum.hpp
+    title: nt/convex_floor_sum.hpp
+  - icon: ':heavy_check_mark:'
+    path: nt/sigma_0_sum.hpp
+    title: nt/sigma_0_sum.hpp
+  _extendedRequiredBy: []
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: cpp
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    '*NOT_SPECIAL_COMMENTS*': ''
+    links: []
+  bundledCode: "#line 1 \"my_template.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/my_template.hpp\n\
+    #if defined(USE_PCH)\n#include <my_template_compiled.hpp>\n\n#if defined(__GNUC__)\n\
+    #pragma GCC optimize(\"Ofast,unroll-loops\")\n#if !defined(MASPY_NON_AVX2)\n#pragma\
+    \ GCC target(\"avx2,popcnt\")\n#endif\n#endif\n\n#else  // MASPY_TEMPLATE_BODY\n\
+    #include <bits/stdc++.h>\n#include <cassert>\n\n#if defined(__GNUC__)\n#pragma\
+    \ GCC optimize(\"Ofast,unroll-loops\")\n#endif\n\nusing namespace std;\n\nusing\
+    \ ll = long long;\nusing u8 = uint8_t;\nusing u16 = uint16_t;\nusing u32 = uint32_t;\n\
+    using u64 = uint64_t;\nusing i128 = __int128;\nusing u128 = unsigned __int128;\n\
+    using f128 = __float128;\n\ntemplate <class>\nconstexpr bool dependent_false =\
+    \ false;\n\ntemplate <class T>\nconstexpr T infty = [] {\n  static_assert(dependent_false<T>,\
+    \ \"infty<T> is not defined\");\n  return T{};\n}();\ntemplate <>\nconstexpr int\
+    \ infty<int> = 1'010'000'000;\ntemplate <>\nconstexpr ll infty<ll> = 4'040'000'000'000'000'000;\n\
+    template <>\nconstexpr u32 infty<u32> = infty<int>;\ntemplate <>\nconstexpr u64\
+    \ infty<u64> = infty<ll>;\ntemplate <>\nconstexpr i128 infty<i128> = i128(infty<ll>)\
+    \ * 4'000'000'000'000'000'000;\ntemplate <>\nconstexpr double infty<double> =\
+    \ infty<i128>;\ntemplate <>\nconstexpr long double infty<long double> = infty<i128>;\n\
+    \nusing pi = pair<ll, ll>;\nusing vi = vector<ll>;\ntemplate <class T>\nusing\
+    \ vc = vector<T>;\ntemplate <class T>\nusing vvc = vector<vc<T>>;\ntemplate <class\
+    \ T>\nusing vvvc = vector<vvc<T>>;\ntemplate <class T>\nusing vvvvc = vector<vvvc<T>>;\n\
+    template <class T>\nusing pq_max = priority_queue<T>;\ntemplate <class T>\nusing\
+    \ pq_min = priority_queue<T, vector<T>, greater<T>>;\n\n#define vv(type, name,\
+    \ h, ...) \\\n  vector<vector<type>> name(h, vector<type>(__VA_ARGS__))\n#define\
+    \ vvv(type, name, h, w, ...)   \\\n  vector<vector<vector<type>>> name( \\\n \
+    \     h, vector<vector<type>>(w, vector<type>(__VA_ARGS__)))\n#define vvvv(type,\
+    \ name, a, b, c, ...)       \\\n  vector<vector<vector<vector<type>>>> name( \\\
+    \n      a, vector<vector<vector<type>>>(       \\\n             b, vector<vector<type>>(c,\
+    \ vector<type>(__VA_ARGS__))))\n\n// https://trap.jp/post/1224/\n#define FOR1(a)\
+    \ for (ll _ = 0; _ < ll(a); ++_)\n#define FOR2(i, a) for (ll i = 0; i < ll(a);\
+    \ ++i)\n#define FOR3(i, a, b) for (ll i = a; i < ll(b); ++i)\n#define FOR1_R(a)\
+    \ for (ll i = ll(a) - 1; i >= ll(0); --i)\n#define FOR2_R(i, a) for (ll i = ll(a)\
+    \ - 1; i >= ll(0); --i)\n#define FOR3_R(i, a, b) for (ll i = ll(b) - 1; i >= ll(a);\
+    \ --i)\n#define overload3(a, b, c, d, ...) d\n#define FOR(...) overload3(__VA_ARGS__,\
+    \ FOR3, FOR2, FOR1)(__VA_ARGS__)\n#define FOR_R(...) overload3(__VA_ARGS__, FOR3_R,\
+    \ FOR2_R, FOR1_R)(__VA_ARGS__)\n\n#define all(x) (x).begin(), (x).end()\n#define\
+    \ len(x) ll(x.size())\n#define elif else if\n\n#define eb emplace_back\n#define\
+    \ mp make_pair\n#define mt make_tuple\n#define fi first\n#define se second\n\n\
+    #define stoi stoll\n\n// require y > 0\ntemplate <typename T>\nT floor(T x, T\
+    \ y) {\n  return x / y - (x % y < 0);\n}\n\n// require y > 0\ntemplate <typename\
+    \ T>\nT ceil(T x, T y) {\n  return (x / y) + (x % y > 0);\n}\n\n// require y >\
+    \ 0\ntemplate <typename T>\nT bmod(T x, T y) {\n  T r = x % y;\n  return (r <\
+    \ 0 ? r + y : r);\n}\n\n// require y > 0\ntemplate <typename T>\npair<T, T> divmod(T\
+    \ x, T y) {\n  T q = x / y, r = x % y;\n  if (r < 0) --q, r += y;\n  return {q,\
+    \ r};\n}\n\nconstexpr auto TEN = [] {\n  array<u64, 20> A{};\n  A[0] = 1;\n  for\
+    \ (int i = 1; i < 20; ++i) A[i] = 10 * A[i - 1];\n  return A;\n}();\n\ntemplate\
+    \ <typename T, typename U>\nT SUM(const U &A) {\n  return std::accumulate(A.begin(),\
+    \ A.end(), T{});\n}\n\n#define MIN(v) *min_element(all(v))\n#define MAX(v) *max_element(all(v))\n\
+    template <class C, class T>\ninline long long LB(const C &c, const T &x) {\n \
+    \ return lower_bound(c.begin(), c.end(), x) - c.begin();\n}\ntemplate <class C,\
+    \ class T>\ninline long long UB(const C &c, const T &x) {\n  return upper_bound(c.begin(),\
+    \ c.end(), x) - c.begin();\n}\n#define UNIQUE(x) sort(all(x)), x.erase(unique(all(x)),\
+    \ x.end())\n\ntemplate <typename T>\nT POP(deque<T> &que) {\n  T a = que.front();\n\
+    \  que.pop_front();\n  return a;\n}\ntemplate <class T, class Container, class\
+    \ Compare>\nT POP(priority_queue<T, Container, Compare> &que) {\n  T a = que.top();\n\
+    \  que.pop();\n  return a;\n}\ntemplate <typename T>\nT POP(vc<T> &que) {\n  T\
+    \ a = que.back();\n  que.pop_back();\n  return a;\n}\n\ntemplate <typename F>\n\
+    i128 binary_search(F check, i128 ok, i128 ng, bool check_ok = true) {\n  if (check_ok)\
+    \ assert(check(ok));\n  while (1) {\n    i128 x = (ok + ng) / 2;\n    if (x ==\
+    \ ok || x == ng) break;\n    (check(x) ? ok : ng) = x;\n  }\n  return ok;\n}\n\
+    \ntemplate <typename F>\ndouble binary_search_real(F check, double ok, double\
+    \ ng, int iter = 100) {\n  FOR(iter) {\n    double x = (ok + ng) / 2;\n    (check(x)\
+    \ ? ok : ng) = x;\n  }\n  return (ok + ng) / 2;\n}\n\ntemplate <class T, class\
+    \ S>\ninline bool chmax(T &a, const S &b) {\n  T c = max<T>(a, b);\n  bool changed\
+    \ = (c != a);\n  a = c;\n  return changed;\n}\ntemplate <class T, class S>\ninline\
+    \ bool chmin(T &a, const S &b) {\n  T c = min<T>(a, b);\n  bool changed = (c !=\
+    \ a);\n  a = c;\n  return changed;\n}\n\n// bit operations\nint popcnt(int x)\
+    \ { return __builtin_popcount(x); }\nint popcnt(u32 x) { return __builtin_popcount(x);\
+    \ }\nint popcnt(ll x) { return __builtin_popcountll(x); }\nint popcnt(u64 x) {\
+    \ return __builtin_popcountll(x); }\nint popcnt_sgn(int x) { return (__builtin_parity(unsigned(x))\
+    \ & 1 ? -1 : 1); }\nint popcnt_sgn(u32 x) { return (__builtin_parity(x) & 1 ?\
+    \ -1 : 1); }\nint popcnt_sgn(ll x) { return (__builtin_parityll(x) & 1 ? -1 :\
+    \ 1); }\nint popcnt_sgn(u64 x) { return (__builtin_parityll(x) & 1 ? -1 : 1);\
+    \ }\n// (0, 1, 2, 3, 4) -> (-1, 0, 1, 1, 2)\nint topbit(int x) { return (x ==\
+    \ 0 ? -1 : 31 - __builtin_clz(x)); }\nint topbit(u32 x) { return (x == 0 ? -1\
+    \ : 31 - __builtin_clz(x)); }\nint topbit(ll x) { return (x == 0 ? -1 : 63 - __builtin_clzll(x));\
+    \ }\nint topbit(u64 x) { return (x == 0 ? -1 : 63 - __builtin_clzll(x)); }\n//\
+    \ (0, 1, 2, 3, 4) -> (-1, 0, 1, 0, 2)\nint lowbit(int x) { return (x == 0 ? -1\
+    \ : __builtin_ctz(x)); }\nint lowbit(u32 x) { return (x == 0 ? -1 : __builtin_ctz(x));\
+    \ }\nint lowbit(ll x) { return (x == 0 ? -1 : __builtin_ctzll(x)); }\nint lowbit(u64\
+    \ x) { return (x == 0 ? -1 : __builtin_ctzll(x)); }\n\ntemplate <typename T>\n\
+    T kth_bit(int k) {\n  assert(0 <= k && k < int(8 * sizeof(T)));\n  return T(1)\
+    \ << k;\n}\ntemplate <typename T>\nbool has_kth_bit(T x, int k) {\n  assert(0\
+    \ <= k && k < int(8 * sizeof(T)));\n  return x >> k & 1;\n}\n\ntemplate <typename\
+    \ T>\nstruct all_bit {\n  static_assert(is_integral<T>::value);\n  T s;\n  all_bit(T\
+    \ s) : s(s) { assert(s >= 0); }\n  struct iter {\n    T s;\n    int operator*()\
+    \ const { return lowbit(s); }\n    void operator++() { s &= s - 1; }\n    bool\
+    \ operator!=(nullptr_t) const { return s; }\n  };\n  iter begin() const { return\
+    \ {s}; }\n  nullptr_t end() const { return nullptr; }\n};\n\ntemplate <typename\
+    \ T>\nstruct all_subset {\n  static_assert(is_integral<T>::value);\n  T s;\n \
+    \ all_subset(T s) : s(s) { assert(s >= 0); }\n  struct iter {\n    T s, t;\n \
+    \   bool done = false;\n    T operator*() const { return t; }\n    void operator++()\
+    \ {\n      done = (t == 0);\n      t = (t - 1) & s;\n    }\n    bool operator!=(nullptr_t)\
+    \ const { return !done; }\n  };\n  iter begin() const { return {s, s}; }\n  nullptr_t\
+    \ end() const { return nullptr; }\n};\n\nconstexpr u64 full_mask(int n) {\n  assert(0\
+    \ <= n && n <= 64);\n  return n == 64 ? -1ULL : (1ULL << n) - 1;\n}\n\nu64 bit_reverse(u64\
+    \ x) {\n  x = ((x & 0x5555555555555555ULL) << 1) | ((x >> 1) & 0x5555555555555555ULL);\n\
+    \  x = ((x & 0x3333333333333333ULL) << 2) | ((x >> 2) & 0x3333333333333333ULL);\n\
+    \  x = ((x & 0x0f0f0f0f0f0f0f0fULL) << 4) | ((x >> 4) & 0x0f0f0f0f0f0f0f0fULL);\n\
+    \  x = ((x & 0x00ff00ff00ff00ffULL) << 8) | ((x >> 8) & 0x00ff00ff00ff00ffULL);\n\
+    \  x = ((x & 0x0000ffff0000ffffULL) << 16) | ((x >> 16) & 0x0000ffff0000ffffULL);\n\
+    \  x = (x << 32) | (x >> 32);\n  return x;\n}\n\n// ? \u306F -1\nvc<int> s_to_vi(const\
+    \ string &S, char first_char) {\n  vc<int> A(S.size());\n  FOR(i, S.size()) {\
+    \ A[i] = (S[i] != '?' ? S[i] - first_char : -1); }\n  return A;\n}\n\ntemplate\
+    \ <typename T, typename U>\nvc<T> cumsum(const vc<U> &A, int off = 1) {\n  int\
+    \ N = A.size();\n  vc<T> B(N + 1);\n  FOR(i, N) { B[i + 1] = B[i] + A[i]; }\n\
+    \  if (off == 0) B.erase(B.begin());\n  return B;\n}\n\n// stable sort\ntemplate\
+    \ <typename T>\nvc<int> argsort(const vc<T> &A) {\n  vc<int> ids(len(A));\n  iota(all(ids),\
+    \ 0);\n  sort(all(ids),\n      [&](int i, int j) { return (A[i] == A[j] ? i <\
+    \ j : A[i] < A[j]); });\n  return ids;\n}\n\n// A[I[0]], A[I[1]], ...\ntemplate\
+    \ <typename T>\nvc<T> rearrange(const vc<T> &A, const vc<int> &I) {\n  vc<T> B(len(I));\n\
+    \  FOR(i, len(I)) B[i] = A[I[i]];\n  return B;\n}\n\ntemplate <typename T, typename...\
+    \ Vectors>\nvoid concat(vc<T> &first, const Vectors &...others) {\n  size_t n\
+    \ = first.size() + (others.size() + ... + 0);\n  if (n > first.capacity()) {\n\
+    \    first.reserve(max(n, 2 * first.capacity()));\n  }\n  (first.insert(first.end(),\
+    \ others.begin(), others.end()), ...);\n}\n\n// i128\ntemplate <class T, enable_if_t<is_same_v<T,\
+    \ i128>, int> = 0>\nconstexpr i128 abs(T x) {\n  return x < 0 ? -x : x;\n}\n\n\
+    constexpr i128 gcd(i128 a, i128 b) {\n  while (b != 0) {\n    i128 c = a % b;\n\
+    \    a = b, b = c;\n  }\n  return abs(a);\n}\n#endif  // MASPY_TEMPLATE_BODY\n\
+    #line 1 \"nt/sigma_0_sum.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/nt/sigma_0_sum.hpp\n\
+    #line 1 \"nt/convex_floor_sum.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/nt/convex_floor_sum.hpp\n\
+    \n// f: \u51F8, \u975E\u8CA0, \u5358\u8ABF\u5897\u52A0\u3092\u4EEE\u5B9A\n// above(x,y)\
+    \ : y > f(x)\n// slope(x,a,b) : f'(x) >= a/b\n// return : sum_[0,N) floor(f(x))\n\
+    // https://qoj.ac/contest/1195/problem/6188\ntemplate <typename U, typename ANS_TYPE,\
+    \ typename F1, typename F2>\nANS_TYPE convex_floor_sum(U N, F1 above, F2 slope)\
+    \ {\n  if (N == 0) return 0;\n  auto check = [&](U x, U y) -> bool { return x\
+    \ < N && above(x, y); };\n\n  using T = ANS_TYPE;\n  auto max_add = [&](auto f,\
+    \ U& a, U& b, U c, U d) -> void {\n    auto dfs = [&](auto& dfs, U c, U d) ->\
+    \ void {\n      if (!f(a + c, b + d)) return;\n      a += c, b += d, dfs(dfs,\
+    \ c + c, d + d);\n      if (f(a + c, b + d)) a += c, b += d;\n    };\n    dfs(dfs,\
+    \ c, d);\n  };\n\n  assert(!above(0, 0));\n  U x = 0, y = 0;\n  max_add([&](U\
+    \ x, U y) -> bool { return !above(x, y); }, x, y, 0, 1);\n  ++y;\n  T ANS = 2\
+    \ * (y - 1); //  [0,1) x [1,y)\n\n  auto add_ANS = [&](U& x, U& y, U a, U b) ->\
+    \ void {\n    U x0 = x, y0 = y;\n    max_add(check, x, y, a, b);\n    U n = (x\
+    \ - x0) / a;\n    //  (x0,y0) to (x,y)\n    ANS += 2 * (y0 - 1) * (x - x0);\n\
+    \    ANS += (x - x0 + 1) * (y - y0 + 1) - (n + 1);\n  };\n\n  add_ANS(x, y, 1,\
+    \ 0);\n  vc<tuple<U, U, U, U>> SBT;\n  SBT.eb(1, 0, 0, 1);\n  while (x < N - 1)\
+    \ {\n    U a, b, c, d;\n    tie(a, b, c, d) = SBT.back();\n    if (!check(x +\
+    \ c, y + d)) {\n      POP(SBT);\n      continue;\n    }\n    auto f = [&](u64\
+    \ a, u64 b) -> bool {\n      if (x + a >= N) return 0;\n      if (above(x + a,\
+    \ y + b)) return 0;\n      if (slope(x + a, d, c)) return 0;\n      return 1;\n\
+    \    };\n    max_add(f, a, b, c, d);\n    if (check(x + a + c, y + b + d)) {\n\
+    \      max_add([&](U a, U b) -> bool { return check(x + a, y + b); }, c, d, a,\
+    \ b);\n      SBT.eb(a, b, c, d);\n      continue;\n    }\n    add_ANS(x, y, c,\
+    \ d);\n  }\n  ANS /= T(2);\n  return ANS;\n}\n#line 3 \"nt/sigma_0_sum.hpp\"\n\
+    \n// sum_[1,N] sigma_0(n)\ntemplate <typename T = u64>\nT sigma_0_sum_small(u64\
+    \ N) {\n  u32 sq = sqrtl(N);\n  T ANS = 0;\n  for (u32 d = 1; d <= sq; ++d) {\
+    \ ANS += N / d; }\n  return 2 * ANS - u64(sq) * sq;\n}\n\n// https://oeis.org/A006218\n\
+    // sigma0(1)+...+sigma0(N) = sum floor(N/i)\ntemplate <typename T = u64>\nT sigma_0_sum_large(u64\
+    \ N) {\n  u32 sq = sqrtl(N);\n  auto above = [&](u128 x, u128 y) -> bool { return\
+    \ y * (sq - x) > N; };\n  auto slope = [&](u128 x, u128 a, u128 b) -> bool {\n\
+    \    x = sq - x;\n    return a * x * x <= N * b;\n  };\n  T ANS = convex_floor_sum<u64,\
+    \ T>(sq, above, slope);\n  return 2 * ANS - u64(sq) * sq;\n}\n\ntemplate <typename\
+    \ T = u64>\nT sigma_0_sum(u64 N) {\n  return (N < (1e14) ? sigma_0_sum_small<T>(N)\
+    \ : sigma_0_sum_large<T>(N));\n}\n#line 3 \"test/5_ai_generated_test/sigma_0_sum_dispatch_square_boundaries.test.cpp\"\
+    \n\n// \u65E2\u5B58\u30C6\u30B9\u30C8\u306F 10^15 \u306E\u4E21\u5909\u6570\u3067\
+    \ small \u3092\u547C\u3076\u3002\u3053\u306E\u30C6\u30B9\u30C8\u3067\u306F\n//\
+    \ \u5C0F\u679D\u3068\u51F8\u4E0B\u306E\u70B9\u3092\u6570\u3048\u308B\u5927\u679D\
+    \u306E\u4E21\u65B9\u3001\u304A\u3088\u3073\u5207\u66FF\u524D\u5F8C\u306E\u516C\
+    \u958B\u95A2\u6570\u3092\u78BA\u8A8D\u3059\u308B\u3002\n// \u57FA\u6E96\u5024\u306F\
+    \ floor(N/d) \u304C\u540C\u3058\u5546\u306B\u306A\u308B\u533A\u9593\u3092\u307E\
+    \u3068\u3081\u3066\u52A0\u7B97\u3002\u524D\u5F8C\u306E\u5DEE\u306F\n// \u5404\u6574\
+    \u6570\u3092\u8A66\u3057\u5272\u308A\u3057\u3066\u6C42\u3081\u305F\u7D04\u6570\
+    \u500B\u6570\u3002\u5E73\u65B9\u6839\u3067\u5206\u5272\u3059\u308B\u5B9F\u88C5\
+    \u3068\u306F\u5225\u3002\nnamespace {\nint points=0, calls=0;\n\nu64 by_quotients(u64\
+    \ n) {\n  u64 s=0;\n  for(u64 l=1;l<=n;) {\n    u64 q=n/l,r=n/q;\n    s+=q*(r-l+1);\n\
+    \    l=r+1;\n  }\n  return s;\n}\nu64 divisor_count(u64 n) {\n  u64 s=1;\n  for(u64\
+    \ p=2;p<=n/p;p+=(p==2?1:2)) if(n%p==0) {\n    int e=0;\n    do {n/=p; ++e;} while(n%p==0);\n\
+    \    s*=e+1;\n  }\n  if(n>1) s*=2;\n  return s;\n}\nvoid check(u64 n,u64 want,bool\
+    \ also_small=false) {\n  auto require=[&](const char* api,u128 got) {\n    if(got!=want)\
+    \ {\n      cerr<<\"divisor summatory \"<<api<<\" N=\"<<n\n          <<\" got_hi=\"\
+    <<u64(got>>64)<<\" got_lo=\"<<u64(got)\n          <<\" want=\"<<want<<'\\n';\n\
+    \      abort();\n    }\n    ++calls;\n  };\n  require(\"large\",sigma_0_sum_large(n));\n\
+    \  require(\"dispatch\",sigma_0_sum(n));\n  if(also_small) require(\"small\",sigma_0_sum_small(n));\n\
+    \  if(n>=100000000000000ULL) require(\"wide dispatch\",sigma_0_sum<u128>(n));\n\
+    \  ++points;\n}\n}  // namespace\n\nint main() {\n  check(0,0,true);\n  vector<int>\
+    \ divs(401);\n  for(int d=1;d<=400;++d) for(int n=d;n<=400;n+=d) ++divs[n];\n\
+    \  u64 s=0;\n  for(int n=1;n<=400;++n) {\n    s+=divs[n];\n    check(n,s,true);\n\
+    \  }\n  for(u64 n:{100000000000000ULL,\n             10000019ULL*10000019ULL,\n\
+    \             1000000000000000ULL}) {\n    u64 mid=by_quotients(n);\n    u64 dn=divisor_count(n),\
+    \ dm=divisor_count(n-1);\n    u64 dp=divisor_count(n+1), dpp=divisor_count(n+2);\n\
+    \    array<u64,5> want{mid-dn-dm,mid-dn,mid,mid+dp,mid+dp+dpp};\n    for(int k=0;k<5;++k)\
+    \ check(n-2+k,want[k],k==2);\n  }\n  cout<<\"divisor summatory: \"<<points<<\"\
+    \ inputs, \"<<calls<<\" calls passed\\n\";\n}\n"
+  code: "#include \"my_template.hpp\"\n#include \"nt/sigma_0_sum.hpp\"\n\n// \u65E2\
+    \u5B58\u30C6\u30B9\u30C8\u306F 10^15 \u306E\u4E21\u5909\u6570\u3067 small \u3092\
+    \u547C\u3076\u3002\u3053\u306E\u30C6\u30B9\u30C8\u3067\u306F\n// \u5C0F\u679D\u3068\
+    \u51F8\u4E0B\u306E\u70B9\u3092\u6570\u3048\u308B\u5927\u679D\u306E\u4E21\u65B9\
+    \u3001\u304A\u3088\u3073\u5207\u66FF\u524D\u5F8C\u306E\u516C\u958B\u95A2\u6570\
+    \u3092\u78BA\u8A8D\u3059\u308B\u3002\n// \u57FA\u6E96\u5024\u306F floor(N/d) \u304C\
+    \u540C\u3058\u5546\u306B\u306A\u308B\u533A\u9593\u3092\u307E\u3068\u3081\u3066\
+    \u52A0\u7B97\u3002\u524D\u5F8C\u306E\u5DEE\u306F\n// \u5404\u6574\u6570\u3092\u8A66\
+    \u3057\u5272\u308A\u3057\u3066\u6C42\u3081\u305F\u7D04\u6570\u500B\u6570\u3002\
+    \u5E73\u65B9\u6839\u3067\u5206\u5272\u3059\u308B\u5B9F\u88C5\u3068\u306F\u5225\
+    \u3002\nnamespace {\nint points=0, calls=0;\n\nu64 by_quotients(u64 n) {\n  u64\
+    \ s=0;\n  for(u64 l=1;l<=n;) {\n    u64 q=n/l,r=n/q;\n    s+=q*(r-l+1);\n    l=r+1;\n\
+    \  }\n  return s;\n}\nu64 divisor_count(u64 n) {\n  u64 s=1;\n  for(u64 p=2;p<=n/p;p+=(p==2?1:2))\
+    \ if(n%p==0) {\n    int e=0;\n    do {n/=p; ++e;} while(n%p==0);\n    s*=e+1;\n\
+    \  }\n  if(n>1) s*=2;\n  return s;\n}\nvoid check(u64 n,u64 want,bool also_small=false)\
+    \ {\n  auto require=[&](const char* api,u128 got) {\n    if(got!=want) {\n   \
+    \   cerr<<\"divisor summatory \"<<api<<\" N=\"<<n\n          <<\" got_hi=\"<<u64(got>>64)<<\"\
+    \ got_lo=\"<<u64(got)\n          <<\" want=\"<<want<<'\\n';\n      abort();\n\
+    \    }\n    ++calls;\n  };\n  require(\"large\",sigma_0_sum_large(n));\n  require(\"\
+    dispatch\",sigma_0_sum(n));\n  if(also_small) require(\"small\",sigma_0_sum_small(n));\n\
+    \  if(n>=100000000000000ULL) require(\"wide dispatch\",sigma_0_sum<u128>(n));\n\
+    \  ++points;\n}\n}  // namespace\n\nint main() {\n  check(0,0,true);\n  vector<int>\
+    \ divs(401);\n  for(int d=1;d<=400;++d) for(int n=d;n<=400;n+=d) ++divs[n];\n\
+    \  u64 s=0;\n  for(int n=1;n<=400;++n) {\n    s+=divs[n];\n    check(n,s,true);\n\
+    \  }\n  for(u64 n:{100000000000000ULL,\n             10000019ULL*10000019ULL,\n\
+    \             1000000000000000ULL}) {\n    u64 mid=by_quotients(n);\n    u64 dn=divisor_count(n),\
+    \ dm=divisor_count(n-1);\n    u64 dp=divisor_count(n+1), dpp=divisor_count(n+2);\n\
+    \    array<u64,5> want{mid-dn-dm,mid-dn,mid,mid+dp,mid+dp+dpp};\n    for(int k=0;k<5;++k)\
+    \ check(n-2+k,want[k],k==2);\n  }\n  cout<<\"divisor summatory: \"<<points<<\"\
+    \ inputs, \"<<calls<<\" calls passed\\n\";\n}\n"
+  dependsOn:
+  - my_template.hpp
+  - nt/sigma_0_sum.hpp
+  - nt/convex_floor_sum.hpp
+  isVerificationFile: true
+  path: test/5_ai_generated_test/sigma_0_sum_dispatch_square_boundaries.test.cpp
+  requiredBy: []
+  timestamp: '2026-12-04 17:25:12+09:00'
+  verificationStatus: TEST_ACCEPTED
+  verifiedWith: []
+documentation_of: test/5_ai_generated_test/sigma_0_sum_dispatch_square_boundaries.test.cpp
+layout: document
+redirect_from:
+- /verify/test/5_ai_generated_test/sigma_0_sum_dispatch_square_boundaries.test.cpp
+- /verify/test/5_ai_generated_test/sigma_0_sum_dispatch_square_boundaries.test.cpp.html
+title: test/5_ai_generated_test/sigma_0_sum_dispatch_square_boundaries.test.cpp
+---

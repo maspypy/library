@@ -181,6 +181,9 @@ data:
     path: test/4_aoj/DSL_2_G.test.cpp
     title: test/4_aoj/DSL_2_G.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
+    title: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/range_add_range_sum_groups.test.cpp
     title: test/5_ai_generated_test/range_add_range_sum_groups.test.cpp
   _isVerificationFailed: false
@@ -343,6 +346,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/range_add_range_sum_groups.test.cpp
+  - test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
   - test/4_aoj/DSL_2_G.test.cpp
   - test/4_aoj/ALDS1_2_A.test.cpp
   - test/4_aoj/DSL_2_E.test.cpp

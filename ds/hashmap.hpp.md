@@ -59,7 +59,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/all_cycle_common_vertices.hpp
     title: graph/all_cycle_common_vertices.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: graph/base.hpp
     title: graph/base.hpp
   - icon: ':warning:'
@@ -227,7 +227,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/find_even_cycle.hpp
     title: graph/find_even_cycle.hpp
-  - icon: ':warning:'
+  - icon: ':x:'
     path: graph/find_nontransitive_triple.hpp
     title: graph/find_nontransitive_triple.hpp
   - icon: ':heavy_check_mark:'
@@ -422,7 +422,7 @@ data:
   - icon: ':warning:'
     path: string/basic_substring_structure.hpp
     title: string/basic_substring_structure.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: string/enumerate_occurrences.hpp
     title: string/enumerate_occurrences.hpp
   - icon: ':warning:'
@@ -1024,8 +1024,14 @@ data:
     path: test/4_aoj/ITP1_11_D.test.cpp
     title: test/4_aoj/ITP1_11_D.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/array_on_divisors_transform_directions.test.cpp
+    title: test/5_ai_generated_test/array_on_divisors_transform_directions.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
     title: test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
+    title: test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
     title: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
@@ -1036,6 +1042,15 @@ data:
     path: test/5_ai_generated_test/dominator_tree_vertex_deletion.test.cpp
     title: test/5_ai_generated_test/dominator_tree_vertex_deletion.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
+    title: test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+    title: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
+    title: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/gomory_hu_all_pairs_cuts.test.cpp
     title: test/5_ai_generated_test/gomory_hu_all_pairs_cuts.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1045,11 +1060,17 @@ data:
     path: test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
     title: test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
+    title: test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
+    title: test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/suffix_automaton_occ_next.test.cpp
     title: test/5_ai_generated_test/suffix_automaton_occ_next.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/ds/hashmap.hpp
@@ -1256,15 +1277,22 @@ data:
   - nt/discrete_log.hpp
   - random/random_graph.hpp
   timestamp: '2026-11-16 12:41:54+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
+  - test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
+  - test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
   - test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
+  - test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+  - test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
   - test/5_ai_generated_test/gomory_hu_all_pairs_cuts.test.cpp
+  - test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
   - test/5_ai_generated_test/maxflow_capacity_change_cut.test.cpp
   - test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
   - test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
   - test/5_ai_generated_test/dominator_tree_vertex_deletion.test.cpp
   - test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
+  - test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
+  - test/5_ai_generated_test/array_on_divisors_transform_directions.test.cpp
   - test/5_ai_generated_test/suffix_automaton_occ_next.test.cpp
   - test/4_aoj/GRL_6_A.test.cpp
   - test/4_aoj/GRL_3_B.test.cpp

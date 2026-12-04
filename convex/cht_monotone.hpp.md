@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: convex/static_segment_cht.hpp
     title: convex/static_segment_cht.hpp
   _extendedVerifiedWith:
@@ -12,6 +12,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/913.test.cpp
     title: test/3_yukicoder/913.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/static_segment_cht_sparse_dense_ranges.test.cpp
+    title: test/5_ai_generated_test/static_segment_cht_sparse_dense_ranges.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -86,6 +89,7 @@ data:
   timestamp: '2026-12-01 12:55:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/static_segment_cht_sparse_dense_ranges.test.cpp
   - test/3_yukicoder/1297.test.cpp
   - test/3_yukicoder/913.test.cpp
 documentation_of: convex/cht_monotone.hpp

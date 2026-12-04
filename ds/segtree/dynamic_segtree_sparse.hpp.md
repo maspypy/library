@@ -39,6 +39,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/789_3.test.cpp
     title: test/3_yukicoder/789_3.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
+    title: test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -223,6 +226,7 @@ data:
   timestamp: '2026-11-25 17:20:30+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
   - test/1_mytest/range_add_range_max.test.cpp
   - test/1_mytest/dynamic_segtree_sparse.test.cpp
   - test/3_yukicoder/1649_2.test.cpp

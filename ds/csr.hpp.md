@@ -26,7 +26,7 @@ data:
   - icon: ':warning:'
     path: graph/cactus.hpp
     title: graph/cactus.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: graph/degree_sequence.hpp
     title: graph/degree_sequence.hpp
   - icon: ':heavy_check_mark:'
@@ -50,7 +50,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: nt/EGZ.hpp
     title: nt/EGZ.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: string/enumerate_occurrences.hpp
     title: string/enumerate_occurrences.hpp
   _extendedVerifiedWith:
@@ -117,6 +117,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/2251_2.test.cpp
     title: test/4_aoj/2251_2.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
+    title: test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+    title: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -177,6 +183,8 @@ data:
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+  - test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
   - test/4_aoj/2251_2.test.cpp
   - test/4_aoj/1566.test.cpp
   - test/4_aoj/0275.test.cpp

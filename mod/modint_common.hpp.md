@@ -128,7 +128,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: mod/modfast.hpp
     title: mod/modfast.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: mod/modint.hpp
     title: mod/modint.hpp
   - icon: ':heavy_check_mark:'
@@ -137,7 +137,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: mod/multiplicative_convolution_mod_p.hpp
     title: mod/multiplicative_convolution_mod_p.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: mod/q_analogue.hpp
     title: mod/q_analogue.hpp
   - icon: ':warning:'
@@ -170,7 +170,7 @@ data:
   - icon: ':warning:'
     path: poly/coef_of_rational_fps_2d.hpp
     title: poly/coef_of_rational_fps_2d.hpp
-  - icon: ':warning:'
+  - icon: ':x:'
     path: poly/composed_product.hpp
     title: poly/composed_product.hpp
   - icon: ':warning:'
@@ -206,7 +206,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: poly/compositional_inverse_old.hpp
     title: poly/compositional_inverse_old.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: poly/convolution.hpp
     title: poly/convolution.hpp
   - icon: ':heavy_check_mark:'
@@ -227,13 +227,13 @@ data:
   - icon: ':heavy_check_mark:'
     path: poly/find_roots_of_polynomial.hpp
     title: poly/find_roots_of_polynomial.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: poly/fps_div.hpp
     title: poly/fps_div.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: poly/fps_exp.hpp
     title: poly/fps_exp.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: poly/fps_inv.hpp
     title: poly/fps_inv.hpp
   - icon: ':heavy_check_mark:'
@@ -269,7 +269,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: poly/online/online_convolution.hpp
     title: poly/online/online_convolution.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: poly/online/online_convolution_garner.hpp
     title: poly/online/online_convolution_garner.hpp
   - icon: ':heavy_check_mark:'
@@ -338,7 +338,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: poly/sum_of_exp_bx.hpp
     title: poly/sum_of_exp_bx.hpp
-  - icon: ':warning:'
+  - icon: ':question:'
     path: poly/sum_of_power_of_roots.hpp
     title: poly/sum_of_power_of_roots.hpp
   - icon: ':warning:'
@@ -1434,6 +1434,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/NTL_2_C.test.cpp
     title: test/4_aoj/NTL_2_C.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+    title: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
+    title: test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
     title: test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
@@ -1443,9 +1449,27 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/matrix_mul_rectangular_boundaries.test.cpp
     title: test/5_ai_generated_test/matrix_mul_rectangular_boundaries.test.cpp
-  _isVerificationFailed: false
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
+    title: test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
+    title: test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/online_convolution_ntt_alternate_primes.test.cpp
+    title: test/5_ai_generated_test/online_convolution_ntt_alternate_primes.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+    title: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+  - icon: ':x:'
+    path: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+    title: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
+    title: test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/mod/modint_common.hpp
@@ -1685,9 +1709,17 @@ data:
   - string/wildcard_pattern_matching.hpp
   - random/random_matrix.hpp
   timestamp: '2026-10-15 19:54:56+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
+  - test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+  - test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
+  - test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
   - test/5_ai_generated_test/fps_inv_dispatch_boundaries.test.cpp
+  - test/5_ai_generated_test/online_convolution_ntt_alternate_primes.test.cpp
+  - test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+  - test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+  - test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
+  - test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
   - test/5_ai_generated_test/matrix_mul_rectangular_boundaries.test.cpp
   - test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
   - test/4_aoj/NTL_2_C.test.cpp

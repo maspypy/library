@@ -18,6 +18,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/DSL_1_B.test.cpp
     title: test/4_aoj/DSL_1_B.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
+    title: test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -69,6 +72,7 @@ data:
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
   - test/4_aoj/DSL_1_B.test.cpp
   - test/3_yukicoder/1502.test.cpp
   - test/3_yukicoder/2294.test.cpp
