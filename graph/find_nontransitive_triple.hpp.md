@@ -1,20 +1,20 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: ds/hashmap.hpp
     title: ds/hashmap.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: graph/base.hpp
     title: graph/base.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
     title: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://codeforces.com/contest/967/problem/F
@@ -129,16 +129,16 @@ data:
     // \u4E0D\u53EF\u80FD\uFF1A\u5B8C\u5168\u30B0\u30E9\u30D5, \u8FBA\u304C\u5168\u90E8\
     \u72EC\u7ACB\n// example: https://codeforces.com/contest/967/problem/F\ntemplate\
     \ <typename Graph>\ntuple<int, int, int> find_nontransitive_triple(Graph& G) {\n\
-    \  int N = G.N;\n  assert(G.is_prepared());\n  assert(!G.is_directed());\n  vc<int>\
-    \ done(N);\n  vc<int> que;\n  FOR(root, N) {\n    if (done[root]) continue;\n\
+    \  int N = G.N;\n  assert(G.is_prepared());\n  static_assert(!Graph::is_directed);\n\
+    \  vc<int> done(N);\n  vc<int> que;\n  FOR(root, N) {\n    if (done[root]) continue;\n\
     \    que = {root};\n    int p = 0;\n    while (p < len(que)) {\n      int v =\
-    \ que[p++];\n      done[v] = 2;\n      ll s = 0;\n      for (auto&& e: G[v]) {\n\
-    \        int to = e.to;\n        if (done[to] == 0) {\n          done[to] = 1;\n\
-    \          que.eb(to);\n        }\n        elif (done[to] == 2) { ++s; }\n   \
-    \   }\n      if (s == p - 1) continue;\n      assert(p >= 3);\n      int c = v;\n\
-    \      int a = -1;\n      int b = -1;\n      for (auto&& e: G[v]) done[e.to] =\
-    \ 0;\n      FOR(i, p - 1) {\n        int x = que[i];\n        if (done[x] == 2)\
-    \ a = x;\n        if (done[x] == 0) b = x;\n      }\n      assert(a != -1);\n\
+    \ que[p++];\n      done[v] = 2;\n      ll s = 0;\n      for (auto&& e : G[v])\
+    \ {\n        int to = e.to;\n        if (done[to] == 0) {\n          done[to]\
+    \ = 1;\n          que.eb(to);\n        }\n        elif (done[to] == 2) { ++s;\
+    \ }\n      }\n      if (s == p - 1) continue;\n      assert(p >= 3);\n      int\
+    \ c = v;\n      int a = -1;\n      int b = -1;\n      for (auto&& e : G[v]) done[e.to]\
+    \ = 0;\n      FOR(i, p - 1) {\n        int x = que[i];\n        if (done[x] ==\
+    \ 2) a = x;\n        if (done[x] == 0) b = x;\n      }\n      assert(a != -1);\n\
     \      assert(b != -1);\n      return {a, b, c};\n    }\n  }\n  return {-1, -1,\
     \ -1};\n}\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/graph/find_nontransitive_triple.hpp\n\
@@ -147,16 +147,16 @@ data:
     \u3002\n// \u306A\u3051\u308C\u3070 {-1,-1,-1}\n// \u4E0D\u53EF\u80FD\uFF1A\u5B8C\
     \u5168\u30B0\u30E9\u30D5, \u8FBA\u304C\u5168\u90E8\u72EC\u7ACB\n// example: https://codeforces.com/contest/967/problem/F\n\
     template <typename Graph>\ntuple<int, int, int> find_nontransitive_triple(Graph&\
-    \ G) {\n  int N = G.N;\n  assert(G.is_prepared());\n  assert(!G.is_directed());\n\
+    \ G) {\n  int N = G.N;\n  assert(G.is_prepared());\n  static_assert(!Graph::is_directed);\n\
     \  vc<int> done(N);\n  vc<int> que;\n  FOR(root, N) {\n    if (done[root]) continue;\n\
     \    que = {root};\n    int p = 0;\n    while (p < len(que)) {\n      int v =\
-    \ que[p++];\n      done[v] = 2;\n      ll s = 0;\n      for (auto&& e: G[v]) {\n\
-    \        int to = e.to;\n        if (done[to] == 0) {\n          done[to] = 1;\n\
-    \          que.eb(to);\n        }\n        elif (done[to] == 2) { ++s; }\n   \
-    \   }\n      if (s == p - 1) continue;\n      assert(p >= 3);\n      int c = v;\n\
-    \      int a = -1;\n      int b = -1;\n      for (auto&& e: G[v]) done[e.to] =\
-    \ 0;\n      FOR(i, p - 1) {\n        int x = que[i];\n        if (done[x] == 2)\
-    \ a = x;\n        if (done[x] == 0) b = x;\n      }\n      assert(a != -1);\n\
+    \ que[p++];\n      done[v] = 2;\n      ll s = 0;\n      for (auto&& e : G[v])\
+    \ {\n        int to = e.to;\n        if (done[to] == 0) {\n          done[to]\
+    \ = 1;\n          que.eb(to);\n        }\n        elif (done[to] == 2) { ++s;\
+    \ }\n      }\n      if (s == p - 1) continue;\n      assert(p >= 3);\n      int\
+    \ c = v;\n      int a = -1;\n      int b = -1;\n      for (auto&& e : G[v]) done[e.to]\
+    \ = 0;\n      FOR(i, p - 1) {\n        int x = que[i];\n        if (done[x] ==\
+    \ 2) a = x;\n        if (done[x] == 0) b = x;\n      }\n      assert(a != -1);\n\
     \      assert(b != -1);\n      return {a, b, c};\n    }\n  }\n  return {-1, -1,\
     \ -1};\n}\n"
   dependsOn:
@@ -165,8 +165,8 @@ data:
   isVerificationFile: false
   path: graph/find_nontransitive_triple.hpp
   requiredBy: []
-  timestamp: '2026-11-16 12:41:54+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  timestamp: '2026-12-04 22:32:58+09:00'
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
 documentation_of: graph/find_nontransitive_triple.hpp

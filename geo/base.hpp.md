@@ -23,7 +23,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/angle_sort.hpp
     title: geo/angle_sort.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: geo/apollonian_circle.hpp
     title: geo/apollonian_circle.hpp
   - icon: ':heavy_check_mark:'
@@ -207,7 +207,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/CGL_7_C.test.cpp
     title: test/4_aoj/CGL_7_C.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
     title: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
   - icon: ':heavy_check_mark:'

@@ -1,13 +1,13 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: ds/hashmap.hpp
     title: ds/hashmap.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: graph/base.hpp
     title: graph/base.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: graph/find_nontransitive_triple.hpp
     title: graph/find_nontransitive_triple.hpp
   - icon: ':question:'
@@ -15,9 +15,9 @@ data:
     title: my_template.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     links: []
@@ -248,16 +248,16 @@ data:
     // \u4E0D\u53EF\u80FD\uFF1A\u5B8C\u5168\u30B0\u30E9\u30D5, \u8FBA\u304C\u5168\u90E8\
     \u72EC\u7ACB\n// example: https://codeforces.com/contest/967/problem/F\ntemplate\
     \ <typename Graph>\ntuple<int, int, int> find_nontransitive_triple(Graph& G) {\n\
-    \  int N = G.N;\n  assert(G.is_prepared());\n  assert(!G.is_directed());\n  vc<int>\
-    \ done(N);\n  vc<int> que;\n  FOR(root, N) {\n    if (done[root]) continue;\n\
+    \  int N = G.N;\n  assert(G.is_prepared());\n  static_assert(!Graph::is_directed);\n\
+    \  vc<int> done(N);\n  vc<int> que;\n  FOR(root, N) {\n    if (done[root]) continue;\n\
     \    que = {root};\n    int p = 0;\n    while (p < len(que)) {\n      int v =\
-    \ que[p++];\n      done[v] = 2;\n      ll s = 0;\n      for (auto&& e: G[v]) {\n\
-    \        int to = e.to;\n        if (done[to] == 0) {\n          done[to] = 1;\n\
-    \          que.eb(to);\n        }\n        elif (done[to] == 2) { ++s; }\n   \
-    \   }\n      if (s == p - 1) continue;\n      assert(p >= 3);\n      int c = v;\n\
-    \      int a = -1;\n      int b = -1;\n      for (auto&& e: G[v]) done[e.to] =\
-    \ 0;\n      FOR(i, p - 1) {\n        int x = que[i];\n        if (done[x] == 2)\
-    \ a = x;\n        if (done[x] == 0) b = x;\n      }\n      assert(a != -1);\n\
+    \ que[p++];\n      done[v] = 2;\n      ll s = 0;\n      for (auto&& e : G[v])\
+    \ {\n        int to = e.to;\n        if (done[to] == 0) {\n          done[to]\
+    \ = 1;\n          que.eb(to);\n        }\n        elif (done[to] == 2) { ++s;\
+    \ }\n      }\n      if (s == p - 1) continue;\n      assert(p >= 3);\n      int\
+    \ c = v;\n      int a = -1;\n      int b = -1;\n      for (auto&& e : G[v]) done[e.to]\
+    \ = 0;\n      FOR(i, p - 1) {\n        int x = que[i];\n        if (done[x] ==\
+    \ 2) a = x;\n        if (done[x] == 0) b = x;\n      }\n      assert(a != -1);\n\
     \      assert(b != -1);\n      return {a, b, c};\n    }\n  }\n  return {-1, -1,\
     \ -1};\n}\n#line 3 \"test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp\"\
     \n\n// \u73FE\u884C\u5B9F\u88C5\u306E\u30B3\u30F3\u30D1\u30A4\u30EB\u5931\u6557\
@@ -371,8 +371,8 @@ data:
   isVerificationFile: true
   path: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 17:25:12+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-12-04 22:32:58+09:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
 layout: document

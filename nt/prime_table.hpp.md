@@ -41,7 +41,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: nt/factor_interval.hpp
     title: nt/factor_interval.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: nt/find_coprime_pair.hpp
     title: nt/find_coprime_pair.hpp
   - icon: ':heavy_check_mark:'
@@ -71,7 +71,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: nt/range_rational_count.hpp
     title: nt/range_rational_count.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: nt/spf_table.hpp
     title: nt/spf_table.hpp
   - icon: ':heavy_check_mark:'
@@ -312,7 +312,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
     title: test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
     title: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
   - icon: ':heavy_check_mark:'
@@ -321,9 +321,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
     title: test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/nt/prime_table.hpp
@@ -400,7 +400,7 @@ data:
   - nt/zeta.hpp
   - nt/lcm_convolution.hpp
   timestamp: '2026-10-24 09:51:44+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
   - test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp

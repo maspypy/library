@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: geo/apollonian_circle.hpp
     title: geo/apollonian_circle.hpp
   - icon: ':question:'
@@ -12,9 +12,9 @@ data:
     title: my_template.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     links: []
@@ -194,10 +194,10 @@ data:
     \ - O.x, dy = p.y - O.y;\n    return dx * dx + dy * dy <= r * r;\n  }\n};\n#line\
     \ 3 \"geo/apollonian_circle.hpp\"\n\n// https://codeforces.com/contest/2/problem/C\n\
     template <typename REAL, typename T>\nCircle<REAL> apollonian_circle(Point<T>\
-    \ A, Point<T> B, T a, T b) {\n  assert(a != b);\n  Point<REAL> X = (A * b + B\
-    \ * a) / (a + b);\n  Point<REAL> Y = (A * b - B * a) / (b - a);\n  Point<REAL>\
-    \ O = (X + Y) / 2.0;\n  REAL r = distance<REAL>(X, O);\n  return Circle<REAL>(O.x,\
-    \ O.y, r);\n}\n#line 3 \"test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp\"\
+    \ A, Point<T> B, T a, T b) {\n  assert(a != b);\n  Point<REAL> P = A, Q = B;\n\
+    \  REAL c = a, d = b;\n  Point<REAL> X = (P * d + Q * c) / (c + d);\n  Point<REAL>\
+    \ Y = (P * d - Q * c) / (d - c);\n  Point<REAL> O = (X + Y) / 2.0;\n  REAL r =\
+    \ distance<REAL>(X, O);\n  return Circle<REAL>(O.x, O.y, r);\n}\n#line 3 \"test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp\"\
     \n\n// |P-A|:|P-B| = a:b \u306E\u8ECC\u8DE1\u3092\u3001\u8DDD\u96E2\u306E\u4E8C\
     \u4E57\u3092\u5C55\u958B\u3057\u3066\u5E73\u65B9\u5B8C\u6210\u3057\u7167\u5408\
     \u3002\n// \u6574\u6570 Point \u3092\u6E21\u3059\u3068\u5185\u5206\u70B9\u306E\
@@ -262,8 +262,8 @@ data:
   isVerificationFile: true
   path: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 17:25:12+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-12-04 22:32:58+09:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
 layout: document

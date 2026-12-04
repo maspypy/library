@@ -2580,7 +2580,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/NTL_2_C.test.cpp
     title: test/4_aoj/NTL_2_C.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
     title: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2610,7 +2610,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
     title: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
     title: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2676,10 +2676,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
     title: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
     title: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
     title: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
   - icon: ':heavy_check_mark:'

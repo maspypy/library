@@ -104,10 +104,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: nt/euler_phi.hpp
     title: nt/euler_phi.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: nt/factor.hpp
     title: nt/factor.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: nt/find_coprime_pair.hpp
     title: nt/find_coprime_pair.hpp
   - icon: ':heavy_check_mark:'
@@ -969,12 +969,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/factor_known_large_products.test.cpp
     title: test/5_ai_generated_test/factor_known_large_products.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
     title: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/random/base.hpp
@@ -1060,7 +1060,7 @@ data:
   - random/shuffle.hpp
   - random/random_graph.hpp
   timestamp: '2026-10-15 19:54:56+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/crt_small_bruteforce.test.cpp
   - test/5_ai_generated_test/factor_known_large_products.test.cpp

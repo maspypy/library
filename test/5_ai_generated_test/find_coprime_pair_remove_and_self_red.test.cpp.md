@@ -1,38 +1,38 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: ds/bit_array.hpp
     title: ds/bit_array.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: mod/montgomery_modint.hpp
     title: mod/montgomery_modint.hpp
   - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: nt/factor.hpp
     title: nt/factor.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: nt/find_coprime_pair.hpp
     title: nt/find_coprime_pair.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: nt/is_prime.hpp
     title: nt/is_prime.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: nt/prime_table.hpp
     title: nt/prime_table.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: nt/spf_table.hpp
     title: nt/spf_table.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: random/base.hpp
     title: random/base.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     links: []
@@ -425,8 +425,8 @@ data:
     \  int d = gcd(A[i], prod);\n    BS x = remain & dat[bidx[d]];\n    for (auto&\
     \ [p, e] : factor_by_spf(A[i], spf)) {\n      if (p < 20) continue;\n      if\
     \ (bidx[p] == -1) {\n        FOR(k, ptr[p], ptr[p + 1]) { x[S[k]] = 0; }\n   \
-    \   } else {\n        x &= dat[bidx[p]];\n      }\n    }\n    x.enumerate(0, N,\
-    \ f);\n  }\n};\n#line 3 \"test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp\"\
+    \   } else {\n        x &= dat[bidx[p]];\n      }\n    }\n    x[i] = 0;  // \u8FFD\
+    \u52A0\n    x.enumerate(0, N, f);\n  }\n};\n#line 3 \"test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp\"\
     \n\n// \u751F\u5B58\u4E2D\u306E\u5225\u6DFB\u5B57 j \u3067 gcd(A[i], A[j]) ==\
     \ 1 \u3092\u611A\u76F4\u306B\u63A2\u7D22\u3059\u308B\u3002\n// 23 \u306E\u51FA\
     \u73FE\u6570\u3092\u95BE\u5024\u306E\u76F4\u524D\u30FB\u4E00\u81F4\u30FB\u76F4\
@@ -500,8 +500,8 @@ data:
   isVerificationFile: true
   path: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 17:25:12+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-12-04 22:32:58+09:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
 layout: document

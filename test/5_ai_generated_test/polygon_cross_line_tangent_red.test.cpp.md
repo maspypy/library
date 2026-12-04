@@ -468,10 +468,10 @@ data:
     \ line \u4E0A\u306E\u533A\u9593\u5217\u3068\u3057\u3066\u8FD4\u3059\u3002\n  //\
     \ return \u3055\u308C\u308B Segment\uFF1A\u9000\u5316\u30B1\u30FC\u30B9\u3082\u3042\
     \u308B\n  // https://codeforces.com/contest/598/problem/F\n  template <typename\
-    \ REAL>\n  vc<Segment<REAL>> cross_line(Line<T> L, bool allow_perimeter) {\n \
-    \   static_assert(is_integral_v<T>);\n    using RP = Point<REAL>;\n    int N =\
-    \ len(point);\n    vc<int> side(N);\n    auto sgn = [&](T x) -> int { return (x\
-    \ > 0 ? 1 : x < 0 ? -1 : 0); };\n\n    FOR(i, N) side[i] = sgn(L.eval(point[i]));\n\
+    \ REAL>\n  vc<pair<Point<REAL>, Point<REAL>>> cross_line(\n      Line<T> L, bool\
+    \ allow_perimeter) {\n    static_assert(is_integral_v<T>);\n    using RP = Point<REAL>;\n\
+    \    int N = len(point);\n    vc<int> side(N);\n    auto sgn = [&](T x) -> int\
+    \ { return (x > 0 ? 1 : x < 0 ? -1 : 0); };\n\n    FOR(i, N) side[i] = sgn(L.eval(point[i]));\n\
     \    vc<pair<RP, int>> event;\n\n    FOR(i, N) {\n      int j = (i + 1) % N;\n\
     \n      if (side[i] == 0) {\n        int k = (i + N - 1) % N;\n        int c =\
     \ side[k] - side[j];\n        event.eb(RP(point[i]), c);\n      }\n\n      if\
@@ -538,7 +538,7 @@ data:
   isVerificationFile: true
   path: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 17:25:12+09:00'
+  timestamp: '2026-12-04 22:32:58+09:00'
   verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp

@@ -1,35 +1,35 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: ds/bit_array.hpp
     title: ds/bit_array.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: mod/montgomery_modint.hpp
     title: mod/montgomery_modint.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: nt/factor.hpp
     title: nt/factor.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: nt/is_prime.hpp
     title: nt/is_prime.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: nt/prime_table.hpp
     title: nt/prime_table.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: nt/spf_table.hpp
     title: nt/spf_table.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: random/base.hpp
     title: random/base.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
     title: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://codeforces.com/contest/1148/problem/G
@@ -306,8 +306,8 @@ data:
     \  int d = gcd(A[i], prod);\n    BS x = remain & dat[bidx[d]];\n    for (auto&\
     \ [p, e] : factor_by_spf(A[i], spf)) {\n      if (p < 20) continue;\n      if\
     \ (bidx[p] == -1) {\n        FOR(k, ptr[p], ptr[p + 1]) { x[S[k]] = 0; }\n   \
-    \   } else {\n        x &= dat[bidx[p]];\n      }\n    }\n    x.enumerate(0, N,\
-    \ f);\n  }\n};\n"
+    \   } else {\n        x &= dat[bidx[p]];\n      }\n    }\n    x[i] = 0;  // \u8FFD\
+    \u52A0\n    x.enumerate(0, N, f);\n  }\n};\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/nt/find_coprime_pair.hpp\n\
     #include \"ds/bit_array.hpp\"\n#include \"nt/spf_table.hpp\"\n#include \"nt/factor.hpp\"\
     \n\n// A[i] \u3068\u4E92\u3044\u306B\u7D20\u306A A[j] \u3092\u691C\u51FA / A[i]\
@@ -340,7 +340,8 @@ data:
     \ x = remain & dat[bidx[d]];\n    for (auto& [p, e] : factor_by_spf(A[i], spf))\
     \ {\n      if (p < 20) continue;\n      if (bidx[p] == -1) {\n        FOR(k, ptr[p],\
     \ ptr[p + 1]) { x[S[k]] = 0; }\n      } else {\n        x &= dat[bidx[p]];\n \
-    \     }\n    }\n    x.enumerate(0, N, f);\n  }\n};\n"
+    \     }\n    }\n    x[i] = 0;  // \u8FFD\u52A0\n    x.enumerate(0, N, f);\n  }\n\
+    };\n"
   dependsOn:
   - ds/bit_array.hpp
   - nt/spf_table.hpp
@@ -352,8 +353,8 @@ data:
   isVerificationFile: false
   path: nt/find_coprime_pair.hpp
   requiredBy: []
-  timestamp: '2026-11-16 12:41:54+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  timestamp: '2026-12-04 22:32:58+09:00'
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
 documentation_of: nt/find_coprime_pair.hpp

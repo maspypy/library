@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: mod/crt3.hpp
     title: mod/crt3.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: mod/mod_inv.hpp
     title: mod/mod_inv.hpp
   - icon: ':question:'
@@ -16,47 +16,47 @@ data:
   - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: poly/composed_product.hpp
     title: poly/composed_product.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: poly/convolution.hpp
     title: poly/convolution.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: poly/convolution_karatsuba.hpp
     title: poly/convolution_karatsuba.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: poly/convolution_naive.hpp
     title: poly/convolution_naive.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: poly/count_terms.hpp
     title: poly/count_terms.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: poly/differentiate.hpp
     title: poly/differentiate.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: poly/fps_div.hpp
     title: poly/fps_div.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: poly/fps_exp.hpp
     title: poly/fps_exp.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: poly/fps_inv.hpp
     title: poly/fps_inv.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: poly/integrate.hpp
     title: poly/integrate.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: poly/ntt.hpp
     title: poly/ntt.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: poly/sum_of_power_of_roots.hpp
     title: poly/sum_of_power_of_roots.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     links: []
@@ -826,10 +826,8 @@ data:
     \ (1-(a_ib_j)x) \u3092\u8A08\u7B97\u3059\u308B\u3002\ntemplate <typename mint>\n\
     vc<mint> composed_product(vc<mint> f, vc<mint> g) {\n  int n = len(f) - 1, m =\
     \ len(g) - 1;\n  vc<mint> A = sum_of_power_of_roots(f, n * m);\n  vc<mint> B =\
-    \ sum_of_power_of_roots(g, n * m);\n  A = convolution(A, B);\n  A.resize(n * m\
-    \ + 1);\n  FOR(i, len(A)) A[i] = -A[i];\n  A[0] += mint(n * m);\n  // A.erase(A.begin());\
-    \ -> f'/f = (log f)'\n  FOR(i, 1, n * m + 1) A[i] *= inv<mint>(i);\n  return fps_exp(A);\n\
-    }\n#line 4 \"test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp\"\
+    \ sum_of_power_of_roots(g, n * m);\n  A[0] = 0;\n  FOR(i, 1, n * m + 1) A[i] *=\
+    \ -B[i] * inv<mint>(i);\n  return fps_exp(A);\n}\n#line 4 \"test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp\"\
     \n\n// f=\u220F(1-a_i x), g=\u220F(1-b_j x) \u3092\u4E0E\u3048\u3066\u5168\u7D44\
     \ (i,j) \u306E\u4E00\u6B21\u56E0\u5B50\u3092\n// \u76F4\u63A5\u639B\u3051\u308B\
     \u3002\u3079\u304D\u548C\u30FB\u7573\u307F\u8FBC\u307F\u30FBFPS exp \u306B\u4F9D\
@@ -906,8 +904,8 @@ data:
   isVerificationFile: true
   path: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 17:25:12+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-12-04 22:32:58+09:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
 layout: document

@@ -6,12 +6,12 @@ data:
     title: geo/base.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
     title: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://codeforces.com/contest/2/problem/C
@@ -75,24 +75,24 @@ data:
     \ - O.x, dy = p.y - O.y;\n    return dx * dx + dy * dy <= r * r;\n  }\n};\n#line\
     \ 3 \"geo/apollonian_circle.hpp\"\n\n// https://codeforces.com/contest/2/problem/C\n\
     template <typename REAL, typename T>\nCircle<REAL> apollonian_circle(Point<T>\
-    \ A, Point<T> B, T a, T b) {\n  assert(a != b);\n  Point<REAL> X = (A * b + B\
-    \ * a) / (a + b);\n  Point<REAL> Y = (A * b - B * a) / (b - a);\n  Point<REAL>\
-    \ O = (X + Y) / 2.0;\n  REAL r = distance<REAL>(X, O);\n  return Circle<REAL>(O.x,\
-    \ O.y, r);\n}\n"
+    \ A, Point<T> B, T a, T b) {\n  assert(a != b);\n  Point<REAL> P = A, Q = B;\n\
+    \  REAL c = a, d = b;\n  Point<REAL> X = (P * d + Q * c) / (c + d);\n  Point<REAL>\
+    \ Y = (P * d - Q * c) / (d - c);\n  Point<REAL> O = (X + Y) / 2.0;\n  REAL r =\
+    \ distance<REAL>(X, O);\n  return Circle<REAL>(O.x, O.y, r);\n}\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/geo/apollonian_circle.hpp\n\
     #include \"geo/base.hpp\"\n\n// https://codeforces.com/contest/2/problem/C\ntemplate\
     \ <typename REAL, typename T>\nCircle<REAL> apollonian_circle(Point<T> A, Point<T>\
-    \ B, T a, T b) {\n  assert(a != b);\n  Point<REAL> X = (A * b + B * a) / (a +\
-    \ b);\n  Point<REAL> Y = (A * b - B * a) / (b - a);\n  Point<REAL> O = (X + Y)\
-    \ / 2.0;\n  REAL r = distance<REAL>(X, O);\n  return Circle<REAL>(O.x, O.y, r);\n\
-    }"
+    \ B, T a, T b) {\n  assert(a != b);\n  Point<REAL> P = A, Q = B;\n  REAL c = a,\
+    \ d = b;\n  Point<REAL> X = (P * d + Q * c) / (c + d);\n  Point<REAL> Y = (P *\
+    \ d - Q * c) / (d - c);\n  Point<REAL> O = (X + Y) / 2.0;\n  REAL r = distance<REAL>(X,\
+    \ O);\n  return Circle<REAL>(O.x, O.y, r);\n}"
   dependsOn:
   - geo/base.hpp
   isVerificationFile: false
   path: geo/apollonian_circle.hpp
   requiredBy: []
-  timestamp: '2026-10-27 15:41:25+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  timestamp: '2026-12-04 22:32:58+09:00'
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
 documentation_of: geo/apollonian_circle.hpp
