@@ -98,7 +98,8 @@ struct Polygon {
   // return される Segment：退化ケースもある
   // https://codeforces.com/contest/598/problem/F
   template <typename REAL>
-  vc<Segment<REAL>> cross_line(Line<T> L, bool allow_perimeter) {
+  vc<pair<Point<REAL>, Point<REAL>>> cross_line(
+      Line<T> L, bool allow_perimeter) {
     static_assert(is_integral_v<T>);
     using RP = Point<REAL>;
     int N = len(point);

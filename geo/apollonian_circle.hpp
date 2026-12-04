@@ -5,8 +5,10 @@
 template <typename REAL, typename T>
 Circle<REAL> apollonian_circle(Point<T> A, Point<T> B, T a, T b) {
   assert(a != b);
-  Point<REAL> X = (A * b + B * a) / (a + b);
-  Point<REAL> Y = (A * b - B * a) / (b - a);
+  Point<REAL> P = A, Q = B;
+  REAL c = a, d = b;
+  Point<REAL> X = (P * d + Q * c) / (c + d);
+  Point<REAL> Y = (P * d - Q * c) / (d - c);
   Point<REAL> O = (X + Y) / 2.0;
   REAL r = distance<REAL>(X, O);
   return Circle<REAL>(O.x, O.y, r);

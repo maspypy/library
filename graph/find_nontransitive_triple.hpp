@@ -9,7 +9,7 @@ template <typename Graph>
 tuple<int, int, int> find_nontransitive_triple(Graph& G) {
   int N = G.N;
   assert(G.is_prepared());
-  assert(!G.is_directed());
+  static_assert(!Graph::is_directed);
   vc<int> done(N);
   vc<int> que;
   FOR(root, N) {
@@ -20,7 +20,7 @@ tuple<int, int, int> find_nontransitive_triple(Graph& G) {
       int v = que[p++];
       done[v] = 2;
       ll s = 0;
-      for (auto&& e: G[v]) {
+      for (auto&& e : G[v]) {
         int to = e.to;
         if (done[to] == 0) {
           done[to] = 1;
@@ -33,7 +33,7 @@ tuple<int, int, int> find_nontransitive_triple(Graph& G) {
       int c = v;
       int a = -1;
       int b = -1;
-      for (auto&& e: G[v]) done[e.to] = 0;
+      for (auto&& e : G[v]) done[e.to] = 0;
       FOR(i, p - 1) {
         int x = que[i];
         if (done[x] == 2) a = x;

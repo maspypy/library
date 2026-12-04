@@ -89,6 +89,7 @@ struct Find_Coprime_Pair {
         x &= dat[bidx[p]];
       }
     }
+    x[i] = 0;  // 追加
     x.enumerate(0, N, f);
   }
 };

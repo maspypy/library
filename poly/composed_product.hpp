@@ -10,11 +10,7 @@ vc<mint> composed_product(vc<mint> f, vc<mint> g) {
   int n = len(f) - 1, m = len(g) - 1;
   vc<mint> A = sum_of_power_of_roots(f, n * m);
   vc<mint> B = sum_of_power_of_roots(g, n * m);
-  A = convolution(A, B);
-  A.resize(n * m + 1);
-  FOR(i, len(A)) A[i] = -A[i];
-  A[0] += mint(n * m);
-  // A.erase(A.begin()); -> f'/f = (log f)'
-  FOR(i, 1, n * m + 1) A[i] *= inv<mint>(i);
+  A[0] = 0;
+  FOR(i, 1, n * m + 1) A[i] *= -B[i] * inv<mint>(i);
   return fps_exp(A);
 }
