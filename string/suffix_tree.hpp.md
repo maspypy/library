@@ -659,22 +659,22 @@ data:
     \    for (auto&& [a, b, c] : edges) G.add(a, b, c);\n    G.build();\n    return\
     \ {move(G), move(dat)};\n  }\n\n  // S[i:N) \u306B\u5BFE\u5FDC\u3059\u308B\u30CE\
     \u30FC\u30C9\u756A\u53F7\u3092\u8FD4\u3059\n  // https://codeforces.com/problemset/problem/1098/F\n\
-    \  vc<int> get_suffix_positions(Graph<int, 1>& G,\n                          \
-    \     vc<tuple<int, int, int, int>>& dat) {\n    int N = len(S);\n    FastSet\
-    \ FS(N);\n    FOR(i, N) FS.insert(i);\n    vc<int> ANS(N);\n    FOR_R(v, len(dat))\
-    \ {\n      auto [a, b, c, d] = dat[v];\n      FS.enumerate(a, b, [&](int i) ->\
-    \ void {\n        FS.erase(i);\n        ANS[X.SA[i]] = v;\n      });\n    }\n\
-    \    return ANS;\n  }\n\n  // trie \u306E\u8981\u9818\u3067\u3059\u3059\u3080\uFF08\
-    failure link \u306F\u306A\u3044\uFF09\n  // (node, length)\n  // \u884C\u304D\u904E\
-    \u304E\uFF1A(-1,0)\n  pair<int, int> next(Graph<int, 1>& G, vc<tuple<int, int,\
-    \ int, int>>& dat,\n                      pair<int, int> p, int ch) {\n    auto\
-    \ [node, length] = p;\n    if (node == -1) return {-1, 0};\n    auto [l, r, a,\
-    \ b] = dat[node];\n    if (length + 1 < b) {\n      int i = X.SA[l];\n      //\
-    \ S[i:i+length]\n      if (ch != S[i + length]) return {-1, 0};\n      return\
-    \ {node, length + 1};\n    }\n    for (auto& e : G[node]) {\n      int n = e.to;\n\
-    \      auto [l, r, a, b] = dat[n];\n      assert(a == length + 1);\n      int\
-    \ i = X.SA[l];\n      // S[i:i+length]\n      if (ch == S[i + length]) return\
-    \ {n, length + 1};\n    }\n    return {-1, 0};\n  }\n};\n"
+    \  vc<int> get_suffix_positions(\n      Graph<int, 1>& G, vc<tuple<int, int, int,\
+    \ int>>& dat) {\n    int N = len(S);\n    FastSet FS(N);\n    FOR(i, N) FS.insert(i);\n\
+    \    vc<int> ANS(N);\n    FOR_R(v, len(dat)) {\n      auto [a, b, c, d] = dat[v];\n\
+    \      FS.enumerate(a, b, [&](int i, bool) -> void {\n        FS.erase(i);\n \
+    \       ANS[X.SA[i]] = v;\n      });\n    }\n    return ANS;\n  }\n\n  // trie\
+    \ \u306E\u8981\u9818\u3067\u3059\u3059\u3080\uFF08failure link \u306F\u306A\u3044\
+    \uFF09\n  // (node, length)\n  // \u884C\u304D\u904E\u304E\uFF1A(-1,0)\n  pair<int,\
+    \ int> next(Graph<int, 1>& G, vc<tuple<int, int, int, int>>& dat,\n      pair<int,\
+    \ int> p, int ch) {\n    auto [node, length] = p;\n    if (node == -1) return\
+    \ {-1, 0};\n    auto [l, r, a, b] = dat[node];\n    if (length + 1 < b) {\n  \
+    \    int i = X.SA[l];\n      // S[i:i+length]\n      if (ch != S[i + length])\
+    \ return {-1, 0};\n      return {node, length + 1};\n    }\n    for (auto& e :\
+    \ G[node]) {\n      int n = e.to;\n      auto [l, r, a, b] = dat[n];\n      assert(a\
+    \ == length + 1);\n      int i = X.SA[l];\n      // S[i:i+length]\n      if (ch\
+    \ == S[i + length]) return {n, length + 1};\n    }\n    return {-1, 0};\n  }\n\
+    };\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/string/suffix_tree.hpp\n\
     \n#include \"string/suffix_array.hpp\"\n#include \"seq/cartesian_tree.hpp\"\n\
     #include \"graph/base.hpp\"\n#include \"ds/fastset.hpp\"\n\n// https://twitter.com/maspy_stars/status/1565901414236205057?s=20&t=S2Tu6ayozHcakxai8dmh4g\n\
@@ -707,22 +707,22 @@ data:
     \    for (auto&& [a, b, c] : edges) G.add(a, b, c);\n    G.build();\n    return\
     \ {move(G), move(dat)};\n  }\n\n  // S[i:N) \u306B\u5BFE\u5FDC\u3059\u308B\u30CE\
     \u30FC\u30C9\u756A\u53F7\u3092\u8FD4\u3059\n  // https://codeforces.com/problemset/problem/1098/F\n\
-    \  vc<int> get_suffix_positions(Graph<int, 1>& G,\n                          \
-    \     vc<tuple<int, int, int, int>>& dat) {\n    int N = len(S);\n    FastSet\
-    \ FS(N);\n    FOR(i, N) FS.insert(i);\n    vc<int> ANS(N);\n    FOR_R(v, len(dat))\
-    \ {\n      auto [a, b, c, d] = dat[v];\n      FS.enumerate(a, b, [&](int i) ->\
-    \ void {\n        FS.erase(i);\n        ANS[X.SA[i]] = v;\n      });\n    }\n\
-    \    return ANS;\n  }\n\n  // trie \u306E\u8981\u9818\u3067\u3059\u3059\u3080\uFF08\
-    failure link \u306F\u306A\u3044\uFF09\n  // (node, length)\n  // \u884C\u304D\u904E\
-    \u304E\uFF1A(-1,0)\n  pair<int, int> next(Graph<int, 1>& G, vc<tuple<int, int,\
-    \ int, int>>& dat,\n                      pair<int, int> p, int ch) {\n    auto\
-    \ [node, length] = p;\n    if (node == -1) return {-1, 0};\n    auto [l, r, a,\
-    \ b] = dat[node];\n    if (length + 1 < b) {\n      int i = X.SA[l];\n      //\
-    \ S[i:i+length]\n      if (ch != S[i + length]) return {-1, 0};\n      return\
-    \ {node, length + 1};\n    }\n    for (auto& e : G[node]) {\n      int n = e.to;\n\
-    \      auto [l, r, a, b] = dat[n];\n      assert(a == length + 1);\n      int\
-    \ i = X.SA[l];\n      // S[i:i+length]\n      if (ch == S[i + length]) return\
-    \ {n, length + 1};\n    }\n    return {-1, 0};\n  }\n};\n"
+    \  vc<int> get_suffix_positions(\n      Graph<int, 1>& G, vc<tuple<int, int, int,\
+    \ int>>& dat) {\n    int N = len(S);\n    FastSet FS(N);\n    FOR(i, N) FS.insert(i);\n\
+    \    vc<int> ANS(N);\n    FOR_R(v, len(dat)) {\n      auto [a, b, c, d] = dat[v];\n\
+    \      FS.enumerate(a, b, [&](int i, bool) -> void {\n        FS.erase(i);\n \
+    \       ANS[X.SA[i]] = v;\n      });\n    }\n    return ANS;\n  }\n\n  // trie\
+    \ \u306E\u8981\u9818\u3067\u3059\u3059\u3080\uFF08failure link \u306F\u306A\u3044\
+    \uFF09\n  // (node, length)\n  // \u884C\u304D\u904E\u304E\uFF1A(-1,0)\n  pair<int,\
+    \ int> next(Graph<int, 1>& G, vc<tuple<int, int, int, int>>& dat,\n      pair<int,\
+    \ int> p, int ch) {\n    auto [node, length] = p;\n    if (node == -1) return\
+    \ {-1, 0};\n    auto [l, r, a, b] = dat[node];\n    if (length + 1 < b) {\n  \
+    \    int i = X.SA[l];\n      // S[i:i+length]\n      if (ch != S[i + length])\
+    \ return {-1, 0};\n      return {node, length + 1};\n    }\n    for (auto& e :\
+    \ G[node]) {\n      int n = e.to;\n      auto [l, r, a, b] = dat[n];\n      assert(a\
+    \ == length + 1);\n      int i = X.SA[l];\n      // S[i:i+length]\n      if (ch\
+    \ == S[i + length]) return {n, length + 1};\n    }\n    return {-1, 0};\n  }\n\
+    };\n"
   dependsOn:
   - string/suffix_array.hpp
   - ds/index_compression.hpp
@@ -738,7 +738,7 @@ data:
   isVerificationFile: false
   path: string/suffix_tree.hpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-04 23:05:58+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/2361.test.cpp

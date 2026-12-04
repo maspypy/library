@@ -11,7 +11,7 @@ data:
   - icon: ':warning:'
     path: geo/minimum_three_distance_sum.hpp
     title: geo/minimum_three_distance_sum.hpp
-  - icon: ':x:'
+  - icon: ':warning:'
     path: geo/polygon.hpp
     title: geo/polygon.hpp
   - icon: ':heavy_check_mark:'
@@ -33,12 +33,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/CGL_7_B.test.cpp
     title: test/4_aoj/CGL_7_B.test.cpp
-  - icon: ':x:'
-    path: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
-    title: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://codeforces.com/contest/2/problem/C
@@ -208,9 +205,8 @@ data:
   - geo/minimum_three_distance_sum.hpp
   - random/random_polygon.hpp
   timestamp: '2026-11-18 16:40:02+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
   - test/4_aoj/CGL_2_D.test.cpp
   - test/4_aoj/CGL_2_C.test.cpp
   - test/4_aoj/CGL_2_B.test.cpp

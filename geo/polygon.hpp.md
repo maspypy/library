@@ -4,17 +4,14 @@ data:
   - icon: ':question:'
     path: geo/base.hpp
     title: geo/base.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: geo/cross_point.hpp
     title: geo/cross_point.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith:
-  - icon: ':x:'
-    path: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
-    title: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
-  _isVerificationFailed: true
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':warning:'
   attributes:
     links:
     - https://atcoder.jp/contests/JAG2014Spring/tasks/icpc2014spring_f
@@ -237,8 +234,8 @@ data:
     \ y) {\n        if (x.fi.x != y.fi.x) return x.fi.x < y.fi.x;\n        return\
     \ x.fi.y < y.fi.y;\n      });\n    } else {\n      sort(all(event), [&](auto&\
     \ x, auto& y) {\n        if (x.fi.y != y.fi.y) return x.fi.y < y.fi.y;\n     \
-    \   return x.fi.x < y.fi.x;\n      });\n    }\n\n    vc<Segment<REAL>> ANS;\n\
-    \    int in = 0;\n\n    if (allow_perimeter) {\n      int l = 0;\n      FOR(i,\
+    \   return x.fi.x < y.fi.x;\n      });\n    }\n\n    vc<pair<RP, RP>> ANS;\n \
+    \   int in = 0;\n\n    if (allow_perimeter) {\n      int l = 0;\n      FOR(i,\
     \ len(event)) {\n        in += event[i].se;\n        if (i + 1 == len(event) ||\
     \ in == 0) {\n          ANS.eb(event[l].fi, event[i].fi);\n          l = i + 1;\n\
     \        }\n      }\n    } else {\n      FOR(i, len(event)) {\n        in += event[i].se;\n\
@@ -303,8 +300,8 @@ data:
     \ y) {\n        if (x.fi.x != y.fi.x) return x.fi.x < y.fi.x;\n        return\
     \ x.fi.y < y.fi.y;\n      });\n    } else {\n      sort(all(event), [&](auto&\
     \ x, auto& y) {\n        if (x.fi.y != y.fi.y) return x.fi.y < y.fi.y;\n     \
-    \   return x.fi.x < y.fi.x;\n      });\n    }\n\n    vc<Segment<REAL>> ANS;\n\
-    \    int in = 0;\n\n    if (allow_perimeter) {\n      int l = 0;\n      FOR(i,\
+    \   return x.fi.x < y.fi.x;\n      });\n    }\n\n    vc<pair<RP, RP>> ANS;\n \
+    \   int in = 0;\n\n    if (allow_perimeter) {\n      int l = 0;\n      FOR(i,\
     \ len(event)) {\n        in += event[i].se;\n        if (i + 1 == len(event) ||\
     \ in == 0) {\n          ANS.eb(event[l].fi, event[i].fi);\n          l = i + 1;\n\
     \        }\n      }\n    } else {\n      FOR(i, len(event)) {\n        in += event[i].se;\n\
@@ -320,10 +317,9 @@ data:
   isVerificationFile: false
   path: geo/polygon.hpp
   requiredBy: []
-  timestamp: '2026-12-04 22:32:58+09:00'
-  verificationStatus: LIBRARY_ALL_WA
-  verifiedWith:
-  - test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
+  timestamp: '2026-12-04 23:05:58+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
 documentation_of: geo/polygon.hpp
 layout: document
 redirect_from:

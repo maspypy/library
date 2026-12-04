@@ -2034,9 +2034,6 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
     title: test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
-  - icon: ':x:'
-    path: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
-    title: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
     title: test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
@@ -2362,7 +2359,6 @@ data:
   - test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
   - test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
   - test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
-  - test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
   - test/5_ai_generated_test/binary_trie_persistent_xor.test.cpp
   - test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
   - test/5_ai_generated_test/range_add_range_sum_groups.test.cpp

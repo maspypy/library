@@ -910,7 +910,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: geo/count_points_in_triangles.hpp
       title: geo/count_points_in_triangles.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: geo/cross_point.hpp
       title: geo/cross_point.hpp
     - icon: ':heavy_check_mark:'
@@ -976,7 +976,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: geo/pick_formula.hpp
       title: geo/pick_formula.hpp
-    - icon: ':x:'
+    - icon: ':warning:'
       path: geo/polygon.hpp
       title: geo/polygon.hpp
     - icon: ':heavy_check_mark:'
@@ -5558,9 +5558,6 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
       title: test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
-    - icon: ':x:'
-      path: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
-      title: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
       title: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp

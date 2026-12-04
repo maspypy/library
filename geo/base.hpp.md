@@ -53,7 +53,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/count_points_in_triangles.hpp
     title: geo/count_points_in_triangles.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: geo/cross_point.hpp
     title: geo/cross_point.hpp
   - icon: ':warning:'
@@ -95,7 +95,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/perpendicular_bisector.hpp
     title: geo/perpendicular_bisector.hpp
-  - icon: ':x:'
+  - icon: ':warning:'
     path: geo/polygon.hpp
     title: geo/polygon.hpp
   - icon: ':heavy_check_mark:'
@@ -237,9 +237,6 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
     title: test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
-  - icon: ':x:'
-    path: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
-    title: test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
   _verificationStatusIcon: ':question:'
@@ -405,7 +402,6 @@ data:
   verifiedWith:
   - test/5_ai_generated_test/minkowski_sum_parallel_edges.test.cpp
   - test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
-  - test/5_ai_generated_test/polygon_cross_line_tangent_red.test.cpp
   - test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
   - test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
   - test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
