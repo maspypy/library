@@ -3,6 +3,7 @@
 
 // key,cnt は long long, sum は i128
 struct My_Multiset {
+  using np = int;
   struct Mono {
     using value_type = pair<ll, i128>;  // cnt, sum
     using X = value_type;
