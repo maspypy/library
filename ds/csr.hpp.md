@@ -42,6 +42,9 @@ data:
     path: graph/reachability.hpp
     title: graph/reachability.hpp
   - icon: ':heavy_check_mark:'
+    path: graph/shortest_path/goldberg_radzik.hpp
+    title: graph/shortest_path/goldberg_radzik.hpp
+  - icon: ':heavy_check_mark:'
     path: graph/strongly_connected_component.hpp
     title: graph/strongly_connected_component.hpp
   - icon: ':heavy_check_mark:'
@@ -118,6 +121,9 @@ data:
     path: test/4_aoj/2251_2.test.cpp
     title: test/4_aoj/2251_2.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/4_aoj/GRL_1_B_2.test.cpp
+    title: test/4_aoj/GRL_1_B_2.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
     title: test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
   - icon: ':heavy_check_mark:'
@@ -175,6 +181,7 @@ data:
   - graph/strongly_connected_component.hpp
   - graph/incremental_scc.hpp
   - graph/twosat.hpp
+  - graph/shortest_path/goldberg_radzik.hpp
   - graph/cactus.hpp
   - ds/offline_query/offline_set_intersection.hpp
   - string/enumerate_occurrences.hpp
@@ -187,6 +194,7 @@ data:
   - test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
   - test/4_aoj/2251_2.test.cpp
   - test/4_aoj/1566.test.cpp
+  - test/4_aoj/GRL_1_B_2.test.cpp
   - test/4_aoj/0275.test.cpp
   - test/1_mytest/all_cycle_common_vertex.test.cpp
   - test/1_mytest/matching_ve.test.cpp

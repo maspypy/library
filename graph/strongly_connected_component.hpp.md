@@ -42,6 +42,9 @@ data:
     path: graph/reachability.hpp
     title: graph/reachability.hpp
   - icon: ':heavy_check_mark:'
+    path: graph/shortest_path/goldberg_radzik.hpp
+    title: graph/shortest_path/goldberg_radzik.hpp
+  - icon: ':heavy_check_mark:'
     path: graph/twosat.hpp
     title: graph/twosat.hpp
   _extendedVerifiedWith:
@@ -105,6 +108,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/2251_2.test.cpp
     title: test/4_aoj/2251_2.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/4_aoj/GRL_1_B_2.test.cpp
+    title: test/4_aoj/GRL_1_B_2.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -291,12 +297,14 @@ data:
   - graph/bipartite_edge_coloring.hpp
   - graph/incremental_scc.hpp
   - graph/twosat.hpp
+  - graph/shortest_path/goldberg_radzik.hpp
   - flow/bipartite_matching.hpp
   timestamp: '2026-11-29 04:16:05+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/4_aoj/2251_2.test.cpp
   - test/4_aoj/1566.test.cpp
+  - test/4_aoj/GRL_1_B_2.test.cpp
   - test/4_aoj/0275.test.cpp
   - test/1_mytest/all_cycle_common_vertex.test.cpp
   - test/1_mytest/matching_ve.test.cpp

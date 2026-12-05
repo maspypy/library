@@ -1,0 +1,279 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: ds/csr.hpp
+    title: ds/csr.hpp
+  - icon: ':heavy_check_mark:'
+    path: ds/hashmap.hpp
+    title: ds/hashmap.hpp
+  - icon: ':heavy_check_mark:'
+    path: graph/base.hpp
+    title: graph/base.hpp
+  - icon: ':heavy_check_mark:'
+    path: graph/strongly_connected_component.hpp
+    title: graph/strongly_connected_component.hpp
+  _extendedRequiredBy: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/4_aoj/GRL_1_B_2.test.cpp
+    title: test/4_aoj/GRL_1_B_2.test.cpp
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':heavy_check_mark:'
+  attributes:
+    links: []
+  bundledCode: "#line 1 \"graph/strongly_connected_component.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/graph/strongly_connected_component.hpp\n\
+    #line 1 \"graph/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/graph/base.hpp\n\
+    #line 1 \"ds/hashmap.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/hashmap.hpp\n\
+    \n// u64 -> Val\ntemplate <typename Val>\nstruct HashMap {\n  // n \u306F\u5165\
+    \u308C\u305F\u3044\u3082\u306E\u306E\u500B\u6570\u3067 ok\n  HashMap(u32 n = 0)\
+    \ { build(n); }\n  void build(u32 n) {\n    u32 k = 8;\n    while (k < n * 2)\
+    \ k *= 2;\n    cap = k / 2, mask = k - 1;\n    key.resize(k), val.resize(k), used.assign(k,\
+    \ 0);\n  }\n\n  // size \u3092\u4FDD\u3063\u305F\u307E\u307E. size=0 \u306B\u3059\
+    \u308B\u3068\u304D\u306F build \u3059\u308B\u3053\u3068.\n  void clear() {\n \
+    \   used.assign(len(used), 0);\n    cap = (mask + 1) / 2;\n  }\n  int size() {\
+    \ return len(used) / 2 - cap; }\n\n  int index(const u64& k) {\n    int i = 0;\n\
+    \    for (i = hash(k); used[i] && key[i] != k; i = (i + 1) & mask) {\n    }\n\
+    \    return i;\n  }\n\n  Val& operator[](const u64& k) {\n    int i = index(k);\n\
+    \    if (used[i]) return val[i];\n    if (cap == 0) extend(), i = index(k);\n\
+    \    used[i] = 1, key[i] = k, val[i] = Val{}, --cap;\n    return val[i];\n  }\n\
+    \n  Val get(const u64& k, Val default_value) {\n    int i = index(k);\n    return\
+    \ (used[i] ? val[i] : default_value);\n  }\n\n  bool count(const u64& k) {\n \
+    \   int i = index(k);\n    return used[i] && key[i] == k;\n  }\n\n  // f(key,\
+    \ val)\n  template <typename F>\n  void enumerate_all(F f) {\n    bool end = false;\n\
+    \    FOR(i, len(used)) {\n      if (used[i]) f(key[i], val[i], end);\n      if\
+    \ (end) break;\n    }\n  }\n\n private:\n  u32 cap, mask;\n  vc<u64> key;\n  vc<Val>\
+    \ val;\n  vc<bool> used;\n\n  u64 hash(u64 x) {\n    static const u64 FIXED_RANDOM\
+    \ =\n        std::chrono::steady_clock::now().time_since_epoch().count();\n  \
+    \  x += FIXED_RANDOM;\n    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9;\n    x =\
+    \ (x ^ (x >> 27)) * 0x94d049bb133111eb;\n    return (x ^ (x >> 31)) & mask;\n\
+    \  }\n\n  void extend() {\n    vc<pair<u64, Val>> dat;\n    dat.reserve(len(used)\
+    \ / 2 - cap);\n    FOR(i, len(used)) {\n      if (used[i]) dat.eb(key[i], val[i]);\n\
+    \    }\n    build(2 * len(dat));\n    for (auto& [a, b] : dat) (*this)[a] = b;\n\
+    \  }\n};\n#line 3 \"graph/base.hpp\"\n\ntemplate <typename T>\nstruct Edge {\n\
+    \  int frm, to;\n  T cost;\n  int id;\n};\n\ntemplate <typename T = int, bool\
+    \ directed = false>\nstruct Graph {\n  static constexpr bool is_directed = directed;\n\
+    \  int N, M;\n  using cost_type = T;\n  using edge_type = Edge<T>;\n  vector<edge_type>\
+    \ edges;\n  vector<int> indptr;\n  vector<edge_type> csr_edges;\n  mutable vc<int>\
+    \ vc_deg, vc_indeg, vc_outdeg;\n  mutable HashMap<int> MP_FOR_EID;\n  bool prepared;\n\
+    \n  class OutgoingEdges {\n   public:\n    OutgoingEdges(const Graph* G, int l,\
+    \ int r) : G(G), l(l), r(r) {}\n\n    const edge_type* begin() const {\n     \
+    \ if (l == r) {\n        return 0;\n      }\n      return &G->csr_edges[l];\n\
+    \    }\n\n    const edge_type* end() const {\n      if (l == r) {\n        return\
+    \ 0;\n      }\n      return &G->csr_edges[r];\n    }\n\n   private:\n    const\
+    \ Graph* G;\n    int l, r;\n  };\n\n  bool is_prepared() const { return prepared;\
+    \ }\n\n  Graph() : N(0), M(0), prepared(0) {}\n  Graph(int N) : N(N), M(0), prepared(0)\
+    \ {}\n\n  void build(int n) {\n    N = n, M = 0;\n    prepared = 0;\n    edges.clear();\n\
+    \    indptr.clear();\n    csr_edges.clear();\n    vc_deg.clear();\n    vc_indeg.clear();\n\
+    \    vc_outdeg.clear();\n    MP_FOR_EID.clear();\n  }\n\n  void add(int frm, int\
+    \ to, T cost = 1, int i = -1) {\n    assert(!prepared);\n    assert(0 <= frm &&\
+    \ frm < N && 0 <= to && to < N);\n    if (i == -1) i = M;\n    auto e = edge_type({frm,\
+    \ to, cost, i});\n    edges.eb(e);\n    ++M;\n  }\n\n#ifdef FASTIO\n  // wt, off\n\
+    \  void read_tree(bool wt = false, int off = 1) { read_graph(N - 1, wt, off);\
+    \ }\n\n  void read_graph(int M, bool wt = false, int off = 1) {\n    for (int\
+    \ m = 0; m < M; ++m) {\n      INT(a, b);\n      a -= off, b -= off;\n      if\
+    \ (!wt) {\n        add(a, b);\n      } else {\n        T c;\n        read(c);\n\
+    \        add(a, b, c);\n      }\n    }\n    build();\n  }\n#endif\n\n  void build()\
+    \ {\n    assert(!prepared);\n    prepared = true;\n    indptr.assign(N + 1, 0);\n\
+    \    for (auto&& e : edges) {\n      indptr[e.frm + 1]++;\n      if (!directed)\
+    \ indptr[e.to + 1]++;\n    }\n    for (int v = 0; v < N; ++v) {\n      indptr[v\
+    \ + 1] += indptr[v];\n    }\n    auto counter = indptr;\n    csr_edges.resize(indptr.back()\
+    \ + 1);\n    for (auto&& e : edges) {\n      csr_edges[counter[e.frm]++] = e;\n\
+    \      if (!directed)\n        csr_edges[counter[e.to]++] = edge_type({e.to, e.frm,\
+    \ e.cost, e.id});\n    }\n  }\n\n  OutgoingEdges operator[](int v) const {\n \
+    \   assert(prepared);\n    return {this, indptr[v], indptr[v + 1]};\n  }\n\n \
+    \ vc<int> deg_array() const {\n    if (vc_deg.empty()) calc_deg();\n    return\
+    \ vc_deg;\n  }\n\n  pair<vc<int>, vc<int>> deg_array_inout() const {\n    if (vc_indeg.empty())\
+    \ calc_deg_inout();\n    return {vc_indeg, vc_outdeg};\n  }\n\n  int deg(int v)\
+    \ const {\n    if (vc_deg.empty()) calc_deg();\n    return vc_deg[v];\n  }\n\n\
+    \  int in_deg(int v) const {\n    if (vc_indeg.empty()) calc_deg_inout();\n  \
+    \  return vc_indeg[v];\n  }\n\n  int out_deg(int v) const {\n    if (vc_outdeg.empty())\
+    \ calc_deg_inout();\n    return vc_outdeg[v];\n  }\n\n#ifdef FASTIO\n  void debug()\
+    \ {\n#ifdef LOCAL\n    print(\"Graph\");\n    if (!prepared) {\n      print(\"\
+    frm to cost id\");\n      for (auto&& e : edges) print(e.frm, e.to, e.cost, e.id);\n\
+    \    } else {\n      print(\"indptr\", indptr);\n      print(\"frm to cost id\"\
+    );\n      FOR(v, N) for (auto&& e : (*this)[v]) print(e.frm, e.to, e.cost, e.id);\n\
+    \    }\n    flush();\n#endif\n  }\n#endif\n\n  mutable vc<int> new_idx;\n  mutable\
+    \ vc<bool> used_e;\n\n  // G \u306B\u304A\u3051\u308B\u9802\u70B9 V[i] \u304C\u3001\
+    \u65B0\u3057\u3044\u30B0\u30E9\u30D5\u3067 i \u306B\u306A\u308B\u3088\u3046\u306B\
+    \u3059\u308B\n  // {G, es}\n  // sum(deg(v)) \u306E\u8A08\u7B97\u91CF\u306B\u306A\
+    \u3063\u3066\u3044\u3066\u3001\n  // \u65B0\u3057\u3044\u30B0\u30E9\u30D5\u306E\
+    \ n+m \u3088\u308A\u5927\u304D\u3044\u53EF\u80FD\u6027\u304C\u3042\u308B\u306E\
+    \u3067\u6CE8\u610F\n  Graph<T, directed> rearrange(const vc<int>& V, bool keep_eid\
+    \ = 0) const {\n    if (len(new_idx) != N) new_idx.assign(N, -1);\n    int n =\
+    \ len(V);\n    FOR(i, n) new_idx[V[i]] = i;\n    Graph<T, directed> G(n);\n  \
+    \  vc<int> history;\n    FOR(i, n) {\n      for (auto&& e : (*this)[V[i]]) {\n\
+    \        if (len(used_e) <= e.id) used_e.resize(e.id + 1);\n        if (used_e[e.id])\
+    \ continue;\n        int a = e.frm, b = e.to;\n        if (new_idx[a] != -1 &&\
+    \ new_idx[b] != -1) {\n          history.eb(e.id);\n          used_e[e.id] = 1;\n\
+    \          int eid = (keep_eid ? e.id : -1);\n          G.add(new_idx[a], new_idx[b],\
+    \ e.cost, eid);\n        }\n      }\n    }\n    FOR(i, n) new_idx[V[i]] = -1;\n\
+    \    for (auto&& eid : history) used_e[eid] = 0;\n    G.build();\n    return G;\n\
+    \  }\n\n  Graph<T, true> to_directed_tree(int root = -1) const {\n    if (root\
+    \ == -1) root = 0;\n    assert(!is_directed && prepared && M == N - 1);\n    Graph<T,\
+    \ true> G1(N);\n    vc<int> par(N, -1);\n    auto dfs = [&](auto& dfs, int v)\
+    \ -> void {\n      for (auto& e : (*this)[v]) {\n        if (e.to == par[v]) continue;\n\
+    \        par[e.to] = v, dfs(dfs, e.to);\n      }\n    };\n    dfs(dfs, root);\n\
+    \    for (auto& e : edges) {\n      int a = e.frm, b = e.to;\n      if (par[a]\
+    \ == b) swap(a, b);\n      assert(par[b] == a);\n      G1.add(a, b, e.cost);\n\
+    \    }\n    G1.build();\n    return G1;\n  }\n\n  int get_eid(u64 a, u64 b) const\
+    \ {\n    if (len(MP_FOR_EID) == 0) {\n      MP_FOR_EID.build(N - 1);\n      for\
+    \ (auto& e : edges) {\n        u64 a = e.frm, b = e.to;\n        u64 k = to_eid_key(a,\
+    \ b);\n        MP_FOR_EID[k] = e.id;\n      }\n    }\n    return MP_FOR_EID.get(to_eid_key(a,\
+    \ b), -1);\n  }\n\n  u64 to_eid_key(u64 a, u64 b) const {\n    if (!directed &&\
+    \ a > b) swap(a, b);\n    return N * a + b;\n  }\n\n private:\n  void calc_deg()\
+    \ const {\n    assert(vc_deg.empty());\n    vc_deg.resize(N);\n    for (auto&&\
+    \ e : edges) vc_deg[e.frm]++, vc_deg[e.to]++;\n  }\n\n  void calc_deg_inout()\
+    \ const {\n    assert(vc_indeg.empty());\n    vc_indeg.resize(N);\n    vc_outdeg.resize(N);\n\
+    \    for (auto&& e : edges) {\n      vc_indeg[e.to]++, vc_outdeg[e.frm]++;\n \
+    \   }\n  }\n};\n#line 1 \"ds/csr.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/csr.hpp\n\
+    \ntemplate <typename T>\nstruct CSR {\n  int n;\n  bool prepared;\n  vc<int> ptr;\n\
+    \  vc<int> I;\n  vc<T> dat;\n\n  CSR(int n = 0) : n(n), prepared(false) {}\n \
+    \ void reserve(int n) { dat.reserve(n); }\n\n  void add(int i, const T& x) {\n\
+    \    assert(0 <= i && i < n && !prepared);\n    I.eb(i), dat.eb(x);\n  }\n\n \
+    \ void build() {\n    assert(!prepared);\n    prepared = 1;\n    ptr.assign(n\
+    \ + 1, 0);\n    for (auto& i : I) ptr[1 + i]++;\n    FOR(i, len(ptr) - 1) ptr[i\
+    \ + 1] += ptr[i];\n    vc<T> tmp(len(dat));\n    FOR(k, len(dat)) {\n      int\
+    \ i = I[k];\n      tmp[ptr[i]++] = dat[k];\n    }\n    swap(dat, tmp);\n    ptr.pop_back();\n\
+    \    ptr.insert(ptr.begin(), 0);\n    I.clear();\n  }\n\n  struct range {\n  \
+    \  T *first, *last;\n    T* begin() const { return first; }\n    T* end() const\
+    \ { return last; }\n    bool empty() const { return first == last; }\n    int\
+    \ size() const { return last - first; }\n  };\n\n  range operator[](int i) {\n\
+    \    assert(prepared);\n    return range{dat.data() + ptr[i], dat.data() + ptr[i\
+    \ + 1]};\n  }\n};\n#line 4 \"graph/strongly_connected_component.hpp\"\n\ntemplate\
+    \ <typename GT>\npair<int, vc<int>> strongly_connected_component(const GT& G)\
+    \ {\n  static_assert(GT::is_directed);\n  assert(G.is_prepared());\n  int N =\
+    \ G.N;\n  int nc = 0;\n  vc<int> comp(N), low(N), ord(N, -1), path;\n  vc<int>\
+    \ par(N, -1), it = G.indptr;\n  int now = 0;\n\n  FOR(s, N) {\n    if (ord[s]\
+    \ != -1) continue;\n    int v = s;\n    low[v] = ord[v] = now++;\n    path.eb(v);\n\
+    \n    while (v != -1) {\n      if (it[v] < G.indptr[v + 1]) {\n        int to\
+    \ = G.csr_edges[it[v]++].to;\n        if (ord[to] == -1) {\n          par[to]\
+    \ = v;\n          v = to;\n          low[v] = ord[v] = now++;\n          path.eb(v);\n\
+    \        } else {\n          chmin(low[v], ord[to]);\n        }\n      } else\
+    \ {\n        if (low[v] == ord[v]) {\n          while (1) {\n            int u\
+    \ = POP(path);\n            ord[u] = N, comp[u] = nc;\n            if (u == v)\
+    \ break;\n          }\n          ++nc;\n        }\n        int p = par[v];\n \
+    \       if (p != -1) chmin(low[p], low[v]);\n        v = p;\n      }\n    }\n\
+    \  }\n  FOR(v, N) comp[v] = nc - 1 - comp[v];\n  return {nc, comp};\n}\n\ntemplate\
+    \ <typename GT>\nGraph<int, 1> scc_dag(const GT& G, int nc, const vc<int>& comp)\
+    \ {\n  Graph<int, 1> DAG(nc);\n  CSR<int> edges(nc);\n  for (auto&& e : G.edges)\
+    \ {\n    int x = comp[e.frm], y = comp[e.to];\n    if (x == y) continue;\n   \
+    \ edges.add(x, y);\n  }\n  edges.build();\n  vc<bool> used(nc);\n\n  FOR(c, nc)\
+    \ {\n    for (auto& x : edges[c]) {\n      if (used[x]) continue;\n      used[x]\
+    \ = 1;\n      DAG.add(c, x);\n    }\n    for (auto& x : edges[c]) {\n      used[x]\
+    \ = 0;\n    }\n  }\n  DAG.build();\n  return DAG;\n}\n#line 2 \"graph/shortest_path/goldberg_radzik.hpp\"\
+    \n\n// O(NM) time.\n// END=true: \u5230\u9054\u53EF\u80FD\u306A\u8CA0\u9589\u8DEF\
+    \u304C\u3042\u308C\u3070\u7A7A\u914D\u5217\u3092\u8FD4\u3059.\n// END=false: \u8CA0\
+    \u9589\u8DEF\u306E\u5F71\u97FF\u3092\u53D7\u3051\u308B\u9802\u70B9\u3092 -infty<T>\
+    \ \u3068\u3059\u308B.\n// dist: \u521D\u671F\u8DDD\u96E2\uFF08\u6709\u9650\u5024\
+    \u307E\u305F\u306F infty<T>\uFF09\ntemplate <typename T, bool END = true, typename\
+    \ GT>\npair<vc<T>, vc<int>> goldberg_radzik(GT& G, vc<T> dist) {\n  const int\
+    \ N = G.N;\n  const T INF = infty<T>;\n  assert(len(dist) == N);\n\n  vc<int>\
+    \ par(N, -1);\n  auto [nc, comp] = strongly_connected_component(G);\n\n  CSR<int>\
+    \ V(nc);\n  FOR(v, N) V.add(comp[v], v);\n  V.build();\n\n  vc<int> ptr(N + 1),\
+    \ I;\n  I.reserve(G.M);\n  FOR(v, N) {\n    for (int i = G.indptr[v]; i < G.indptr[v\
+    \ + 1]; ++i) {\n      if (comp[G.csr_edges[i].to] == comp[v]) {\n        I.eb(i);\n\
+    \      }\n    }\n    ptr[v + 1] = len(I);\n  }\n\n  vc<int> state(N), it(N);\n\
+    \  vc<int> A, B, st;\n\n  FOR(c, nc) {\n    A.clear(), B.clear(), st.clear();\n\
+    \    bool neg = false;\n\n    for (int v : V[c]) {\n      if (dist[v] == -INF)\n\
+    \        neg = true;\n      else if (dist[v] != INF)\n        B.eb(v);\n    }\n\
+    \n    int K = V[c].size();\n    int round = 0;\n\n    while (!B.empty() && !neg)\
+    \ {\n      // Phase 1: DFS\n      A.clear();\n      for (int v : B) state[v] =\
+    \ 0;\n\n      auto enter = [&](int v) {\n        state[v] = 1;\n        it[v]\
+    \ = ptr[v];\n        st.eb(v);\n      };\n\n      for (int s : B) {\n        if\
+    \ (state[s]) continue;\n        enter(s);\n\n        while (!st.empty()) {\n \
+    \         int u = st.back();\n\n          if (it[u] == ptr[u + 1]) {\n       \
+    \     state[u] = 2;\n            A.eb(u);\n            st.pop_back();\n      \
+    \      continue;\n          }\n\n          auto& e = G.csr_edges[I[it[u]++]];\n\
+    \          int v = e.to;\n          T x = dist[u] + T(e.cost);\n\n          if\
+    \ (x >= dist[v]) continue;\n\n          if (state[v] == 1) {\n            neg\
+    \ = true;\n            break;\n          }\n\n          dist[v] = x;\n       \
+    \   par[v] = u;\n\n          if (state[v] == 0) enter(v);\n        }\n\n     \
+    \   if (neg) break;\n      }\n\n      if (neg) break;\n\n      for (int v : A)\
+    \ state[v] = 0;\n      B.clear();\n\n      for (int k = len(A) - 1; k >= 0; --k)\
+    \ {\n        int u = A[k];\n\n        for (int i = ptr[u]; i < ptr[u + 1]; ++i)\
+    \ {\n          auto& e = G.csr_edges[I[i]];\n          int v = e.to;\n\n     \
+    \     if (chmin(dist[v], dist[u] + T(e.cost))) {\n            par[v] = u;\n\n\
+    \            if (!state[v]) {\n              state[v] = 1;\n              B.eb(v);\n\
+    \            }\n          }\n        }\n      }\n\n      // DFS \u3067\u691C\u51FA\
+    \u3067\u304D\u306A\u304B\u3063\u305F\u8CA0\u9589\u8DEF\u3078\u306E\u5BFE\u51E6\
+    \n      if (++round == K && !B.empty()) neg = true;\n    }\n\n    if (neg) {\n\
+    \      if constexpr (END) return {{}, {}};\n\n      for (int v : V[c]) {\n   \
+    \     dist[v] = -INF;\n        par[v] = -1;\n      }\n    }\n\n    // SCC \u5916\
+    \u3078\u306E\u8FBA\n    for (int u : V[c]) {\n      if (dist[u] == INF) continue;\n\
+    \n      for (auto& e : G[u]) {\n        int v = e.to;\n        if (comp[v] ==\
+    \ c) continue;\n        if (dist[v] == -INF) continue;\n\n        if (dist[u]\
+    \ == -INF) {\n          dist[v] = -INF;\n          par[v] = -1;\n        } else\
+    \ if (chmin(dist[v], dist[u] + T(e.cost))) {\n          par[v] = u;\n        }\n\
+    \      }\n    }\n  }\n\n  return {dist, par};\n}\n\ntemplate <typename T, bool\
+    \ END = true, typename GT>\npair<vc<T>, vc<int>> goldberg_radzik(GT& G, int s)\
+    \ {\n  vc<T> dist(G.N, infty<T>);\n  dist[s] = 0;\n  return goldberg_radzik<T,\
+    \ END>(G, move(dist));\n}\n"
+  code: "#include \"graph/strongly_connected_component.hpp\"\n\n// O(NM) time.\n//\
+    \ END=true: \u5230\u9054\u53EF\u80FD\u306A\u8CA0\u9589\u8DEF\u304C\u3042\u308C\
+    \u3070\u7A7A\u914D\u5217\u3092\u8FD4\u3059.\n// END=false: \u8CA0\u9589\u8DEF\u306E\
+    \u5F71\u97FF\u3092\u53D7\u3051\u308B\u9802\u70B9\u3092 -infty<T> \u3068\u3059\u308B\
+    .\n// dist: \u521D\u671F\u8DDD\u96E2\uFF08\u6709\u9650\u5024\u307E\u305F\u306F\
+    \ infty<T>\uFF09\ntemplate <typename T, bool END = true, typename GT>\npair<vc<T>,\
+    \ vc<int>> goldberg_radzik(GT& G, vc<T> dist) {\n  const int N = G.N;\n  const\
+    \ T INF = infty<T>;\n  assert(len(dist) == N);\n\n  vc<int> par(N, -1);\n  auto\
+    \ [nc, comp] = strongly_connected_component(G);\n\n  CSR<int> V(nc);\n  FOR(v,\
+    \ N) V.add(comp[v], v);\n  V.build();\n\n  vc<int> ptr(N + 1), I;\n  I.reserve(G.M);\n\
+    \  FOR(v, N) {\n    for (int i = G.indptr[v]; i < G.indptr[v + 1]; ++i) {\n  \
+    \    if (comp[G.csr_edges[i].to] == comp[v]) {\n        I.eb(i);\n      }\n  \
+    \  }\n    ptr[v + 1] = len(I);\n  }\n\n  vc<int> state(N), it(N);\n  vc<int> A,\
+    \ B, st;\n\n  FOR(c, nc) {\n    A.clear(), B.clear(), st.clear();\n    bool neg\
+    \ = false;\n\n    for (int v : V[c]) {\n      if (dist[v] == -INF)\n        neg\
+    \ = true;\n      else if (dist[v] != INF)\n        B.eb(v);\n    }\n\n    int\
+    \ K = V[c].size();\n    int round = 0;\n\n    while (!B.empty() && !neg) {\n \
+    \     // Phase 1: DFS\n      A.clear();\n      for (int v : B) state[v] = 0;\n\
+    \n      auto enter = [&](int v) {\n        state[v] = 1;\n        it[v] = ptr[v];\n\
+    \        st.eb(v);\n      };\n\n      for (int s : B) {\n        if (state[s])\
+    \ continue;\n        enter(s);\n\n        while (!st.empty()) {\n          int\
+    \ u = st.back();\n\n          if (it[u] == ptr[u + 1]) {\n            state[u]\
+    \ = 2;\n            A.eb(u);\n            st.pop_back();\n            continue;\n\
+    \          }\n\n          auto& e = G.csr_edges[I[it[u]++]];\n          int v\
+    \ = e.to;\n          T x = dist[u] + T(e.cost);\n\n          if (x >= dist[v])\
+    \ continue;\n\n          if (state[v] == 1) {\n            neg = true;\n     \
+    \       break;\n          }\n\n          dist[v] = x;\n          par[v] = u;\n\
+    \n          if (state[v] == 0) enter(v);\n        }\n\n        if (neg) break;\n\
+    \      }\n\n      if (neg) break;\n\n      for (int v : A) state[v] = 0;\n   \
+    \   B.clear();\n\n      for (int k = len(A) - 1; k >= 0; --k) {\n        int u\
+    \ = A[k];\n\n        for (int i = ptr[u]; i < ptr[u + 1]; ++i) {\n          auto&\
+    \ e = G.csr_edges[I[i]];\n          int v = e.to;\n\n          if (chmin(dist[v],\
+    \ dist[u] + T(e.cost))) {\n            par[v] = u;\n\n            if (!state[v])\
+    \ {\n              state[v] = 1;\n              B.eb(v);\n            }\n    \
+    \      }\n        }\n      }\n\n      // DFS \u3067\u691C\u51FA\u3067\u304D\u306A\
+    \u304B\u3063\u305F\u8CA0\u9589\u8DEF\u3078\u306E\u5BFE\u51E6\n      if (++round\
+    \ == K && !B.empty()) neg = true;\n    }\n\n    if (neg) {\n      if constexpr\
+    \ (END) return {{}, {}};\n\n      for (int v : V[c]) {\n        dist[v] = -INF;\n\
+    \        par[v] = -1;\n      }\n    }\n\n    // SCC \u5916\u3078\u306E\u8FBA\n\
+    \    for (int u : V[c]) {\n      if (dist[u] == INF) continue;\n\n      for (auto&\
+    \ e : G[u]) {\n        int v = e.to;\n        if (comp[v] == c) continue;\n  \
+    \      if (dist[v] == -INF) continue;\n\n        if (dist[u] == -INF) {\n    \
+    \      dist[v] = -INF;\n          par[v] = -1;\n        } else if (chmin(dist[v],\
+    \ dist[u] + T(e.cost))) {\n          par[v] = u;\n        }\n      }\n    }\n\
+    \  }\n\n  return {dist, par};\n}\n\ntemplate <typename T, bool END = true, typename\
+    \ GT>\npair<vc<T>, vc<int>> goldberg_radzik(GT& G, int s) {\n  vc<T> dist(G.N,\
+    \ infty<T>);\n  dist[s] = 0;\n  return goldberg_radzik<T, END>(G, move(dist));\n\
+    }"
+  dependsOn:
+  - graph/strongly_connected_component.hpp
+  - graph/base.hpp
+  - ds/hashmap.hpp
+  - ds/csr.hpp
+  isVerificationFile: false
+  path: graph/shortest_path/goldberg_radzik.hpp
+  requiredBy: []
+  timestamp: '2026-12-06 05:00:52+09:00'
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/4_aoj/GRL_1_B_2.test.cpp
+documentation_of: graph/shortest_path/goldberg_radzik.hpp
+layout: document
+redirect_from:
+- /library/graph/shortest_path/goldberg_radzik.hpp
+- /library/graph/shortest_path/goldberg_radzik.hpp.html
+title: graph/shortest_path/goldberg_radzik.hpp
+---

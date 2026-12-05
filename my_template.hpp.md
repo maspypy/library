@@ -2524,6 +2524,9 @@ data:
     path: test/4_aoj/GRL_1_B.test.cpp
     title: test/4_aoj/GRL_1_B.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/4_aoj/GRL_1_B_2.test.cpp
+    title: test/4_aoj/GRL_1_B_2.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/4_aoj/GRL_1_C.test.cpp
     title: test/4_aoj/GRL_1_C.test.cpp
   - icon: ':heavy_check_mark:'
@@ -3276,6 +3279,7 @@ data:
   - test/4_aoj/DSL_2_H.test.cpp
   - test/4_aoj/2251_1.test.cpp
   - test/4_aoj/ALDS1_1_C.test.cpp
+  - test/4_aoj/GRL_1_B_2.test.cpp
   - test/4_aoj/DSL_1_B.test.cpp
   - test/4_aoj/0275.test.cpp
   - test/1_mytest/tournament.test.cpp

@@ -312,6 +312,9 @@ data:
     path: graph/shortest_path/dijkstra.hpp
     title: graph/shortest_path/dijkstra.hpp
   - icon: ':heavy_check_mark:'
+    path: graph/shortest_path/goldberg_radzik.hpp
+    title: graph/shortest_path/goldberg_radzik.hpp
+  - icon: ':heavy_check_mark:'
     path: graph/shortest_path/nonzero_group_product_shortest_path.hpp
     title: graph/shortest_path/nonzero_group_product_shortest_path.hpp
   - icon: ':warning:'
@@ -994,6 +997,9 @@ data:
     path: test/4_aoj/GRL_1_B.test.cpp
     title: test/4_aoj/GRL_1_B.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/4_aoj/GRL_1_B_2.test.cpp
+    title: test/4_aoj/GRL_1_B_2.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/4_aoj/GRL_1_C.test.cpp
     title: test/4_aoj/GRL_1_C.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1234,6 +1240,7 @@ data:
   - graph/shortest_path/K_shortest_path.hpp
   - graph/shortest_path/bfs_01.hpp
   - graph/shortest_path/top2_dijkstra.hpp
+  - graph/shortest_path/goldberg_radzik.hpp
   - graph/shortest_path/bellman_ford.hpp
   - graph/shortest_path/nonzero_group_product_shortest_path.hpp
   - graph/shortest_path/warshall_floyd.hpp
@@ -1314,6 +1321,7 @@ data:
   - test/4_aoj/CGL_5_A.test.cpp
   - test/4_aoj/ITP1_11_D.test.cpp
   - test/4_aoj/2251_1.test.cpp
+  - test/4_aoj/GRL_1_B_2.test.cpp
   - test/4_aoj/0275.test.cpp
   - test/1_mytest/modfast.test.cpp
   - test/1_mytest/matching_line_graph.test.cpp

@@ -1459,6 +1459,9 @@ data:
       path: graph/shortest_path/dijkstra.hpp
       title: graph/shortest_path/dijkstra.hpp
     - icon: ':heavy_check_mark:'
+      path: graph/shortest_path/goldberg_radzik.hpp
+      title: graph/shortest_path/goldberg_radzik.hpp
+    - icon: ':heavy_check_mark:'
       path: graph/shortest_path/grid_bfs.hpp
       title: graph/shortest_path/grid_bfs.hpp
     - icon: ':heavy_check_mark:'
@@ -5307,6 +5310,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/4_aoj/GRL_1_B.test.cpp
       title: test/4_aoj/GRL_1_B.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/4_aoj/GRL_1_B_2.test.cpp
+      title: test/4_aoj/GRL_1_B_2.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/4_aoj/GRL_1_C.test.cpp
       title: test/4_aoj/GRL_1_C.test.cpp
