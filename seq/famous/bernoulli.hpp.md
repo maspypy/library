@@ -472,18 +472,18 @@ data:
   isVerificationFile: false
   path: seq/famous/bernoulli.hpp
   requiredBy:
+  - seq/famous/faulhaber.hpp
+  - seq/famous/riemann_zeta_even.hpp
   - convex/lattice_point_sum_polynomial.hpp
   - convex/lattice_point_sum_polynomial_pq.hpp
-  - seq/famous/riemann_zeta_even.hpp
-  - seq/famous/faulhaber.hpp
   - poly/prefix_sum_of_polynomial.hpp
   timestamp: '2026-11-23 02:04:21+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+  - test/1_mytest/faulhaber.test.cpp
   - test/1_mytest/lattice_point_sum_polynomial.test.cpp
   - test/1_mytest/lattice_point_sum_polynomial_pq.test.cpp
-  - test/1_mytest/faulhaber.test.cpp
   - test/3_yukicoder/2580.test.cpp
   - test/3_yukicoder/1357.test.cpp
   - test/2_library_checker/number_theory/bernoulli.test.cpp

@@ -394,8 +394,8 @@ data:
   isVerificationFile: false
   path: poly/sum_of_power_of_roots.hpp
   requiredBy:
-  - poly/composed_product.hpp
   - poly/composed_sum.hpp
+  - poly/composed_product.hpp
   timestamp: '2026-11-23 02:04:21+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

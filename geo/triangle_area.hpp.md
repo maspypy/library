@@ -48,16 +48,16 @@ data:
   requiredBy:
   - geo/incircle.hpp
   - geo/minimum_enclosing_circle.hpp
-  - geo/delaunay_triangulation_of_convex_polygon.hpp
   - geo/outcircle.hpp
+  - geo/delaunay_triangulation_of_convex_polygon.hpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/incircle_tangency_permutations.test.cpp
+  - test/3_yukicoder/3005.test.cpp
+  - test/3_yukicoder/2602.test.cpp
   - test/4_aoj/CGL_7_B.test.cpp
   - test/4_aoj/CGL_7_C.test.cpp
-  - test/3_yukicoder/2602.test.cpp
-  - test/3_yukicoder/3005.test.cpp
 documentation_of: geo/triangle_area.hpp
 layout: document
 redirect_from:

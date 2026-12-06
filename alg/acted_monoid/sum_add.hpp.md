@@ -68,16 +68,16 @@ data:
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
   - test/5_ai_generated_test/rollback_lazy_segtree_snapshot.test.cpp
-  - test/4_aoj/GRL_5_E.test.cpp
+  - test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
   - test/1_mytest/fenwick_raq.test.cpp
-  - test/1_mytest/splay_am.test.cpp
   - test/1_mytest/ARC30D.test.cpp
+  - test/1_mytest/splay_am.test.cpp
   - test/1_mytest/rbst_am_2.test.cpp
-  - test/3_yukicoder/789_2.test.cpp
   - test/3_yukicoder/1197.test.cpp
+  - test/3_yukicoder/789_2.test.cpp
+  - test/4_aoj/GRL_5_E.test.cpp
 documentation_of: alg/acted_monoid/sum_add.hpp
 layout: document
 redirect_from:

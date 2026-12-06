@@ -232,8 +232,8 @@ data:
   timestamp: '2026-11-16 16:23:07+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/intervals_map.test.cpp
   - test/5_ai_generated_test/intervals_fast.test.cpp
+  - test/5_ai_generated_test/intervals_map.test.cpp
 documentation_of: ds/intervals.hpp
 layout: document
 redirect_from:

@@ -60,15 +60,15 @@ data:
   isVerificationFile: false
   path: ds/rollback_array.hpp
   requiredBy:
-  - ds/segtree/rollback_lazy_segtree.hpp
-  - ds/unionfind/rollback_potentialized_unionfind.hpp
   - ds/unionfind/rollback_unionfind.hpp
+  - ds/unionfind/rollback_potentialized_unionfind.hpp
+  - ds/segtree/rollback_lazy_segtree.hpp
   timestamp: '2026-10-27 03:17:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/rollback_potentialized_permutation.test.cpp
-  - test/5_ai_generated_test/rollback_unionfind.test.cpp
   - test/5_ai_generated_test/rollback_lazy_segtree_snapshot.test.cpp
+  - test/5_ai_generated_test/rollback_unionfind.test.cpp
   - test/3_yukicoder/2293.test.cpp
   - test/2_library_checker/graph/dynamic_graph_vertex_add_component_sum.test.cpp
   - test/2_library_checker/data_structure/add_remove_query.test.cpp

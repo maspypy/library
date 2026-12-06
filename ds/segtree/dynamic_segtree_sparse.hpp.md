@@ -221,21 +221,21 @@ data:
   isVerificationFile: false
   path: ds/segtree/dynamic_segtree_sparse.hpp
   requiredBy:
-  - ds/rmq/range_add_range_max.hpp
   - ds/my_multiset.hpp
+  - ds/rmq/range_add_range_max.hpp
   timestamp: '2026-11-25 17:20:30+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
   - test/1_mytest/range_add_range_max.test.cpp
   - test/1_mytest/dynamic_segtree_sparse.test.cpp
-  - test/3_yukicoder/1649_2.test.cpp
   - test/3_yukicoder/2242.test.cpp
-  - test/3_yukicoder/1826_2.test.cpp
-  - test/3_yukicoder/789_3.test.cpp
   - test/3_yukicoder/2627.test.cpp
-  - test/2_library_checker/data_structure/point_set_range_composite_large.test.cpp
+  - test/3_yukicoder/1826_2.test.cpp
+  - test/3_yukicoder/1649_2.test.cpp
+  - test/3_yukicoder/789_3.test.cpp
   - test/2_library_checker/data_structure/double_ended_pq_2.test.cpp
+  - test/2_library_checker/data_structure/point_set_range_composite_large.test.cpp
   - test/2_library_checker/data_structure/range_kth_smallest_pseg_sp.test.cpp
 documentation_of: ds/segtree/dynamic_segtree_sparse.hpp
 layout: document

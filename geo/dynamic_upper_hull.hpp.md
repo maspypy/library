@@ -208,8 +208,8 @@ data:
   timestamp: '2026-10-27 15:41:25+09:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
   - test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+  - test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
   - test/2_library_checker/geometry/convex_layers.test.cpp
 documentation_of: geo/dynamic_upper_hull.hpp
 layout: document

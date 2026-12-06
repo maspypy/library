@@ -77,15 +77,15 @@ data:
   timestamp: '2026-11-29 04:16:05+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
   - test/5_ai_generated_test/periods_partial_and_divisor.test.cpp
+  - test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
   - test/1_mytest/is_substring.test.cpp
+  - test/3_yukicoder/2626_2.test.cpp
   - test/3_yukicoder/1848.test.cpp
   - test/3_yukicoder/2858.test.cpp
-  - test/3_yukicoder/2626_2.test.cpp
-  - test/2_library_checker/string/zalgorithm.test.cpp
   - test/2_library_checker/string/run_enumerate.test.cpp
   - test/2_library_checker/string/run_enumerate_vec.test.cpp
+  - test/2_library_checker/string/zalgorithm.test.cpp
 documentation_of: string/z_algorithm.hpp
 layout: document
 redirect_from:

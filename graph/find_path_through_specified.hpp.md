@@ -235,8 +235,8 @@ data:
   timestamp: '2026-11-16 12:41:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/3_yukicoder/1775.test.cpp
   - test/3_yukicoder/1776.test.cpp
+  - test/3_yukicoder/1775.test.cpp
 documentation_of: graph/find_path_through_specified.hpp
 layout: document
 redirect_from:

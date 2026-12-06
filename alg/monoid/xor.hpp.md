@@ -51,11 +51,11 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
-  - test/3_yukicoder/2293.test.cpp
-  - test/3_yukicoder/1790.test.cpp
   - test/3_yukicoder/1602.test.cpp
+  - test/3_yukicoder/2293.test.cpp
   - test/3_yukicoder/2294.test.cpp
   - test/3_yukicoder/1641.test.cpp
+  - test/3_yukicoder/1790.test.cpp
 documentation_of: alg/monoid/xor.hpp
 layout: document
 redirect_from:

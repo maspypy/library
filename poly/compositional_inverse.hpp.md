@@ -1607,8 +1607,8 @@ data:
   requiredBy:
   - graph/count/count_labeled_bridgeless.hpp
   - graph/count/count_labeled_biconnected.hpp
-  - poly/schroder.hpp
   - poly/2d/compositional_inverse_2d.hpp
+  - poly/schroder.hpp
   timestamp: '2026-11-23 02:04:21+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

@@ -57,8 +57,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/lis_endpoint_lengths_and_weak_witness.test.cpp
-  - test/4_aoj/DPL_1_D.test.cpp
   - test/3_yukicoder/2230.test.cpp
+  - test/4_aoj/DPL_1_D.test.cpp
   - test/2_library_checker/other/longest_increasing_subsequence.test.cpp
 documentation_of: seq/longest_increasing_subsequence.hpp
 layout: document

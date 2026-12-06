@@ -676,8 +676,8 @@ data:
   timestamp: '2026-11-23 02:04:21+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/2_library_checker/graph/counting_eulerian_dense.test.cpp
   - test/2_library_checker/graph/counting_eulerian_sparse.test.cpp
+  - test/2_library_checker/graph/counting_eulerian_dense.test.cpp
 documentation_of: graph/count/BEST.hpp
 layout: document
 redirect_from:

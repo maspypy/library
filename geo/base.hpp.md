@@ -359,87 +359,87 @@ data:
   isVerificationFile: false
   path: geo/base.hpp
   requiredBy:
-  - convex/fenchel.hpp
-  - convex/lattice_point_count.hpp
-  - convex/lower_integer_hull.hpp
+  - graph/planar_graph.hpp
   - convex/line_min_function.hpp
+  - convex/fenchel.hpp
   - convex/lattice_point_sum_polynomial.hpp
   - convex/lattice_point_sum_polynomial_pq.hpp
+  - convex/lattice_point_count.hpp
+  - convex/lower_integer_hull.hpp
   - geo/incircle.hpp
-  - geo/convex_polygon_dp_order.hpp
-  - geo/reflection.hpp
-  - geo/incremental_convex_hull.hpp
-  - geo/polygon_triangulation.hpp
-  - geo/polygon.hpp
-  - geo/furthest_pair.hpp
-  - geo/minimum_enclosing_circle.hpp
   - geo/distance.hpp
-  - geo/cross_point.hpp
-  - geo/max_norm_sum.hpp
-  - geo/projection.hpp
-  - geo/delaunay_triangulation.hpp
-  - geo/dynamic_upper_hull.hpp
-  - geo/convex_polygon_union_area.hpp
-  - geo/closest_pair.hpp
-  - geo/minimum_three_distance_sum.hpp
+  - geo/minimum_enclosing_circle.hpp
   - geo/perpendicular_bisector.hpp
-  - geo/minkowski_sum.hpp
-  - geo/convex_layers.hpp
   - geo/rotating_swaps.hpp
-  - geo/convex_polygon.hpp
-  - geo/convex_polygon_maximum_incircle.hpp
-  - geo/delaunay_triangulation_of_convex_polygon.hpp
-  - geo/angle_sort.hpp
+  - geo/reflection.hpp
+  - geo/furthest_pair.hpp
   - geo/convex_hull.hpp
-  - geo/apollonian_circle.hpp
-  - geo/convex_polygon_edge_voronoi.hpp
+  - geo/polygon.hpp
   - geo/outcircle.hpp
+  - geo/cross_point.hpp
+  - geo/convex_polygon_dp_order.hpp
+  - geo/minkowski_sum.hpp
   - geo/count_points_in_triangles.hpp
-  - graph/planar_graph.hpp
+  - geo/max_norm_sum.hpp
+  - geo/delaunay_triangulation.hpp
+  - geo/convex_polygon_maximum_incircle.hpp
+  - geo/minimum_three_distance_sum.hpp
+  - geo/convex_polygon.hpp
+  - geo/polygon_triangulation.hpp
+  - geo/convex_layers.hpp
+  - geo/apollonian_circle.hpp
+  - geo/closest_pair.hpp
+  - geo/projection.hpp
+  - geo/dynamic_upper_hull.hpp
+  - geo/angle_sort.hpp
+  - geo/convex_polygon_union_area.hpp
+  - geo/incremental_convex_hull.hpp
+  - geo/convex_polygon_edge_voronoi.hpp
+  - geo/delaunay_triangulation_of_convex_polygon.hpp
   - random/random_polygon.hpp
   timestamp: '2026-10-27 15:41:25+09:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - test/5_ai_generated_test/minkowski_sum_parallel_edges.test.cpp
-  - test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
-  - test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
   - test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
-  - test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
-  - test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
-  - test/5_ai_generated_test/inside_polygon_concave_segment_clipping.test.cpp
-  - test/5_ai_generated_test/incircle_tangency_permutations.test.cpp
-  - test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
+  - test/5_ai_generated_test/minkowski_sum_parallel_edges.test.cpp
   - test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
-  - test/4_aoj/CGL_1_B.test.cpp
-  - test/4_aoj/CGL_2_A.test.cpp
-  - test/4_aoj/CGL_2_D.test.cpp
-  - test/4_aoj/CGL_2_C.test.cpp
-  - test/4_aoj/CGL_1_A.test.cpp
-  - test/4_aoj/CGL_2_B.test.cpp
-  - test/4_aoj/CGL_7_B.test.cpp
-  - test/4_aoj/CGL_7_C.test.cpp
-  - test/4_aoj/CGL_5_A.test.cpp
-  - test/1_mytest/convex_polygon_visible_range.test.cpp
-  - test/1_mytest/max_dot.test.cpp
-  - test/1_mytest/qoj5443.test.cpp
-  - test/1_mytest/lattice_point_sum_polynomial.test.cpp
-  - test/1_mytest/polygon_triangulation.test.cpp
-  - test/1_mytest/lattice_point_sum_polynomial_pq.test.cpp
-  - test/1_mytest/convex_polygon_side.test.cpp
-  - test/1_mytest/count_points_in_triangles.test.cpp
-  - test/1_mytest/incremental_ch.test.cpp
+  - test/5_ai_generated_test/incircle_tangency_permutations.test.cpp
+  - test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
+  - test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
+  - test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
+  - test/5_ai_generated_test/inside_polygon_concave_segment_clipping.test.cpp
+  - test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
+  - test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
   - test/1_mytest/count_lattice_point_in_convex_polygon.test.cpp
+  - test/1_mytest/convex_polygon_visible_range.test.cpp
+  - test/1_mytest/lattice_point_sum_polynomial.test.cpp
+  - test/1_mytest/count_points_in_triangles.test.cpp
+  - test/1_mytest/max_dot.test.cpp
+  - test/1_mytest/convex_polygon_side.test.cpp
+  - test/1_mytest/polygon_triangulation.test.cpp
+  - test/1_mytest/qoj5443.test.cpp
+  - test/1_mytest/lattice_point_sum_polynomial_pq.test.cpp
+  - test/1_mytest/incremental_ch.test.cpp
+  - test/3_yukicoder/3005.test.cpp
   - test/3_yukicoder/2602.test.cpp
   - test/3_yukicoder/1777.test.cpp
-  - test/3_yukicoder/3005.test.cpp
-  - test/2_library_checker/geometry/sort_points_by_argument.test.cpp
-  - test/2_library_checker/geometry/convex_layers.test.cpp
-  - test/2_library_checker/geometry/sort_points_by_argument_pair.test.cpp
-  - test/2_library_checker/geometry/count_points_in_triangles.test.cpp
-  - test/2_library_checker/geometry/closest_pair.test.cpp
-  - test/2_library_checker/geometry/closest_pair_dc.test.cpp
-  - test/2_library_checker/geometry/furthest_pair.test.cpp
+  - test/4_aoj/CGL_7_B.test.cpp
+  - test/4_aoj/CGL_2_A.test.cpp
+  - test/4_aoj/CGL_1_A.test.cpp
+  - test/4_aoj/CGL_2_B.test.cpp
+  - test/4_aoj/CGL_1_B.test.cpp
+  - test/4_aoj/CGL_2_C.test.cpp
+  - test/4_aoj/CGL_2_D.test.cpp
+  - test/4_aoj/CGL_5_A.test.cpp
+  - test/4_aoj/CGL_7_C.test.cpp
   - test/2_library_checker/geometry/static_convex_hull.test.cpp
+  - test/2_library_checker/geometry/furthest_pair.test.cpp
+  - test/2_library_checker/geometry/sort_points_by_argument.test.cpp
+  - test/2_library_checker/geometry/closest_pair.test.cpp
+  - test/2_library_checker/geometry/count_points_in_triangles.test.cpp
+  - test/2_library_checker/geometry/sort_points_by_argument_pair.test.cpp
+  - test/2_library_checker/geometry/closest_pair_dc.test.cpp
+  - test/2_library_checker/geometry/convex_layers.test.cpp
 documentation_of: geo/base.hpp
 layout: document
 redirect_from:

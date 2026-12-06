@@ -364,21 +364,21 @@ data:
   - graph/dag_path_cover.hpp
   - graph/maximum_weighted_antichain.hpp
   - game/graph_path_game.hpp
-  - flow/k_ary_optimization.hpp
   - flow/gomory_hu_tree.hpp
   - flow/binary_optimization.hpp
+  - flow/k_ary_optimization.hpp
   timestamp: '2026-11-27 16:47:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
   - test/5_ai_generated_test/gomory_hu_all_pairs_cuts.test.cpp
   - test/5_ai_generated_test/maxflow_capacity_change_cut.test.cpp
+  - test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
+  - test/3_yukicoder/1541.test.cpp
+  - test/3_yukicoder/2320.test.cpp
+  - test/3_yukicoder/177.test.cpp
   - test/4_aoj/GRL_6_A.test.cpp
   - test/4_aoj/2835.test.cpp
   - test/4_aoj/2251_1.test.cpp
-  - test/3_yukicoder/2320.test.cpp
-  - test/3_yukicoder/1541.test.cpp
-  - test/3_yukicoder/177.test.cpp
 documentation_of: flow/maxflow.hpp
 layout: document
 redirect_from:

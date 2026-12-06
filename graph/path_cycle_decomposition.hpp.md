@@ -177,8 +177,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
-  - test/1_mytest/count_indep_set.test.cpp
   - test/1_mytest/count_clique.test.cpp
+  - test/1_mytest/count_indep_set.test.cpp
 documentation_of: graph/path_cycle_decomposition.hpp
 layout: document
 redirect_from:

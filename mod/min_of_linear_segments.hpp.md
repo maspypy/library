@@ -77,8 +77,8 @@ data:
   isVerificationFile: false
   path: mod/min_of_linear_segments.hpp
   requiredBy:
-  - mod/min_of_linear.hpp
   - mod/max_of_linear_segments.hpp
+  - mod/min_of_linear.hpp
   - mod/first_mod_range_of_linear.hpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC

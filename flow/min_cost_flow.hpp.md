@@ -274,17 +274,17 @@ data:
   timestamp: '2026-11-27 16:59:39+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/min_cost_flow_dag_negative_slope_red.test.cpp
   - test/5_ai_generated_test/min_cost_flow_nonnegative_enumeration.test.cpp
+  - test/5_ai_generated_test/min_cost_flow_dag_negative_slope_red.test.cpp
   - test/5_ai_generated_test/min_cost_flow_dag_slope_enumeration.test.cpp
-  - test/4_aoj/GRL_6_B.test.cpp
   - test/3_yukicoder/1676.test.cpp
   - test/3_yukicoder/1288.test.cpp
-  - test/3_yukicoder/1301.test.cpp
-  - test/3_yukicoder/2604.test.cpp
-  - test/3_yukicoder/1678.test.cpp
   - test/3_yukicoder/1341.test.cpp
+  - test/3_yukicoder/1301.test.cpp
+  - test/3_yukicoder/1678.test.cpp
   - test/3_yukicoder/1324.test.cpp
+  - test/3_yukicoder/2604.test.cpp
+  - test/4_aoj/GRL_6_B.test.cpp
   - test/2_library_checker/graph/assignment_mcf.test.cpp
 documentation_of: flow/min_cost_flow.hpp
 layout: document
