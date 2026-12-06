@@ -6,7 +6,9 @@ struct Monoid_Min2 {
     T min1, min2;
     KEY key1, key2;
     bool add_element(KEY key, T x) {
-      if (key1 == key) { return chmin(min1, x); }
+      if (key1 == key) {
+        return chmin(min1, x);
+      }
       if (key2 == key) {
         bool upd = chmin(min2, x);
         if (min1 > min2) swap(min1, min2), swap(key1, key2);
@@ -31,6 +33,6 @@ struct Monoid_Min2 {
     x.add_element(y.key2, y.min2);
     return x;
   }
-  static constexpr X id() { return {infty<T>, infty<T>, -1, -1}; }
+  static constexpr X id() { return {infty<T>, infty<T>, -1, -2}; }
   static constexpr bool commute = true;
 };
