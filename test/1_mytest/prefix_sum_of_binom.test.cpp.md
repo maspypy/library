@@ -271,18 +271,20 @@ data:
     \    } else {\n      u128 t = 0;\n      FOR(i, m + 1, (a + 1) * B + 1) {\n   \
     \     t += u64(fact_inv<mint>(i).val) * (fact_inv<mint>(n - i).val);\n      }\n\
     \      return _get(n, a + 1) - mint::raw(t % mod) * fact<mint>(n);\n    }\n  \
-    \  return 0;\n  }\n\n private:\n  mint _get(int n, int k) {\n    if (n <= k *\
-    \ B) return POW[n];\n    return dat[k][n - k * B] * fact_inv<mint>(k * B);\n \
-    \ }\n};\n\ntemplate <typename mint>\nstruct Prefix_Sum_of_Binom_Offline {\n  vc<pair<int,\
-    \ int>> query;\n\n  void add(int n, int m) { query.eb(n, m); }\n\n  vc<mint> calc()\
-    \ {\n    int Q = len(query);\n    vc<mint> ANS(Q);\n    auto I = Mo::get_mo_order(query);\n\
-    \    int n = 0, m = 0;\n    mint ans = 0;\n    mint inv2 = inv<mint>(2);\n   \
-    \ for (auto& i : I) {\n      auto [nn, mm] = query[i];\n      while (n < nn) {\n\
-    \        ans = ans + ans - C<mint>(n, m - 1);\n        n++;\n      }\n      while\
-    \ (n > nn) {\n        ans += C<mint>(n - 1, m - 1);\n        ans *= inv2;\n  \
-    \      --n;\n      }\n      while (m < mm) {\n        ans += C<mint>(n, m++);\n\
-    \      }\n      while (m > mm) {\n        ans -= C<mint>(n, --m);\n      }\n \
-    \     ANS[i] = ans;\n    }\n    return ANS;\n  }\n};\n#line 6 \"test/1_mytest/prefix_sum_of_binom.test.cpp\"\
+    \  return 0;\n  }\n\n  // n,[L,R)\n  mint query(int n, int L, int R) {\n    chmax(L,\
+    \ 0), chmax(R, 0);\n    return query(n, R) - query(n, L);\n  }\n\n private:\n\
+    \  mint _get(int n, int k) {\n    if (n <= k * B) return POW[n];\n    return dat[k][n\
+    \ - k * B] * fact_inv<mint>(k * B);\n  }\n};\n\ntemplate <typename mint>\nstruct\
+    \ Prefix_Sum_of_Binom_Offline {\n  vc<pair<int, int>> query;\n\n  void add(int\
+    \ n, int m) { query.eb(n, m); }\n\n  vc<mint> calc() {\n    int Q = len(query);\n\
+    \    vc<mint> ANS(Q);\n    auto I = Mo::get_mo_order(query);\n    int n = 0, m\
+    \ = 0;\n    mint ans = 0;\n    mint inv2 = inv<mint>(2);\n    for (auto& i : I)\
+    \ {\n      auto [nn, mm] = query[i];\n      while (n < nn) {\n        ans = ans\
+    \ + ans - C<mint>(n, m - 1);\n        n++;\n      }\n      while (n > nn) {\n\
+    \        ans += C<mint>(n - 1, m - 1);\n        ans *= inv2;\n        --n;\n \
+    \     }\n      while (m < mm) {\n        ans += C<mint>(n, m++);\n      }\n  \
+    \    while (m > mm) {\n        ans -= C<mint>(n, --m);\n      }\n      ANS[i]\
+    \ = ans;\n    }\n    return ANS;\n  }\n};\n#line 6 \"test/1_mytest/prefix_sum_of_binom.test.cpp\"\
     \n\nusing mint = modint998;\n\nvoid test() {\n  FOR(LIM, 0, 500) {\n    Prefix_Sum_of_Binom<mint>\
     \ X(LIM);\n    FOR(N, LIM + 1) {\n      mint sm = 0;\n      FOR(k, N + 10) {\n\
     \        assert(sm == X.query(N, k));\n        sm += C<mint>(N, k);\n      }\n\
@@ -304,7 +306,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/prefix_sum_of_binom.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-06 22:28:16+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/prefix_sum_of_binom.test.cpp

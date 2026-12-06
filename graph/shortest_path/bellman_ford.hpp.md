@@ -132,7 +132,7 @@ data:
     \u3092\u8A08\u7B97\u3059\u308B.\n// \u5230\u9054\u4E0D\u53EF\u80FD\uFF1Ainfty<T>\n\
     // \u8CA0\u9589\u8DEF\u3092\u7D4C\u7531\u3057\u3066\u3044\u304F\u3089\u3067\u3082\
     \u5C0F\u3055\u304F\u3067\u304D\u308B\uFF1A-infty<T>\ntemplate <typename T, bool\
-    \ END = true, typename GT>\npair<vc<T>, vc<int>> bellman_ford(GT &G, int s) {\n\
+    \ END = false, typename GT>\npair<vc<T>, vc<int>> bellman_ford(GT &G, int s) {\n\
     \  int N = G.N;\n  vc<T> dist(N, infty<T>);\n  vc<int> par(N, -1);\n  dist[s]\
     \ = 0;\n  int loop = 0;\n  while (1) {\n    ++loop;\n    bool upd = 0;\n    FOR(v,\
     \ N) {\n      if (dist[v] == infty<T>) continue;\n      for (auto &&e : G[v])\
@@ -150,25 +150,25 @@ data:
     \u3082\u5168\u70B9\u3078\u306E\u8DDD\u96E2\u3092\u8A08\u7B97\u3059\u308B.\n//\
     \ \u5230\u9054\u4E0D\u53EF\u80FD\uFF1Ainfty<T>\n// \u8CA0\u9589\u8DEF\u3092\u7D4C\
     \u7531\u3057\u3066\u3044\u304F\u3089\u3067\u3082\u5C0F\u3055\u304F\u3067\u304D\
-    \u308B\uFF1A-infty<T>\ntemplate <typename T, bool END = true, typename GT>\npair<vc<T>,\
-    \ vc<int>> bellman_ford(GT &G, int s) {\n  int N = G.N;\n  vc<T> dist(N, infty<T>);\n\
-    \  vc<int> par(N, -1);\n  dist[s] = 0;\n  int loop = 0;\n  while (1) {\n    ++loop;\n\
-    \    bool upd = 0;\n    FOR(v, N) {\n      if (dist[v] == infty<T>) continue;\n\
-    \      for (auto &&e : G[v]) {\n        T before = dist[e.to];\n        T after\
-    \ = dist[v] + e.cost;\n        if (dist[v] == -infty<T>) {\n          after =\
-    \ -infty<T>;\n        }\n        chmax(after, -infty<T>);\n        if (before\
-    \ > after) {\n          par[e.to] = v;\n          upd = 1;\n          if (loop\
-    \ >= N) {\n            if constexpr (END) {\n              return {{}, {}};\n\
-    \            }\n            after = -infty<T>;\n          }\n          dist[e.to]\
-    \ = after;\n        }\n      }\n    }\n    if (!upd) break;\n  }\n  return {dist,\
-    \ par};\n}\n"
+    \u308B\uFF1A-infty<T>\ntemplate <typename T, bool END = false, typename GT>\n\
+    pair<vc<T>, vc<int>> bellman_ford(GT &G, int s) {\n  int N = G.N;\n  vc<T> dist(N,\
+    \ infty<T>);\n  vc<int> par(N, -1);\n  dist[s] = 0;\n  int loop = 0;\n  while\
+    \ (1) {\n    ++loop;\n    bool upd = 0;\n    FOR(v, N) {\n      if (dist[v] ==\
+    \ infty<T>) continue;\n      for (auto &&e : G[v]) {\n        T before = dist[e.to];\n\
+    \        T after = dist[v] + e.cost;\n        if (dist[v] == -infty<T>) {\n  \
+    \        after = -infty<T>;\n        }\n        chmax(after, -infty<T>);\n   \
+    \     if (before > after) {\n          par[e.to] = v;\n          upd = 1;\n  \
+    \        if (loop >= N) {\n            if constexpr (END) {\n              return\
+    \ {{}, {}};\n            }\n            after = -infty<T>;\n          }\n    \
+    \      dist[e.to] = after;\n        }\n      }\n    }\n    if (!upd) break;\n\
+    \  }\n  return {dist, par};\n}\n"
   dependsOn:
   - graph/base.hpp
   - ds/hashmap.hpp
   isVerificationFile: false
   path: graph/shortest_path/bellman_ford.hpp
   requiredBy: []
-  timestamp: '2026-11-16 12:41:54+09:00'
+  timestamp: '2026-12-06 22:28:16+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp

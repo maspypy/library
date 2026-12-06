@@ -378,7 +378,7 @@ data:
     \u3092\u8A08\u7B97\u3059\u308B.\n// \u5230\u9054\u4E0D\u53EF\u80FD\uFF1Ainfty<T>\n\
     // \u8CA0\u9589\u8DEF\u3092\u7D4C\u7531\u3057\u3066\u3044\u304F\u3089\u3067\u3082\
     \u5C0F\u3055\u304F\u3067\u304D\u308B\uFF1A-infty<T>\ntemplate <typename T, bool\
-    \ END = true, typename GT>\npair<vc<T>, vc<int>> bellman_ford(GT &G, int s) {\n\
+    \ END = false, typename GT>\npair<vc<T>, vc<int>> bellman_ford(GT &G, int s) {\n\
     \  int N = G.N;\n  vc<T> dist(N, infty<T>);\n  vc<int> par(N, -1);\n  dist[s]\
     \ = 0;\n  int loop = 0;\n  while (1) {\n    ++loop;\n    bool upd = 0;\n    FOR(v,\
     \ N) {\n      if (dist[v] == infty<T>) continue;\n      for (auto &&e : G[v])\
@@ -515,7 +515,7 @@ data:
   isVerificationFile: true
   path: test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-06 22:28:16+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp

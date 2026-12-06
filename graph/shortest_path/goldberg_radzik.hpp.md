@@ -163,59 +163,12 @@ data:
     \ {\n    for (auto& x : edges[c]) {\n      if (used[x]) continue;\n      used[x]\
     \ = 1;\n      DAG.add(c, x);\n    }\n    for (auto& x : edges[c]) {\n      used[x]\
     \ = 0;\n    }\n  }\n  DAG.build();\n  return DAG;\n}\n#line 2 \"graph/shortest_path/goldberg_radzik.hpp\"\
-    \n\n// O(NM) time.\n// END=true: \u5230\u9054\u53EF\u80FD\u306A\u8CA0\u9589\u8DEF\
-    \u304C\u3042\u308C\u3070\u7A7A\u914D\u5217\u3092\u8FD4\u3059.\n// END=false: \u8CA0\
-    \u9589\u8DEF\u306E\u5F71\u97FF\u3092\u53D7\u3051\u308B\u9802\u70B9\u3092 -infty<T>\
-    \ \u3068\u3059\u308B.\n// dist: \u521D\u671F\u8DDD\u96E2\uFF08\u6709\u9650\u5024\
-    \u307E\u305F\u306F infty<T>\uFF09\ntemplate <typename T, bool END = true, typename\
-    \ GT>\npair<vc<T>, vc<int>> goldberg_radzik(GT& G, vc<T> dist) {\n  const int\
-    \ N = G.N;\n  const T INF = infty<T>;\n  assert(len(dist) == N);\n\n  vc<int>\
-    \ par(N, -1);\n  auto [nc, comp] = strongly_connected_component(G);\n\n  CSR<int>\
-    \ V(nc);\n  FOR(v, N) V.add(comp[v], v);\n  V.build();\n\n  vc<int> ptr(N + 1),\
-    \ I;\n  I.reserve(G.M);\n  FOR(v, N) {\n    for (int i = G.indptr[v]; i < G.indptr[v\
-    \ + 1]; ++i) {\n      if (comp[G.csr_edges[i].to] == comp[v]) {\n        I.eb(i);\n\
-    \      }\n    }\n    ptr[v + 1] = len(I);\n  }\n\n  vc<int> state(N), it(N);\n\
-    \  vc<int> A, B, st;\n\n  FOR(c, nc) {\n    A.clear(), B.clear(), st.clear();\n\
-    \    bool neg = false;\n\n    for (int v : V[c]) {\n      if (dist[v] == -INF)\n\
-    \        neg = true;\n      else if (dist[v] != INF)\n        B.eb(v);\n    }\n\
-    \n    int K = V[c].size();\n    int round = 0;\n\n    while (!B.empty() && !neg)\
-    \ {\n      // Phase 1: DFS\n      A.clear();\n      for (int v : B) state[v] =\
-    \ 0;\n\n      auto enter = [&](int v) {\n        state[v] = 1;\n        it[v]\
-    \ = ptr[v];\n        st.eb(v);\n      };\n\n      for (int s : B) {\n        if\
-    \ (state[s]) continue;\n        enter(s);\n\n        while (!st.empty()) {\n \
-    \         int u = st.back();\n\n          if (it[u] == ptr[u + 1]) {\n       \
-    \     state[u] = 2;\n            A.eb(u);\n            st.pop_back();\n      \
-    \      continue;\n          }\n\n          auto& e = G.csr_edges[I[it[u]++]];\n\
-    \          int v = e.to;\n          T x = dist[u] + T(e.cost);\n\n          if\
-    \ (x >= dist[v]) continue;\n\n          if (state[v] == 1) {\n            neg\
-    \ = true;\n            break;\n          }\n\n          dist[v] = x;\n       \
-    \   par[v] = u;\n\n          if (state[v] == 0) enter(v);\n        }\n\n     \
-    \   if (neg) break;\n      }\n\n      if (neg) break;\n\n      for (int v : A)\
-    \ state[v] = 0;\n      B.clear();\n\n      for (int k = len(A) - 1; k >= 0; --k)\
-    \ {\n        int u = A[k];\n\n        for (int i = ptr[u]; i < ptr[u + 1]; ++i)\
-    \ {\n          auto& e = G.csr_edges[I[i]];\n          int v = e.to;\n\n     \
-    \     if (chmin(dist[v], dist[u] + T(e.cost))) {\n            par[v] = u;\n\n\
-    \            if (!state[v]) {\n              state[v] = 1;\n              B.eb(v);\n\
-    \            }\n          }\n        }\n      }\n\n      // DFS \u3067\u691C\u51FA\
-    \u3067\u304D\u306A\u304B\u3063\u305F\u8CA0\u9589\u8DEF\u3078\u306E\u5BFE\u51E6\
-    \n      if (++round == K && !B.empty()) neg = true;\n    }\n\n    if (neg) {\n\
-    \      if constexpr (END) return {{}, {}};\n\n      for (int v : V[c]) {\n   \
-    \     dist[v] = -INF;\n        par[v] = -1;\n      }\n    }\n\n    // SCC \u5916\
-    \u3078\u306E\u8FBA\n    for (int u : V[c]) {\n      if (dist[u] == INF) continue;\n\
-    \n      for (auto& e : G[u]) {\n        int v = e.to;\n        if (comp[v] ==\
-    \ c) continue;\n        if (dist[v] == -INF) continue;\n\n        if (dist[u]\
-    \ == -INF) {\n          dist[v] = -INF;\n          par[v] = -1;\n        } else\
-    \ if (chmin(dist[v], dist[u] + T(e.cost))) {\n          par[v] = u;\n        }\n\
-    \      }\n    }\n  }\n\n  return {dist, par};\n}\n\ntemplate <typename T, bool\
-    \ END = true, typename GT>\npair<vc<T>, vc<int>> goldberg_radzik(GT& G, int s)\
-    \ {\n  vc<T> dist(G.N, infty<T>);\n  dist[s] = 0;\n  return goldberg_radzik<T,\
-    \ END>(G, move(dist));\n}\n"
-  code: "#include \"graph/strongly_connected_component.hpp\"\n\n// O(NM) time.\n//\
-    \ END=true: \u5230\u9054\u53EF\u80FD\u306A\u8CA0\u9589\u8DEF\u304C\u3042\u308C\
+    \n\n// worst O(NM) \u3060\u304C\u9AD8\u901F\u306A\u3053\u3068\u3082\u3042\u308B\
+    .\n// END=true: \u5230\u9054\u53EF\u80FD\u306A\u8CA0\u9589\u8DEF\u304C\u3042\u308C\
     \u3070\u7A7A\u914D\u5217\u3092\u8FD4\u3059.\n// END=false: \u8CA0\u9589\u8DEF\u306E\
     \u5F71\u97FF\u3092\u53D7\u3051\u308B\u9802\u70B9\u3092 -infty<T> \u3068\u3059\u308B\
     .\n// dist: \u521D\u671F\u8DDD\u96E2\uFF08\u6709\u9650\u5024\u307E\u305F\u306F\
-    \ infty<T>\uFF09\ntemplate <typename T, bool END = true, typename GT>\npair<vc<T>,\
+    \ infty<T>\uFF09\ntemplate <typename T, bool END = false, typename GT>\npair<vc<T>,\
     \ vc<int>> goldberg_radzik(GT& G, vc<T> dist) {\n  const int N = G.N;\n  const\
     \ T INF = infty<T>;\n  assert(len(dist) == N);\n\n  vc<int> par(N, -1);\n  auto\
     \ [nc, comp] = strongly_connected_component(G);\n\n  CSR<int> V(nc);\n  FOR(v,\
@@ -254,10 +207,58 @@ data:
     \      if (dist[v] == -INF) continue;\n\n        if (dist[u] == -INF) {\n    \
     \      dist[v] = -INF;\n          par[v] = -1;\n        } else if (chmin(dist[v],\
     \ dist[u] + T(e.cost))) {\n          par[v] = u;\n        }\n      }\n    }\n\
-    \  }\n\n  return {dist, par};\n}\n\ntemplate <typename T, bool END = true, typename\
+    \  }\n\n  return {dist, par};\n}\n\ntemplate <typename T, bool END = false, typename\
     \ GT>\npair<vc<T>, vc<int>> goldberg_radzik(GT& G, int s) {\n  vc<T> dist(G.N,\
     \ infty<T>);\n  dist[s] = 0;\n  return goldberg_radzik<T, END>(G, move(dist));\n\
-    }"
+    }\n"
+  code: "#include \"graph/strongly_connected_component.hpp\"\n\n// worst O(NM) \u3060\
+    \u304C\u9AD8\u901F\u306A\u3053\u3068\u3082\u3042\u308B.\n// END=true: \u5230\u9054\
+    \u53EF\u80FD\u306A\u8CA0\u9589\u8DEF\u304C\u3042\u308C\u3070\u7A7A\u914D\u5217\
+    \u3092\u8FD4\u3059.\n// END=false: \u8CA0\u9589\u8DEF\u306E\u5F71\u97FF\u3092\u53D7\
+    \u3051\u308B\u9802\u70B9\u3092 -infty<T> \u3068\u3059\u308B.\n// dist: \u521D\u671F\
+    \u8DDD\u96E2\uFF08\u6709\u9650\u5024\u307E\u305F\u306F infty<T>\uFF09\ntemplate\
+    \ <typename T, bool END = false, typename GT>\npair<vc<T>, vc<int>> goldberg_radzik(GT&\
+    \ G, vc<T> dist) {\n  const int N = G.N;\n  const T INF = infty<T>;\n  assert(len(dist)\
+    \ == N);\n\n  vc<int> par(N, -1);\n  auto [nc, comp] = strongly_connected_component(G);\n\
+    \n  CSR<int> V(nc);\n  FOR(v, N) V.add(comp[v], v);\n  V.build();\n\n  vc<int>\
+    \ ptr(N + 1), I;\n  I.reserve(G.M);\n  FOR(v, N) {\n    for (int i = G.indptr[v];\
+    \ i < G.indptr[v + 1]; ++i) {\n      if (comp[G.csr_edges[i].to] == comp[v]) {\n\
+    \        I.eb(i);\n      }\n    }\n    ptr[v + 1] = len(I);\n  }\n\n  vc<int>\
+    \ state(N), it(N);\n  vc<int> A, B, st;\n\n  FOR(c, nc) {\n    A.clear(), B.clear(),\
+    \ st.clear();\n    bool neg = false;\n\n    for (int v : V[c]) {\n      if (dist[v]\
+    \ == -INF)\n        neg = true;\n      else if (dist[v] != INF)\n        B.eb(v);\n\
+    \    }\n\n    int K = V[c].size();\n    int round = 0;\n\n    while (!B.empty()\
+    \ && !neg) {\n      // Phase 1: DFS\n      A.clear();\n      for (int v : B) state[v]\
+    \ = 0;\n\n      auto enter = [&](int v) {\n        state[v] = 1;\n        it[v]\
+    \ = ptr[v];\n        st.eb(v);\n      };\n\n      for (int s : B) {\n        if\
+    \ (state[s]) continue;\n        enter(s);\n\n        while (!st.empty()) {\n \
+    \         int u = st.back();\n\n          if (it[u] == ptr[u + 1]) {\n       \
+    \     state[u] = 2;\n            A.eb(u);\n            st.pop_back();\n      \
+    \      continue;\n          }\n\n          auto& e = G.csr_edges[I[it[u]++]];\n\
+    \          int v = e.to;\n          T x = dist[u] + T(e.cost);\n\n          if\
+    \ (x >= dist[v]) continue;\n\n          if (state[v] == 1) {\n            neg\
+    \ = true;\n            break;\n          }\n\n          dist[v] = x;\n       \
+    \   par[v] = u;\n\n          if (state[v] == 0) enter(v);\n        }\n\n     \
+    \   if (neg) break;\n      }\n\n      if (neg) break;\n\n      for (int v : A)\
+    \ state[v] = 0;\n      B.clear();\n\n      for (int k = len(A) - 1; k >= 0; --k)\
+    \ {\n        int u = A[k];\n\n        for (int i = ptr[u]; i < ptr[u + 1]; ++i)\
+    \ {\n          auto& e = G.csr_edges[I[i]];\n          int v = e.to;\n\n     \
+    \     if (chmin(dist[v], dist[u] + T(e.cost))) {\n            par[v] = u;\n\n\
+    \            if (!state[v]) {\n              state[v] = 1;\n              B.eb(v);\n\
+    \            }\n          }\n        }\n      }\n\n      // DFS \u3067\u691C\u51FA\
+    \u3067\u304D\u306A\u304B\u3063\u305F\u8CA0\u9589\u8DEF\u3078\u306E\u5BFE\u51E6\
+    \n      if (++round == K && !B.empty()) neg = true;\n    }\n\n    if (neg) {\n\
+    \      if constexpr (END) return {{}, {}};\n\n      for (int v : V[c]) {\n   \
+    \     dist[v] = -INF;\n        par[v] = -1;\n      }\n    }\n\n    // SCC \u5916\
+    \u3078\u306E\u8FBA\n    for (int u : V[c]) {\n      if (dist[u] == INF) continue;\n\
+    \n      for (auto& e : G[u]) {\n        int v = e.to;\n        if (comp[v] ==\
+    \ c) continue;\n        if (dist[v] == -INF) continue;\n\n        if (dist[u]\
+    \ == -INF) {\n          dist[v] = -INF;\n          par[v] = -1;\n        } else\
+    \ if (chmin(dist[v], dist[u] + T(e.cost))) {\n          par[v] = u;\n        }\n\
+    \      }\n    }\n  }\n\n  return {dist, par};\n}\n\ntemplate <typename T, bool\
+    \ END = false, typename GT>\npair<vc<T>, vc<int>> goldberg_radzik(GT& G, int s)\
+    \ {\n  vc<T> dist(G.N, infty<T>);\n  dist[s] = 0;\n  return goldberg_radzik<T,\
+    \ END>(G, move(dist));\n}"
   dependsOn:
   - graph/strongly_connected_component.hpp
   - graph/base.hpp
@@ -266,7 +267,7 @@ data:
   isVerificationFile: false
   path: graph/shortest_path/goldberg_radzik.hpp
   requiredBy: []
-  timestamp: '2026-12-06 05:00:52+09:00'
+  timestamp: '2026-12-06 22:28:16+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/4_aoj/GRL_1_B_2.test.cpp
