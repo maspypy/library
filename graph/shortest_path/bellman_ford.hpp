@@ -5,7 +5,7 @@
 // そうでない場合負閉路があっても全点への距離を計算する.
 // 到達不可能：infty<T>
 // 負閉路を経由していくらでも小さくできる：-infty<T>
-template <typename T, bool END = true, typename GT>
+template <typename T, bool END = false, typename GT>
 pair<vc<T>, vc<int>> bellman_ford(GT &G, int s) {
   int N = G.N;
   vc<T> dist(N, infty<T>);

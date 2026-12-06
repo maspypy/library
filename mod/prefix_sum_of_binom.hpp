@@ -54,6 +54,12 @@ struct Prefix_Sum_of_Binom {
     return 0;
   }
 
+  // n,[L,R)
+  mint query(int n, int L, int R) {
+    chmax(L, 0), chmax(R, 0);
+    return query(n, R) - query(n, L);
+  }
+
  private:
   mint _get(int n, int k) {
     if (n <= k * B) return POW[n];

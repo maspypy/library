@@ -1,10 +1,10 @@
 #include "graph/strongly_connected_component.hpp"
 
-// O(NM) time.
+// worst O(NM) だが高速なこともある.
 // END=true: 到達可能な負閉路があれば空配列を返す.
 // END=false: 負閉路の影響を受ける頂点を -infty<T> とする.
 // dist: 初期距離（有限値または infty<T>）
-template <typename T, bool END = true, typename GT>
+template <typename T, bool END = false, typename GT>
 pair<vc<T>, vc<int>> goldberg_radzik(GT& G, vc<T> dist) {
   const int N = G.N;
   const T INF = infty<T>;
@@ -148,7 +148,7 @@ pair<vc<T>, vc<int>> goldberg_radzik(GT& G, vc<T> dist) {
   return {dist, par};
 }
 
-template <typename T, bool END = true, typename GT>
+template <typename T, bool END = false, typename GT>
 pair<vc<T>, vc<int>> goldberg_radzik(GT& G, int s) {
   vc<T> dist(G.N, infty<T>);
   dist[s] = 0;
