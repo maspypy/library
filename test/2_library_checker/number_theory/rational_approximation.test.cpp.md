@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: nt/rational_binary_search.hpp
     title: nt/rational_binary_search.hpp
   - icon: ':question:'
@@ -12,9 +12,9 @@ data:
     title: other/io.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/rational_approximation
@@ -265,19 +265,20 @@ data:
     \ YA(bool t = 1) { print(t ? \"YA\" : \"TIDAK\"); }\nvoid TIDAK(bool t = 1) {\
     \ YA(!t); }\nvoid Alice(bool t = 1) { print(t ? \"Alice\" : \"Bob\"); }\nvoid\
     \ Bob(bool t = 1) { Alice(!t); }\n#line 1 \"nt/rational_binary_search.hpp\"\n\
-    // Source: https://github.com/maspypy/library/blob/main/nt/rational_binary_search.hpp\n\
-    \n// 0/1 OK, 1/0 NG. 3N \u304C\u30AA\u30FC\u30D0\u30FC\u30D5\u30ED\u30FC\u3057\
-    \u306A\u3044. unsigned OK.\n// return : (a,b,c,d) such that a/b OK, c/d NG.\n\
-    template <typename T, typename F>\ntuple<T, T, T, T> rational_binary_search(F\
-    \ check, T N) {\n  assert(check(0, 1) && !check(1, 0));\n  auto dfs = [&](auto&\
-    \ dfs, bool side, T& a, T& b, T c, T d) -> void {\n    if (a + c > N || b + d\
-    \ > N) return;\n    if (check(a + c, b + d) == side) {\n      a += c, b += d;\n\
-    \      dfs(dfs, side, a, b, c + c, d + d);\n    }\n    if (a + c <= N && b + d\
-    \ <= N && check(a + c, b + d) == side) a += c, b += d;\n  };\n\n  T a = 0, b =\
-    \ 1, c = 1, d = 0;\n  while (a + c <= N && b + d <= N) { dfs(dfs, true, a, b,\
-    \ c, d), dfs(dfs, false, c, d, a, b); }\n  return {a, b, c, d};\n}\n#line 5 \"\
-    test/2_library_checker/number_theory/rational_approximation.test.cpp\"\n\nvoid\
-    \ solve() {\n  U64(N, x, y);\n  auto [a, b, c, d] = rational_binary_search<u32>([&](u64\
+    // 0/1 OK, 1/0 NG. unsigned OK.\n// 1 <= NUM_LIM, DEN_LIM <= numeric_limits<T>::max().\n\
+    // return : (a,b,c,d) such that a/b OK, c/d NG.\ntemplate <typename T, typename\
+    \ F>\ntuple<T, T, T, T> rational_binary_search(F check, T NUM_LIM, T DEN_LIM)\
+    \ {\n  assert(NUM_LIM >= 1 && DEN_LIM >= 1);\n  assert(check(0, 1) && !check(1,\
+    \ 0));\n\n  auto fits = [&](T a, T b, T c, T d) -> bool {\n    return c <= NUM_LIM\
+    \ - a && d <= DEN_LIM - b;\n  };\n\n  auto dfs = [&](auto& dfs, bool side, T&\
+    \ a, T& b, T c, T d) -> void {\n    if (!fits(a, b, c, d) || check(a + c, b +\
+    \ d) != side) return;\n    a += c, b += d;\n    if (c <= (NUM_LIM - a) / 2 &&\
+    \ d <= (DEN_LIM - b) / 2)\n      dfs(dfs, side, a, b, c + c, d + d);\n    if (fits(a,\
+    \ b, c, d) && check(a + c, b + d) == side) a += c, b += d;\n  };\n\n  T a = 0,\
+    \ b = 1, c = 1, d = 0;\n  while (fits(a, b, c, d)) {\n    dfs(dfs, true, a, b,\
+    \ c, d), dfs(dfs, false, c, d, a, b);\n  }\n  return {a, b, c, d};\n}\n#line 5\
+    \ \"test/2_library_checker/number_theory/rational_approximation.test.cpp\"\n\n\
+    void solve() {\n  U64(N, x, y);\n  auto [a, b, c, d] = rational_binary_search<u32>([&](u64\
     \ a, u64 b) -> bool { return a * y <= b * x; }, N);\n  if (a * y == b * x) {\n\
     \    print(a, b, a, b);\n  } else {\n    print(a, b, c, d);\n  }\n}\n\nint main()\
     \ {\n  INT(T);\n  FOR(T) solve();\n  return 0;\n}\n"
@@ -294,8 +295,8 @@ data:
   isVerificationFile: true
   path: test/2_library_checker/number_theory/rational_approximation.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-13 15:43:46+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: test/2_library_checker/number_theory/rational_approximation.test.cpp
 layout: document

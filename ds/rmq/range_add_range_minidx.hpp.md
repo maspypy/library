@@ -100,7 +100,7 @@ data:
     \    if (i == n) return;\n    T t = seg.get(i).min + x;\n    seg.set(i, {t, t,\
     \ i});\n  }\n  void apply_all(T x) { lazy += x; }\n\n  void set(int i, T x) {\n\
     \    T now = prod(i, i + 1).fi;\n    apply(i, i + 1, x - now);\n  }\n\n  void\
-    \ multiply(int i, T x) {\n    T now = prod(i, i + 1).fi;\n    if (now < x) apply(i,\
+    \ multiply(int i, T x) {\n    T now = prod(i, i + 1).fi;\n    if (now > x) apply(i,\
     \ i + 1, x - now);\n  }\n};\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/ds/rmq/range_add_range_minidx.hpp\n\
     #include \"ds/segtree/segtree.hpp\"\n\n// INF+x==INF \u307F\u305F\u3044\u306A\u51E6\
@@ -134,14 +134,14 @@ data:
     \ i, T x) {\n    if (i == n) return;\n    T t = seg.get(i).min + x;\n    seg.set(i,\
     \ {t, t, i});\n  }\n  void apply_all(T x) { lazy += x; }\n\n  void set(int i,\
     \ T x) {\n    T now = prod(i, i + 1).fi;\n    apply(i, i + 1, x - now);\n  }\n\
-    \n  void multiply(int i, T x) {\n    T now = prod(i, i + 1).fi;\n    if (now <\
+    \n  void multiply(int i, T x) {\n    T now = prod(i, i + 1).fi;\n    if (now >\
     \ x) apply(i, i + 1, x - now);\n  }\n};\n"
   dependsOn:
   - ds/segtree/segtree.hpp
   isVerificationFile: false
   path: ds/rmq/range_add_range_minidx.hpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-13 15:43:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: ds/rmq/range_add_range_minidx.hpp

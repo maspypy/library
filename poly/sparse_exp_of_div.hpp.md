@@ -616,27 +616,28 @@ data:
     \n  vc<P> dat_a, dat_b;\n  FOR(i, len(a)) if (a[i] != mint(0)) dat_a.eb(i, a[i]);\n\
     \  FOR(i, 1, len(b)) if (b[i] != mint(0)) dat_b.eb(i, b[i]);\n\n  vc<mint> f(N\
     \ + 1);\n  vc<mint> df(N);\n  f[0] = mint(1);\n  FOR(n, N) {\n    mint v = 0;\n\
-    \    for (auto&& [i, bi]: dat_b) {\n      if (i > n) break;\n      v -= bi * df[n\
-    \ - i];\n    }\n    for (auto&& [i, ai]: dat_a) {\n      if (i > n) break;\n \
-    \     v += ai * f[n - i];\n    }\n    df[n] = v;\n    f[n + 1] = df[n] * inv<mint>(n\
+    \    for (auto&& [i, bi] : dat_b) {\n      if (i > n) break;\n      v -= bi *\
+    \ df[n - i];\n    }\n    for (auto&& [i, ai] : dat_a) {\n      if (i > n) break;\n\
+    \      v += ai * f[n - i];\n    }\n    df[n] = v;\n    f[n + 1] = df[n] * inv<mint>(n\
     \ + 1);\n  }\n  return f;\n}\n\n// F'/F = a/b \u306E\u89E3\u306E\u3001[x^K]F \u3092\
     \u6C42\u3081\u308B\u3002\u53F3\u8FBA\u306F\u4F4E\u6B21\u306E\u6709\u7406\u5F0F\
     \u3002\ntemplate <typename mint>\nmint from_log_differentiation_kth(int K, vc<mint>&\
     \ a, vc<mint>& b) {\n  assert(b[0] == mint(1));\n  int r = max(len(a), len(b)\
-    \ - 1);\n  vvc<mint> c(r + 1);\n  FOR(i, r + 1) {\n    mint c0 = 0, c1 = 0;\n\
-    \    if (i < len(b)) c0 += mint(r - i) * b[i];\n    if (i < len(b)) c1 += b[i];\n\
-    \    if (0 <= i - 1 && i - 1 < len(b)) c0 -= a[i - 1];\n    c[i] = {c0, c1};\n\
-    \  }\n  auto f = from_log_differentiation(r - 1, a, b);\n  mint ANS = kth_term_of_p_recursive(f,\
-    \ c, K);\n  return ANS;\n}\n#line 3 \"poly/sparse_exp_of_div.hpp\"\n\n// exp(f/g)\
-    \ \u3067 f,g \u304C sparse\ntemplate <typename mint>\nvc<mint> sparse_exp_of_div(int\
-    \ N, const vc<mint>& f, const vc<mint>& g) {\n  assert(f[0] == mint(0));\n  assert(g[0]\
-    \ == mint(1));\n  using P = pair<int, mint>;\n  vc<P> dat_f, dat_g;\n  FOR(i,\
-    \ len(f)) if (f[i] != mint(0)) dat_f.eb(i, f[i]);\n  FOR(i, len(g)) if (g[i] !=\
-    \ mint(0)) dat_g.eb(i, g[i]);\n\n  vc<mint> a(len(f) + len(g) - 2), b(2 * len(g)\
-    \ - 1);\n  // a = f'g-fg', b = g^2\n  for (auto&& [i, x]: dat_f) {\n    for (auto&&\
-    \ [j, y]: dat_g) { a[i + j - 1] += x * y * mint(i - j); }\n  }\n  for (auto&&\
-    \ [i, x]: dat_g) {\n    for (auto&& [j, y]: dat_g) { b[i + j] += x * y; }\n  }\n\
-    \  return from_log_differentiation(N, a, b);\n}\n"
+    \ - 1);\n  if (r == 0) return mint(K == 0);\n  vvc<mint> c(r + 1);\n  FOR(i, r\
+    \ + 1) {\n    mint c0 = 0, c1 = 0;\n    if (i < len(b)) c0 += mint(r - i) * b[i];\n\
+    \    if (i < len(b)) c1 += b[i];\n    if (0 <= i - 1 && i - 1 < len(a)) c0 -=\
+    \ a[i - 1];\n    c[i] = {c0, c1};\n  }\n  auto f = from_log_differentiation(r\
+    \ - 1, a, b);\n  mint ANS = kth_term_of_p_recursive(f, c, K);\n  return ANS;\n\
+    }\n#line 3 \"poly/sparse_exp_of_div.hpp\"\n\n// exp(f/g) \u3067 f,g \u304C sparse\n\
+    template <typename mint>\nvc<mint> sparse_exp_of_div(int N, const vc<mint>& f,\
+    \ const vc<mint>& g) {\n  assert(f[0] == mint(0));\n  assert(g[0] == mint(1));\n\
+    \  using P = pair<int, mint>;\n  vc<P> dat_f, dat_g;\n  FOR(i, len(f)) if (f[i]\
+    \ != mint(0)) dat_f.eb(i, f[i]);\n  FOR(i, len(g)) if (g[i] != mint(0)) dat_g.eb(i,\
+    \ g[i]);\n\n  vc<mint> a(len(f) + len(g) - 2), b(2 * len(g) - 1);\n  // a = f'g-fg',\
+    \ b = g^2\n  for (auto&& [i, x]: dat_f) {\n    for (auto&& [j, y]: dat_g) { a[i\
+    \ + j - 1] += x * y * mint(i - j); }\n  }\n  for (auto&& [i, x]: dat_g) {\n  \
+    \  for (auto&& [j, y]: dat_g) { b[i + j] += x * y; }\n  }\n  return from_log_differentiation(N,\
+    \ a, b);\n}\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/poly/sparse_exp_of_div.hpp\n\
     #include \"poly/from_log_differentiation.hpp\"\n\n// exp(f/g) \u3067 f,g \u304C\
     \ sparse\ntemplate <typename mint>\nvc<mint> sparse_exp_of_div(int N, const vc<mint>&\
@@ -669,7 +670,7 @@ data:
   isVerificationFile: false
   path: poly/sparse_exp_of_div.hpp
   requiredBy: []
-  timestamp: '2026-11-27 04:31:26+09:00'
+  timestamp: '2026-12-13 15:43:46+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/1080_2.test.cpp
