@@ -96,6 +96,6 @@ struct Range_Add_Range_MinIdx {
 
   void multiply(int i, T x) {
     T now = prod(i, i + 1).fi;
-    if (now < x) apply(i, i + 1, x - now);
+    if (now > x) apply(i, i + 1, x - now);
   }
 };
