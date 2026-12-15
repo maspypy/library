@@ -24,15 +24,15 @@ ANS_TYPE convex_floor_sum(U N, F1 above, F2 slope) {
   U x = 0, y = 0;
   max_add([&](U x, U y) -> bool { return !above(x, y); }, x, y, 0, 1);
   ++y;
-  T ANS = 2 * (y - 1); //  [0,1) x [1,y)
+  T ANS = T(2) * T(y - 1);  //  [0,1) x [1,y)
 
   auto add_ANS = [&](U& x, U& y, U a, U b) -> void {
     U x0 = x, y0 = y;
     max_add(check, x, y, a, b);
     U n = (x - x0) / a;
     //  (x0,y0) to (x,y)
-    ANS += 2 * (y0 - 1) * (x - x0);
-    ANS += (x - x0 + 1) * (y - y0 + 1) - (n + 1);
+    ANS += T(2) * T(y0 - 1) * T(x - x0);
+    ANS += T(x - x0 + 1) * T(y - y0 + 1) - T(n + 1);
   };
 
   add_ANS(x, y, 1, 0);
@@ -53,7 +53,8 @@ ANS_TYPE convex_floor_sum(U N, F1 above, F2 slope) {
     };
     max_add(f, a, b, c, d);
     if (check(x + a + c, y + b + d)) {
-      max_add([&](U a, U b) -> bool { return check(x + a, y + b); }, c, d, a, b);
+      max_add(
+          [&](U a, U b) -> bool { return check(x + a, y + b); }, c, d, a, b);
       SBT.eb(a, b, c, d);
       continue;
     }

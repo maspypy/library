@@ -83,13 +83,13 @@ vc<int> restore_euler_tour(int N, vc<int> A) {
     if (!FS[L] || !FS[R]) continue;
     vc<int> I;
     I.eb(L);
-    FS.enumerate(L + 1, R, [&](int i) -> void { I.eb(i); });
+    FS.enumerate(L + 1, R, [&](int i, bool) -> void { I.eb(i); });
     I.eb(R);
     vc<int> B = rearrange(A, I);
     if (len(B) % 2 == 0) return {};
     solve_local(B);
     FOR(i, len(B)) A[I[i]] = B[i];
-    FS.enumerate(L, R, [&](int i) -> void { rm(i); });
+    FS.enumerate(L, R, [&](int i, bool) -> void { rm(i); });
   }
 
   auto solve_local_2 = [&](vc<int>& A) -> void {

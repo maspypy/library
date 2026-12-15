@@ -59,7 +59,7 @@ struct Dynamic_Dual_SegTree {
 
   // root[l:r) を other[l:r)*x で上書きしたものを返す
   np copy_interval(np root, np other, ll l, ll r, X x) {
-    if (root == other) return root;
+    +if (root == other) return apply(root, l, r, x);
     root = clone(root);
     copy_interval_rec(root, other, L0, R0, l, r, x);
     return root;

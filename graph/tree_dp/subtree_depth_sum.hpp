@@ -17,7 +17,7 @@ struct Subtree_Depth_Sum {
     };
     auto f_ev = [&](Data A, int) -> Data { return {A.fi + 1, A.se}; };
     auto f_ve = [&](Data A, int r, int nxt_r) -> Data {
-      WT x = abs(tree.depth_weight[r] - tree.depth_weight[nxt_r]);
+      WT x = abs(tree.depth_weighted[r] - tree.depth_weighted[nxt_r]);
       return {A.fi, A.se + A.fi * x};
     };
 

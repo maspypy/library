@@ -5,7 +5,8 @@
 
 void solve() {
   U64(N, x, y);
-  auto [a, b, c, d] = rational_binary_search<u32>([&](u64 a, u64 b) -> bool { return a * y <= b * x; }, N);
+  auto [a, b, c, d] = rational_binary_search<u32>(
+      [&](u64 a, u64 b) -> bool { return a * y <= b * x; }, N, N);
   if (a * y == b * x) {
     print(a, b, a, b);
   } else {
