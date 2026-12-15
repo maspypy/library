@@ -94,8 +94,8 @@ data:
     path: test/3_yukicoder/502_2.test.cpp
     title: test/3_yukicoder/502_2.test.cpp
   - icon: ':x:'
-    path: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
-    title: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+    path: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
+    title: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
   _verificationStatusIcon: ':question:'
@@ -131,7 +131,7 @@ data:
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+  - test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
   - test/1_mytest/chirp_z.test.cpp
   - test/1_mytest/vandermonde.test.cpp
   - test/1_mytest/partial_frac.test.cpp

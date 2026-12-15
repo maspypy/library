@@ -1411,8 +1411,8 @@ data:
     path: test/4_aoj/NTL_2_C.test.cpp
     title: test/4_aoj/NTL_2_C.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
-    title: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+    path: test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
+    title: test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
     title: test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
@@ -1438,8 +1438,8 @@ data:
     path: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
     title: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
   - icon: ':x:'
-    path: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
-    title: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+    path: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
+    title: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
     title: test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
@@ -1723,12 +1723,12 @@ data:
   timestamp: '2026-11-23 02:04:21+09:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+  - test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
   - test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
   - test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
   - test/5_ai_generated_test/fps_inv_dispatch_boundaries.test.cpp
+  - test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
   - test/5_ai_generated_test/online_convolution_ntt_alternate_primes.test.cpp
-  - test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
   - test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
   - test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
   - test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp

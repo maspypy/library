@@ -1054,8 +1054,8 @@ data:
     path: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
     title: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
-    title: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
+    path: test/5_ai_generated_test/find_nontransitive_triple_induced_path.test.cpp
+    title: test/5_ai_generated_test/find_nontransitive_triple_induced_path.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/gomory_hu_all_pairs_cuts.test.cpp
     title: test/5_ai_generated_test/gomory_hu_all_pairs_cuts.test.cpp
@@ -1290,10 +1290,10 @@ data:
   - test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
   - test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
   - test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
-  - test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
   - test/5_ai_generated_test/gomory_hu_all_pairs_cuts.test.cpp
   - test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
   - test/5_ai_generated_test/maxflow_capacity_change_cut.test.cpp
+  - test/5_ai_generated_test/find_nontransitive_triple_induced_path.test.cpp
   - test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
   - test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
   - test/5_ai_generated_test/dominator_tree_vertex_deletion.test.cpp

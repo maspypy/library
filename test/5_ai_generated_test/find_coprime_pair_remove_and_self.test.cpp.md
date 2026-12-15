@@ -425,7 +425,7 @@ data:
     \ [p, e] : factor_by_spf(A[i], spf)) {\n      if (p < 20) continue;\n      if\
     \ (bidx[p] == -1) {\n        FOR(k, ptr[p], ptr[p + 1]) { x[S[k]] = 0; }\n   \
     \   } else {\n        x &= dat[bidx[p]];\n      }\n    }\n    x[i] = 0;  // \u8FFD\
-    \u52A0\n    x.enumerate(0, N, f);\n  }\n};\n#line 3 \"test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp\"\
+    \u52A0\n    x.enumerate(0, N, f);\n  }\n};\n#line 3 \"test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp\"\
     \n\n// \u751F\u5B58\u4E2D\u306E\u5225\u6DFB\u5B57 j \u3067 gcd(A[i], A[j]) ==\
     \ 1 \u3092\u611A\u76F4\u306B\u63A2\u7D22\u3059\u308B\u3002\n// 23 \u306E\u51FA\
     \u73FE\u6570\u3092\u95BE\u5024\u306E\u76F4\u524D\u30FB\u4E00\u81F4\u30FB\u76F4\
@@ -497,15 +497,15 @@ data:
   - nt/is_prime.hpp
   - mod/montgomery_modint.hpp
   isVerificationFile: true
-  path: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+  path: test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
   requiredBy: []
-  timestamp: '2026-12-15 21:09:18+09:00'
+  timestamp: '2026-12-15 22:16:24+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
-documentation_of: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+documentation_of: test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
 layout: document
 redirect_from:
-- /verify/test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
-- /verify/test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp.html
-title: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+- /verify/test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
+- /verify/test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp.html
+title: test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
 ---

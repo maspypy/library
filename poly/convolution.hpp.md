@@ -940,8 +940,8 @@ data:
     path: test/4_aoj/NTL_2_C.test.cpp
     title: test/4_aoj/NTL_2_C.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
-    title: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+    path: test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
+    title: test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
     title: test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
@@ -1403,8 +1403,8 @@ data:
   timestamp: '2026-11-23 02:04:21+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
   - test/5_ai_generated_test/fps_inv_dispatch_boundaries.test.cpp
-  - test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
   - test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
   - test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
   - test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp

@@ -313,8 +313,8 @@ data:
     path: test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
     title: test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
-    title: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+    path: test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
+    title: test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
     title: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
@@ -403,7 +403,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
-  - test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+  - test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
   - test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
   - test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
   - test/4_aoj/NTL_1_D.test.cpp

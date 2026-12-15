@@ -5373,8 +5373,8 @@ data:
   - name: test/5_ai_generated_test
     pages:
     - icon: ':heavy_check_mark:'
-      path: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
-      title: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
+      path: test/5_ai_generated_test/apollonian_circle_integral_coordinates.test.cpp
+      title: test/5_ai_generated_test/apollonian_circle_integral_coordinates.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/array_on_divisors_transform_directions.test.cpp
       title: test/5_ai_generated_test/array_on_divisors_transform_directions.test.cpp
@@ -5403,8 +5403,8 @@ data:
       path: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
       title: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
     - icon: ':heavy_check_mark:'
-      path: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
-      title: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+      path: test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
+      title: test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/convex_floor_sum_rational_polynomials.test.cpp
       title: test/5_ai_generated_test/convex_floor_sum_rational_polynomials.test.cpp
@@ -5412,8 +5412,8 @@ data:
       path: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
       title: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
     - icon: ':x:'
-      path: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
-      title: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+      path: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
+      title: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
       title: test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
@@ -5442,8 +5442,8 @@ data:
       path: test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
       title: test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
     - icon: ':heavy_check_mark:'
-      path: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
-      title: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
+      path: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
+      title: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
       title: test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
@@ -5451,8 +5451,8 @@ data:
       path: test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
       title: test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
     - icon: ':x:'
-      path: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
-      title: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+      path: test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
+      title: test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
       title: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
@@ -5469,11 +5469,11 @@ data:
       path: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
       title: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
     - icon: ':heavy_check_mark:'
-      path: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
-      title: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+      path: test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
+      title: test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
     - icon: ':heavy_check_mark:'
-      path: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
-      title: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
+      path: test/5_ai_generated_test/find_nontransitive_triple_induced_path.test.cpp
+      title: test/5_ai_generated_test/find_nontransitive_triple_induced_path.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
       title: test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
@@ -5526,8 +5526,8 @@ data:
       path: test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
       title: test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
     - icon: ':heavy_check_mark:'
-      path: test/5_ai_generated_test/min_cost_flow_dag_negative_slope_red.test.cpp
-      title: test/5_ai_generated_test/min_cost_flow_dag_negative_slope_red.test.cpp
+      path: test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp
+      title: test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/min_cost_flow_dag_slope_enumeration.test.cpp
       title: test/5_ai_generated_test/min_cost_flow_dag_slope_enumeration.test.cpp
@@ -5574,8 +5574,8 @@ data:
       path: test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
       title: test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
     - icon: ':x:'
-      path: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
-      title: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+      path: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
+      title: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/range_add_range_maxidx_mixed_updates.test.cpp
       title: test/5_ai_generated_test/range_add_range_maxidx_mixed_updates.test.cpp

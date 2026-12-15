@@ -208,20 +208,20 @@ data:
     path: test/4_aoj/CGL_7_C.test.cpp
     title: test/4_aoj/CGL_7_C.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
-    title: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
+    path: test/5_ai_generated_test/apollonian_circle_integral_coordinates.test.cpp
+    title: test/5_ai_generated_test/apollonian_circle_integral_coordinates.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
     title: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
   - icon: ':x:'
-    path: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
-    title: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+    path: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
+    title: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
     title: test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
   - icon: ':x:'
-    path: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
-    title: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+    path: test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
+    title: test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/incircle_tangency_permutations.test.cpp
     title: test/5_ai_generated_test/incircle_tangency_permutations.test.cpp
@@ -401,15 +401,15 @@ data:
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - test/5_ai_generated_test/minkowski_sum_parallel_edges.test.cpp
-  - test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
   - test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
   - test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
+  - test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
+  - test/5_ai_generated_test/apollonian_circle_integral_coordinates.test.cpp
   - test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
   - test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
   - test/5_ai_generated_test/inside_polygon_concave_segment_clipping.test.cpp
+  - test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
   - test/5_ai_generated_test/incircle_tangency_permutations.test.cpp
-  - test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
-  - test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
   - test/4_aoj/CGL_1_B.test.cpp
   - test/4_aoj/CGL_2_A.test.cpp
   - test/4_aoj/CGL_2_D.test.cpp

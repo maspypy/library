@@ -514,8 +514,8 @@ data:
     path: test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
     title: test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
-    title: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
+    path: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
+    title: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
     title: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
@@ -613,11 +613,11 @@ data:
   verifiedWith:
   - test/5_ai_generated_test/doubling_noncommutative.test.cpp
   - test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
-  - test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
   - test/5_ai_generated_test/range_add_range_sum_groups.test.cpp
   - test/5_ai_generated_test/static_range_product_group_noncommutative.test.cpp
   - test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
   - test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
+  - test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
   - test/5_ai_generated_test/segtree_2d_dense_rectangles.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp

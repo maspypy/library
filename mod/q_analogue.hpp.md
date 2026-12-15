@@ -16,8 +16,8 @@ data:
     path: test/1_mytest/qbinom.test.cpp
     title: test/1_mytest/qbinom.test.cpp
   - icon: ':x:'
-    path: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
-    title: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+    path: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
+    title: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
   _verificationStatusIcon: ':question:'
@@ -153,7 +153,7 @@ data:
   timestamp: '2026-11-23 02:04:21+09:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+  - test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
   - test/1_mytest/qbinom.test.cpp
 documentation_of: mod/q_analogue.hpp
 layout: document

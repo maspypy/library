@@ -245,15 +245,15 @@ data:
     \ < 0 || K > N) return mint(0);\n    if (N < D) return factorial[N] * ifactorial[K]\
     \ * ifactorial[N - K];\n    auto [n1, n2] = divmod(N, D);\n    auto [k1, k2] =\
     \ divmod(K, D);\n    return C<mint>(n1, k1) * binom(n2, k2);\n  }\n};\n#line 3\
-    \ \"test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp\"\n\
-    \n// LIB-0322: \u540C\u3058 q_Analogue \u306B build() \u3092\u518D\u5EA6\u547C\
-    \u3093\u3067\u3082\u516C\u958B\u7D50\u679C\u306F\u4E0D\u5909\u3067\u3042\u308B\
-    \u3079\u304D\u3002\n// q \u304C1\u306E\u51AA\u6839\u3067\u3082\u5272\u308A\u7B97\
-    \u306A\u3057\u3067\u6210\u308A\u7ACB\u3064 q-Pascal \u6F38\u5316\u5F0F\u3092\u72EC\
-    \u7ACB\u30AA\u30E9\u30AF\u30EB\u306B\u3059\u308B\u3002\n// q\u968E\u4E57\u3082\
-    \ [n]_q \u3092\u52A0\u7B97\u3067\u4F5C\u308A\u3001\u4E00\u3064\u305A\u3064\u639B\
-    \u3051\u308B\u3002LIM \u306F\u7D20\u6570\u6CD5\u672A\u6E80\u306B\u9650\u5B9A\u3002\
-    \nnamespace {\nint configurations = 0;\narray<int,3> binom_bad{}, fact_bad{};\n\
+    \ \"test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp\"\n\n//\
+    \ LIB-0322: \u540C\u3058 q_Analogue \u306B build() \u3092\u518D\u5EA6\u547C\u3093\
+    \u3067\u3082\u516C\u958B\u7D50\u679C\u306F\u4E0D\u5909\u3067\u3042\u308B\u3079\
+    \u304D\u3002\n// q \u304C1\u306E\u51AA\u6839\u3067\u3082\u5272\u308A\u7B97\u306A\
+    \u3057\u3067\u6210\u308A\u7ACB\u3064 q-Pascal \u6F38\u5316\u5F0F\u3092\u72EC\u7ACB\
+    \u30AA\u30E9\u30AF\u30EB\u306B\u3059\u308B\u3002\n// q\u968E\u4E57\u3082 [n]_q\
+    \ \u3092\u52A0\u7B97\u3067\u4F5C\u308A\u3001\u4E00\u3064\u305A\u3064\u639B\u3051\
+    \u308B\u3002LIM \u306F\u7D20\u6570\u6CD5\u672A\u6E80\u306B\u9650\u5B9A\u3002\n\
+    namespace {\nint configurations = 0;\narray<int,3> binom_bad{}, fact_bad{};\n\
     template<int P>\nvoid check(int q, int lim) {\n  using Mint = modint<P>;\n  q_Analogue<Mint>\
     \ a{Mint(q), lim};\n  vvc<int> g(lim+1, vc<int>(lim+1));\n  vc<int> power(lim+1,1),\
     \ fact(lim+1,1);\n  g[0][0] = 1;\n  int sum = 0;\n  for (int n = 1; n <= lim;\
@@ -314,15 +314,15 @@ data:
   - mod/modint_common.hpp
   - mod/all_inverse.hpp
   isVerificationFile: true
-  path: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+  path: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 17:25:12+09:00'
+  timestamp: '2026-12-15 22:16:24+09:00'
   verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
-documentation_of: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+documentation_of: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
 layout: document
 redirect_from:
-- /verify/test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
-- /verify/test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp.html
-title: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity_red.test.cpp
+- /verify/test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
+- /verify/test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp.html
+title: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
 ---

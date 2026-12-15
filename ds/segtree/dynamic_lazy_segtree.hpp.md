@@ -28,8 +28,8 @@ data:
     path: test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
     title: test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
-    title: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
+    path: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
+    title: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -302,7 +302,7 @@ data:
   timestamp: '2026-11-25 16:46:10+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
+  - test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
   - test/1_mytest/dynamic_lazy_segtree.test.cpp
   - test/1_mytest/dynamic_lazy_segtree_persistent.test.cpp

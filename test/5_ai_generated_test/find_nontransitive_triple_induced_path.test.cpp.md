@@ -259,7 +259,7 @@ data:
     \ = 0;\n      FOR(i, p - 1) {\n        int x = que[i];\n        if (done[x] ==\
     \ 2) a = x;\n        if (done[x] == 0) b = x;\n      }\n      assert(a != -1);\n\
     \      assert(b != -1);\n      return {a, b, c};\n    }\n  }\n  return {-1, -1,\
-    \ -1};\n}\n#line 3 \"test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp\"\
+    \ -1};\n}\n#line 3 \"test/5_ai_generated_test/find_nontransitive_triple_induced_path.test.cpp\"\
     \n\n// \u73FE\u884C\u5B9F\u88C5\u306E\u30B3\u30F3\u30D1\u30A4\u30EB\u5931\u6557\
     \u3092\u518D\u73FE\u3059\u308B RED \u30C6\u30B9\u30C8\u3002\n// \u73FE\u884C\u30D8\
     \u30C3\u30C0\u306E G.is_directed() \u3092\u9759\u7684\u30E1\u30F3\u30D0\u3078\u306E\
@@ -369,15 +369,15 @@ data:
   - graph/base.hpp
   - ds/hashmap.hpp
   isVerificationFile: true
-  path: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
+  path: test/5_ai_generated_test/find_nontransitive_triple_induced_path.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 22:32:58+09:00'
+  timestamp: '2026-12-15 22:16:24+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
-documentation_of: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
+documentation_of: test/5_ai_generated_test/find_nontransitive_triple_induced_path.test.cpp
 layout: document
 redirect_from:
-- /verify/test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
-- /verify/test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp.html
-title: test/5_ai_generated_test/find_nontransitive_triple_induced_path_red.test.cpp
+- /verify/test/5_ai_generated_test/find_nontransitive_triple_induced_path.test.cpp
+- /verify/test/5_ai_generated_test/find_nontransitive_triple_induced_path.test.cpp.html
+title: test/5_ai_generated_test/find_nontransitive_triple_induced_path.test.cpp
 ---

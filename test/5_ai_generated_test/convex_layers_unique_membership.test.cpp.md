@@ -1,18 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
-    path: alg/acted_monoid/sum_add.hpp
-    title: alg/acted_monoid/sum_add.hpp
-  - icon: ':heavy_check_mark:'
-    path: alg/monoid/add.hpp
-    title: alg/monoid/add.hpp
-  - icon: ':heavy_check_mark:'
-    path: ds/node_pool.hpp
-    title: ds/node_pool.hpp
-  - icon: ':heavy_check_mark:'
-    path: ds/segtree/dynamic_lazy_segtree.hpp
-    title: ds/segtree/dynamic_lazy_segtree.hpp
+  - icon: ':question:'
+    path: geo/base.hpp
+    title: geo/base.hpp
+  - icon: ':question:'
+    path: geo/convex_layers.hpp
+    title: geo/convex_layers.hpp
+  - icon: ':question:'
+    path: geo/dynamic_upper_hull.hpp
+    title: geo/dynamic_upper_hull.hpp
   - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
@@ -21,25 +18,13 @@ data:
     title: other/io.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     links: []
-  bundledCode: "#line 1 \"test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp\"\
-    \n/*\n\u5BFE\u8C61\uFF1Ads/segtree/dynamic_lazy_segtree.hpp \u306E copy_interval\u3002\
-    \n\u4ED5\u69D8\u4E0A\u3001\u540C\u3058\u6839\u3092\u30B3\u30D4\u30FC\u5143\u30FB\
-    \u5148\u306B\u6307\u5B9A\u3057\u3066\u3082\u975E\u6052\u7B49\u4F5C\u7528a\u306F\
-    \u533A\u9593\u3078\u9069\u7528\u3055\u308C\u308B\u5FC5\u8981\u304C\u3042\u308B\
-    \u3002\n\u9577\u30553\u306E\u5404\u8981\u7D20\u304C2\u306E\u6839\u306B\u3001\u540C\
-    \u3058\u6839\u304B\u3089\u533A\u9593\u5168\u4F53\u3092+5\u3057\u3066\u30B3\u30D4\
-    \u30FC\u3059\u308B\u3068\u5404\u8981\u7D207\u304C\u671F\u5F85\u5024\u3002\n\u73FE\
-    \u884C\u5B9F\u88C5\u306F root==other \u3067\u5373\u8FD4\u3059\u305F\u3081\u671F\
-    \u5F85\u502421\u306B\u5BFE\u3057\u30666\u3092\u8FD4\u3059\u3002\u65E2\u77E5\u4E0D\
-    \u5177\u5408\u3092\u56FA\u5B9A\u3059\u308B\u5931\u6557\u671F\u5F85\u30C6\u30B9\
-    \u30C8\u3002\u4FEE\u6B63\u524D\u306BCI\u3078\u6295\u5165\u3057\u306A\u3044\u3002\
-    \n*/\n#line 1 \"my_template.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/my_template.hpp\n\
+  bundledCode: "#line 1 \"my_template.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/my_template.hpp\n\
     #if defined(USE_PCH)\n#include <my_template_compiled.hpp>\n\n#if defined(__GNUC__)\n\
     #pragma GCC optimize(\"Ofast,unroll-loops\")\n#if !defined(MASPY_NON_AVX2)\n#pragma\
     \ GCC target(\"avx2,popcnt\")\n#endif\n#endif\n\n#else  // MASPY_TEMPLATE_BODY\n\
@@ -281,215 +266,217 @@ data:
     \ 1) { print(t ? \"yes\" : \"no\"); }\nvoid no(bool t = 1) { yes(!t); }\nvoid\
     \ YA(bool t = 1) { print(t ? \"YA\" : \"TIDAK\"); }\nvoid TIDAK(bool t = 1) {\
     \ YA(!t); }\nvoid Alice(bool t = 1) { print(t ? \"Alice\" : \"Bob\"); }\nvoid\
-    \ Bob(bool t = 1) { Alice(!t); }\n#line 1 \"alg/acted_monoid/sum_add.hpp\"\n//\
-    \ Source: https://github.com/maspypy/library/blob/main/alg/acted_monoid/sum_add.hpp\n\
-    #line 1 \"alg/monoid/add.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/alg/monoid/add.hpp\n\
-    \ntemplate <typename E>\nstruct Monoid_Add {\n  using X = E;\n  using value_type\
-    \ = X;\n  static constexpr X op(const X &x, const X &y) noexcept { return x +\
-    \ y; }\n  static constexpr X inverse(const X &x) noexcept { return -x; }\n  static\
-    \ constexpr X power(const X &x, ll n) noexcept { return X(n) * x; }\n  static\
-    \ constexpr X id() { return X(0); }\n  static constexpr bool commute = true;\n\
-    };\n#line 3 \"alg/acted_monoid/sum_add.hpp\"\n\ntemplate <typename E>\nstruct\
-    \ ActedMonoid_Sum_Add {\n  using Monoid_X = Monoid_Add<E>;\n  using Monoid_A =\
-    \ Monoid_Add<E>;\n  using X = typename Monoid_X::value_type;\n  using A = typename\
-    \ Monoid_A::value_type;\n  static constexpr X act(const X &x, const A &a, const\
-    \ ll &size) {\n    return x + a * E(size);\n  }\n};\n#line 1 \"ds/segtree/dynamic_lazy_segtree.hpp\"\
-    \n// Source: https://github.com/maspypy/library/blob/main/ds/segtree/dynamic_lazy_segtree.hpp\n\
-    #line 1 \"ds/node_pool.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/node_pool.hpp\n\
-    // \u30DE\u30EB\u30C1\u30C6\u30B9\u30C8\u30B1\u30FC\u30B9\u3067\u3082\u78BA\u4FDD\
-    \u6E08\u307F chunk \u3092\u518D\u5229\u7528\u3059\u308B\ntemplate <class Node>\n\
-    struct Node_Pool {\n  union Slot {\n    Node node;\n    Slot* next;\n\n    Slot()\
-    \ {}\n    ~Slot() {}\n  };\n  using np = Node*;\n\n  static constexpr int CHUNK_SIZE\
-    \ = 1 << 12;\n\n  vc<unique_ptr<Slot[]>> chunks;\n  int chunk_id = 0;\n  int pos\
-    \ = 0;\n  Slot* free_head = nullptr;\n\n  ~Node_Pool() {\n    auto& cache = chunk_cache();\n\
-    \    for (auto& p : chunks) cache.eb(std::move(p));\n  }\n\n  template <class...\
-    \ Args>\n  np create(Args&&... args) {\n    Slot* s = new_slot();\n    return\
-    \ ::new (&s->node) Node(forward<Args>(args)...);\n  }\n\n  np clone(const np x)\
-    \ {\n    assert(x);\n    Slot* s = new_slot();\n    return ::new (&s->node) Node(*x);\n\
-    \  }\n\n  void destroy(np x) {\n    if (!x) return;\n    x->~Node();\n    Slot*\
-    \ s = reinterpret_cast<Slot*>(x);\n    s->next = free_head;\n    free_head = s;\n\
-    \  }\n\n  // \u5168 node \u3092\u7121\u52B9\u5316\u3059\u308B\u3002\n  // \u78BA\
-    \u4FDD\u6E08\u307F chunk \u306F\u89E3\u653E\u305B\u305A\u3001\u6B21\u56DE\u4EE5\
-    \u964D\u306B\u518D\u5229\u7528\u3059\u308B\u3002\n  void reset() {\n    free_head\
-    \ = nullptr;\n    chunk_id = 0;\n    pos = 0;\n  }\n\n  int used() const { return\
-    \ chunk_id * CHUNK_SIZE + pos; }\n\n private:\n  static vc<unique_ptr<Slot[]>>&\
-    \ chunk_cache() {\n    // static Node_Pool \u306E destructor \u3088\u308A\u5148\
-    \u306B\u7834\u68C4\u3055\u308C\u306A\u3044\u3088\u3046\u306B\u3059\u308B\u3002\
-    \n    static auto* cache = new vc<unique_ptr<Slot[]>>();\n    return *cache;\n\
-    \  }\n\n  void alloc_chunk() {\n    auto& cache = chunk_cache();\n    if (cache.empty())\
-    \ {\n      chunks.eb(make_unique<Slot[]>(CHUNK_SIZE));\n    } else {\n      chunks.eb(std::move(cache.back()));\n\
-    \      cache.pop_back();\n    }\n  }\n\n  Slot* new_slot() {\n    if (free_head)\
-    \ {\n      Slot* s = free_head;\n      free_head = free_head->next;\n      return\
-    \ s;\n    }\n\n    if (chunk_id == len(chunks)) alloc_chunk();\n\n    Slot* s\
-    \ = &chunks[chunk_id][pos++];\n    if (pos == CHUNK_SIZE) {\n      ++chunk_id;\n\
-    \      pos = 0;\n    }\n    return s;\n  }\n};\n#line 3 \"ds/segtree/dynamic_lazy_segtree.hpp\"\
-    \n\ntemplate <typename AM>\nstruct Dynamic_Lazy_SegTree_Default_Prod {\n  using\
-    \ MX = typename AM::Monoid_X;\n  using X = typename AM::X;\n  X operator()(ll,\
-    \ ll) const { return MX::id(); }\n};\n\n// set, multiply: 2H nodes \u7A0B\u5EA6\
-    \n// apply: 4H nodes \u7A0B\u5EA6\ntemplate <typename ActedMonoid, bool PERSISTENT,\n\
-    \    typename DefaultProd = Dynamic_Lazy_SegTree_Default_Prod<ActedMonoid>>\n\
-    struct Dynamic_Lazy_SegTree {\n  using AM = ActedMonoid;\n  using MX = typename\
-    \ AM::Monoid_X;\n  using MA = typename AM::Monoid_A;\n  using X = typename AM::X;\n\
-    \  using A = typename AM::A;\n  using F = DefaultProd;\n  F default_prod;\n\n\
-    \  struct Node {\n    Node *l, *r;\n    X x;\n    A lazy;\n  };\n\n  Node_Pool<Node>\
-    \ pool;\n  const ll L0, R0;\n  using np = Node *;\n\n  Dynamic_Lazy_SegTree(ll\
-    \ L0, ll R0, F default_prod = F{})\n      : default_prod(std::move(default_prod)),\
-    \ L0(L0), R0(R0) {}\n\n  np new_root() { return new_node(); }\n\n  np new_node(const\
-    \ X x) {\n    np c = pool.create();\n    c->l = c->r = nullptr;\n    c->x = x,\
-    \ c->lazy = MA::id();\n    return c;\n  }\n\n  np new_node(ll l, ll r) {\n   \
-    \ assert(l < r);\n    return new_node(default_prod(l, r));\n  }\n  np new_node()\
-    \ { return L0 == R0 ? nullptr : new_node(L0, R0); }\n\n  np new_node(const vc<X>\
-    \ &dat) {\n    assert(L0 == 0 && R0 == len(dat));\n    auto dfs = [&](auto &dfs,\
-    \ ll l, ll r) -> Node * {\n      if (l == r) return nullptr;\n      if (r - l\
-    \ == 1) return new_node(dat[l]);\n      ll m = (l + r) / 2;\n      np l_root =\
-    \ dfs(dfs, l, m), r_root = dfs(dfs, m, r);\n      X x = MX::op(l_root->x, r_root->x);\n\
-    \      np root = new_node(x);\n      root->l = l_root, root->r = r_root;\n   \
-    \   return root;\n    };\n    return dfs(dfs, 0, len(dat));\n  }\n\n  X prod(np\
-    \ root, ll l, ll r) {\n    if (l == r || !root) return MX::id();\n    assert(L0\
-    \ <= l && l < r && r <= R0);\n    X x = MX::id();\n    prod_rec(root, L0, R0,\
-    \ l, r, x, MA::id());\n    return x;\n  }\n\n  X prod_all(np root) { return prod(root,\
-    \ L0, R0); }\n\n  np set(np root, ll i, const X &x) {\n    assert(root && L0 <=\
-    \ i && i < R0);\n    root = clone(root);\n    set_rec(root, L0, R0, i, x);\n \
-    \   return root;\n  }\n\n  np multiply(np root, ll i, const X &x) {\n    assert(root\
-    \ && L0 <= i && i < R0);\n    root = clone(root);\n    multiply_rec(root, L0,\
-    \ R0, i, x);\n    return root;\n  }\n\n  np apply(np root, ll l, ll r, const A\
-    \ &a) {\n    if (l == r) return root;\n    assert(root && L0 <= l && l < r &&\
-    \ r <= R0);\n    root = clone(root);\n    apply_rec(root, L0, R0, l, r, a);\n\
-    \    return root;\n  }\n\n  template <typename F>\n  ll max_right(np root, F check,\
-    \ ll L) {\n    assert(L0 <= L && L <= R0 && check(MX::id()));\n    if (L == R0)\
-    \ return R0;\n    assert(root);\n    X x = MX::id();\n    return max_right_rec(root,\
-    \ check, L0, R0, L, x, MA::id());\n  }\n\n  template <typename F>\n  ll min_left(np\
-    \ root, F check, ll R) {\n    assert(L0 <= R && R <= R0 && check(MX::id()));\n\
-    \    if (R == L0) return L0;\n    assert(root);\n    X x = MX::id();\n    return\
-    \ min_left_rec(root, check, L0, R0, R, x, MA::id());\n  }\n\n  // \u751F\u6210\
-    \u6E08\u307F\u306E\u8449\u306B\u3064\u3044\u3066 f(idx, val, end) \u3092\u547C\
-    \u3076\n  template <typename F>\n  void enumerate(np root, F f) {\n    bool end\
-    \ = false;\n    auto dfs = [&](auto &dfs, np c, ll l, ll r, A a) -> void {\n \
-    \     if (!c) return;\n      if (r - l == 1) {\n        f(l, AM::act(c->x, a,\
-    \ 1), end);\n        return;\n      }\n      ll m = (l + r) / 2;\n      a = MA::op(c->lazy,\
-    \ a);\n      dfs(dfs, c->l, l, m, a);\n      if (end) return;\n      dfs(dfs,\
-    \ c->r, m, r, a);\n      if (end) return;\n    };\n    dfs(dfs, root, L0, R0,\
-    \ MA::id());\n  }\n\n  void reset() { pool.reset(); }\n\n  // root[l:r) \u3092\
-    \ apply(other[l:r),a) \u3067\u4E0A\u66F8\u304D\u3057\u305F\u3082\u306E\u3092\u8FD4\
-    \u3059\n  np copy_interval(np root, np other, ll l, ll r, A a) {\n    static_assert(PERSISTENT);\n\
-    \    assert(L0 <= l && l <= r && r <= R0);\n    if (l == r) return root;\n   \
-    \ assert(root);\n    if (root == other) return apply(root, l, r, a);\n    root\
-    \ = clone(root);\n    copy_interval_rec(root, other, L0, R0, l, r, a);\n    return\
-    \ root;\n  }\n\n private:\n  np clone(np c) {\n    if (!c || !PERSISTENT) return\
-    \ c;\n    return pool.clone(c);\n  }\n\n  np own(np c, ll l, ll r) { return c\
-    \ ? clone(c) : new_node(l, r); }\n\n  X value(np c, ll l, ll r) { return c ? c->x\
-    \ : default_prod(l, r); }\n\n  void tag(np c, const A &a, ll len) {\n    c->x\
-    \ = AM::act(c->x, a, len);\n    c->lazy = MA::op(c->lazy, a);\n  }\n\n  // c \u306F\
-    \u66F8\u304D\u63DB\u3048\u53EF\u80FD\u3002\u5DE6\u53F3\u306E\u5B50\u3082\u66F8\
-    \u304D\u63DB\u3048\u53EF\u80FD\u306B\u306A\u3063\u305F\u304B\u3092\u8FD4\u3059\
-    \n  bool push(np c, ll l, ll m, ll r) {\n    assert(r - l >= 2);\n    if (c->lazy\
-    \ == MA::id()) return false;\n    c->l = own(c->l, l, m);\n    c->r = own(c->r,\
-    \ m, r);\n    tag(c->l, c->lazy, m - l);\n    tag(c->r, c->lazy, r - m);\n   \
-    \ c->lazy = MA::id();\n    return true;\n  }\n\n  void pull(np c, ll l, ll m,\
-    \ ll r) {\n    c->x = MX::op(value(c->l, l, m), value(c->r, m, r));\n  }\n\n \
-    \ void copy_interval_rec(np c, np d, ll l, ll r, ll ql, ll qr, A a) {\n    //\
-    \ c[ql,qr) <- apply(d[ql,qr),a)\n    // c \u306F\u3059\u3067\u306B\u65B0\u3057\
-    \u304F\u3057\u3066\u3042\u308B\n    if (ql <= l && r <= qr) {\n      if (d) {\n\
-    \        c->x = d->x;\n        c->lazy = d->lazy;\n        c->l = d->l, c->r =\
-    \ d->r;\n      } else {\n        c->x = default_prod(l, r);\n        c->lazy =\
-    \ MA::id();\n        c->l = c->r = nullptr;\n      }\n      tag(c, a, r - l);\n\
-    \      return;\n    }\n    ll m = (l + r) / 2;\n    bool pushed = push(c, l, m,\
-    \ r);\n    if (d) a = MA::op(d->lazy, a);\n    if (ql < m) {\n      if (!pushed)\
-    \ c->l = own(c->l, l, m);\n      copy_interval_rec(c->l, d ? d->l : nullptr, l,\
-    \ m, ql, qr, a);\n    }\n    if (m < qr) {\n      if (!pushed) c->r = own(c->r,\
-    \ m, r);\n      copy_interval_rec(c->r, d ? d->r : nullptr, m, r, ql, qr, a);\n\
-    \    }\n    pull(c, l, m, r);\n  }\n\n  // c \u306F\u3059\u3067\u306B\u65B0\u3057\
-    \u304F\u3057\u3066\u3042\u308B\n  void set_rec(np c, ll l, ll r, ll i, const X\
-    \ &x) {\n    if (r - l == 1) {\n      c->x = x;\n      c->lazy = MA::id();\n \
-    \     return;\n    }\n    ll m = (l + r) / 2;\n    bool pushed = push(c, l, m,\
-    \ r);\n    if (i < m) {\n      if (!pushed) c->l = own(c->l, l, m);\n      set_rec(c->l,\
-    \ l, m, i, x);\n    } else {\n      if (!pushed) c->r = own(c->r, m, r);\n   \
-    \   set_rec(c->r, m, r, i, x);\n    }\n    pull(c, l, m, r);\n  }\n\n  void multiply_rec(np\
-    \ c, ll l, ll r, ll i, const X &x) {\n    if (r - l == 1) {\n      c->x = MX::op(c->x,\
-    \ x);\n      c->lazy = MA::id();\n      return;\n    }\n    ll m = (l + r) / 2;\n\
-    \    bool pushed = push(c, l, m, r);\n    if (i < m) {\n      if (!pushed) c->l\
-    \ = own(c->l, l, m);\n      multiply_rec(c->l, l, m, i, x);\n    } else {\n  \
-    \    if (!pushed) c->r = own(c->r, m, r);\n      multiply_rec(c->r, m, r, i, x);\n\
-    \    }\n    pull(c, l, m, r);\n  }\n\n  void apply_rec(np c, ll l, ll r, ll ql,\
-    \ ll qr, const A &a) {\n    if (ql <= l && r <= qr) {\n      tag(c, a, r - l);\n\
-    \      return;\n    }\n    ll m = (l + r) / 2;\n    bool pushed = push(c, l, m,\
-    \ r);\n    if (ql < m) {\n      if (!pushed) c->l = own(c->l, l, m);\n      apply_rec(c->l,\
-    \ l, m, ql, qr, a);\n    }\n    if (m < qr) {\n      if (!pushed) c->r = own(c->r,\
-    \ m, r);\n      apply_rec(c->r, m, r, ql, qr, a);\n    }\n    pull(c, l, m, r);\n\
-    \  }\n\n  void prod_rec(np c, ll l, ll r, ll ql, ll qr, X &x, A a) {\n    if (!c)\
-    \ {\n      ll L = max(l, ql), R = min(r, qr);\n      x = MX::op(x, AM::act(default_prod(L,\
-    \ R), a, R - L));\n      return;\n    }\n    if (ql <= l && r <= qr) {\n     \
-    \ x = MX::op(x, AM::act(c->x, a, r - l));\n      return;\n    }\n    ll m = (l\
-    \ + r) / 2;\n    a = MA::op(c->lazy, a);\n    if (ql < m) prod_rec(c->l, l, m,\
-    \ ql, qr, x, a);\n    if (m < qr) prod_rec(c->r, m, r, ql, qr, x, a);\n  }\n\n\
-    \  template <typename F>\n  ll max_right_rec(np c, const F &check, ll l, ll r,\
-    \ ll ql, X &x, A a) {\n    if (r <= ql) return r;\n    if (ql <= l) {\n      X\
-    \ y = MX::op(x, AM::act(value(c, l, r), a, r - l));\n      if (check(y)) {\n \
-    \       x = y;\n        return r;\n      }\n    }\n    if (r - l == 1) return\
-    \ l;\n    ll m = (l + r) / 2;\n    if (c) a = MA::op(c->lazy, a);\n    if (ql\
-    \ < m) {\n      ll k = max_right_rec(c ? c->l : nullptr, check, l, m, ql, x, a);\n\
-    \      if (k < m) return k;\n    }\n    return max_right_rec(c ? c->r : nullptr,\
-    \ check, m, r, ql, x, a);\n  }\n\n  template <typename F>\n  ll min_left_rec(np\
-    \ c, const F &check, ll l, ll r, ll qr, X &x, A a) {\n    if (qr <= l) return\
-    \ l;\n    if (r <= qr) {\n      X y = MX::op(AM::act(value(c, l, r), a, r - l),\
-    \ x);\n      if (check(y)) {\n        x = y;\n        return l;\n      }\n   \
-    \ }\n    if (r - l == 1) return r;\n    ll m = (l + r) / 2;\n    if (c) a = MA::op(c->lazy,\
-    \ a);\n    if (m < qr) {\n      ll k = min_left_rec(c ? c->r : nullptr, check,\
-    \ m, r, qr, x, a);\n      if (m < k) return k;\n    }\n    return min_left_rec(c\
-    \ ? c->l : nullptr, check, l, m, qr, x, a);\n  }\n};\n#line 11 \"test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp\"\
-    \n\nint main() {\n  using AM = ActedMonoid_Sum_Add<long long>;\n  Dynamic_Lazy_SegTree<AM,true>\
-    \ seg(0,3);\n  auto root = seg.new_root();\n  root = seg.apply(root,0,3,2);\n\
-    \  const auto before = seg.prod(root,0,3);\n  // Contract: destination[l:r) <-\
-    \ source[l:r) acted by +5.\n  // Source and destination roots happen to be the\
-    \ same. Persistent copy\n  // must make a new version with 7 at each of the three\
-    \ positions.\n  auto copied = seg.copy_interval(root,root,0,3,5);\n  const auto\
-    \ expected = 3LL*7;\n  const auto actual = seg.prod(copied,0,3);\n  if (before\
-    \ != 6 || seg.prod(root,0,3) != 6 || actual != expected) {\n    cerr << \"KNOWN\
-    \ RED: self-copy with nonidentity action ignored: \"\n         << \"old=\" <<\
-    \ before << \" copied=\" << actual\n         << \" expected=\" << expected <<\
-    \ '\\n';\n    return 1;\n  }\n  cout << \"PASS dynamic_lazy_self_copy_nonidentity\\\
-    n\";\n}\n"
-  code: "/*\n\u5BFE\u8C61\uFF1Ads/segtree/dynamic_lazy_segtree.hpp \u306E copy_interval\u3002\
-    \n\u4ED5\u69D8\u4E0A\u3001\u540C\u3058\u6839\u3092\u30B3\u30D4\u30FC\u5143\u30FB\
-    \u5148\u306B\u6307\u5B9A\u3057\u3066\u3082\u975E\u6052\u7B49\u4F5C\u7528a\u306F\
-    \u533A\u9593\u3078\u9069\u7528\u3055\u308C\u308B\u5FC5\u8981\u304C\u3042\u308B\
-    \u3002\n\u9577\u30553\u306E\u5404\u8981\u7D20\u304C2\u306E\u6839\u306B\u3001\u540C\
-    \u3058\u6839\u304B\u3089\u533A\u9593\u5168\u4F53\u3092+5\u3057\u3066\u30B3\u30D4\
-    \u30FC\u3059\u308B\u3068\u5404\u8981\u7D207\u304C\u671F\u5F85\u5024\u3002\n\u73FE\
-    \u884C\u5B9F\u88C5\u306F root==other \u3067\u5373\u8FD4\u3059\u305F\u3081\u671F\
-    \u5F85\u502421\u306B\u5BFE\u3057\u30666\u3092\u8FD4\u3059\u3002\u65E2\u77E5\u4E0D\
-    \u5177\u5408\u3092\u56FA\u5B9A\u3059\u308B\u5931\u6557\u671F\u5F85\u30C6\u30B9\
-    \u30C8\u3002\u4FEE\u6B63\u524D\u306BCI\u3078\u6295\u5165\u3057\u306A\u3044\u3002\
-    \n*/\n#include \"my_template.hpp\"\n#include \"other/io.hpp\"\n#include \"alg/acted_monoid/sum_add.hpp\"\
-    \n#include \"ds/segtree/dynamic_lazy_segtree.hpp\"\n\nint main() {\n  using AM\
-    \ = ActedMonoid_Sum_Add<long long>;\n  Dynamic_Lazy_SegTree<AM,true> seg(0,3);\n\
-    \  auto root = seg.new_root();\n  root = seg.apply(root,0,3,2);\n  const auto\
-    \ before = seg.prod(root,0,3);\n  // Contract: destination[l:r) <- source[l:r)\
-    \ acted by +5.\n  // Source and destination roots happen to be the same. Persistent\
-    \ copy\n  // must make a new version with 7 at each of the three positions.\n\
-    \  auto copied = seg.copy_interval(root,root,0,3,5);\n  const auto expected =\
-    \ 3LL*7;\n  const auto actual = seg.prod(copied,0,3);\n  if (before != 6 || seg.prod(root,0,3)\
-    \ != 6 || actual != expected) {\n    cerr << \"KNOWN RED: self-copy with nonidentity\
-    \ action ignored: \"\n         << \"old=\" << before << \" copied=\" << actual\n\
-    \         << \" expected=\" << expected << '\\n';\n    return 1;\n  }\n  cout\
-    \ << \"PASS dynamic_lazy_self_copy_nonidentity\\n\";\n}\n"
+    \ Bob(bool t = 1) { Alice(!t); }\n#line 1 \"geo/convex_layers.hpp\"\n// Source:\
+    \ https://github.com/maspypy/library/blob/main/geo/convex_layers.hpp\n#line 1\
+    \ \"geo/dynamic_upper_hull.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/geo/dynamic_upper_hull.hpp\n\
+    #line 1 \"geo/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/geo/base.hpp\n\
+    template <typename T>\nstruct Point {\n  T x, y;\n\n  Point() : x(0), y(0) {}\n\
+    \n  template <typename A, typename B>\n  Point(A x, B y) : x(x), y(y) {}\n\n \
+    \ template <typename A, typename B>\n  Point(pair<A, B> p) : x(p.fi), y(p.se)\
+    \ {}\n\n  template <typename U>\n  Point(Point<U> p) : x(p.x), y(p.y) {\n    static_assert(!is_integral_v<T>\
+    \ || is_integral_v<U>);\n  }\n\n  Point operator+=(const Point p) {\n    x +=\
+    \ p.x, y += p.y;\n    return *this;\n  }\n  Point operator-=(const Point p) {\n\
+    \    x -= p.x, y -= p.y;\n    return *this;\n  }\n  Point operator+(Point p) const\
+    \ { return {x + p.x, y + p.y}; }\n  Point operator-(Point p) const { return {x\
+    \ - p.x, y - p.y}; }\n  bool operator==(Point p) const { return x == p.x && y\
+    \ == p.y; }\n  bool operator!=(Point p) const { return x != p.x || y != p.y; }\n\
+    \  Point operator-() const { return {-x, -y}; }\n  Point operator*(T t) const\
+    \ { return {x * t, y * t}; }\n  Point operator/(T t) const { return {x / t, y\
+    \ / t}; }\n\n  bool operator<(Point p) const {\n    if (x != p.x) return x < p.x;\n\
+    \    return y < p.y;\n  }\n  T dot(const Point& other) const { return x * other.x\
+    \ + y * other.y; }\n  T det(const Point& other) const { return x * other.y - y\
+    \ * other.x; }\n\n  double norm() { return sqrtl(x * x + y * y); }\n  double angle()\
+    \ { return atan2(y, x); }\n\n  Point rotate(double theta) {\n    static_assert(!is_integral<T>::value);\n\
+    \    double c = cos(theta), s = sin(theta);\n    return Point{c * x - s * y, s\
+    \ * x + c * y};\n  }\n  Point rot90(bool ccw) { return (ccw ? Point{-y, x} : Point{y,\
+    \ -x}); }\n};\n\n#ifdef FASTIO\ntemplate <typename T>\nvoid rd(Point<T>& p) {\n\
+    \  fastio::rd(p.x), fastio::rd(p.y);\n}\ntemplate <typename T>\nvoid wt(Point<T>&\
+    \ p) {\n  fastio::wt(p.x);\n  fastio::wt(' ');\n  fastio::wt(p.y);\n}\n#endif\n\
+    \n// A -> B -> C \u3068\u9032\u3080\u3068\u304D\u306B\u3001\u5DE6\u306B\u66F2\u304C\
+    \u308B\u306A\u3089\u3070 +1\u3001\u53F3\u306B\u66F2\u304C\u308B\u306A\u3089\u3070\
+    \ -1\ntemplate <typename T>\nint ccw(Point<T> A, Point<T> B, Point<T> C) {\n \
+    \ T x = (B - A).det(C - A);\n  if (x > 0) return 1;\n  if (x < 0) return -1;\n\
+    \  return 0;\n}\n\ntemplate <typename REAL, typename T, typename U>\nREAL distance(Point<T>\
+    \ A, Point<U> B) {\n  REAL dx = REAL(A.x) - REAL(B.x);\n  REAL dy = REAL(A.y)\
+    \ - REAL(B.y);\n  return sqrt(dx * dx + dy * dy);\n}\n\n// ax+by+c\ntemplate <typename\
+    \ T>\nstruct Line {\n  T a, b, c;\n\n  Line(T a, T b, T c) : a(a), b(b), c(c)\
+    \ { assert(a != 0 || b != 0); }\n  Line(Point<T> A, Point<T> B) {\n    a = A.y\
+    \ - B.y, b = B.x - A.x, c = A.x * B.y - A.y * B.x;\n    assert(a != 0 || b !=\
+    \ 0);\n  }\n  Line(T x1, T y1, T x2, T y2) : Line(Point<T>(x1, y1), Point<T>(x2,\
+    \ y2)) {}\n\n  template <typename U>\n  auto eval(Point<U> P) const {\n    return\
+    \ eval(P.x, P.y);\n  }\n\n  template <typename U>\n  auto eval(U x, U y) const\
+    \ {\n    return a * x + b * y + c;\n  }\n\n  // \u540C\u3058\u76F4\u7DDA\u304C\
+    \u540C\u3058 a,b,c \u3067\u8868\u73FE\u3055\u308C\u308B\u3088\u3046\u306B\u3059\
+    \u308B\n  void normalize() {\n    static_assert(is_same_v<T, int> || is_same_v<T,\
+    \ long long>);\n    T g = gcd(gcd(abs(a), abs(b)), abs(c));\n    a /= g, b /=\
+    \ g, c /= g;\n    if (b < 0) {\n      a = -a, b = -b, c = -c;\n    }\n    if (b\
+    \ == 0 && a < 0) {\n      a = -a, b = -b, c = -c;\n    }\n  }\n\n  bool is_parallel(Line\
+    \ other) { return a * other.b - b * other.a == 0; }\n  bool is_orthogonal(Line\
+    \ other) { return a * other.a + b * other.b == 0; }\n  bool is_same(Line other)\
+    \ {\n    if (a * other.b != b * other.a) return 0;\n    if (a * other.c != c *\
+    \ other.a) return 0;\n    if (b * other.c != c * other.b) return 0;\n    return\
+    \ 1;\n  }\n};\n\ntemplate <typename T>\nstruct Segment {\n  Point<T> A, B;\n\n\
+    \  Segment(Point<T> A, Point<T> B) : A(A), B(B) { assert(A != B); }\n  Segment(T\
+    \ x1, T y1, T x2, T y2)\n      : Segment(Point<T>(x1, y1), Point<T>(x2, y2)) {}\n\
+    \n  bool contain(Point<T> C) {\n    T det = (C - A).det(B - A);\n    if (det !=\
+    \ 0) return 0;\n    return (C - A).dot(B - A) >= 0 && (C - B).dot(A - B) >= 0;\n\
+    \  }\n\n  Line<T> to_line() { return Line(A, B); }\n};\n\ntemplate <typename REAL>\n\
+    struct Circle {\n  Point<REAL> O;\n  REAL r;\n  Circle() {}\n  Circle(Point<REAL>\
+    \ O, REAL r) : O(O), r(r) {}\n  Circle(REAL x, REAL y, REAL r) : O(x, y), r(r)\
+    \ {}\n  template <typename T>\n  bool contain(Point<T> p) {\n    REAL dx = p.x\
+    \ - O.x, dy = p.y - O.y;\n    return dx * dx + dy * dy <= r * r;\n  }\n};\n#line\
+    \ 3 \"geo/dynamic_upper_hull.hpp\"\n\n/*\nhttps://codeforces.com/blog/entry/75929\n\
+    \u52D5\u7684\u51F8\u5305\u3002\nx \u5EA7\u6A19\u3067\u30BD\u30FC\u30C8\u3057\u3066\
+    \u5B8C\u5168\u4E8C\u5206\u6728\u306E\u30BB\u30B0\u6728\u306E\u5F62\u306B\u3057\
+    \u3066\u304A\u304F\u3002\n\u30BB\u30B0\u6728\u306E\u30DE\u30FC\u30B8\u90E8\u5206\
+    \uFF08\u6B21\u306E bridge \u3092\u6C42\u3081\u308B\uFF09\u3067\u4E8C\u5206\u63A2\
+    \u7D22\u3059\u308B\u3002\nbridge \u540C\u58EB\u306E 4 \u70B9\u3067\u306E\u4E0A\
+    \u5074\u51F8\u5305\u3092\u898B\u308C\u3070\u3001\u6B21\u306B\u63A2\u7D22\u3059\
+    \u308B\u3079\u304D\u533A\u9593\u5BFE\u304C\u5206\u304B\u308B\u3002\n\n\u69CB\u7BC9\
+    \ O(NlogN)\u3001\u66F4\u65B0 O(Nlog^2N)\n\u5EA7\u6A19 10^9 \u4EE5\u4E0B\u306E\u6574\
+    \u6570\u3092\u4EEE\u5B9A\n*/\ntemplate <typename Point>\nstruct Dynamic_Upper_Hull\
+    \ {\n  struct node {\n    int l, r;    // \u7BC4\u56F2 (-1 if no vertex)\n   \
+    \ int bl, br;  // bridge idx\n  };\n  int N, sz;\n  vc<Point> P;\n  vc<node> seg;\n\
+    \  // \u53D7\u3051\u53D6\u3063\u305F\u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\u3068\
+    \u306E\u5BFE\u5FDC\n  vc<int> to_original_idx, to_seg_idx;\n\n  Dynamic_Upper_Hull(vc<Point>\
+    \ P) : Dynamic_Upper_Hull(P, 0) {}\n  Dynamic_Upper_Hull(vc<Point> P, bool b)\n\
+    \      : Dynamic_Upper_Hull(P, vc<bool>(len(P), b)) {}\n\n  Dynamic_Upper_Hull(vc<Point>\
+    \ _P, vc<bool> isin) : N(len(_P)), P(_P) {\n    to_original_idx = argsort(P);\n\
+    \    sort(all(P));\n    sz = 1;\n    while (sz < N) sz *= 2;\n    to_seg_idx.resize(N);\n\
+    \    seg.assign(sz + sz, {-1, -1, -1, -1});\n    for (int i = 0; i < N; ++i) to_seg_idx[to_original_idx[i]]\
+    \ = i;\n    for (int i = 0; i < N; ++i)\n      if (isin[to_original_idx[i]]) {\n\
+    \        seg[sz + i] = {i, i + 1, i, i};\n      }\n    FOR3_R(i, 1, sz) update(i);\n\
+    \  }\n\n  void insert(int i) {\n    i = to_seg_idx[i];\n    seg[sz + i] = {i,\
+    \ i + 1, i, i};\n    i = (sz + i) / 2;\n    while (i) {\n      update(i);\n  \
+    \    i /= 2;\n    }\n  }\n  void add(int i) { insert(i); }\n\n  void erase(int\
+    \ i) {\n    i = to_seg_idx[i];\n    seg[sz + i] = {-1, -1, -1, -1};\n    i = (sz\
+    \ + i) / 2;\n    while (i) {\n      update(i);\n      i /= 2;\n    }\n  }\n  void\
+    \ remove(int i) { insert(i); }\n\n  inline bool exist(int i) { return seg[i].r\
+    \ != -1; }\n\n  void update(int i) {\n    if (!exist(2 * i + 0) && !exist(2 *\
+    \ i + 1)) {\n      seg[i].r = -1;\n      return;\n    }\n    if (!exist(2 * i\
+    \ + 0)) {\n      seg[i] = seg[2 * i + 1];\n      return;\n    }\n    if (!exist(2\
+    \ * i + 1)) {\n      seg[i] = seg[2 * i + 0];\n      return;\n    }\n    int p\
+    \ = 2 * i, q = 2 * i + 1;\n    ll X = P[seg[q].l].x;\n    while (p < sz || q <\
+    \ sz) {\n      if (p < sz && !exist(2 * p + 0)) {\n        p = 2 * p + 1;\n  \
+    \      continue;\n      }\n      if (p < sz && !exist(2 * p + 1)) {\n        p\
+    \ = 2 * p + 0;\n        continue;\n      }\n      if (q < sz && !exist(2 * q +\
+    \ 0)) {\n        q = 2 * q + 1;\n        continue;\n      }\n      if (q < sz\
+    \ && !exist(2 * q + 1)) {\n        q = 2 * q + 0;\n        continue;\n      }\n\
+    \      int a = seg[p].bl, b = seg[p].br, c = seg[q].bl, d = seg[q].br;\n     \
+    \ if (a != b && (P[b] - P[a]).det(P[c] - P[a]) > 0) p = p * 2 + 0;\n      elif\
+    \ (c != d && (P[c] - P[b]).det(P[d] - P[b]) > 0) q = 2 * q + 1;\n      elif (a\
+    \ == b) q = 2 * q + 0;\n      elif (c == d) p = 2 * p + 1;\n      else {\n   \
+    \     i128 c1 = (P[b] - P[a]).det(P[c] - P[a]);\n        i128 c2 = (P[a] - P[b]).det(P[d]\
+    \ - P[b]);\n        if (c1 + c2 == 0 || c1 * P[d].x + c2 * P[c].x < X * (c1 +\
+    \ c2)) {\n          p = 2 * p + 1;\n        } else {\n          q = 2 * q + 0;\n\
+    \        }\n      }\n    }\n    seg[i].l = seg[2 * i].l, seg[i].r = seg[2 * i\
+    \ + 1].r;\n    seg[i].bl = seg[p].l, seg[i].br = seg[q].l;\n  }\n\n  vc<int> get()\
+    \ {\n    // output sensitive complexity\n    vc<int> res;\n    auto dfs = [&](auto\
+    \ self, int k, int l, int r) -> void {\n      if (!exist(k) || l >= r) return;\n\
+    \      if (k >= sz) {\n        res.eb(seg[k].l);\n        return;\n      }\n \
+    \     if (!exist(2 * k + 0)) return self(self, 2 * k + 1, l, r);\n      if (!exist(2\
+    \ * k + 1)) return self(self, 2 * k + 0, l, r);\n      if (r <= seg[k].bl) return\
+    \ self(self, 2 * k + 0, l, r);\n      if (seg[k].br <= l) return self(self, 2\
+    \ * k + 1, l, r);\n      self(self, 2 * k + 0, l, seg[k].bl + 1);\n      self(self,\
+    \ 2 * k + 1, seg[k].br, r);\n    };\n    dfs(dfs, 1, 0, N);\n    for (auto&& i\
+    \ : res) i = to_original_idx[i];\n    return res;\n  }\n\n  void debug() {\n \
+    \   print(\"points\");\n    FOR(i, len(P)) print(i, P[i].x, P[i].y);\n    print(\"\
+    seg\");\n    FOR(i, len(seg)) print(i, seg[i].l, seg[i].r, seg[i].bl, seg[i].br);\n\
+    \    print(\"get\");\n    print(get());\n  }\n};\n#line 3 \"geo/convex_layers.hpp\"\
+    \n\n// https://codeforces.com/contest/1599/problem/D\n// \u51FA\u529B\u306F\u53CD\
+    \u6642\u8A08\u56DE\u308A\u3067\u3042\u308B\nvvc<int> convex_layers(vc<Point<ll>>\
+    \ points) {\n  int N = len(points);\n  Dynamic_Upper_Hull<Point<ll>> DUH(points,\
+    \ 1);\n  FOR(i, N) points[i] = -points[i];\n  Dynamic_Upper_Hull<Point<ll>> DLH(points,\
+    \ 1);\n  vvc<int> ANS;\n  int done = 0;\n  int k = 0;\n  while (done < N) {\n\
+    \    ++k;\n    auto A = DLH.get();\n    auto B = DUH.get();\n    if (len(A) >=\
+    \ 2) {\n      POP(A), POP(B);\n      A.insert(A.end(), all(B));\n      reverse(all(A));\n\
+    \    }\n    ANS.eb(A);\n    for (auto&& i : A) {\n      ++done;\n      DUH.erase(i);\n\
+    \      DLH.erase(i);\n    }\n  }\n  return ANS;\n}\n#line 4 \"test/5_ai_generated_test/convex_layers_unique_membership.test.cpp\"\
+    \n\n// LIB-0314: \u5171\u7DDA\u306A\u70B9\u3092\u542B\u3080\u51F8\u5C64\u3067\u3082\
+    \u3001\u5404\u70B9ID\u306F\u5168\u51FA\u529B\u4E2D\u3061\u3087\u3046\u30691\u56DE\
+    \u3002\n// \u65E2\u5B58\u306E\u30B8\u30E3\u30C3\u30B8\u7528\u5909\u63DB\u306F\u540C\
+    \u4E00\u5C64\u5185\u306E\u91CD\u8907ID\u3092\u4E0A\u66F8\u304D\u3059\u308B\u306E\
+    \u3067\u691C\u51FA\u3067\u304D\u306A\u3044\u3002\n// \u70B9\u5BFE\u304C\u5B9A\u3081\
+    \u308B\u76F4\u7DDA\u3092\u5168\u63A2\u7D22\u3057\u3001\u5168\u3066\u306E\u6B8B\
+    \u5B58\u70B9\u304C\u7247\u5074\u306B\u3042\u308B\u76F4\u7DDA\u306E\u7AEF\u70B9\
+    \u3092\u9664\u53BB\u3002\n// \u9806\u5E8F\u3067\u306F\u306A\u304F\u5404\u5C64\u306E\
+    \u30E1\u30F3\u30D0\u30FC\uFF08\u591A\u91CD\u5EA6\u8FBC\u307F\uFF09\u3092\u7167\
+    \u5408\u3059\u308B\u3002\nnamespace {\nusing P = Point<ll>;\nvvc<int> oracle(const\
+    \ vc<P>& p) {\n  vc<int> live(p.size());\n  iota(live.begin(),live.end(),0);\n\
+    \  vvc<int> result;\n  while (!live.empty()) {\n    vc<int> boundary(p.size(),0);\n\
+    \    if (live.size() == 1) boundary[live.front()] = 1;\n    for (int i : live)\
+    \ for (int j : live) if (i < j) {\n      bool pos = false, neg = false;\n    \
+    \  for (int k : live) {\n        ll cross = (p[j].x-p[i].x)*(p[k].y-p[i].y)\n\
+    \                 - (p[j].y-p[i].y)*(p[k].x-p[i].x);\n        pos |= cross > 0;\n\
+    \        neg |= cross < 0;\n      }\n      if (!pos || !neg) boundary[i] = boundary[j]\
+    \ = 1;\n    }\n    vc<int> layer,next;\n    for (int i : live) (boundary[i] ?\
+    \ layer : next).push_back(i);\n    assert(!layer.empty());\n    result.push_back(layer);\n\
+    \    live.swap(next);\n  }\n  return result;\n}\n\nint failures = 0, inputs =\
+    \ 0;\nvoid check(const vc<P>& points, int fixture) {\n  ++inputs;\n  auto want\
+    \ = oracle(points), got = convex_layers(points);\n  for (auto& layer : got) sort(layer.begin(),layer.end());\n\
+    \  if (want == got) return;\n  ++failures;\n  if (failures > 4) return;\n  cerr\
+    \ << \"fixture \" << fixture << \" points:\";\n  for (auto p : points) cerr <<\
+    \ \" (\" << p.x << ',' << p.y << ')';\n  cerr << '\\n';\n  auto print = [&](const\
+    \ char* label, const vvc<int>& a) {\n    cerr << label;\n    for (const auto&\
+    \ layer : a) {\n      cerr << \" [\";\n      for (int v : layer) cerr << ' ' <<\
+    \ v;\n      cerr << \" ]\";\n    }\n    cerr << '\\n';\n  };\n  print(\"expected:\"\
+    ,want);\n  print(\"actual:  \",got);\n}\n}  // namespace\n\nint main() {\n  check({P(0,0),P(1,0),P(2,0)},\
+    \ -1);\n  check({P(0,0),P(0,4),P(4,0),P(4,4),P(1,2),P(2,2),P(3,2)}, -2);\n  for\
+    \ (int mask = 1; mask < (1<<9); ++mask) {\n    vc<P> points;\n    for (int k =\
+    \ 0; k < 9; ++k) if ((mask>>k)&1) points.emplace_back(k/3,k%3);\n    check(points,mask);\n\
+    \  }\n  cerr << \"convex_layers: \" << failures << '/' << inputs << \" mismatches\\\
+    n\";\n  return failures != 0;\n}\n"
+  code: "#include \"my_template.hpp\"\n#include \"other/io.hpp\"\n#include \"geo/convex_layers.hpp\"\
+    \n\n// LIB-0314: \u5171\u7DDA\u306A\u70B9\u3092\u542B\u3080\u51F8\u5C64\u3067\u3082\
+    \u3001\u5404\u70B9ID\u306F\u5168\u51FA\u529B\u4E2D\u3061\u3087\u3046\u30691\u56DE\
+    \u3002\n// \u65E2\u5B58\u306E\u30B8\u30E3\u30C3\u30B8\u7528\u5909\u63DB\u306F\u540C\
+    \u4E00\u5C64\u5185\u306E\u91CD\u8907ID\u3092\u4E0A\u66F8\u304D\u3059\u308B\u306E\
+    \u3067\u691C\u51FA\u3067\u304D\u306A\u3044\u3002\n// \u70B9\u5BFE\u304C\u5B9A\u3081\
+    \u308B\u76F4\u7DDA\u3092\u5168\u63A2\u7D22\u3057\u3001\u5168\u3066\u306E\u6B8B\
+    \u5B58\u70B9\u304C\u7247\u5074\u306B\u3042\u308B\u76F4\u7DDA\u306E\u7AEF\u70B9\
+    \u3092\u9664\u53BB\u3002\n// \u9806\u5E8F\u3067\u306F\u306A\u304F\u5404\u5C64\u306E\
+    \u30E1\u30F3\u30D0\u30FC\uFF08\u591A\u91CD\u5EA6\u8FBC\u307F\uFF09\u3092\u7167\
+    \u5408\u3059\u308B\u3002\nnamespace {\nusing P = Point<ll>;\nvvc<int> oracle(const\
+    \ vc<P>& p) {\n  vc<int> live(p.size());\n  iota(live.begin(),live.end(),0);\n\
+    \  vvc<int> result;\n  while (!live.empty()) {\n    vc<int> boundary(p.size(),0);\n\
+    \    if (live.size() == 1) boundary[live.front()] = 1;\n    for (int i : live)\
+    \ for (int j : live) if (i < j) {\n      bool pos = false, neg = false;\n    \
+    \  for (int k : live) {\n        ll cross = (p[j].x-p[i].x)*(p[k].y-p[i].y)\n\
+    \                 - (p[j].y-p[i].y)*(p[k].x-p[i].x);\n        pos |= cross > 0;\n\
+    \        neg |= cross < 0;\n      }\n      if (!pos || !neg) boundary[i] = boundary[j]\
+    \ = 1;\n    }\n    vc<int> layer,next;\n    for (int i : live) (boundary[i] ?\
+    \ layer : next).push_back(i);\n    assert(!layer.empty());\n    result.push_back(layer);\n\
+    \    live.swap(next);\n  }\n  return result;\n}\n\nint failures = 0, inputs =\
+    \ 0;\nvoid check(const vc<P>& points, int fixture) {\n  ++inputs;\n  auto want\
+    \ = oracle(points), got = convex_layers(points);\n  for (auto& layer : got) sort(layer.begin(),layer.end());\n\
+    \  if (want == got) return;\n  ++failures;\n  if (failures > 4) return;\n  cerr\
+    \ << \"fixture \" << fixture << \" points:\";\n  for (auto p : points) cerr <<\
+    \ \" (\" << p.x << ',' << p.y << ')';\n  cerr << '\\n';\n  auto print = [&](const\
+    \ char* label, const vvc<int>& a) {\n    cerr << label;\n    for (const auto&\
+    \ layer : a) {\n      cerr << \" [\";\n      for (int v : layer) cerr << ' ' <<\
+    \ v;\n      cerr << \" ]\";\n    }\n    cerr << '\\n';\n  };\n  print(\"expected:\"\
+    ,want);\n  print(\"actual:  \",got);\n}\n}  // namespace\n\nint main() {\n  check({P(0,0),P(1,0),P(2,0)},\
+    \ -1);\n  check({P(0,0),P(0,4),P(4,0),P(4,4),P(1,2),P(2,2),P(3,2)}, -2);\n  for\
+    \ (int mask = 1; mask < (1<<9); ++mask) {\n    vc<P> points;\n    for (int k =\
+    \ 0; k < 9; ++k) if ((mask>>k)&1) points.emplace_back(k/3,k%3);\n    check(points,mask);\n\
+    \  }\n  cerr << \"convex_layers: \" << failures << '/' << inputs << \" mismatches\\\
+    n\";\n  return failures != 0;\n}\n"
   dependsOn:
   - my_template.hpp
   - other/io.hpp
-  - alg/acted_monoid/sum_add.hpp
-  - alg/monoid/add.hpp
-  - ds/segtree/dynamic_lazy_segtree.hpp
-  - ds/node_pool.hpp
+  - geo/convex_layers.hpp
+  - geo/dynamic_upper_hull.hpp
+  - geo/base.hpp
   isVerificationFile: true
-  path: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
+  path: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-15 22:16:24+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
-documentation_of: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
+documentation_of: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
 layout: document
 redirect_from:
-- /verify/test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
-- /verify/test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp.html
-title: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
+- /verify/test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
+- /verify/test/5_ai_generated_test/convex_layers_unique_membership.test.cpp.html
+title: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
 ---

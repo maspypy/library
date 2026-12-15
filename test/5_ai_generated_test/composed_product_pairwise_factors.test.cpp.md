@@ -60,7 +60,7 @@ data:
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     links: []
-  bundledCode: "#line 1 \"test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp\"\
+  bundledCode: "#line 1 \"test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp\"\
     \n// maspy-ai-test: expand\n#line 1 \"my_template.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/my_template.hpp\n\
     #if defined(USE_PCH)\n#include <my_template_compiled.hpp>\n\n#if defined(__GNUC__)\n\
     #pragma GCC optimize(\"Ofast,unroll-loops\")\n#if !defined(MASPY_NON_AVX2)\n#pragma\
@@ -827,7 +827,7 @@ data:
     vc<mint> composed_product(vc<mint> f, vc<mint> g) {\n  int n = len(f) - 1, m =\
     \ len(g) - 1;\n  vc<mint> A = sum_of_power_of_roots(f, n * m);\n  vc<mint> B =\
     \ sum_of_power_of_roots(g, n * m);\n  A[0] = 0;\n  FOR(i, 1, n * m + 1) A[i] *=\
-    \ -B[i] * inv<mint>(i);\n  return fps_exp(A);\n}\n#line 4 \"test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp\"\
+    \ -B[i] * inv<mint>(i);\n  return fps_exp(A);\n}\n#line 4 \"test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp\"\
     \n\n// f=\u220F(1-a_i x), g=\u220F(1-b_j x) \u3092\u4E0E\u3048\u3066\u5168\u7D44\
     \ (i,j) \u306E\u4E00\u6B21\u56E0\u5B50\u3092\n// \u76F4\u63A5\u639B\u3051\u308B\
     \u3002\u3079\u304D\u548C\u30FB\u7573\u307F\u8FBC\u307F\u30FBFPS exp \u306B\u4F9D\
@@ -902,15 +902,15 @@ data:
   - poly/integrate.hpp
   - poly/differentiate.hpp
   isVerificationFile: true
-  path: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+  path: test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 22:32:58+09:00'
+  timestamp: '2026-12-15 22:16:24+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
-documentation_of: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+documentation_of: test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
 layout: document
 redirect_from:
-- /verify/test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
-- /verify/test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp.html
-title: test/5_ai_generated_test/composed_product_pairwise_factors_red.test.cpp
+- /verify/test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
+- /verify/test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp.html
+title: test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
 ---

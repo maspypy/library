@@ -1,12 +1,9 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
-    path: geo/base.hpp
-    title: geo/base.hpp
-  - icon: ':question:'
-    path: geo/dynamic_upper_hull.hpp
-    title: geo/dynamic_upper_hull.hpp
+  - icon: ':heavy_check_mark:'
+    path: flow/min_cost_flow.hpp
+    title: flow/min_cost_flow.hpp
   - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
@@ -15,9 +12,9 @@ data:
     title: other/io.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     links: []
@@ -263,194 +260,168 @@ data:
     \ 1) { print(t ? \"yes\" : \"no\"); }\nvoid no(bool t = 1) { yes(!t); }\nvoid\
     \ YA(bool t = 1) { print(t ? \"YA\" : \"TIDAK\"); }\nvoid TIDAK(bool t = 1) {\
     \ YA(!t); }\nvoid Alice(bool t = 1) { print(t ? \"Alice\" : \"Bob\"); }\nvoid\
-    \ Bob(bool t = 1) { Alice(!t); }\n#line 1 \"geo/dynamic_upper_hull.hpp\"\n// Source:\
-    \ https://github.com/maspypy/library/blob/main/geo/dynamic_upper_hull.hpp\n#line\
-    \ 1 \"geo/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/geo/base.hpp\n\
-    template <typename T>\nstruct Point {\n  T x, y;\n\n  Point() : x(0), y(0) {}\n\
-    \n  template <typename A, typename B>\n  Point(A x, B y) : x(x), y(y) {}\n\n \
-    \ template <typename A, typename B>\n  Point(pair<A, B> p) : x(p.fi), y(p.se)\
-    \ {}\n\n  template <typename U>\n  Point(Point<U> p) : x(p.x), y(p.y) {\n    static_assert(!is_integral_v<T>\
-    \ || is_integral_v<U>);\n  }\n\n  Point operator+=(const Point p) {\n    x +=\
-    \ p.x, y += p.y;\n    return *this;\n  }\n  Point operator-=(const Point p) {\n\
-    \    x -= p.x, y -= p.y;\n    return *this;\n  }\n  Point operator+(Point p) const\
-    \ { return {x + p.x, y + p.y}; }\n  Point operator-(Point p) const { return {x\
-    \ - p.x, y - p.y}; }\n  bool operator==(Point p) const { return x == p.x && y\
-    \ == p.y; }\n  bool operator!=(Point p) const { return x != p.x || y != p.y; }\n\
-    \  Point operator-() const { return {-x, -y}; }\n  Point operator*(T t) const\
-    \ { return {x * t, y * t}; }\n  Point operator/(T t) const { return {x / t, y\
-    \ / t}; }\n\n  bool operator<(Point p) const {\n    if (x != p.x) return x < p.x;\n\
-    \    return y < p.y;\n  }\n  T dot(const Point& other) const { return x * other.x\
-    \ + y * other.y; }\n  T det(const Point& other) const { return x * other.y - y\
-    \ * other.x; }\n\n  double norm() { return sqrtl(x * x + y * y); }\n  double angle()\
-    \ { return atan2(y, x); }\n\n  Point rotate(double theta) {\n    static_assert(!is_integral<T>::value);\n\
-    \    double c = cos(theta), s = sin(theta);\n    return Point{c * x - s * y, s\
-    \ * x + c * y};\n  }\n  Point rot90(bool ccw) { return (ccw ? Point{-y, x} : Point{y,\
-    \ -x}); }\n};\n\n#ifdef FASTIO\ntemplate <typename T>\nvoid rd(Point<T>& p) {\n\
-    \  fastio::rd(p.x), fastio::rd(p.y);\n}\ntemplate <typename T>\nvoid wt(Point<T>&\
-    \ p) {\n  fastio::wt(p.x);\n  fastio::wt(' ');\n  fastio::wt(p.y);\n}\n#endif\n\
-    \n// A -> B -> C \u3068\u9032\u3080\u3068\u304D\u306B\u3001\u5DE6\u306B\u66F2\u304C\
-    \u308B\u306A\u3089\u3070 +1\u3001\u53F3\u306B\u66F2\u304C\u308B\u306A\u3089\u3070\
-    \ -1\ntemplate <typename T>\nint ccw(Point<T> A, Point<T> B, Point<T> C) {\n \
-    \ T x = (B - A).det(C - A);\n  if (x > 0) return 1;\n  if (x < 0) return -1;\n\
-    \  return 0;\n}\n\ntemplate <typename REAL, typename T, typename U>\nREAL distance(Point<T>\
-    \ A, Point<U> B) {\n  REAL dx = REAL(A.x) - REAL(B.x);\n  REAL dy = REAL(A.y)\
-    \ - REAL(B.y);\n  return sqrt(dx * dx + dy * dy);\n}\n\n// ax+by+c\ntemplate <typename\
-    \ T>\nstruct Line {\n  T a, b, c;\n\n  Line(T a, T b, T c) : a(a), b(b), c(c)\
-    \ { assert(a != 0 || b != 0); }\n  Line(Point<T> A, Point<T> B) {\n    a = A.y\
-    \ - B.y, b = B.x - A.x, c = A.x * B.y - A.y * B.x;\n    assert(a != 0 || b !=\
-    \ 0);\n  }\n  Line(T x1, T y1, T x2, T y2) : Line(Point<T>(x1, y1), Point<T>(x2,\
-    \ y2)) {}\n\n  template <typename U>\n  auto eval(Point<U> P) const {\n    return\
-    \ eval(P.x, P.y);\n  }\n\n  template <typename U>\n  auto eval(U x, U y) const\
-    \ {\n    return a * x + b * y + c;\n  }\n\n  // \u540C\u3058\u76F4\u7DDA\u304C\
-    \u540C\u3058 a,b,c \u3067\u8868\u73FE\u3055\u308C\u308B\u3088\u3046\u306B\u3059\
-    \u308B\n  void normalize() {\n    static_assert(is_same_v<T, int> || is_same_v<T,\
-    \ long long>);\n    T g = gcd(gcd(abs(a), abs(b)), abs(c));\n    a /= g, b /=\
-    \ g, c /= g;\n    if (b < 0) {\n      a = -a, b = -b, c = -c;\n    }\n    if (b\
-    \ == 0 && a < 0) {\n      a = -a, b = -b, c = -c;\n    }\n  }\n\n  bool is_parallel(Line\
-    \ other) { return a * other.b - b * other.a == 0; }\n  bool is_orthogonal(Line\
-    \ other) { return a * other.a + b * other.b == 0; }\n  bool is_same(Line other)\
-    \ {\n    if (a * other.b != b * other.a) return 0;\n    if (a * other.c != c *\
-    \ other.a) return 0;\n    if (b * other.c != c * other.b) return 0;\n    return\
-    \ 1;\n  }\n};\n\ntemplate <typename T>\nstruct Segment {\n  Point<T> A, B;\n\n\
-    \  Segment(Point<T> A, Point<T> B) : A(A), B(B) { assert(A != B); }\n  Segment(T\
-    \ x1, T y1, T x2, T y2)\n      : Segment(Point<T>(x1, y1), Point<T>(x2, y2)) {}\n\
-    \n  bool contain(Point<T> C) {\n    T det = (C - A).det(B - A);\n    if (det !=\
-    \ 0) return 0;\n    return (C - A).dot(B - A) >= 0 && (C - B).dot(A - B) >= 0;\n\
-    \  }\n\n  Line<T> to_line() { return Line(A, B); }\n};\n\ntemplate <typename REAL>\n\
-    struct Circle {\n  Point<REAL> O;\n  REAL r;\n  Circle() {}\n  Circle(Point<REAL>\
-    \ O, REAL r) : O(O), r(r) {}\n  Circle(REAL x, REAL y, REAL r) : O(x, y), r(r)\
-    \ {}\n  template <typename T>\n  bool contain(Point<T> p) {\n    REAL dx = p.x\
-    \ - O.x, dy = p.y - O.y;\n    return dx * dx + dy * dy <= r * r;\n  }\n};\n#line\
-    \ 3 \"geo/dynamic_upper_hull.hpp\"\n\n/*\nhttps://codeforces.com/blog/entry/75929\n\
-    \u52D5\u7684\u51F8\u5305\u3002\nx \u5EA7\u6A19\u3067\u30BD\u30FC\u30C8\u3057\u3066\
-    \u5B8C\u5168\u4E8C\u5206\u6728\u306E\u30BB\u30B0\u6728\u306E\u5F62\u306B\u3057\
-    \u3066\u304A\u304F\u3002\n\u30BB\u30B0\u6728\u306E\u30DE\u30FC\u30B8\u90E8\u5206\
-    \uFF08\u6B21\u306E bridge \u3092\u6C42\u3081\u308B\uFF09\u3067\u4E8C\u5206\u63A2\
-    \u7D22\u3059\u308B\u3002\nbridge \u540C\u58EB\u306E 4 \u70B9\u3067\u306E\u4E0A\
-    \u5074\u51F8\u5305\u3092\u898B\u308C\u3070\u3001\u6B21\u306B\u63A2\u7D22\u3059\
-    \u308B\u3079\u304D\u533A\u9593\u5BFE\u304C\u5206\u304B\u308B\u3002\n\n\u69CB\u7BC9\
-    \ O(NlogN)\u3001\u66F4\u65B0 O(Nlog^2N)\n\u5EA7\u6A19 10^9 \u4EE5\u4E0B\u306E\u6574\
-    \u6570\u3092\u4EEE\u5B9A\n*/\ntemplate <typename Point>\nstruct Dynamic_Upper_Hull\
-    \ {\n  struct node {\n    int l, r;    // \u7BC4\u56F2 (-1 if no vertex)\n   \
-    \ int bl, br;  // bridge idx\n  };\n  int N, sz;\n  vc<Point> P;\n  vc<node> seg;\n\
-    \  // \u53D7\u3051\u53D6\u3063\u305F\u30A4\u30F3\u30C7\u30C3\u30AF\u30B9\u3068\
-    \u306E\u5BFE\u5FDC\n  vc<int> to_original_idx, to_seg_idx;\n\n  Dynamic_Upper_Hull(vc<Point>\
-    \ P) : Dynamic_Upper_Hull(P, 0) {}\n  Dynamic_Upper_Hull(vc<Point> P, bool b)\n\
-    \      : Dynamic_Upper_Hull(P, vc<bool>(len(P), b)) {}\n\n  Dynamic_Upper_Hull(vc<Point>\
-    \ _P, vc<bool> isin) : N(len(_P)), P(_P) {\n    to_original_idx = argsort(P);\n\
-    \    sort(all(P));\n    sz = 1;\n    while (sz < N) sz *= 2;\n    to_seg_idx.resize(N);\n\
-    \    seg.assign(sz + sz, {-1, -1, -1, -1});\n    for (int i = 0; i < N; ++i) to_seg_idx[to_original_idx[i]]\
-    \ = i;\n    for (int i = 0; i < N; ++i)\n      if (isin[to_original_idx[i]]) {\n\
-    \        seg[sz + i] = {i, i + 1, i, i};\n      }\n    FOR3_R(i, 1, sz) update(i);\n\
-    \  }\n\n  void insert(int i) {\n    i = to_seg_idx[i];\n    seg[sz + i] = {i,\
-    \ i + 1, i, i};\n    i = (sz + i) / 2;\n    while (i) {\n      update(i);\n  \
-    \    i /= 2;\n    }\n  }\n  void add(int i) { insert(i); }\n\n  void erase(int\
-    \ i) {\n    i = to_seg_idx[i];\n    seg[sz + i] = {-1, -1, -1, -1};\n    i = (sz\
-    \ + i) / 2;\n    while (i) {\n      update(i);\n      i /= 2;\n    }\n  }\n  void\
-    \ remove(int i) { insert(i); }\n\n  inline bool exist(int i) { return seg[i].r\
-    \ != -1; }\n\n  void update(int i) {\n    if (!exist(2 * i + 0) && !exist(2 *\
-    \ i + 1)) {\n      seg[i].r = -1;\n      return;\n    }\n    if (!exist(2 * i\
-    \ + 0)) {\n      seg[i] = seg[2 * i + 1];\n      return;\n    }\n    if (!exist(2\
-    \ * i + 1)) {\n      seg[i] = seg[2 * i + 0];\n      return;\n    }\n    int p\
-    \ = 2 * i, q = 2 * i + 1;\n    ll X = P[seg[q].l].x;\n    while (p < sz || q <\
-    \ sz) {\n      if (p < sz && !exist(2 * p + 0)) {\n        p = 2 * p + 1;\n  \
-    \      continue;\n      }\n      if (p < sz && !exist(2 * p + 1)) {\n        p\
-    \ = 2 * p + 0;\n        continue;\n      }\n      if (q < sz && !exist(2 * q +\
-    \ 0)) {\n        q = 2 * q + 1;\n        continue;\n      }\n      if (q < sz\
-    \ && !exist(2 * q + 1)) {\n        q = 2 * q + 0;\n        continue;\n      }\n\
-    \      int a = seg[p].bl, b = seg[p].br, c = seg[q].bl, d = seg[q].br;\n     \
-    \ if (a != b && (P[b] - P[a]).det(P[c] - P[a]) > 0) p = p * 2 + 0;\n      elif\
-    \ (c != d && (P[c] - P[b]).det(P[d] - P[b]) > 0) q = 2 * q + 1;\n      elif (a\
-    \ == b) q = 2 * q + 0;\n      elif (c == d) p = 2 * p + 1;\n      else {\n   \
-    \     i128 c1 = (P[b] - P[a]).det(P[c] - P[a]);\n        i128 c2 = (P[a] - P[b]).det(P[d]\
-    \ - P[b]);\n        if (c1 + c2 == 0 || c1 * P[d].x + c2 * P[c].x < X * (c1 +\
-    \ c2)) {\n          p = 2 * p + 1;\n        } else {\n          q = 2 * q + 0;\n\
-    \        }\n      }\n    }\n    seg[i].l = seg[2 * i].l, seg[i].r = seg[2 * i\
-    \ + 1].r;\n    seg[i].bl = seg[p].l, seg[i].br = seg[q].l;\n  }\n\n  vc<int> get()\
-    \ {\n    // output sensitive complexity\n    vc<int> res;\n    auto dfs = [&](auto\
-    \ self, int k, int l, int r) -> void {\n      if (!exist(k) || l >= r) return;\n\
-    \      if (k >= sz) {\n        res.eb(seg[k].l);\n        return;\n      }\n \
-    \     if (!exist(2 * k + 0)) return self(self, 2 * k + 1, l, r);\n      if (!exist(2\
-    \ * k + 1)) return self(self, 2 * k + 0, l, r);\n      if (r <= seg[k].bl) return\
-    \ self(self, 2 * k + 0, l, r);\n      if (seg[k].br <= l) return self(self, 2\
-    \ * k + 1, l, r);\n      self(self, 2 * k + 0, l, seg[k].bl + 1);\n      self(self,\
-    \ 2 * k + 1, seg[k].br, r);\n    };\n    dfs(dfs, 1, 0, N);\n    for (auto&& i\
-    \ : res) i = to_original_idx[i];\n    return res;\n  }\n\n  void debug() {\n \
-    \   print(\"points\");\n    FOR(i, len(P)) print(i, P[i].x, P[i].y);\n    print(\"\
-    seg\");\n    FOR(i, len(seg)) print(i, seg[i].l, seg[i].r, seg[i].bl, seg[i].br);\n\
-    \    print(\"get\");\n    print(get());\n  }\n};\n#line 4 \"test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp\"\
-    \n\n// LIB-0267: remove \u306F erase \u3068\u540C\u3058\u304F\u3001\u6307\u5B9A\
-    \u3057\u305F\u5143\u5165\u529B ID \u3092\u524A\u9664\u3059\u308B\u3002\n// y=-x^2\
-    \ \u4E0A\u3067\u306F\u5404\u70B9\u306E\u63A5\u7DDA\u304C\u4ED6\u306E\u5168\u70B9\
-    \u3088\u308A\u4E0A\u306B\u3042\u308B\u306E\u3067\u3001\u4EFB\u610F\u306E\u90E8\
-    \u5206\u96C6\u5408\u3067\n// \u5168\u6709\u52B9\u70B9\u304C\u4E0A\u5074\u51F8\u5305\
-    \u306B\u5C5E\u3059\u308B\u3002\u72EC\u7ACB oracle \u306F\u6709\u52B9 ID \u3092\
-    \ x \u6607\u9806\u306B\u5217\u6319\u3059\u308B\u3060\u3051\u3002\n// \u5165\u529B\
-    \u3092 x \u964D\u9806\u306B\u6E21\u3057\u3001\u5143\u5165\u529B ID \u3068\u5185\
-    \u90E8\u306E\u30BD\u30FC\u30C8\u9806\u304C\u7570\u306A\u308B\u5834\u5408\u3082\
-    \u691C\u67FB\u3059\u308B\u3002\nint main() {\n  int checked = 0, bad_erase = 0,\
-    \ bad_remove = 0;\n  auto dump = [](const vc<int>& ids) {\n    cerr << '[';\n\
-    \    for (int j = 0; j < len(ids); ++j) cerr << (j ? \",\" : \"\") << ids[j];\n\
-    \    cerr << ']';\n  };\n  for (int n = 1; n <= 6; ++n) {\n    vc<Point<ll>> points;\n\
-    \    for (int id = 0; id < n; ++id) {\n      ll x = n - 1 - id;\n      points.eb(x,\
-    \ -x * x);\n    }\n    for (int mask = 1; mask < (1 << n); ++mask) {\n      vc<bool>\
-    \ active(n);\n      for (int i = 0; i < n; ++i) active[i] = (mask >> i) & 1;\n\
-    \      for (int deleted = 0; deleted < n; ++deleted) {\n        if (!active[deleted])\
-    \ continue;\n        vc<int> want;\n        for (int i = n - 1; i >= 0; --i)\n\
-    \          if (active[i] && i != deleted) want.eb(i);\n        Dynamic_Upper_Hull<Point<ll>>\
-    \ a(points, active), b(points, active);\n        a.erase(deleted);\n        b.remove(deleted);\n\
-    \        auto got_a = a.get();\n        auto got_b = b.get();\n        ++checked;\n\
-    \        if (got_a != want) ++bad_erase;\n        if (got_b != want && ++bad_remove\
-    \ == 1) {\n          cerr << \"n=\" << n << \" active_mask=\" << mask << \" removed_id=\"\
-    \ << deleted\n               << \" expected=\";\n          dump(want);\n     \
-    \     cerr << \" got=\";\n          dump(got_b);\n          cerr << '\\n';\n \
-    \       }\n      }\n    }\n  }\n  cerr << \"checks=\" << checked << \" erase_mismatches=\"\
-    \ << bad_erase\n       << \" remove_mismatches=\" << bad_remove << '\\n';\n  return\
-    \ (bad_erase || bad_remove) ? 1 : 0;\n}\n"
-  code: "#include \"my_template.hpp\"\n#include \"other/io.hpp\"\n#include \"geo/dynamic_upper_hull.hpp\"\
-    \n\n// LIB-0267: remove \u306F erase \u3068\u540C\u3058\u304F\u3001\u6307\u5B9A\
-    \u3057\u305F\u5143\u5165\u529B ID \u3092\u524A\u9664\u3059\u308B\u3002\n// y=-x^2\
-    \ \u4E0A\u3067\u306F\u5404\u70B9\u306E\u63A5\u7DDA\u304C\u4ED6\u306E\u5168\u70B9\
-    \u3088\u308A\u4E0A\u306B\u3042\u308B\u306E\u3067\u3001\u4EFB\u610F\u306E\u90E8\
-    \u5206\u96C6\u5408\u3067\n// \u5168\u6709\u52B9\u70B9\u304C\u4E0A\u5074\u51F8\u5305\
-    \u306B\u5C5E\u3059\u308B\u3002\u72EC\u7ACB oracle \u306F\u6709\u52B9 ID \u3092\
-    \ x \u6607\u9806\u306B\u5217\u6319\u3059\u308B\u3060\u3051\u3002\n// \u5165\u529B\
-    \u3092 x \u964D\u9806\u306B\u6E21\u3057\u3001\u5143\u5165\u529B ID \u3068\u5185\
-    \u90E8\u306E\u30BD\u30FC\u30C8\u9806\u304C\u7570\u306A\u308B\u5834\u5408\u3082\
-    \u691C\u67FB\u3059\u308B\u3002\nint main() {\n  int checked = 0, bad_erase = 0,\
-    \ bad_remove = 0;\n  auto dump = [](const vc<int>& ids) {\n    cerr << '[';\n\
-    \    for (int j = 0; j < len(ids); ++j) cerr << (j ? \",\" : \"\") << ids[j];\n\
-    \    cerr << ']';\n  };\n  for (int n = 1; n <= 6; ++n) {\n    vc<Point<ll>> points;\n\
-    \    for (int id = 0; id < n; ++id) {\n      ll x = n - 1 - id;\n      points.eb(x,\
-    \ -x * x);\n    }\n    for (int mask = 1; mask < (1 << n); ++mask) {\n      vc<bool>\
-    \ active(n);\n      for (int i = 0; i < n; ++i) active[i] = (mask >> i) & 1;\n\
-    \      for (int deleted = 0; deleted < n; ++deleted) {\n        if (!active[deleted])\
-    \ continue;\n        vc<int> want;\n        for (int i = n - 1; i >= 0; --i)\n\
-    \          if (active[i] && i != deleted) want.eb(i);\n        Dynamic_Upper_Hull<Point<ll>>\
-    \ a(points, active), b(points, active);\n        a.erase(deleted);\n        b.remove(deleted);\n\
-    \        auto got_a = a.get();\n        auto got_b = b.get();\n        ++checked;\n\
-    \        if (got_a != want) ++bad_erase;\n        if (got_b != want && ++bad_remove\
-    \ == 1) {\n          cerr << \"n=\" << n << \" active_mask=\" << mask << \" removed_id=\"\
-    \ << deleted\n               << \" expected=\";\n          dump(want);\n     \
-    \     cerr << \" got=\";\n          dump(got_b);\n          cerr << '\\n';\n \
-    \       }\n      }\n    }\n  }\n  cerr << \"checks=\" << checked << \" erase_mismatches=\"\
-    \ << bad_erase\n       << \" remove_mismatches=\" << bad_remove << '\\n';\n  return\
-    \ (bad_erase || bad_remove) ? 1 : 0;\n}\n"
+    \ Bob(bool t = 1) { Alice(!t); }\n#line 1 \"flow/min_cost_flow.hpp\"\n// Source:\
+    \ https://github.com/maspypy/library/blob/main/flow/min_cost_flow.hpp\n\n// atcoder\
+    \ library \u306E\u3082\u306E\u3092\u6539\u5909\nnamespace internal {\ntemplate\
+    \ <class E>\nstruct csr {\n  vector<int> start;\n  vector<E> elist;\n  explicit\
+    \ csr(int n, const vector<pair<int, E>>& edges)\n      : start(n + 1), elist(edges.size())\
+    \ {\n    for (auto e : edges) {\n      start[e.first + 1]++;\n    }\n    for (int\
+    \ i = 1; i <= n; i++) {\n      start[i] += start[i - 1];\n    }\n    auto counter\
+    \ = start;\n    for (auto e : edges) {\n      elist[counter[e.first]++] = e.second;\n\
+    \    }\n  }\n};\n\ntemplate <class T>\nstruct simple_queue {\n  vector<T> payload;\n\
+    \  int pos = 0;\n  void reserve(int n) { payload.reserve(n); }\n  int size() const\
+    \ { return int(payload.size()) - pos; }\n  bool empty() const { return pos ==\
+    \ int(payload.size()); }\n  void push(const T& t) { payload.push_back(t); }\n\
+    \  T& front() { return payload[pos]; }\n  void clear() {\n    payload.clear();\n\
+    \    pos = 0;\n  }\n  void pop() { pos++; }\n};\n\n}  // namespace internal\n\n\
+    /*\n\u30FBatcoder library \u3092\u3059\u3053\u3057\u6539\u5909\u3057\u305F\u3082\
+    \u306E\n\u30FBDAG = true \u3067\u3042\u308C\u3070\u3001\u8CA0\u8FBA OK \uFF08\
+    1 \u56DE\u76EE\u306E\u6700\u77ED\u8DEF\u3092 dp \u3067\u884C\u3046\uFF09\n\u305F\
+    \u3060\u3057\u3001\u9802\u70B9\u756A\u53F7\u306F toposort \u3055\u308C\u3066\u3044\
+    \u308B\u3053\u3068\u3092\u4EEE\u5B9A\u3057\u3066\u3044\u308B\u3002\n*/\ntemplate\
+    \ <class Cap = int, class Cost = ll, bool DAG = false>\nstruct Min_Cost_Flow {\n\
+    \ public:\n  Min_Cost_Flow() {}\n  explicit Min_Cost_Flow(int n, int source, int\
+    \ sink)\n      : n(n), source(source), sink(sink) {\n    assert(0 <= source &&\
+    \ source < n);\n    assert(0 <= sink && sink < n);\n    assert(source != sink);\n\
+    \  }\n\n  // frm, to, cap, cost\n  int add(int frm, int to, Cap cap, Cost cost)\
+    \ {\n    assert(0 <= frm && frm < n);\n    assert(0 <= to && to < n);\n    assert(0\
+    \ <= cap);\n    assert(DAG || 0 <= cost);\n    if (DAG) assert(frm < to);\n  \
+    \  int m = int(_edges.size());\n    _edges.push_back({frm, to, cap, 0, cost});\n\
+    \    return m;\n  }\n\n  void debug() {\n    print(\"flow graph\");\n    print(\"\
+    frm, to, cap, cost\");\n    for (auto&& [frm, to, cap, flow, cost] : _edges) {\n\
+    \      print(frm, to, cap, cost);\n    }\n  }\n\n  struct edge {\n    int frm,\
+    \ to;\n    Cap cap, flow;\n    Cost cost;\n  };\n\n  edge get_edge(int i) {\n\
+    \    int m = int(_edges.size());\n    assert(0 <= i && i < m);\n    return _edges[i];\n\
+    \  }\n  vector<edge> edges() { return _edges; }\n\n  // (\u6D41\u91CF, \u8CBB\u7528\
+    )\n  pair<Cap, Cost> flow() { return flow(infty<Cap>); }\n  // (\u6D41\u91CF,\
+    \ \u8CBB\u7528)\n  pair<Cap, Cost> flow(Cap flow_limit) { return slope(flow_limit).back();\
+    \ }\n  vector<pair<Cap, Cost>> slope() { return slope(infty<Cap>); }\n  vector<pair<Cap,\
+    \ Cost>> slope(Cap flow_limit) {\n    int m = int(_edges.size());\n    vector<int>\
+    \ edge_idx(m);\n\n    auto g = [&]() {\n      vector<int> degree(n), redge_idx(m);\n\
+    \      vector<pair<int, _edge>> elist;\n      elist.reserve(2 * m);\n      for\
+    \ (int i = 0; i < m; i++) {\n        auto e = _edges[i];\n        edge_idx[i]\
+    \ = degree[e.frm]++;\n        redge_idx[i] = degree[e.to]++;\n        elist.push_back({e.frm,\
+    \ {e.to, -1, e.cap - e.flow, e.cost}});\n        elist.push_back({e.to, {e.frm,\
+    \ -1, e.flow, -e.cost}});\n      }\n      auto _g = internal::csr<_edge>(n, elist);\n\
+    \      for (int i = 0; i < m; i++) {\n        auto e = _edges[i];\n        edge_idx[i]\
+    \ += _g.start[e.frm];\n        redge_idx[i] += _g.start[e.to];\n        _g.elist[edge_idx[i]].rev\
+    \ = redge_idx[i];\n        _g.elist[redge_idx[i]].rev = edge_idx[i];\n      }\n\
+    \      return _g;\n    }();\n\n    auto result = slope(g, flow_limit);\n\n   \
+    \ for (int i = 0; i < m; i++) {\n      auto e = g.elist[edge_idx[i]];\n      _edges[i].flow\
+    \ = _edges[i].cap - e.cap;\n    }\n\n    return result;\n  }\n\n  // O(F(N+M))\
+    \ \u304F\u3089\u3044\u4F7F\u3063\u3066\u7D4C\u8DEF\u5FA9\u5143\n  vvc<int> path_decomposition()\
+    \ {\n    vvc<int> TO(n);\n    for (auto&& e : edges()) {\n      FOR(e.flow) TO[e.frm].eb(e.to);\n\
+    \    }\n    vvc<int> res;\n    vc<int> vis(n);\n\n    while (!TO[source].empty())\
+    \ {\n      vc<int> path = {source};\n      vis[source] = 1;\n      while (path.back()\
+    \ != sink) {\n        int to = POP(TO[path.back()]);\n        while (vis[to])\
+    \ {\n          vis[POP(path)] = 0;\n        }\n        path.eb(to), vis[to] =\
+    \ 1;\n      }\n      for (auto&& v : path) vis[v] = 0;\n      res.eb(path);\n\
+    \    }\n    return res;\n  }\n\n  vc<Cost> get_potentials() { return potential;\
+    \ }\n\n private:\n  int n, source, sink;\n  vector<edge> _edges;\n\n  // inside\
+    \ edge\n  struct _edge {\n    int to, rev;\n    Cap cap;\n    Cost cost;\n  };\n\
+    \n  vc<Cost> potential;\n\n  vector<pair<Cap, Cost>> slope(internal::csr<_edge>&\
+    \ g, Cap flow_limit) {\n    if (DAG) assert(source == 0 && sink == n - 1);\n \
+    \   vector<pair<Cost, Cost>> dual_dist(n);\n    vector<int> prev_e(n);\n    vector<bool>\
+    \ vis(n);\n    struct Q {\n      Cost key;\n      int to;\n      bool operator<(Q\
+    \ r) const { return key > r.key; }\n    };\n    vector<int> que_min;\n    vector<Q>\
+    \ que;\n    auto dual_ref = [&]() {\n      for (int i = 0; i < n; i++) {\n   \
+    \     dual_dist[i].second = infty<Cost>;\n      }\n      fill(vis.begin(), vis.end(),\
+    \ false);\n      que_min.clear();\n      que.clear();\n\n      // que[0..heap_r)\
+    \ was heapified\n      size_t heap_r = 0;\n\n      dual_dist[source].second =\
+    \ 0;\n      que_min.push_back(source);\n      while (!que_min.empty() || !que.empty())\
+    \ {\n        int v;\n        if (!que_min.empty()) {\n          v = que_min.back();\n\
+    \          que_min.pop_back();\n        } else {\n          while (heap_r < que.size())\
+    \ {\n            heap_r++;\n            push_heap(que.begin(), que.begin() + heap_r);\n\
+    \          }\n          v = que.front().to;\n          pop_heap(que.begin(), que.end());\n\
+    \          que.pop_back();\n          heap_r--;\n        }\n        if (vis[v])\
+    \ continue;\n        vis[v] = true;\n        if (v == sink) break;\n        Cost\
+    \ dual_v = dual_dist[v].first, dist_v = dual_dist[v].second;\n        for (int\
+    \ i = g.start[v]; i < g.start[v + 1]; i++) {\n          auto e = g.elist[i];\n\
+    \          if (!e.cap) continue;\n          Cost cost = e.cost - dual_dist[e.to].first\
+    \ + dual_v;\n          if (dual_dist[e.to].second > dist_v + cost) {\n       \
+    \     Cost dist_to = dist_v + cost;\n            dual_dist[e.to].second = dist_to;\n\
+    \            prev_e[e.to] = e.rev;\n            if (dist_to == dist_v) {\n   \
+    \           que_min.push_back(e.to);\n            } else {\n              que.push_back(Q{dist_to,\
+    \ e.to});\n            }\n          }\n        }\n      }\n      if (!vis[sink])\
+    \ {\n        return false;\n      }\n\n      for (int v = 0; v < n; v++) {\n \
+    \       if (!vis[v]) continue;\n        dual_dist[v].first -= dual_dist[sink].second\
+    \ - dual_dist[v].second;\n      }\n      return true;\n    };\n\n    auto dual_ref_dag\
+    \ = [&]() {\n      FOR(i, n) dual_dist[i].se = infty<Cost>;\n      dual_dist[source].se\
+    \ = 0;\n      fill(vis.begin(), vis.end(), false);\n      vis[0] = true;\n\n \
+    \     FOR(v, n) {\n        if (!vis[v]) continue;\n        Cost dual_v = dual_dist[v].fi,\
+    \ dist_v = dual_dist[v].se;\n        for (int i = g.start[v]; i < g.start[v +\
+    \ 1]; i++) {\n          auto e = g.elist[i];\n          if (!e.cap) continue;\n\
+    \          Cost cost = e.cost - dual_dist[e.to].fi + dual_v;\n          if (dual_dist[e.to].se\
+    \ > dist_v + cost) {\n            vis[e.to] = true;\n            Cost dist_to\
+    \ = dist_v + cost;\n            dual_dist[e.to].second = dist_to;\n          \
+    \  prev_e[e.to] = e.rev;\n          }\n        }\n      }\n      if (!vis[sink])\
+    \ {\n        return false;\n      }\n\n      for (int v = 0; v < n; v++) {\n \
+    \       if (!vis[v]) continue;\n        dual_dist[v].fi -= dual_dist[sink].se\
+    \ - dual_dist[v].se;\n      }\n      return true;\n    };\n\n    Cap flow = 0;\n\
+    \    Cost cost = 0, prev_cost_per_flow = -1;\n    vector<pair<Cap, Cost>> result\
+    \ = {{Cap(0), Cost(0)}};\n    while (flow < flow_limit) {\n      if (DAG && flow\
+    \ == 0) {\n        if (!dual_ref_dag()) break;\n      } else {\n        if (!dual_ref())\
+    \ break;\n      }\n      Cap c = flow_limit - flow;\n      for (int v = sink;\
+    \ v != source; v = g.elist[prev_e[v]].to) {\n        c = min(c, g.elist[g.elist[prev_e[v]].rev].cap);\n\
+    \      }\n      for (int v = sink; v != source; v = g.elist[prev_e[v]].to) {\n\
+    \        auto& e = g.elist[prev_e[v]];\n        e.cap += c;\n        g.elist[e.rev].cap\
+    \ -= c;\n      }\n      Cost d = -dual_dist[source].first;\n      flow += c;\n\
+    \      cost += c * d;\n      if (len(result) > 1 && prev_cost_per_flow == d) {\n\
+    \        result.pop_back();\n      }\n      result.push_back({flow, cost});\n\
+    \      prev_cost_per_flow = d;\n    }\n    dual_ref();\n    potential.resize(n);\n\
+    \    FOR(v, n) potential[v] = dual_dist[v].fi;\n    return result;\n  }\n};\n\
+    #line 4 \"test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp\"\
+    \n\n// \u5BFE\u8C61: Min_Cost_Flow<int,ll,true>::slope\u3002\n// DAG=true \u3067\
+    \u306F\u8CA0\u306E\u8CBB\u7528\u3092\u6301\u3064\u8FBA\u304C\u5408\u6CD5\u3002\
+    \u9650\u754C\u8CBB\u7528\u304C -1 \u306E\u5834\u5408\u3067\u3082\n// slope \u306F\
+    \ (\u6D41\u91CF0, \u8CBB\u75280) \u304B\u3089\u958B\u59CB\u3059\u3079\u304D\u3067\
+    \u3042\u308B\u3002\n// \u6700\u5C0F\u4F8B: 0->1 \u5BB9\u91CF1 \u8CBB\u7528-1\u3002\
+    \u6D41\u91CF0\u306E\u8CBB\u75280\u3001\u6D41\u91CF1\u306E\u8CBB\u7528-1\u3002\n\
+    // \u73FE\u884C\u5B9F\u88C5\u306F prev_cost_per_flow=-1 \u3092\u672A\u8A2D\u5B9A\
+    \u756A\u5175\u3068\u3057\u3066\u4F7F\u3046\u305F\u3081\u3001\n// \u6700\u521D\u306E\
+    \u9650\u754C\u8CBB\u7528\u304C-1\u3068\u7B49\u3057\u3044\u3068 result.pop_back()\
+    \ \u3057\u3066\u59CB\u70B9\u3092\u6D88\u3059\u3002\n// \u4FEE\u6B63\u524D\u306E\
+    CI\u306B\u306F\u8FFD\u52A0\u3057\u306A\u3044\u3002\u5931\u6557\u306E\u4E8B\u5B9F\
+    \u3068\u518D\u73FE\u5165\u529B\u3092\u4FDD\u5B58\u3059\u308B\u3002\nint main(){\n\
+    \  Min_Cost_Flow<int,long long,true> m(2,0,1);\n  m.add(0,1,1,-1);\n  auto got=m.slope(1);\n\
+    \  const vector<pair<int,long long>> want={{0,0},{1,-1}};\n  if(got!=want){\n\
+    \    cerr<<\"KNOWN RED min_cost_flow DAG slope with first marginal cost -1\\n\"\
+    ;\n    cerr<<\"expected: (0,0) (1,-1)\\ngot:\";\n    for(auto [f,c]:got)cerr<<\"\
+    \ (\"<<f<<\",\"<<c<<\")\";\n    cerr<<'\\n';\n    return 1;\n  }\n  cout<<\"PASS\
+    \ min_cost_flow_dag_negative_slope\\n\";\n}\n"
+  code: "#include \"my_template.hpp\"\n#include \"other/io.hpp\"\n#include \"flow/min_cost_flow.hpp\"\
+    \n\n// \u5BFE\u8C61: Min_Cost_Flow<int,ll,true>::slope\u3002\n// DAG=true \u3067\
+    \u306F\u8CA0\u306E\u8CBB\u7528\u3092\u6301\u3064\u8FBA\u304C\u5408\u6CD5\u3002\
+    \u9650\u754C\u8CBB\u7528\u304C -1 \u306E\u5834\u5408\u3067\u3082\n// slope \u306F\
+    \ (\u6D41\u91CF0, \u8CBB\u75280) \u304B\u3089\u958B\u59CB\u3059\u3079\u304D\u3067\
+    \u3042\u308B\u3002\n// \u6700\u5C0F\u4F8B: 0->1 \u5BB9\u91CF1 \u8CBB\u7528-1\u3002\
+    \u6D41\u91CF0\u306E\u8CBB\u75280\u3001\u6D41\u91CF1\u306E\u8CBB\u7528-1\u3002\n\
+    // \u73FE\u884C\u5B9F\u88C5\u306F prev_cost_per_flow=-1 \u3092\u672A\u8A2D\u5B9A\
+    \u756A\u5175\u3068\u3057\u3066\u4F7F\u3046\u305F\u3081\u3001\n// \u6700\u521D\u306E\
+    \u9650\u754C\u8CBB\u7528\u304C-1\u3068\u7B49\u3057\u3044\u3068 result.pop_back()\
+    \ \u3057\u3066\u59CB\u70B9\u3092\u6D88\u3059\u3002\n// \u4FEE\u6B63\u524D\u306E\
+    CI\u306B\u306F\u8FFD\u52A0\u3057\u306A\u3044\u3002\u5931\u6557\u306E\u4E8B\u5B9F\
+    \u3068\u518D\u73FE\u5165\u529B\u3092\u4FDD\u5B58\u3059\u308B\u3002\nint main(){\n\
+    \  Min_Cost_Flow<int,long long,true> m(2,0,1);\n  m.add(0,1,1,-1);\n  auto got=m.slope(1);\n\
+    \  const vector<pair<int,long long>> want={{0,0},{1,-1}};\n  if(got!=want){\n\
+    \    cerr<<\"KNOWN RED min_cost_flow DAG slope with first marginal cost -1\\n\"\
+    ;\n    cerr<<\"expected: (0,0) (1,-1)\\ngot:\";\n    for(auto [f,c]:got)cerr<<\"\
+    \ (\"<<f<<\",\"<<c<<\")\";\n    cerr<<'\\n';\n    return 1;\n  }\n  cout<<\"PASS\
+    \ min_cost_flow_dag_negative_slope\\n\";\n}\n"
   dependsOn:
   - my_template.hpp
   - other/io.hpp
-  - geo/dynamic_upper_hull.hpp
-  - geo/base.hpp
+  - flow/min_cost_flow.hpp
   isVerificationFile: true
-  path: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+  path: test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 17:25:12+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-12-15 22:16:24+09:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
-documentation_of: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+documentation_of: test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp
 layout: document
 redirect_from:
-- /verify/test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
-- /verify/test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp.html
-title: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+- /verify/test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp
+- /verify/test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp.html
+title: test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp
 ---

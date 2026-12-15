@@ -25,8 +25,8 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
-    path: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
-    title: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+    path: test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
+    title: test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -355,7 +355,7 @@ data:
   timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+  - test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
 documentation_of: nt/find_coprime_pair.hpp
 layout: document
 redirect_from:

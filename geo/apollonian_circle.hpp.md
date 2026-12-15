@@ -7,8 +7,8 @@ data:
   _extendedRequiredBy: []
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
-    path: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
-    title: test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
+    path: test/5_ai_generated_test/apollonian_circle_integral_coordinates.test.cpp
+    title: test/5_ai_generated_test/apollonian_circle_integral_coordinates.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -94,7 +94,7 @@ data:
   timestamp: '2026-12-04 22:32:58+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/apollonian_circle_integral_coordinates_red.test.cpp
+  - test/5_ai_generated_test/apollonian_circle_integral_coordinates.test.cpp
 documentation_of: geo/apollonian_circle.hpp
 layout: document
 redirect_from:

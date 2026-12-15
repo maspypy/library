@@ -256,8 +256,8 @@ data:
     path: test/5_ai_generated_test/factor_known_large_products.test.cpp
     title: test/5_ai_generated_test/factor_known_large_products.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
-    title: test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+    path: test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
+    title: test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -390,7 +390,7 @@ data:
   verifiedWith:
   - test/5_ai_generated_test/crt_small_bruteforce.test.cpp
   - test/5_ai_generated_test/factor_known_large_products.test.cpp
-  - test/5_ai_generated_test/find_coprime_pair_remove_and_self_red.test.cpp
+  - test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
   - test/5_ai_generated_test/array_on_divisors_transform_directions.test.cpp
   - test/4_aoj/ITP1_D_D.test.cpp
   - test/4_aoj/NTL_1_D.test.cpp

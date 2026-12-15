@@ -13,8 +13,8 @@ data:
     path: test/2_library_checker/geometry/convex_layers.test.cpp
     title: test/2_library_checker/geometry/convex_layers.test.cpp
   - icon: ':x:'
-    path: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
-    title: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+    path: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
+    title: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
   _verificationStatusIcon: ':question:'
@@ -166,7 +166,7 @@ data:
   timestamp: '2026-10-27 15:41:25+09:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+  - test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
   - test/2_library_checker/geometry/convex_layers.test.cpp
 documentation_of: geo/convex_layers.hpp
 layout: document

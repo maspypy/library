@@ -5,9 +5,6 @@ data:
     path: geo/base.hpp
     title: geo/base.hpp
   - icon: ':question:'
-    path: geo/convex_layers.hpp
-    title: geo/convex_layers.hpp
-  - icon: ':question:'
     path: geo/dynamic_upper_hull.hpp
     title: geo/dynamic_upper_hull.hpp
   - icon: ':question:'
@@ -266,10 +263,9 @@ data:
     \ 1) { print(t ? \"yes\" : \"no\"); }\nvoid no(bool t = 1) { yes(!t); }\nvoid\
     \ YA(bool t = 1) { print(t ? \"YA\" : \"TIDAK\"); }\nvoid TIDAK(bool t = 1) {\
     \ YA(!t); }\nvoid Alice(bool t = 1) { print(t ? \"Alice\" : \"Bob\"); }\nvoid\
-    \ Bob(bool t = 1) { Alice(!t); }\n#line 1 \"geo/convex_layers.hpp\"\n// Source:\
-    \ https://github.com/maspypy/library/blob/main/geo/convex_layers.hpp\n#line 1\
-    \ \"geo/dynamic_upper_hull.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/geo/dynamic_upper_hull.hpp\n\
-    #line 1 \"geo/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/geo/base.hpp\n\
+    \ Bob(bool t = 1) { Alice(!t); }\n#line 1 \"geo/dynamic_upper_hull.hpp\"\n// Source:\
+    \ https://github.com/maspypy/library/blob/main/geo/dynamic_upper_hull.hpp\n#line\
+    \ 1 \"geo/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/geo/base.hpp\n\
     template <typename T>\nstruct Point {\n  T x, y;\n\n  Point() : x(0), y(0) {}\n\
     \n  template <typename A, typename B>\n  Point(A x, B y) : x(x), y(y) {}\n\n \
     \ template <typename A, typename B>\n  Point(pair<A, B> p) : x(p.fi), y(p.se)\
@@ -382,101 +378,79 @@ data:
     \ : res) i = to_original_idx[i];\n    return res;\n  }\n\n  void debug() {\n \
     \   print(\"points\");\n    FOR(i, len(P)) print(i, P[i].x, P[i].y);\n    print(\"\
     seg\");\n    FOR(i, len(seg)) print(i, seg[i].l, seg[i].r, seg[i].bl, seg[i].br);\n\
-    \    print(\"get\");\n    print(get());\n  }\n};\n#line 3 \"geo/convex_layers.hpp\"\
-    \n\n// https://codeforces.com/contest/1599/problem/D\n// \u51FA\u529B\u306F\u53CD\
-    \u6642\u8A08\u56DE\u308A\u3067\u3042\u308B\nvvc<int> convex_layers(vc<Point<ll>>\
-    \ points) {\n  int N = len(points);\n  Dynamic_Upper_Hull<Point<ll>> DUH(points,\
-    \ 1);\n  FOR(i, N) points[i] = -points[i];\n  Dynamic_Upper_Hull<Point<ll>> DLH(points,\
-    \ 1);\n  vvc<int> ANS;\n  int done = 0;\n  int k = 0;\n  while (done < N) {\n\
-    \    ++k;\n    auto A = DLH.get();\n    auto B = DUH.get();\n    if (len(A) >=\
-    \ 2) {\n      POP(A), POP(B);\n      A.insert(A.end(), all(B));\n      reverse(all(A));\n\
-    \    }\n    ANS.eb(A);\n    for (auto&& i : A) {\n      ++done;\n      DUH.erase(i);\n\
-    \      DLH.erase(i);\n    }\n  }\n  return ANS;\n}\n#line 4 \"test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp\"\
-    \n\n// LIB-0314: \u5171\u7DDA\u306A\u70B9\u3092\u542B\u3080\u51F8\u5C64\u3067\u3082\
-    \u3001\u5404\u70B9ID\u306F\u5168\u51FA\u529B\u4E2D\u3061\u3087\u3046\u30691\u56DE\
-    \u3002\n// \u65E2\u5B58\u306E\u30B8\u30E3\u30C3\u30B8\u7528\u5909\u63DB\u306F\u540C\
-    \u4E00\u5C64\u5185\u306E\u91CD\u8907ID\u3092\u4E0A\u66F8\u304D\u3059\u308B\u306E\
-    \u3067\u691C\u51FA\u3067\u304D\u306A\u3044\u3002\n// \u70B9\u5BFE\u304C\u5B9A\u3081\
-    \u308B\u76F4\u7DDA\u3092\u5168\u63A2\u7D22\u3057\u3001\u5168\u3066\u306E\u6B8B\
-    \u5B58\u70B9\u304C\u7247\u5074\u306B\u3042\u308B\u76F4\u7DDA\u306E\u7AEF\u70B9\
-    \u3092\u9664\u53BB\u3002\n// \u9806\u5E8F\u3067\u306F\u306A\u304F\u5404\u5C64\u306E\
-    \u30E1\u30F3\u30D0\u30FC\uFF08\u591A\u91CD\u5EA6\u8FBC\u307F\uFF09\u3092\u7167\
-    \u5408\u3059\u308B\u3002\nnamespace {\nusing P = Point<ll>;\nvvc<int> oracle(const\
-    \ vc<P>& p) {\n  vc<int> live(p.size());\n  iota(live.begin(),live.end(),0);\n\
-    \  vvc<int> result;\n  while (!live.empty()) {\n    vc<int> boundary(p.size(),0);\n\
-    \    if (live.size() == 1) boundary[live.front()] = 1;\n    for (int i : live)\
-    \ for (int j : live) if (i < j) {\n      bool pos = false, neg = false;\n    \
-    \  for (int k : live) {\n        ll cross = (p[j].x-p[i].x)*(p[k].y-p[i].y)\n\
-    \                 - (p[j].y-p[i].y)*(p[k].x-p[i].x);\n        pos |= cross > 0;\n\
-    \        neg |= cross < 0;\n      }\n      if (!pos || !neg) boundary[i] = boundary[j]\
-    \ = 1;\n    }\n    vc<int> layer,next;\n    for (int i : live) (boundary[i] ?\
-    \ layer : next).push_back(i);\n    assert(!layer.empty());\n    result.push_back(layer);\n\
-    \    live.swap(next);\n  }\n  return result;\n}\n\nint failures = 0, inputs =\
-    \ 0;\nvoid check(const vc<P>& points, int fixture) {\n  ++inputs;\n  auto want\
-    \ = oracle(points), got = convex_layers(points);\n  for (auto& layer : got) sort(layer.begin(),layer.end());\n\
-    \  if (want == got) return;\n  ++failures;\n  if (failures > 4) return;\n  cerr\
-    \ << \"fixture \" << fixture << \" points:\";\n  for (auto p : points) cerr <<\
-    \ \" (\" << p.x << ',' << p.y << ')';\n  cerr << '\\n';\n  auto print = [&](const\
-    \ char* label, const vvc<int>& a) {\n    cerr << label;\n    for (const auto&\
-    \ layer : a) {\n      cerr << \" [\";\n      for (int v : layer) cerr << ' ' <<\
-    \ v;\n      cerr << \" ]\";\n    }\n    cerr << '\\n';\n  };\n  print(\"expected:\"\
-    ,want);\n  print(\"actual:  \",got);\n}\n}  // namespace\n\nint main() {\n  check({P(0,0),P(1,0),P(2,0)},\
-    \ -1);\n  check({P(0,0),P(0,4),P(4,0),P(4,4),P(1,2),P(2,2),P(3,2)}, -2);\n  for\
-    \ (int mask = 1; mask < (1<<9); ++mask) {\n    vc<P> points;\n    for (int k =\
-    \ 0; k < 9; ++k) if ((mask>>k)&1) points.emplace_back(k/3,k%3);\n    check(points,mask);\n\
-    \  }\n  cerr << \"convex_layers: \" << failures << '/' << inputs << \" mismatches\\\
-    n\";\n  return failures != 0;\n}\n"
-  code: "#include \"my_template.hpp\"\n#include \"other/io.hpp\"\n#include \"geo/convex_layers.hpp\"\
-    \n\n// LIB-0314: \u5171\u7DDA\u306A\u70B9\u3092\u542B\u3080\u51F8\u5C64\u3067\u3082\
-    \u3001\u5404\u70B9ID\u306F\u5168\u51FA\u529B\u4E2D\u3061\u3087\u3046\u30691\u56DE\
-    \u3002\n// \u65E2\u5B58\u306E\u30B8\u30E3\u30C3\u30B8\u7528\u5909\u63DB\u306F\u540C\
-    \u4E00\u5C64\u5185\u306E\u91CD\u8907ID\u3092\u4E0A\u66F8\u304D\u3059\u308B\u306E\
-    \u3067\u691C\u51FA\u3067\u304D\u306A\u3044\u3002\n// \u70B9\u5BFE\u304C\u5B9A\u3081\
-    \u308B\u76F4\u7DDA\u3092\u5168\u63A2\u7D22\u3057\u3001\u5168\u3066\u306E\u6B8B\
-    \u5B58\u70B9\u304C\u7247\u5074\u306B\u3042\u308B\u76F4\u7DDA\u306E\u7AEF\u70B9\
-    \u3092\u9664\u53BB\u3002\n// \u9806\u5E8F\u3067\u306F\u306A\u304F\u5404\u5C64\u306E\
-    \u30E1\u30F3\u30D0\u30FC\uFF08\u591A\u91CD\u5EA6\u8FBC\u307F\uFF09\u3092\u7167\
-    \u5408\u3059\u308B\u3002\nnamespace {\nusing P = Point<ll>;\nvvc<int> oracle(const\
-    \ vc<P>& p) {\n  vc<int> live(p.size());\n  iota(live.begin(),live.end(),0);\n\
-    \  vvc<int> result;\n  while (!live.empty()) {\n    vc<int> boundary(p.size(),0);\n\
-    \    if (live.size() == 1) boundary[live.front()] = 1;\n    for (int i : live)\
-    \ for (int j : live) if (i < j) {\n      bool pos = false, neg = false;\n    \
-    \  for (int k : live) {\n        ll cross = (p[j].x-p[i].x)*(p[k].y-p[i].y)\n\
-    \                 - (p[j].y-p[i].y)*(p[k].x-p[i].x);\n        pos |= cross > 0;\n\
-    \        neg |= cross < 0;\n      }\n      if (!pos || !neg) boundary[i] = boundary[j]\
-    \ = 1;\n    }\n    vc<int> layer,next;\n    for (int i : live) (boundary[i] ?\
-    \ layer : next).push_back(i);\n    assert(!layer.empty());\n    result.push_back(layer);\n\
-    \    live.swap(next);\n  }\n  return result;\n}\n\nint failures = 0, inputs =\
-    \ 0;\nvoid check(const vc<P>& points, int fixture) {\n  ++inputs;\n  auto want\
-    \ = oracle(points), got = convex_layers(points);\n  for (auto& layer : got) sort(layer.begin(),layer.end());\n\
-    \  if (want == got) return;\n  ++failures;\n  if (failures > 4) return;\n  cerr\
-    \ << \"fixture \" << fixture << \" points:\";\n  for (auto p : points) cerr <<\
-    \ \" (\" << p.x << ',' << p.y << ')';\n  cerr << '\\n';\n  auto print = [&](const\
-    \ char* label, const vvc<int>& a) {\n    cerr << label;\n    for (const auto&\
-    \ layer : a) {\n      cerr << \" [\";\n      for (int v : layer) cerr << ' ' <<\
-    \ v;\n      cerr << \" ]\";\n    }\n    cerr << '\\n';\n  };\n  print(\"expected:\"\
-    ,want);\n  print(\"actual:  \",got);\n}\n}  // namespace\n\nint main() {\n  check({P(0,0),P(1,0),P(2,0)},\
-    \ -1);\n  check({P(0,0),P(0,4),P(4,0),P(4,4),P(1,2),P(2,2),P(3,2)}, -2);\n  for\
-    \ (int mask = 1; mask < (1<<9); ++mask) {\n    vc<P> points;\n    for (int k =\
-    \ 0; k < 9; ++k) if ((mask>>k)&1) points.emplace_back(k/3,k%3);\n    check(points,mask);\n\
-    \  }\n  cerr << \"convex_layers: \" << failures << '/' << inputs << \" mismatches\\\
-    n\";\n  return failures != 0;\n}\n"
+    \    print(\"get\");\n    print(get());\n  }\n};\n#line 4 \"test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp\"\
+    \n\n// LIB-0267: remove \u306F erase \u3068\u540C\u3058\u304F\u3001\u6307\u5B9A\
+    \u3057\u305F\u5143\u5165\u529B ID \u3092\u524A\u9664\u3059\u308B\u3002\n// y=-x^2\
+    \ \u4E0A\u3067\u306F\u5404\u70B9\u306E\u63A5\u7DDA\u304C\u4ED6\u306E\u5168\u70B9\
+    \u3088\u308A\u4E0A\u306B\u3042\u308B\u306E\u3067\u3001\u4EFB\u610F\u306E\u90E8\
+    \u5206\u96C6\u5408\u3067\n// \u5168\u6709\u52B9\u70B9\u304C\u4E0A\u5074\u51F8\u5305\
+    \u306B\u5C5E\u3059\u308B\u3002\u72EC\u7ACB oracle \u306F\u6709\u52B9 ID \u3092\
+    \ x \u6607\u9806\u306B\u5217\u6319\u3059\u308B\u3060\u3051\u3002\n// \u5165\u529B\
+    \u3092 x \u964D\u9806\u306B\u6E21\u3057\u3001\u5143\u5165\u529B ID \u3068\u5185\
+    \u90E8\u306E\u30BD\u30FC\u30C8\u9806\u304C\u7570\u306A\u308B\u5834\u5408\u3082\
+    \u691C\u67FB\u3059\u308B\u3002\nint main() {\n  int checked = 0, bad_erase = 0,\
+    \ bad_remove = 0;\n  auto dump = [](const vc<int>& ids) {\n    cerr << '[';\n\
+    \    for (int j = 0; j < len(ids); ++j) cerr << (j ? \",\" : \"\") << ids[j];\n\
+    \    cerr << ']';\n  };\n  for (int n = 1; n <= 6; ++n) {\n    vc<Point<ll>> points;\n\
+    \    for (int id = 0; id < n; ++id) {\n      ll x = n - 1 - id;\n      points.eb(x,\
+    \ -x * x);\n    }\n    for (int mask = 1; mask < (1 << n); ++mask) {\n      vc<bool>\
+    \ active(n);\n      for (int i = 0; i < n; ++i) active[i] = (mask >> i) & 1;\n\
+    \      for (int deleted = 0; deleted < n; ++deleted) {\n        if (!active[deleted])\
+    \ continue;\n        vc<int> want;\n        for (int i = n - 1; i >= 0; --i)\n\
+    \          if (active[i] && i != deleted) want.eb(i);\n        Dynamic_Upper_Hull<Point<ll>>\
+    \ a(points, active), b(points, active);\n        a.erase(deleted);\n        b.remove(deleted);\n\
+    \        auto got_a = a.get();\n        auto got_b = b.get();\n        ++checked;\n\
+    \        if (got_a != want) ++bad_erase;\n        if (got_b != want && ++bad_remove\
+    \ == 1) {\n          cerr << \"n=\" << n << \" active_mask=\" << mask << \" removed_id=\"\
+    \ << deleted\n               << \" expected=\";\n          dump(want);\n     \
+    \     cerr << \" got=\";\n          dump(got_b);\n          cerr << '\\n';\n \
+    \       }\n      }\n    }\n  }\n  cerr << \"checks=\" << checked << \" erase_mismatches=\"\
+    \ << bad_erase\n       << \" remove_mismatches=\" << bad_remove << '\\n';\n  return\
+    \ (bad_erase || bad_remove) ? 1 : 0;\n}\n"
+  code: "#include \"my_template.hpp\"\n#include \"other/io.hpp\"\n#include \"geo/dynamic_upper_hull.hpp\"\
+    \n\n// LIB-0267: remove \u306F erase \u3068\u540C\u3058\u304F\u3001\u6307\u5B9A\
+    \u3057\u305F\u5143\u5165\u529B ID \u3092\u524A\u9664\u3059\u308B\u3002\n// y=-x^2\
+    \ \u4E0A\u3067\u306F\u5404\u70B9\u306E\u63A5\u7DDA\u304C\u4ED6\u306E\u5168\u70B9\
+    \u3088\u308A\u4E0A\u306B\u3042\u308B\u306E\u3067\u3001\u4EFB\u610F\u306E\u90E8\
+    \u5206\u96C6\u5408\u3067\n// \u5168\u6709\u52B9\u70B9\u304C\u4E0A\u5074\u51F8\u5305\
+    \u306B\u5C5E\u3059\u308B\u3002\u72EC\u7ACB oracle \u306F\u6709\u52B9 ID \u3092\
+    \ x \u6607\u9806\u306B\u5217\u6319\u3059\u308B\u3060\u3051\u3002\n// \u5165\u529B\
+    \u3092 x \u964D\u9806\u306B\u6E21\u3057\u3001\u5143\u5165\u529B ID \u3068\u5185\
+    \u90E8\u306E\u30BD\u30FC\u30C8\u9806\u304C\u7570\u306A\u308B\u5834\u5408\u3082\
+    \u691C\u67FB\u3059\u308B\u3002\nint main() {\n  int checked = 0, bad_erase = 0,\
+    \ bad_remove = 0;\n  auto dump = [](const vc<int>& ids) {\n    cerr << '[';\n\
+    \    for (int j = 0; j < len(ids); ++j) cerr << (j ? \",\" : \"\") << ids[j];\n\
+    \    cerr << ']';\n  };\n  for (int n = 1; n <= 6; ++n) {\n    vc<Point<ll>> points;\n\
+    \    for (int id = 0; id < n; ++id) {\n      ll x = n - 1 - id;\n      points.eb(x,\
+    \ -x * x);\n    }\n    for (int mask = 1; mask < (1 << n); ++mask) {\n      vc<bool>\
+    \ active(n);\n      for (int i = 0; i < n; ++i) active[i] = (mask >> i) & 1;\n\
+    \      for (int deleted = 0; deleted < n; ++deleted) {\n        if (!active[deleted])\
+    \ continue;\n        vc<int> want;\n        for (int i = n - 1; i >= 0; --i)\n\
+    \          if (active[i] && i != deleted) want.eb(i);\n        Dynamic_Upper_Hull<Point<ll>>\
+    \ a(points, active), b(points, active);\n        a.erase(deleted);\n        b.remove(deleted);\n\
+    \        auto got_a = a.get();\n        auto got_b = b.get();\n        ++checked;\n\
+    \        if (got_a != want) ++bad_erase;\n        if (got_b != want && ++bad_remove\
+    \ == 1) {\n          cerr << \"n=\" << n << \" active_mask=\" << mask << \" removed_id=\"\
+    \ << deleted\n               << \" expected=\";\n          dump(want);\n     \
+    \     cerr << \" got=\";\n          dump(got_b);\n          cerr << '\\n';\n \
+    \       }\n      }\n    }\n  }\n  cerr << \"checks=\" << checked << \" erase_mismatches=\"\
+    \ << bad_erase\n       << \" remove_mismatches=\" << bad_remove << '\\n';\n  return\
+    \ (bad_erase || bad_remove) ? 1 : 0;\n}\n"
   dependsOn:
   - my_template.hpp
   - other/io.hpp
-  - geo/convex_layers.hpp
   - geo/dynamic_upper_hull.hpp
   - geo/base.hpp
   isVerificationFile: true
-  path: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+  path: test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 17:25:12+09:00'
+  timestamp: '2026-12-15 22:16:24+09:00'
   verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
-documentation_of: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+documentation_of: test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
 layout: document
 redirect_from:
-- /verify/test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
-- /verify/test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp.html
-title: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+- /verify/test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
+- /verify/test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp.html
+title: test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
 ---

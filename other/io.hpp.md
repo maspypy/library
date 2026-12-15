@@ -1966,8 +1966,8 @@ data:
     path: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
     title: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
   - icon: ':x:'
-    path: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
-    title: test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
+    path: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
+    title: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/count_subsequence.test.cpp
     title: test/5_ai_generated_test/count_subsequence.test.cpp
@@ -1987,14 +1987,14 @@ data:
     path: test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
     title: test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
-    title: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
+    path: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
+    title: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
     title: test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
   - icon: ':x:'
-    path: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
-    title: test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
+    path: test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
+    title: test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
     title: test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
@@ -2026,8 +2026,8 @@ data:
     path: test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
     title: test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/5_ai_generated_test/min_cost_flow_dag_negative_slope_red.test.cpp
-    title: test/5_ai_generated_test/min_cost_flow_dag_negative_slope_red.test.cpp
+    path: test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp
+    title: test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/min_cost_flow_dag_slope_enumeration.test.cpp
     title: test/5_ai_generated_test/min_cost_flow_dag_slope_enumeration.test.cpp
@@ -2350,7 +2350,6 @@ data:
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
-  - test/5_ai_generated_test/min_cost_flow_dag_negative_slope_red.test.cpp
   - test/5_ai_generated_test/doubling_noncommutative.test.cpp
   - test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
   - test/5_ai_generated_test/crt_small_bruteforce.test.cpp
@@ -2359,11 +2358,10 @@ data:
   - test/5_ai_generated_test/rollback_potentialized_permutation.test.cpp
   - test/5_ai_generated_test/min_cost_flow_nonnegative_enumeration.test.cpp
   - test/5_ai_generated_test/intervals_map.test.cpp
-  - test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
-  - test/5_ai_generated_test/dynamic_upper_hull_remove_alias_red.test.cpp
   - test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
   - test/5_ai_generated_test/binary_trie_persistent_xor.test.cpp
   - test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
+  - test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
   - test/5_ai_generated_test/range_add_range_sum_groups.test.cpp
   - test/5_ai_generated_test/fps_inv_dispatch_boundaries.test.cpp
   - test/5_ai_generated_test/count_subsequence.test.cpp
@@ -2375,10 +2373,13 @@ data:
   - test/5_ai_generated_test/trie_map_prefix_reuse.test.cpp
   - test/5_ai_generated_test/maxflow_capacity_change_cut.test.cpp
   - test/5_ai_generated_test/dynamic_segtree_sparse_persistent_search.test.cpp
+  - test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
   - test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
+  - test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
   - test/5_ai_generated_test/segtree_2d_dense_rectangles.test.cpp
   - test/5_ai_generated_test/suffix_min.test.cpp
   - test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
+  - test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp
   - test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
   - test/5_ai_generated_test/dominator_tree_vertex_deletion.test.cpp
   - test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
@@ -2389,7 +2390,6 @@ data:
   - test/5_ai_generated_test/lower_bound_flow_enumeration.test.cpp
   - test/5_ai_generated_test/rollback_lazy_segtree_snapshot.test.cpp
   - test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
-  - test/5_ai_generated_test/convex_layers_unique_membership_red.test.cpp
   - test/5_ai_generated_test/min_cost_flow_dag_slope_enumeration.test.cpp
   - test/5_ai_generated_test/suffix_automaton_occ_next.test.cpp
   - test/4_aoj/GRL_6_A.test.cpp

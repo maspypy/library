@@ -31,8 +31,8 @@ data:
     path: test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
     title: test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
   - icon: ':heavy_check_mark:'
-    path: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
-    title: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
+    path: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
+    title: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/rollback_lazy_segtree_snapshot.test.cpp
     title: test/5_ai_generated_test/rollback_lazy_segtree_snapshot.test.cpp
@@ -68,7 +68,7 @@ data:
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity_red.test.cpp
+  - test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
   - test/5_ai_generated_test/rollback_lazy_segtree_snapshot.test.cpp
   - test/4_aoj/GRL_5_E.test.cpp
