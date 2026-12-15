@@ -297,14 +297,13 @@ data:
     \n// Source: https://github.com/maspypy/library/blob/main/mod/primitive_root.hpp\n\
     \n#line 1 \"nt/factor.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/nt/factor.hpp\n\
     \n#line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 1 \"nt/is_prime.hpp\"\n// Source:\
-    \ https://github.com/maspypy/library/blob/main/nt/is_prime.hpp\n#line 1 \"mod/montgomery_modint.hpp\"\
-    \n// Source: https://github.com/maspypy/library/blob/main/mod/montgomery_modint.hpp\n\
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 1 \"\
+    nt/is_prime.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/nt/is_prime.hpp\n\
+    #line 1 \"mod/montgomery_modint.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/mod/montgomery_modint.hpp\n\
     \n// odd mod.\n// x \u306E\u4EE3\u308F\u308A\u306B rx \u3092\u6301\u3064\ntemplate\
     \ <int id, typename U1, typename U2>\nstruct Montgomery_modint {\n  using mint\
     \ = Montgomery_modint;\n  inline static U1 m, r, n2;\n  static constexpr int W\
@@ -412,26 +411,26 @@ data:
     \ bt(mod);\n  ll r = 1;\n  while (n) {\n    if (n & 1) r = bt.mul(r, a);\n   \
     \ a = bt.mul(a, a), n >>= 1;\n  }\n  return r;\n}\n#line 1 \"random/base.hpp\"\
     \n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\n\
-    u64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 6 \"mod/primitive_root.hpp\"\n\n//\
-    \ int\nint primitive_root(int p, bool min = true) {\n  auto pf = factor(p - 1);\n\
-    \  auto is_ok = [&](int g) -> bool {\n    for (auto&& [q, e] : pf)\n      if (mod_pow(g,\
-    \ (p - 1) / q, p) == 1) return false;\n    return true;\n  };\n  if (min) {\n\
-    \    FOR(x, 1, p) if (is_ok(x)) return x;\n  }\n  while (1) {\n    int x = RNG(1,\
-    \ p);\n    if (is_ok(x)) return x;\n  }\n  return -1;\n}\n\nll primitive_root_64(ll\
-    \ p) {\n  auto pf = factor(p - 1);\n  auto is_ok = [&](ll g) -> bool {\n    for\
-    \ (auto&& [q, e] : pf)\n      if (mod_pow_64(g, (p - 1) / q, p) == 1) return false;\n\
-    \    return true;\n  };\n  while (1) {\n    ll x = RNG(1, p);\n    if (is_ok(x))\
-    \ return x;\n  }\n  return -1;\n}\n\n// https://codeforces.com/contest/1190/problem/F\n\
-    ll primitive_root_prime_power_64(ll p, ll e) {\n  assert(p >= 3);\n  ll g = primitive_root_64(p);\n\
-    \  ll q = p;\n  ll phi = p - 1;\n  FOR(e - 1) {\n    q *= p;\n    phi *= p;\n\
-    \    if (mod_pow_64(g, phi / p, q) == 1) g += q / p;\n  }\n  return g;\n}\n#line\
-    \ 1 \"mod/barrett.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/mod/barrett.hpp\n\
-    \n// https://github.com/atcoder/ac-library/blob/master/atcoder/internal_math.hpp\n\
+    // SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 6 \"\
+    mod/primitive_root.hpp\"\n\n// int\nint primitive_root(int p, bool min = true)\
+    \ {\n  auto pf = factor(p - 1);\n  auto is_ok = [&](int g) -> bool {\n    for\
+    \ (auto&& [q, e] : pf)\n      if (mod_pow(g, (p - 1) / q, p) == 1) return false;\n\
+    \    return true;\n  };\n  if (min) {\n    FOR(x, 1, p) if (is_ok(x)) return x;\n\
+    \  }\n  while (1) {\n    int x = RNG(1, p);\n    if (is_ok(x)) return x;\n  }\n\
+    \  return -1;\n}\n\nll primitive_root_64(ll p) {\n  auto pf = factor(p - 1);\n\
+    \  auto is_ok = [&](ll g) -> bool {\n    for (auto&& [q, e] : pf)\n      if (mod_pow_64(g,\
+    \ (p - 1) / q, p) == 1) return false;\n    return true;\n  };\n  while (1) {\n\
+    \    ll x = RNG(1, p);\n    if (is_ok(x)) return x;\n  }\n  return -1;\n}\n\n\
+    // https://codeforces.com/contest/1190/problem/F\nll primitive_root_prime_power_64(ll\
+    \ p, ll e) {\n  assert(p >= 3);\n  ll g = primitive_root_64(p);\n  ll q = p;\n\
+    \  ll phi = p - 1;\n  FOR(e - 1) {\n    q *= p;\n    phi *= p;\n    if (mod_pow_64(g,\
+    \ phi / p, q) == 1) g += q / p;\n  }\n  return g;\n}\n#line 1 \"mod/barrett.hpp\"\
+    \n// Source: https://github.com/maspypy/library/blob/main/mod/barrett.hpp\n\n\
+    // https://github.com/atcoder/ac-library/blob/master/atcoder/internal_math.hpp\n\
     struct Barrett {\n  u32 m;\n  u64 im;\n  explicit Barrett(u32 m = 1) : m(m), im(u64(-1)\
     \ / m + 1) {}\n  u32 umod() const { return m; }\n  u32 modulo(u64 z) {\n    if\
     \ (m == 1) return 0;\n    u64 x = (u64)(((unsigned __int128)(z)*im) >> 64);\n\
@@ -489,46 +488,45 @@ data:
     \ id>\nvoid wt(Dynamic_Modint<id> x) {\n  fastio::wt(x.val);\n}\n#endif\n\nusing\
     \ dmint = Dynamic_Modint<-1>;\ntemplate <int id>\nBarrett Dynamic_Modint<id>::bt;\n\
     #line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 1 \"mod/O1_inverse.hpp\"\n// Source:\
-    \ https://github.com/maspypy/library/blob/main/mod/O1_inverse.hpp\n\n// https://qoj.ac/problem/5\n\
-    // precompute O(p^{2/3}), query O(1)\n// 10^8 query: 3sec\ntemplate <typename\
-    \ mint>\nmint O1_inverse(int a) {\n  /*\n  n^3>=p \u3068\u306A\u308B\u3088\u3046\
-    \u306B n \u3092\u3068\u308A, n^2\u307E\u3067\u306F\u524D\u8A08\u7B97.\n  a/p \u3092\
-    \u6709\u7406\u6570\u8FD1\u4F3C\u3059\u308B x/y. |a/p-x/y|<=|1/ny \u3068\u306A\u308B\
-    \u3068\n  |ay-px|<=p/n<=n^2 \u3088\u308A(ay)^{-1}\u304C\u524D\u8A08\u7B97\u3055\
-    \u308C\u3066\u3044\u308B\u306E\u3067\u3067\u304D\u308B.\n\n  x/y \u306F\u5206\u6BCD\
-    \ n \u672A\u6E80\u306E Farey \u6570\u5217\u306E\u524D\u5F8C\u3069\u3061\u3089\u304B\
-    \u304C\u6E80\u305F\u3059.\n  n^2 bucket \u306B\u5206\u5272\u3057\u3066\u304A\u304F\
-    \u3068 bucket \u3054\u3068\u306E\u6709\u7406\u6570\u306F distinct.\n  \u524D\u5F8C\
-    \u306E\u3046\u3061\u826F\u3044\u65B9\u3092\u9078\u3079\u3070\u3088\u3044.\n  */\n\
-    \  static int p = 0;\n  static double cp = 0.0;\n  static vc<int> FRAC;\n  static\
-    \ vc<mint> invs;\n  if (p != mint::get_mod()) {\n    p = mint::get_mod();\n  \
-    \  int k = min(2 << 20, p);\n    invs.resize(k);\n    invs[1] = 1;\n    FOR(i,\
-    \ 2, k) {\n      int q = (p + i - 1) / i;\n      invs[i] = invs[i * q - p] * mint::raw(q);\n\
-    \    }\n    assert(p <= (1 << 30));\n    FRAC.assign(1 << 20, -1);\n    cp = 1.0\
-    \ * (1 << 20) / p;\n    for (int y = 1023; y >= 1; --y) {\n      for (int x =\
-    \ 0; x < y; ++x) { FRAC[(x << 20) / y] = {x << 10 | y}; }\n    }\n    FOR(i, 1,\
-    \ len(FRAC)) if (FRAC[i] == -1) FRAC[i] = FRAC[i - 1];\n    int nxt = 1025;\n\
-    \    FOR_R(i, 1, len(FRAC)) {\n      if (FRAC[i] != FRAC[i - 1]) {\n        nxt\
-    \ = FRAC[i];\n        continue;\n      }\n      int x1 = FRAC[i] >> 10, y1 = FRAC[i]\
-    \ & 1023;\n      int x2 = nxt >> 10, y2 = nxt & 1023;\n      int c1 = i * y1 -\
-    \ (x1 << 20);\n      int c2 = i * y2 - (x2 << 20);\n      if (abs(c2) < abs(c1))\
-    \ FRAC[i] = nxt;\n    }\n  }\n  assert(0 <= a && a < p);\n  if (a < len(invs))\
-    \ return invs[a];\n\n  int k = a * cp;\n  ll x = FRAC[k] >> 10, y = FRAC[k] &\
-    \ 1023;\n  int c = ll(a) * y - ll(p) * x;\n  if (c < 0) c = -c, y = -y;\n  return\
-    \ invs[c] * mint(y);\n}\n#line 8 \"test/1_mytest/O1_inv.test.cpp\"\n\ntemplate\
-    \ <typename mint>\nvoid test() {\n  FOR(10000000) {\n    int x = RNG(1, mint::get_mod());\n\
-    \    mint v = O1_inverse<mint>(x);\n    mint prd = v * mint::raw(x);\n    assert(prd\
-    \ == mint(1));\n  }\n}\n\nvoid solve() {\n  int a, b;\n  cin >> a >> b;\n  cout\
-    \ << a + b << \"\\n\";\n}\n\nsigned main() {\n  test<modint998>();\n  test<modint107>();\n\
-    \  dmint::set_mod(998244353);\n  test<dmint>();\n  dmint::set_mod(2);\n  test<dmint>();\n\
-    \  dmint::set_mod(3);\n  test<dmint>();\n  dmint::set_mod(5);\n  test<dmint>();\n\
-    \  dmint::set_mod(1'000'003);\n  test<dmint>();\n  dmint::set_mod(1'048'573);\n\
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 1 \"\
+    mod/O1_inverse.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/mod/O1_inverse.hpp\n\
+    \n// https://qoj.ac/problem/5\n// precompute O(p^{2/3}), query O(1)\n// 10^8 query:\
+    \ 3sec\ntemplate <typename mint>\nmint O1_inverse(int a) {\n  /*\n  n^3>=p \u3068\
+    \u306A\u308B\u3088\u3046\u306B n \u3092\u3068\u308A, n^2\u307E\u3067\u306F\u524D\
+    \u8A08\u7B97.\n  a/p \u3092\u6709\u7406\u6570\u8FD1\u4F3C\u3059\u308B x/y. |a/p-x/y|<=|1/ny\
+    \ \u3068\u306A\u308B\u3068\n  |ay-px|<=p/n<=n^2 \u3088\u308A(ay)^{-1}\u304C\u524D\
+    \u8A08\u7B97\u3055\u308C\u3066\u3044\u308B\u306E\u3067\u3067\u304D\u308B.\n\n\
+    \  x/y \u306F\u5206\u6BCD n \u672A\u6E80\u306E Farey \u6570\u5217\u306E\u524D\u5F8C\
+    \u3069\u3061\u3089\u304B\u304C\u6E80\u305F\u3059.\n  n^2 bucket \u306B\u5206\u5272\
+    \u3057\u3066\u304A\u304F\u3068 bucket \u3054\u3068\u306E\u6709\u7406\u6570\u306F\
+    \ distinct.\n  \u524D\u5F8C\u306E\u3046\u3061\u826F\u3044\u65B9\u3092\u9078\u3079\
+    \u3070\u3088\u3044.\n  */\n  static int p = 0;\n  static double cp = 0.0;\n  static\
+    \ vc<int> FRAC;\n  static vc<mint> invs;\n  if (p != mint::get_mod()) {\n    p\
+    \ = mint::get_mod();\n    int k = min(2 << 20, p);\n    invs.resize(k);\n    invs[1]\
+    \ = 1;\n    FOR(i, 2, k) {\n      int q = (p + i - 1) / i;\n      invs[i] = invs[i\
+    \ * q - p] * mint::raw(q);\n    }\n    assert(p <= (1 << 30));\n    FRAC.assign(1\
+    \ << 20, -1);\n    cp = 1.0 * (1 << 20) / p;\n    for (int y = 1023; y >= 1; --y)\
+    \ {\n      for (int x = 0; x < y; ++x) { FRAC[(x << 20) / y] = {x << 10 | y};\
+    \ }\n    }\n    FOR(i, 1, len(FRAC)) if (FRAC[i] == -1) FRAC[i] = FRAC[i - 1];\n\
+    \    int nxt = 1025;\n    FOR_R(i, 1, len(FRAC)) {\n      if (FRAC[i] != FRAC[i\
+    \ - 1]) {\n        nxt = FRAC[i];\n        continue;\n      }\n      int x1 =\
+    \ FRAC[i] >> 10, y1 = FRAC[i] & 1023;\n      int x2 = nxt >> 10, y2 = nxt & 1023;\n\
+    \      int c1 = i * y1 - (x1 << 20);\n      int c2 = i * y2 - (x2 << 20);\n  \
+    \    if (abs(c2) < abs(c1)) FRAC[i] = nxt;\n    }\n  }\n  assert(0 <= a && a <\
+    \ p);\n  if (a < len(invs)) return invs[a];\n\n  int k = a * cp;\n  ll x = FRAC[k]\
+    \ >> 10, y = FRAC[k] & 1023;\n  int c = ll(a) * y - ll(p) * x;\n  if (c < 0) c\
+    \ = -c, y = -y;\n  return invs[c] * mint(y);\n}\n#line 8 \"test/1_mytest/O1_inv.test.cpp\"\
+    \n\ntemplate <typename mint>\nvoid test() {\n  FOR(10000000) {\n    int x = RNG(1,\
+    \ mint::get_mod());\n    mint v = O1_inverse<mint>(x);\n    mint prd = v * mint::raw(x);\n\
+    \    assert(prd == mint(1));\n  }\n}\n\nvoid solve() {\n  int a, b;\n  cin >>\
+    \ a >> b;\n  cout << a + b << \"\\n\";\n}\n\nsigned main() {\n  test<modint998>();\n\
+    \  test<modint107>();\n  dmint::set_mod(998244353);\n  test<dmint>();\n  dmint::set_mod(2);\n\
+    \  test<dmint>();\n  dmint::set_mod(3);\n  test<dmint>();\n  dmint::set_mod(5);\n\
+    \  test<dmint>();\n  dmint::set_mod(1'000'003);\n  test<dmint>();\n  dmint::set_mod(1'048'573);\n\
     \  test<dmint>();\n  dmint::set_mod(1'048'583);\n  test<dmint>();\n  dmint::set_mod(2097143);\n\
     \  test<dmint>();\n  dmint::set_mod(2097169);\n  test<dmint>();\n  solve();\n\
     }\n"
@@ -561,7 +559,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/O1_inv.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/O1_inv.test.cpp

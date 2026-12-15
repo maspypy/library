@@ -292,26 +292,25 @@ data:
     \ l, m, k);\n    }\n    if (m <= k) {\n      if (!(n->r)) n->r = new_node(0);\n\
     \      set_rec(n->r, m, r, k);\n    }\n    update(n);\n  }\n};\n#line 1 \"random/base.hpp\"\
     \n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\n\
-    u64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 7 \"test/1_mytest/sortable_array.test.cpp\"\
-    \n\nvoid test() {\n  int N = RNG(1, 64);\n  int MAX = RNG(2, 20);\n  vc<int> A(N);\n\
-    \  FOR(i, N) A[i] = RNG(MAX);\n  Sortable_Array X(1000, MAX, A);\n\n  int Q =\
-    \ 1000;\n  FOR(Q) {\n    int t = RNG(0, 5);\n    if (t == 0) {\n      vc<int>\
-    \ B = X.get_all();\n      assert(A == B);\n    }\n    if (t == 0) {\n      int\
-    \ idx = RNG(0, N);\n      assert(A[idx] == X.get(idx));\n    }\n    if (t == 2)\
-    \ {\n      int idx = RNG(0, N);\n      int x = RNG(MAX);\n      A[idx] = x;\n\
-    \      X.set(idx, x);\n    }\n    if (t == 3) {\n      int L = RNG(0, N);\n  \
-    \    int R = RNG(0, N);\n      if (L > R) swap(L, R);\n      ++R;\n      X.sort_inc(L,\
-    \ R);\n      sort(A.begin() + L, A.begin() + R);\n    }\n    if (t == 4) {\n \
-    \     int L = RNG(0, N);\n      int R = RNG(0, N);\n      if (L > R) swap(L, R);\n\
-    \      ++R;\n      X.sort_dec(L, R);\n      sort(A.begin() + L, A.begin() + R);\n\
-    \      reverse(A.begin() + L, A.begin() + R);\n    }\n  }\n}\n\nvoid solve() {\n\
-    \  int a, b;\n  cin >> a >> b;\n  cout << a + b << \"\\n\";\n}\n\nsigned main()\
-    \ {\n  FOR(100) test();\n  solve();\n  return 0;\n}\n"
+    // SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 7 \"\
+    test/1_mytest/sortable_array.test.cpp\"\n\nvoid test() {\n  int N = RNG(1, 64);\n\
+    \  int MAX = RNG(2, 20);\n  vc<int> A(N);\n  FOR(i, N) A[i] = RNG(MAX);\n  Sortable_Array\
+    \ X(1000, MAX, A);\n\n  int Q = 1000;\n  FOR(Q) {\n    int t = RNG(0, 5);\n  \
+    \  if (t == 0) {\n      vc<int> B = X.get_all();\n      assert(A == B);\n    }\n\
+    \    if (t == 0) {\n      int idx = RNG(0, N);\n      assert(A[idx] == X.get(idx));\n\
+    \    }\n    if (t == 2) {\n      int idx = RNG(0, N);\n      int x = RNG(MAX);\n\
+    \      A[idx] = x;\n      X.set(idx, x);\n    }\n    if (t == 3) {\n      int\
+    \ L = RNG(0, N);\n      int R = RNG(0, N);\n      if (L > R) swap(L, R);\n   \
+    \   ++R;\n      X.sort_inc(L, R);\n      sort(A.begin() + L, A.begin() + R);\n\
+    \    }\n    if (t == 4) {\n      int L = RNG(0, N);\n      int R = RNG(0, N);\n\
+    \      if (L > R) swap(L, R);\n      ++R;\n      X.sort_dec(L, R);\n      sort(A.begin()\
+    \ + L, A.begin() + R);\n      reverse(A.begin() + L, A.begin() + R);\n    }\n\
+    \  }\n}\n\nvoid solve() {\n  int a, b;\n  cin >> a >> b;\n  cout << a + b << \"\
+    \\n\";\n}\n\nsigned main() {\n  FOR(100) test();\n  solve();\n  return 0;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n\n#include \"\
     my_template.hpp\"\n\n#include \"ds/sortable_array.hpp\"\n#include \"random/base.hpp\"\
     \n\nvoid test() {\n  int N = RNG(1, 64);\n  int MAX = RNG(2, 20);\n  vc<int> A(N);\n\
@@ -337,7 +336,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/sortable_array.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/sortable_array.test.cpp

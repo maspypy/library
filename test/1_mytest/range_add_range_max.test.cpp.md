@@ -434,21 +434,21 @@ data:
     \    if (i == seg.R0) return;\n    T t = seg.get(root, i).fi + x;\n    root =\
     \ seg.set(root, i, {t, t});\n  }\n  void apply_all(T x) { lazy += x; }\n};\n#line\
     \ 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 8 \"test/1_mytest/range_add_range_max.test.cpp\"\
-    \n\nvi sol_0(int N, int Q, vi A, vc<tuple<int, int, int, int>> query) {\n  Lazy_SegTree<ActedMonoid_Max_Add<ll>>\
-    \ seg(A);\n  vi ANS;\n  for (auto [t, l, r, x] : query) {\n    if (t == 0) {\n\
-    \      ANS.eb(seg.prod(l, r));\n    }\n    if (t == 1) {\n      seg.apply(l, r,\
-    \ x);\n    }\n  }\n  return ANS;\n}\n\nvi sol_1(int N, int Q, vi A, vc<tuple<int,\
-    \ int, int, int>> query) {\n  Range_Add_Range_Max<ll> seg(A);\n  vi ANS;\n  for\
-    \ (auto [t, l, r, x] : query) {\n    if (t == 0) {\n      ANS.eb(seg.prod(l, r));\n\
-    \    }\n    if (t == 1) {\n      seg.apply(l, r, x);\n    }\n  }\n  return ANS;\n\
-    }\n\nvoid test_1() {\n  int N = 1'000'000;\n  int Q = 1'000'000;\n  int K = 1'000'000'000;\n\
-    \  vi A(N);\n  vc<tuple<int, int, int, int>> query(Q);\n  FOR(i, N) A[i] = RNG(-K,\
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 8 \"\
+    test/1_mytest/range_add_range_max.test.cpp\"\n\nvi sol_0(int N, int Q, vi A, vc<tuple<int,\
+    \ int, int, int>> query) {\n  Lazy_SegTree<ActedMonoid_Max_Add<ll>> seg(A);\n\
+    \  vi ANS;\n  for (auto [t, l, r, x] : query) {\n    if (t == 0) {\n      ANS.eb(seg.prod(l,\
+    \ r));\n    }\n    if (t == 1) {\n      seg.apply(l, r, x);\n    }\n  }\n  return\
+    \ ANS;\n}\n\nvi sol_1(int N, int Q, vi A, vc<tuple<int, int, int, int>> query)\
+    \ {\n  Range_Add_Range_Max<ll> seg(A);\n  vi ANS;\n  for (auto [t, l, r, x] :\
+    \ query) {\n    if (t == 0) {\n      ANS.eb(seg.prod(l, r));\n    }\n    if (t\
+    \ == 1) {\n      seg.apply(l, r, x);\n    }\n  }\n  return ANS;\n}\n\nvoid test_1()\
+    \ {\n  int N = 1'000'000;\n  int Q = 1'000'000;\n  int K = 1'000'000'000;\n  vi\
+    \ A(N);\n  vc<tuple<int, int, int, int>> query(Q);\n  FOR(i, N) A[i] = RNG(-K,\
     \ K + 1);\n  FOR(q, Q) {\n    int t = RNG(0, 2);\n    int l = RNG(0, N);\n   \
     \ int r = RNG(0, N);\n    if (l > r)\n      swap(l, r);\n    ++r;\n    int x =\
     \ RNG(-K, K + 1);\n    query[q] = {t, l, r, x};\n  }\n  auto T0 = std::chrono::high_resolution_clock::now();\n\
@@ -508,7 +508,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/range_add_range_max.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/range_add_range_max.test.cpp

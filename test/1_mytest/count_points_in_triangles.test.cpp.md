@@ -283,13 +283,12 @@ data:
     \ {}\n  template <typename T>\n  bool contain(Point<T> p) {\n    REAL dx = p.x\
     \ - O.x, dy = p.y - O.y;\n    return dx * dx + dy * dy <= r * r;\n  }\n};\n#line\
     \ 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 1 \"ds/fenwicktree/fenwicktree_01.hpp\"\
-    \n// Source: https://github.com/maspypy/library/blob/main/ds/fenwicktree/fenwicktree_01.hpp\n\
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 1 \"\
+    ds/fenwicktree/fenwicktree_01.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/fenwicktree/fenwicktree_01.hpp\n\
     \n#line 1 \"ds/fenwicktree/fenwicktree.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/fenwicktree/fenwicktree.hpp\n\
     #line 1 \"alg/monoid/add.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/alg/monoid/add.hpp\n\
     \ntemplate <typename E>\nstruct Monoid_Add {\n  using X = E;\n  using value_type\
@@ -443,27 +442,26 @@ data:
     \ int ub = binary_search([&](int n) -> bool { return (n == 0 ? true : C[n - 1].det(p)\
     \ >= 0); }, 0, m + 1);\n        seg[i][j] += bit.sum(lb, ub), tri[i][j] += bit.sum(lb);\n\
     \      }\n    }\n  }\n};\n#line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 5 \"test/1_mytest/count_points_in_triangles.test.cpp\"\
-    \n\nvoid test() {\n  using P = Point<ll>;\n  vc<P> A, B;\n  int K = 1'000'000'000;\n\
-    \  int N = 100, M = 100;\n  FOR(N) {\n    bool small = RNG(0, 2);\n    if (small)\
-    \ {\n      A.eb(RNG(-4, 5), RNG(-4, 5));\n    } else {\n      A.eb(RNG(-K, K),\
-    \ RNG(-K, K));\n    }\n  }\n  FOR(M) {\n    bool small = RNG(0, 2);\n    if (small)\
-    \ {\n      B.eb(RNG(-4, 5), RNG(-4, 5));\n    } else {\n      B.eb(RNG(-K, K),\
-    \ RNG(-K, K));\n    }\n  }\n  Count_Points_in_Triangles X(A, B);\n  FOR(100) {\n\
-    \    int i = RNG(0, N), j = RNG(0, N), k = RNG(0, N);\n    int me = X.count3(i,\
-    \ j, k);\n    int naive = 0;\n    for (auto&& p : B) {\n      ll s1 = (A[j] -\
-    \ A[i]).det(p - A[i]);\n      ll s2 = (A[k] - A[j]).det(p - A[j]);\n      ll s3\
-    \ = (A[i] - A[k]).det(p - A[k]);\n      ll s = (A[k] - A[i]).det(A[j] - A[i]);\n\
-    \      if (s1 == 0 || s2 == 0 || s3 == 0 || s == 0) continue;\n      if (abs(s1)\
-    \ + abs(s2) + abs(s3) == abs(s)) ++naive;\n    }\n    assert(me == naive);\n \
-    \ }\n}\n\nvoid solve() {\n  int a, b;\n  cin >> a >> b;\n  cout << a + b << \"\
-    \\n\";\n}\n\nsigned main() {\n  FOR(100) test();\n  solve();\n\n  return 0;\n\
-    }\n"
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 5 \"\
+    test/1_mytest/count_points_in_triangles.test.cpp\"\n\nvoid test() {\n  using P\
+    \ = Point<ll>;\n  vc<P> A, B;\n  int K = 1'000'000'000;\n  int N = 100, M = 100;\n\
+    \  FOR(N) {\n    bool small = RNG(0, 2);\n    if (small) {\n      A.eb(RNG(-4,\
+    \ 5), RNG(-4, 5));\n    } else {\n      A.eb(RNG(-K, K), RNG(-K, K));\n    }\n\
+    \  }\n  FOR(M) {\n    bool small = RNG(0, 2);\n    if (small) {\n      B.eb(RNG(-4,\
+    \ 5), RNG(-4, 5));\n    } else {\n      B.eb(RNG(-K, K), RNG(-K, K));\n    }\n\
+    \  }\n  Count_Points_in_Triangles X(A, B);\n  FOR(100) {\n    int i = RNG(0, N),\
+    \ j = RNG(0, N), k = RNG(0, N);\n    int me = X.count3(i, j, k);\n    int naive\
+    \ = 0;\n    for (auto&& p : B) {\n      ll s1 = (A[j] - A[i]).det(p - A[i]);\n\
+    \      ll s2 = (A[k] - A[j]).det(p - A[j]);\n      ll s3 = (A[i] - A[k]).det(p\
+    \ - A[k]);\n      ll s = (A[k] - A[i]).det(A[j] - A[i]);\n      if (s1 == 0 ||\
+    \ s2 == 0 || s3 == 0 || s == 0) continue;\n      if (abs(s1) + abs(s2) + abs(s3)\
+    \ == abs(s)) ++naive;\n    }\n    assert(me == naive);\n  }\n}\n\nvoid solve()\
+    \ {\n  int a, b;\n  cin >> a >> b;\n  cout << a + b << \"\\n\";\n}\n\nsigned main()\
+    \ {\n  FOR(100) test();\n  solve();\n\n  return 0;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n#include \"my_template.hpp\"\
     \n#include \"geo/count_points_in_triangles.hpp\"\n#include \"random/base.hpp\"\
     \n\nvoid test() {\n  using P = Point<ll>;\n  vc<P> A, B;\n  int K = 1'000'000'000;\n\
@@ -492,7 +490,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/count_points_in_triangles.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/count_points_in_triangles.test.cpp

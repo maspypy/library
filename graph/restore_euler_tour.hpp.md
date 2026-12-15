@@ -87,33 +87,34 @@ data:
     \     }\n    }\n    if (MIN(A) >= 0) return;\n    for (auto& x : A)\n      if\
     \ (x == -1) x = A[0];\n  };\n\n  while (len(que)) {\n    auto [pri, L, R] = POP(que);\n\
     \    if (!FS[L] || !FS[R]) continue;\n    vc<int> I;\n    I.eb(L);\n    FS.enumerate(L\
-    \ + 1, R, [&](int i) -> void { I.eb(i); });\n    I.eb(R);\n    vc<int> B = rearrange(A,\
-    \ I);\n    if (len(B) % 2 == 0) return {};\n    solve_local(B);\n    FOR(i, len(B))\
-    \ A[I[i]] = B[i];\n    FS.enumerate(L, R, [&](int i) -> void { rm(i); });\n  }\n\
-    \n  auto solve_local_2 = [&](vc<int>& A) -> void {\n    int N = len(A);\n    assert(N\
-    \ >= 3 && A[0] == A[N - 1] && N % 2 == 1 && A[0] == -1);\n    if (N == 3) {\n\
-    \      A[0] = A[N - 1] = POP(other);\n      solve_local(A);\n      return;\n \
-    \   }\n    // ?.....?\n    // \u9593\u306F distinct \u3067\u7A2E\u985E\u6570\u306F\
-    \u5C11\u306A\u3044\u3068\u3057\u3066\u3088\u3044\n    int n = 0;\n    FOR(i, 1,\
-    \ N - 1) n += (A[i] != -1);\n    if (n > 1 + N / 2) return;\n    if (n <= N /\
-    \ 2) {\n      A[0] = A[N - 1] = POP(other);\n      solve_local(A);\n      return;\n\
-    \    }\n    // .23.10. \u5168\u7A2E\u985E\u767B\u5834\u306F\u3057\u3066\u3044\u308B\
-    \n    // \u3084\u3063\u3071\u308A\u3060\u3044\u305F\u3044\u540C\u3058\u3053\u3068\
-    \u3092\u3084\u308C\u3070\u3088\u3044\n\n    vc<int> I;\n    FOR(i, 1, N - 1) {\n\
-    \      I.eb(i);\n      while (len(I) >= 3) {\n        int a = I[len(I) - 3];\n\
-    \        int b = I[len(I) - 2];\n        int c = I[len(I) - 1];\n        if (A[a]\
-    \ == -1 && A[b] != -1 && A[c] != -1) {\n          A[a] = A[c];\n          POP(I),\
-    \ POP(I);\n        }\n        elif (A[a] != -1 && A[b] != -1 && A[c] == -1) {\n\
-    \          A[c] = A[a];\n          POP(I), POP(I);\n        }\n        else break;\n\
-    \      }\n    }\n    assert(len(I) == 3);\n    A[0] = A[N - 1] = A[I[1]];\n  };\n\
-    \n  if (A[0] == -1) {\n    vc<int> I;\n    FS.enumerate(0, len(A), [&](int i,\
-    \ bool) -> void { I.eb(i); });\n    vc<int> B = rearrange(A, I);\n    solve_local_2(B);\n\
-    \    FOR(i, len(I)) A[I[i]] = B[i];\n  }\n\n  // check\n  if (MAX(A) >= N) return\
-    \ {};\n  if (MIN(A) == -1) return {};\n  vc<int> vis(N);\n  vc<int> path = {A[0]};\n\
-    \  FOR(i, 1, len(A)) {\n    int v = A[i];\n    if (len(path) >= 2 && path[len(path)\
-    \ - 2] == v) {\n      POP(path);\n    } else {\n      if (vis[v]) return {};\n\
-    \      path.eb(v);\n      vis[v] = 1;\n    }\n  }\n  if (len(path) != 1) return\
-    \ {};\n  return A;\n}\n"
+    \ + 1, R, [&](int i, bool) -> void { I.eb(i); });\n    I.eb(R);\n    vc<int> B\
+    \ = rearrange(A, I);\n    if (len(B) % 2 == 0) return {};\n    solve_local(B);\n\
+    \    FOR(i, len(B)) A[I[i]] = B[i];\n    FS.enumerate(L, R, [&](int i, bool) ->\
+    \ void { rm(i); });\n  }\n\n  auto solve_local_2 = [&](vc<int>& A) -> void {\n\
+    \    int N = len(A);\n    assert(N >= 3 && A[0] == A[N - 1] && N % 2 == 1 && A[0]\
+    \ == -1);\n    if (N == 3) {\n      A[0] = A[N - 1] = POP(other);\n      solve_local(A);\n\
+    \      return;\n    }\n    // ?.....?\n    // \u9593\u306F distinct \u3067\u7A2E\
+    \u985E\u6570\u306F\u5C11\u306A\u3044\u3068\u3057\u3066\u3088\u3044\n    int n\
+    \ = 0;\n    FOR(i, 1, N - 1) n += (A[i] != -1);\n    if (n > 1 + N / 2) return;\n\
+    \    if (n <= N / 2) {\n      A[0] = A[N - 1] = POP(other);\n      solve_local(A);\n\
+    \      return;\n    }\n    // .23.10. \u5168\u7A2E\u985E\u767B\u5834\u306F\u3057\
+    \u3066\u3044\u308B\n    // \u3084\u3063\u3071\u308A\u3060\u3044\u305F\u3044\u540C\
+    \u3058\u3053\u3068\u3092\u3084\u308C\u3070\u3088\u3044\n\n    vc<int> I;\n   \
+    \ FOR(i, 1, N - 1) {\n      I.eb(i);\n      while (len(I) >= 3) {\n        int\
+    \ a = I[len(I) - 3];\n        int b = I[len(I) - 2];\n        int c = I[len(I)\
+    \ - 1];\n        if (A[a] == -1 && A[b] != -1 && A[c] != -1) {\n          A[a]\
+    \ = A[c];\n          POP(I), POP(I);\n        }\n        elif (A[a] != -1 && A[b]\
+    \ != -1 && A[c] == -1) {\n          A[c] = A[a];\n          POP(I), POP(I);\n\
+    \        }\n        else break;\n      }\n    }\n    assert(len(I) == 3);\n  \
+    \  A[0] = A[N - 1] = A[I[1]];\n  };\n\n  if (A[0] == -1) {\n    vc<int> I;\n \
+    \   FS.enumerate(0, len(A), [&](int i, bool) -> void { I.eb(i); });\n    vc<int>\
+    \ B = rearrange(A, I);\n    solve_local_2(B);\n    FOR(i, len(I)) A[I[i]] = B[i];\n\
+    \  }\n\n  // check\n  if (MAX(A) >= N) return {};\n  if (MIN(A) == -1) return\
+    \ {};\n  vc<int> vis(N);\n  vc<int> path = {A[0]};\n  FOR(i, 1, len(A)) {\n  \
+    \  int v = A[i];\n    if (len(path) >= 2 && path[len(path) - 2] == v) {\n    \
+    \  POP(path);\n    } else {\n      if (vis[v]) return {};\n      path.eb(v);\n\
+    \      vis[v] = 1;\n    }\n  }\n  if (len(path) != 1) return {};\n  return A;\n\
+    }\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/graph/restore_euler_tour.hpp\n\
     #include \"ds/decremental_fastset.hpp\"\n\n// \u672A\u77E5\u306E\u6728\u306E euler\
     \ tour \u306E\u9802\u70B9\u5217\u304C -1 \u8FBC\u307F\u3067\u4E0E\u3048\u3089\u308C\
@@ -146,40 +147,41 @@ data:
     \     }\n    }\n    if (MIN(A) >= 0) return;\n    for (auto& x : A)\n      if\
     \ (x == -1) x = A[0];\n  };\n\n  while (len(que)) {\n    auto [pri, L, R] = POP(que);\n\
     \    if (!FS[L] || !FS[R]) continue;\n    vc<int> I;\n    I.eb(L);\n    FS.enumerate(L\
-    \ + 1, R, [&](int i) -> void { I.eb(i); });\n    I.eb(R);\n    vc<int> B = rearrange(A,\
-    \ I);\n    if (len(B) % 2 == 0) return {};\n    solve_local(B);\n    FOR(i, len(B))\
-    \ A[I[i]] = B[i];\n    FS.enumerate(L, R, [&](int i) -> void { rm(i); });\n  }\n\
-    \n  auto solve_local_2 = [&](vc<int>& A) -> void {\n    int N = len(A);\n    assert(N\
-    \ >= 3 && A[0] == A[N - 1] && N % 2 == 1 && A[0] == -1);\n    if (N == 3) {\n\
-    \      A[0] = A[N - 1] = POP(other);\n      solve_local(A);\n      return;\n \
-    \   }\n    // ?.....?\n    // \u9593\u306F distinct \u3067\u7A2E\u985E\u6570\u306F\
-    \u5C11\u306A\u3044\u3068\u3057\u3066\u3088\u3044\n    int n = 0;\n    FOR(i, 1,\
-    \ N - 1) n += (A[i] != -1);\n    if (n > 1 + N / 2) return;\n    if (n <= N /\
-    \ 2) {\n      A[0] = A[N - 1] = POP(other);\n      solve_local(A);\n      return;\n\
-    \    }\n    // .23.10. \u5168\u7A2E\u985E\u767B\u5834\u306F\u3057\u3066\u3044\u308B\
-    \n    // \u3084\u3063\u3071\u308A\u3060\u3044\u305F\u3044\u540C\u3058\u3053\u3068\
-    \u3092\u3084\u308C\u3070\u3088\u3044\n\n    vc<int> I;\n    FOR(i, 1, N - 1) {\n\
-    \      I.eb(i);\n      while (len(I) >= 3) {\n        int a = I[len(I) - 3];\n\
-    \        int b = I[len(I) - 2];\n        int c = I[len(I) - 1];\n        if (A[a]\
-    \ == -1 && A[b] != -1 && A[c] != -1) {\n          A[a] = A[c];\n          POP(I),\
-    \ POP(I);\n        }\n        elif (A[a] != -1 && A[b] != -1 && A[c] == -1) {\n\
-    \          A[c] = A[a];\n          POP(I), POP(I);\n        }\n        else break;\n\
-    \      }\n    }\n    assert(len(I) == 3);\n    A[0] = A[N - 1] = A[I[1]];\n  };\n\
-    \n  if (A[0] == -1) {\n    vc<int> I;\n    FS.enumerate(0, len(A), [&](int i,\
-    \ bool) -> void { I.eb(i); });\n    vc<int> B = rearrange(A, I);\n    solve_local_2(B);\n\
-    \    FOR(i, len(I)) A[I[i]] = B[i];\n  }\n\n  // check\n  if (MAX(A) >= N) return\
-    \ {};\n  if (MIN(A) == -1) return {};\n  vc<int> vis(N);\n  vc<int> path = {A[0]};\n\
-    \  FOR(i, 1, len(A)) {\n    int v = A[i];\n    if (len(path) >= 2 && path[len(path)\
-    \ - 2] == v) {\n      POP(path);\n    } else {\n      if (vis[v]) return {};\n\
-    \      path.eb(v);\n      vis[v] = 1;\n    }\n  }\n  if (len(path) != 1) return\
-    \ {};\n  return A;\n}\n"
+    \ + 1, R, [&](int i, bool) -> void { I.eb(i); });\n    I.eb(R);\n    vc<int> B\
+    \ = rearrange(A, I);\n    if (len(B) % 2 == 0) return {};\n    solve_local(B);\n\
+    \    FOR(i, len(B)) A[I[i]] = B[i];\n    FS.enumerate(L, R, [&](int i, bool) ->\
+    \ void { rm(i); });\n  }\n\n  auto solve_local_2 = [&](vc<int>& A) -> void {\n\
+    \    int N = len(A);\n    assert(N >= 3 && A[0] == A[N - 1] && N % 2 == 1 && A[0]\
+    \ == -1);\n    if (N == 3) {\n      A[0] = A[N - 1] = POP(other);\n      solve_local(A);\n\
+    \      return;\n    }\n    // ?.....?\n    // \u9593\u306F distinct \u3067\u7A2E\
+    \u985E\u6570\u306F\u5C11\u306A\u3044\u3068\u3057\u3066\u3088\u3044\n    int n\
+    \ = 0;\n    FOR(i, 1, N - 1) n += (A[i] != -1);\n    if (n > 1 + N / 2) return;\n\
+    \    if (n <= N / 2) {\n      A[0] = A[N - 1] = POP(other);\n      solve_local(A);\n\
+    \      return;\n    }\n    // .23.10. \u5168\u7A2E\u985E\u767B\u5834\u306F\u3057\
+    \u3066\u3044\u308B\n    // \u3084\u3063\u3071\u308A\u3060\u3044\u305F\u3044\u540C\
+    \u3058\u3053\u3068\u3092\u3084\u308C\u3070\u3088\u3044\n\n    vc<int> I;\n   \
+    \ FOR(i, 1, N - 1) {\n      I.eb(i);\n      while (len(I) >= 3) {\n        int\
+    \ a = I[len(I) - 3];\n        int b = I[len(I) - 2];\n        int c = I[len(I)\
+    \ - 1];\n        if (A[a] == -1 && A[b] != -1 && A[c] != -1) {\n          A[a]\
+    \ = A[c];\n          POP(I), POP(I);\n        }\n        elif (A[a] != -1 && A[b]\
+    \ != -1 && A[c] == -1) {\n          A[c] = A[a];\n          POP(I), POP(I);\n\
+    \        }\n        else break;\n      }\n    }\n    assert(len(I) == 3);\n  \
+    \  A[0] = A[N - 1] = A[I[1]];\n  };\n\n  if (A[0] == -1) {\n    vc<int> I;\n \
+    \   FS.enumerate(0, len(A), [&](int i, bool) -> void { I.eb(i); });\n    vc<int>\
+    \ B = rearrange(A, I);\n    solve_local_2(B);\n    FOR(i, len(I)) A[I[i]] = B[i];\n\
+    \  }\n\n  // check\n  if (MAX(A) >= N) return {};\n  if (MIN(A) == -1) return\
+    \ {};\n  vc<int> vis(N);\n  vc<int> path = {A[0]};\n  FOR(i, 1, len(A)) {\n  \
+    \  int v = A[i];\n    if (len(path) >= 2 && path[len(path) - 2] == v) {\n    \
+    \  POP(path);\n    } else {\n      if (vis[v]) return {};\n      path.eb(v);\n\
+    \      vis[v] = 1;\n    }\n  }\n  if (len(path) != 1) return {};\n  return A;\n\
+    }\n"
   dependsOn:
   - ds/decremental_fastset.hpp
   - ds/unionfind/unionfind.hpp
   isVerificationFile: false
   path: graph/restore_euler_tour.hpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: graph/restore_euler_tour.hpp

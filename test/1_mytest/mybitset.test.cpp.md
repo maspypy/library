@@ -139,40 +139,39 @@ data:
     constexpr i128 gcd(i128 a, i128 b) {\n  while (b != 0) {\n    i128 c = a % b;\n\
     \    a = b, b = c;\n  }\n  return abs(a);\n}\n#endif  // MASPY_TEMPLATE_BODY\n\
     #line 3 \"test/1_mytest/mybitset.test.cpp\"\n\n#line 1 \"random/base.hpp\"\n//\
-    \ Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\nu64\
-    \ RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 1 \"ds/bit_array.hpp\"\n// Source:\
-    \ https://github.com/maspypy/library/blob/main/ds/bit_array.hpp\n/*\n01 \u5217\
-    \u3092\u7BA1\u7406\u3059\u308B\uFF0E\u5185\u90E8\u3067\u306F 64 bit \u3054\u3068\
-    \u306B\u307E\u3068\u3081\u3066\u4FDD\u6301\u3059\u308B\uFF0E\u4E3B\u306A\u7528\
-    \u9014\u3068\u3057\u3066\uFF0C\n- \u53EF\u5909\u9577\u3067\u30B9\u30E9\u30A4\u30B9\
-    \u64CD\u4F5C\u304C\u53EF\u80FD\u306A bitset\n- F_2 \u4E0A\u306E\u591A\u9805\u5F0F\
-    \n\u306A\u3069\u3092\u60F3\u5B9A\u3057\u3066\u3044\u308B\uFF0E\n*/\nstruct Bit_Array\
-    \ {\n  using T = Bit_Array;\n  int N;\n  vc<u64> dat;\n\n  // x \u3067\u57CB\u3081\
-    \u308B\n  Bit_Array(int N = 0, int x = 0) : N(N) {\n    assert(0 <= N && N <=\
-    \ INT_MAX - 63);\n    assert(x == 0 || x == 1);\n    u64 v = (x == 0 ? 0 : -1);\n\
-    \    dat.assign((N + 63) >> 6, v);\n    resize(N);\n  }\n\n  int size() const\
-    \ { return N; }\n\n  void resize(int n) {\n    assert(0 <= n && n <= INT_MAX -\
-    \ 63);\n    dat.resize((n + 63) >> 6);\n    int r = n & 63;\n    if (r) dat.back()\
-    \ &= full_mask(r);\n    N = n;\n  }\n\n  void fill0() { fill(all(dat), u64(0));\
-    \ }\n  void fill1() {\n    fill(all(dat), u64(-1));\n    resize(N);\n  }\n\n \
-    \ void push_back(bool b) {\n    resize(N + 1);\n    (*this)[N - 1] = b;\n  }\n\
-    \n  static T from_string(const string &S) {\n    int N = len(S);\n    T ANS(N);\n\
-    \    FOR(i, N) ANS[i] = (S[i] == '1');\n    return ANS;\n  }\n\n  class Proxy\
-    \ {\n   public:\n    Proxy(vc<u64> &d, int i) : dat(d), index(i) {}\n    operator\
-    \ bool() const { return (dat[index >> 6] >> (index & 63)) & 1; }\n    Proxy &operator=(bool\
-    \ value) {\n      u64 mask = u64(1) << (index & 63);\n      if (value)\n     \
-    \   dat[index >> 6] |= mask;\n      else\n        dat[index >> 6] &= ~mask;\n\
-    \      return *this;\n    }\n    Proxy &operator=(const Proxy &p) { return *this\
-    \ = bool(p); }\n\n    // bit operations\n    Proxy &operator^=(bool x) {\n   \
-    \   if (x) dat[index >> 6] ^= u64(1) << (index & 63);\n      return *this;\n \
-    \   }\n    Proxy &operator|=(bool x) {\n      if (x) dat[index >> 6] |= u64(1)\
-    \ << (index & 63);\n      return *this;\n    }\n    Proxy &operator&=(bool x)\
-    \ {\n      if (!x) dat[index >> 6] &= ~(u64(1) << (index & 63));\n      return\
+    \ Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\n// SplitMix64,\
+    \ (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 1 \"\
+    ds/bit_array.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/bit_array.hpp\n\
+    /*\n01 \u5217\u3092\u7BA1\u7406\u3059\u308B\uFF0E\u5185\u90E8\u3067\u306F 64 bit\
+    \ \u3054\u3068\u306B\u307E\u3068\u3081\u3066\u4FDD\u6301\u3059\u308B\uFF0E\u4E3B\
+    \u306A\u7528\u9014\u3068\u3057\u3066\uFF0C\n- \u53EF\u5909\u9577\u3067\u30B9\u30E9\
+    \u30A4\u30B9\u64CD\u4F5C\u304C\u53EF\u80FD\u306A bitset\n- F_2 \u4E0A\u306E\u591A\
+    \u9805\u5F0F\n\u306A\u3069\u3092\u60F3\u5B9A\u3057\u3066\u3044\u308B\uFF0E\n*/\n\
+    struct Bit_Array {\n  using T = Bit_Array;\n  int N;\n  vc<u64> dat;\n\n  // x\
+    \ \u3067\u57CB\u3081\u308B\n  Bit_Array(int N = 0, int x = 0) : N(N) {\n    assert(0\
+    \ <= N && N <= INT_MAX - 63);\n    assert(x == 0 || x == 1);\n    u64 v = (x ==\
+    \ 0 ? 0 : -1);\n    dat.assign((N + 63) >> 6, v);\n    resize(N);\n  }\n\n  int\
+    \ size() const { return N; }\n\n  void resize(int n) {\n    assert(0 <= n && n\
+    \ <= INT_MAX - 63);\n    dat.resize((n + 63) >> 6);\n    int r = n & 63;\n   \
+    \ if (r) dat.back() &= full_mask(r);\n    N = n;\n  }\n\n  void fill0() { fill(all(dat),\
+    \ u64(0)); }\n  void fill1() {\n    fill(all(dat), u64(-1));\n    resize(N);\n\
+    \  }\n\n  void push_back(bool b) {\n    resize(N + 1);\n    (*this)[N - 1] = b;\n\
+    \  }\n\n  static T from_string(const string &S) {\n    int N = len(S);\n    T\
+    \ ANS(N);\n    FOR(i, N) ANS[i] = (S[i] == '1');\n    return ANS;\n  }\n\n  class\
+    \ Proxy {\n   public:\n    Proxy(vc<u64> &d, int i) : dat(d), index(i) {}\n  \
+    \  operator bool() const { return (dat[index >> 6] >> (index & 63)) & 1; }\n \
+    \   Proxy &operator=(bool value) {\n      u64 mask = u64(1) << (index & 63);\n\
+    \      if (value)\n        dat[index >> 6] |= mask;\n      else\n        dat[index\
+    \ >> 6] &= ~mask;\n      return *this;\n    }\n    Proxy &operator=(const Proxy\
+    \ &p) { return *this = bool(p); }\n\n    // bit operations\n    Proxy &operator^=(bool\
+    \ x) {\n      if (x) dat[index >> 6] ^= u64(1) << (index & 63);\n      return\
+    \ *this;\n    }\n    Proxy &operator|=(bool x) {\n      if (x) dat[index >> 6]\
+    \ |= u64(1) << (index & 63);\n      return *this;\n    }\n    Proxy &operator&=(bool\
+    \ x) {\n      if (!x) dat[index >> 6] &= ~(u64(1) << (index & 63));\n      return\
     \ *this;\n    }\n    // finite field F_2\n    Proxy &operator+=(bool x) { return\
     \ *this ^= x; }\n    Proxy &operator-=(bool x) { return *this ^= x; }\n    Proxy\
     \ &operator*=(bool x) { return *this &= x; }\n    Proxy &operator/=(bool x) {\n\
@@ -332,7 +331,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/mybitset.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/mybitset.test.cpp

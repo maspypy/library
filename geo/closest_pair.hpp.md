@@ -91,27 +91,25 @@ data:
     \ {}\n  template <typename T>\n  bool contain(Point<T> p) {\n    REAL dx = p.x\
     \ - O.x, dy = p.y - O.y;\n    return dx * dx + dy * dy <= r * r;\n  }\n};\n#line\
     \ 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 1 \"random/shuffle.hpp\"\n// Source:\
-    \ https://github.com/maspypy/library/blob/main/random/shuffle.hpp\n#line 1 \"\
-    random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 3 \"random/shuffle.hpp\"\n\ntemplate\
-    \ <typename T>\nvoid shuffle(vc<T>& A) {\n  FOR(i, len(A)) {\n    int j = RNG(0,\
-    \ i + 1);\n    if (i != j) swap(A[i], A[j]);\n  }\n}\n#line 1 \"ds/hashmap.hpp\"\
-    \n// Source: https://github.com/maspypy/library/blob/main/ds/hashmap.hpp\n\n//\
-    \ u64 -> Val\ntemplate <typename Val>\nstruct HashMap {\n  // n \u306F\u5165\u308C\
-    \u305F\u3044\u3082\u306E\u306E\u500B\u6570\u3067 ok\n  HashMap(u32 n = 0) { build(n);\
-    \ }\n  void build(u32 n) {\n    u32 k = 8;\n    while (k < n * 2) k *= 2;\n  \
-    \  cap = k / 2, mask = k - 1;\n    key.resize(k), val.resize(k), used.assign(k,\
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 1 \"\
+    random/shuffle.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/shuffle.hpp\n\
+    #line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 3 \"\
+    random/shuffle.hpp\"\n\ntemplate <typename T>\nvoid shuffle(vc<T>& A) {\n  FOR(i,\
+    \ len(A)) {\n    int j = RNG(0, i + 1);\n    if (i != j) swap(A[i], A[j]);\n \
+    \ }\n}\n#line 1 \"ds/hashmap.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/hashmap.hpp\n\
+    \n// u64 -> Val\ntemplate <typename Val>\nstruct HashMap {\n  // n \u306F\u5165\
+    \u308C\u305F\u3044\u3082\u306E\u306E\u500B\u6570\u3067 ok\n  HashMap(u32 n = 0)\
+    \ { build(n); }\n  void build(u32 n) {\n    u32 k = 8;\n    while (k < n * 2)\
+    \ k *= 2;\n    cap = k / 2, mask = k - 1;\n    key.resize(k), val.resize(k), used.assign(k,\
     \ 0);\n  }\n\n  // size \u3092\u4FDD\u3063\u305F\u307E\u307E. size=0 \u306B\u3059\
     \u308B\u3068\u304D\u306F build \u3059\u308B\u3053\u3068.\n  void clear() {\n \
     \   used.assign(len(used), 0);\n    cap = (mask + 1) / 2;\n  }\n  int size() {\
@@ -135,45 +133,45 @@ data:
     \    }\n    build(2 * len(dat));\n    for (auto& [a, b] : dat) (*this)[a] = b;\n\
     \  }\n};\n#line 1 \"random/hash_pair.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/hash_pair.hpp\n\
     #line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 3 \"random/hash_pair.hpp\"\n\ntemplate\
-    \ <typename T>\nu64 hash_pair(pair<T, T> X) {\n  static u64 hash_base = 0;\n \
-    \ if (hash_base == 0) hash_base = RNG_64();\n  return hash_base * u64(X.fi) +\
-    \ u64(X.se);\n}\n#line 7 \"geo/closest_pair.hpp\"\n\ntemplate <typename T>\npair<int,\
-    \ int> closest_pair(vc<Point<T>> points) {\n  int N = len(points);\n  assert(N\
-    \ >= 2);\n  HashMap<int> MP(N);\n  vc<int> I(N);\n  iota(all(I), 0);\n  shuffle(I);\n\
-    \  points = rearrange(points, I);\n\n  auto calc = [&](int i, int j) -> T {\n\
-    \    return (points[j] - points[i]).dot(points[j] - points[i]);\n  };\n\n  T best\
-    \ = calc(0, 1);\n  pair<int, int> res = {0, 1};\n  T w = sqrtl(best);\n\n  vc<int>\
-    \ nxt(N, -1);\n\n  auto insert = [&](int i) -> void {\n    u64 k = hash_pair<ll>({points[i].x\
-    \ / w, points[i].y / w});\n    nxt[i] = MP.get(k, -1);\n    MP[k] = i;\n  };\n\
-    \n  auto query = [&](int i) -> bool {\n    ll a = points[i].x / w;\n    ll b =\
-    \ points[i].y / w;\n    bool upd = 0;\n    FOR(dx, -1, 2) FOR(dy, -1, 2) {\n \
-    \     u64 k = hash_pair<ll>({a + dx, b + dy});\n      int j = MP.get(k, -1);\n\
-    \      while (j != -1) {\n        if (chmin(best, calc(i, j))) { upd = 1, res\
-    \ = {i, j}, w = sqrtl(best); }\n        j = nxt[j];\n      }\n    }\n    return\
-    \ upd;\n  };\n\n  if (best == T(0)) {\n    res.fi = I[res.fi], res.se = I[res.se];\n\
-    \    return res;\n  }\n\n  insert(0), insert(1);\n  FOR(i, 2, N) {\n    if (query(i))\
-    \ {\n      if (best == T(0)) break;\n      MP.build(N);\n      FOR(j, i) insert(j);\n\
-    \    }\n    insert(i);\n  }\n  res.fi = I[res.fi], res.se = I[res.se];\n  return\
-    \ res;\n}\n\npair<int, int> closest_pair_dc(vc<Point<ll>> point) {\n  int N =\
-    \ len(point);\n  assert(N >= 2);\n\n  auto I = argsort(point);\n  point = rearrange(point,\
-    \ I);\n\n  ll best = -1;\n  pair<int, int> best_pair = {-1, -1};\n\n  auto upd\
-    \ = [&](int i, int j) -> void {\n    Point<ll> p = point[i] - point[j];\n    ll\
-    \ d = p.dot(p);\n    if (best == -1 || best > d) { best = d, best_pair = {I[i],\
-    \ I[j]}; }\n  };\n  upd(0, 1);\n\n  auto dfs = [&](auto &dfs, int L, int R) ->\
-    \ vc<int> {\n    // return: [L,R) \u3092 y \u306B\u3064\u3044\u3066 sort \u3057\
-    \u305F\u3082\u306E\n    if (R == L + 1) return {L};\n    int M = (L + R) / 2;\n\
-    \    vc<int> I0 = dfs(dfs, L, M);\n    vc<int> I1 = dfs(dfs, M, R);\n    vc<int>\
-    \ I;\n    vc<int> near;\n    int a = 0, b = 0;\n    FOR(R - L) {\n      int idx\
-    \ = [&]() -> int {\n        if (a == len(I0)) return I1[b++];\n        if (b ==\
-    \ len(I1)) return I0[a++];\n        int i = I0[a], j = I1[b];\n        if (point[i].y\
-    \ < point[j].y) {\n          ++a;\n          return i;\n        }\n        ++b;\n\
-    \        return j;\n      }();\n      I.eb(idx);\n      ll dx = point[M].x - point[idx].x;\n\
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 3 \"\
+    random/hash_pair.hpp\"\n\ntemplate <typename T>\nu64 hash_pair(pair<T, T> X) {\n\
+    \  static u64 hash_base = 0;\n  if (hash_base == 0) hash_base = RNG_64();\n  return\
+    \ hash_base * u64(X.fi) + u64(X.se);\n}\n#line 7 \"geo/closest_pair.hpp\"\n\n\
+    template <typename T>\npair<int, int> closest_pair(vc<Point<T>> points) {\n  int\
+    \ N = len(points);\n  assert(N >= 2);\n  HashMap<int> MP(N);\n  vc<int> I(N);\n\
+    \  iota(all(I), 0);\n  shuffle(I);\n  points = rearrange(points, I);\n\n  auto\
+    \ calc = [&](int i, int j) -> T {\n    return (points[j] - points[i]).dot(points[j]\
+    \ - points[i]);\n  };\n\n  T best = calc(0, 1);\n  pair<int, int> res = {0, 1};\n\
+    \  T w = sqrtl(best);\n\n  vc<int> nxt(N, -1);\n\n  auto insert = [&](int i) ->\
+    \ void {\n    u64 k = hash_pair<ll>({points[i].x / w, points[i].y / w});\n   \
+    \ nxt[i] = MP.get(k, -1);\n    MP[k] = i;\n  };\n\n  auto query = [&](int i) ->\
+    \ bool {\n    ll a = points[i].x / w;\n    ll b = points[i].y / w;\n    bool upd\
+    \ = 0;\n    FOR(dx, -1, 2) FOR(dy, -1, 2) {\n      u64 k = hash_pair<ll>({a +\
+    \ dx, b + dy});\n      int j = MP.get(k, -1);\n      while (j != -1) {\n     \
+    \   if (chmin(best, calc(i, j))) { upd = 1, res = {i, j}, w = sqrtl(best); }\n\
+    \        j = nxt[j];\n      }\n    }\n    return upd;\n  };\n\n  if (best == T(0))\
+    \ {\n    res.fi = I[res.fi], res.se = I[res.se];\n    return res;\n  }\n\n  insert(0),\
+    \ insert(1);\n  FOR(i, 2, N) {\n    if (query(i)) {\n      if (best == T(0)) break;\n\
+    \      MP.build(N);\n      FOR(j, i) insert(j);\n    }\n    insert(i);\n  }\n\
+    \  res.fi = I[res.fi], res.se = I[res.se];\n  return res;\n}\n\npair<int, int>\
+    \ closest_pair_dc(vc<Point<ll>> point) {\n  int N = len(point);\n  assert(N >=\
+    \ 2);\n\n  auto I = argsort(point);\n  point = rearrange(point, I);\n\n  ll best\
+    \ = -1;\n  pair<int, int> best_pair = {-1, -1};\n\n  auto upd = [&](int i, int\
+    \ j) -> void {\n    Point<ll> p = point[i] - point[j];\n    ll d = p.dot(p);\n\
+    \    if (best == -1 || best > d) { best = d, best_pair = {I[i], I[j]}; }\n  };\n\
+    \  upd(0, 1);\n\n  auto dfs = [&](auto &dfs, int L, int R) -> vc<int> {\n    //\
+    \ return: [L,R) \u3092 y \u306B\u3064\u3044\u3066 sort \u3057\u305F\u3082\u306E\
+    \n    if (R == L + 1) return {L};\n    int M = (L + R) / 2;\n    vc<int> I0 =\
+    \ dfs(dfs, L, M);\n    vc<int> I1 = dfs(dfs, M, R);\n    vc<int> I;\n    vc<int>\
+    \ near;\n    int a = 0, b = 0;\n    FOR(R - L) {\n      int idx = [&]() -> int\
+    \ {\n        if (a == len(I0)) return I1[b++];\n        if (b == len(I1)) return\
+    \ I0[a++];\n        int i = I0[a], j = I1[b];\n        if (point[i].y < point[j].y)\
+    \ {\n          ++a;\n          return i;\n        }\n        ++b;\n        return\
+    \ j;\n      }();\n      I.eb(idx);\n      ll dx = point[M].x - point[idx].x;\n\
     \      if (dx * dx > best) { continue; }\n      FOR_R(k, len(near)) {\n      \
     \  int j = near[k];\n        ll dy = point[idx].y - point[j].y;\n        if (best\
     \ == 0 || dy * dy > best) break;\n        upd(idx, j);\n      }\n      near.eb(idx);\n\
@@ -224,7 +222,7 @@ data:
   isVerificationFile: false
   path: geo/closest_pair.hpp
   requiredBy: []
-  timestamp: '2026-11-16 12:41:54+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/4_aoj/CGL_5_A.test.cpp

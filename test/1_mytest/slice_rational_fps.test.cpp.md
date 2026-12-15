@@ -1458,25 +1458,24 @@ data:
     \ x.val && x.val < mod);\n}\ntemplate <int mod>\nvoid wt(modint<mod> x) {\n  fastio::wt(x.val);\n\
     }\n#endif\n\nusing modint107 = modint<1000000007>;\nusing modint998 = modint<998244353>;\n\
     #line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 8 \"test/1_mytest/slice_rational_fps.test.cpp\"\
-    \n\nusing mint = modint998;\n\nvc<mint> gen(int n) {\n  vc<mint> f(n);\n  FOR(i,\
-    \ n) f[i] = RNG(0, 100);\n  return f;\n}\n\nvoid test() {\n  using poly = vc<mint>;\n\
-    \  FOR(n, 1, 10) FOR(m, n) {\n    poly P = gen(m), Q = gen(n);\n    Q[0] = mint(1);\n\
-    \    poly f = P, g = Q;\n    f.resize(100), g.resize(100);\n    vc<mint> F = fps_div(f,\
-    \ g);\n    FOR(i, 50) {\n      poly A = slice_rational_fps(P, Q, i, i + n - 1);\n\
-    \      poly B = {F.begin() + i, F.begin() + i + n - 1};\n      assert(A == B);\n\
-    \    }\n  }\n  int n = 500;\n  int m = 499;\n  poly P = gen(m), Q = gen(n);\n\
-    \  Q[0] = mint(1);\n  poly f = P, g = Q;\n  f.resize(1000), g.resize(1000);\n\
-    \  vc<mint> F = fps_div(f, g);\n  FOR(i, 500) {\n    auto A = slice_rational_fps(P,\
-    \ Q, i, i + n - 1);\n    poly B = {F.begin() + i, F.begin() + i + n - 1};\n  \
-    \  assert(A == B);\n  }\n}\n\nvoid solve() {\n  int a, b;\n  cin >> a >> b;\n\
-    \  cout << a + b << \"\\n\";\n}\n\nsigned main() {\n  test();\n  solve();\n  return\
-    \ 0;\n}\n"
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 8 \"\
+    test/1_mytest/slice_rational_fps.test.cpp\"\n\nusing mint = modint998;\n\nvc<mint>\
+    \ gen(int n) {\n  vc<mint> f(n);\n  FOR(i, n) f[i] = RNG(0, 100);\n  return f;\n\
+    }\n\nvoid test() {\n  using poly = vc<mint>;\n  FOR(n, 1, 10) FOR(m, n) {\n  \
+    \  poly P = gen(m), Q = gen(n);\n    Q[0] = mint(1);\n    poly f = P, g = Q;\n\
+    \    f.resize(100), g.resize(100);\n    vc<mint> F = fps_div(f, g);\n    FOR(i,\
+    \ 50) {\n      poly A = slice_rational_fps(P, Q, i, i + n - 1);\n      poly B\
+    \ = {F.begin() + i, F.begin() + i + n - 1};\n      assert(A == B);\n    }\n  }\n\
+    \  int n = 500;\n  int m = 499;\n  poly P = gen(m), Q = gen(n);\n  Q[0] = mint(1);\n\
+    \  poly f = P, g = Q;\n  f.resize(1000), g.resize(1000);\n  vc<mint> F = fps_div(f,\
+    \ g);\n  FOR(i, 500) {\n    auto A = slice_rational_fps(P, Q, i, i + n - 1);\n\
+    \    poly B = {F.begin() + i, F.begin() + i + n - 1};\n    assert(A == B);\n \
+    \ }\n}\n\nvoid solve() {\n  int a, b;\n  cin >> a >> b;\n  cout << a + b << \"\
+    \\n\";\n}\n\nsigned main() {\n  test();\n  solve();\n  return 0;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n\n#include \"\
     my_template.hpp\"\n\n#include \"poly/slice_rational_fps.hpp\"\n#include \"mod/modint.hpp\"\
     \n#include \"random/base.hpp\"\n\nusing mint = modint998;\n\nvc<mint> gen(int\
@@ -1513,7 +1512,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/slice_rational_fps.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/slice_rational_fps.test.cpp

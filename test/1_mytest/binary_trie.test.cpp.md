@@ -213,33 +213,33 @@ data:
     \ : new_node());\n    root->cnt += cnt;\n    if (ht == 0) return root;\n    bool\
     \ b = (val >> (ht - 1)) & 1;\n    np& c = (b ? root->r : root->l);\n    c = add_rec(c,\
     \ ht - 1, val, cnt);\n    return root;\n  }\n};\n#line 1 \"random/base.hpp\"\n\
-    // Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\nu64\
-    \ RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 5 \"test/1_mytest/binary_trie.test.cpp\"\
-    \n\nvoid test() {\n  const int LOG = 5;\n  static Binary_Trie<LOG, false> X;\n\
-    \n  FOR(100) {\n    vector<int> A;\n    X.reset();\n    auto root = X.new_root();\n\
-    \    FOR(1000) {\n      int t = RNG(0, 5);\n      if (t == 0) {  // add\n    \
-    \    int x = RNG(0, 1 << LOG);\n        A.eb(x);\n        root = X.add(root, x);\n\
-    \      }\n      if (t == 1) {  // get all\n        sort(all(A));\n        vc<int>\
-    \ B;\n        X.enumerate(root, [&](int k, int cnt, bool) -> void {\n        \
-    \  FOR(cnt) B.eb(k);\n        });\n        assert(A == B);\n      }\n      if\
-    \ (t == 2 && len(A)) {  // erase\n        int k = RNG(len(A));\n        int x\
-    \ = A[k];\n        swap(A[k], A.back());\n        A.pop_back();\n        X.add(root,\
-    \ x, -1);\n      }\n      if (t == 3 && len(A)) {  // kth\n        int k = RNG(len(A));\n\
-    \        int xor_val = RNG(0, 1 << LOG);\n        vc<int> B;\n        for (auto&&\
-    \ x : A) B.eb(x ^ xor_val);\n        sort(all(B));\n        assert(B[k] == int(X.kth(root,\
-    \ k, xor_val)));\n      }\n      if (t == 4) {  // freq\n        int lo = RNG(0,\
-    \ 1 << LOG);\n        int hi = RNG(0, 1 << LOG);\n        int xor_val = RNG(0,\
-    \ 1 << LOG);\n        if (lo > hi) swap(lo, hi);\n        ++hi;\n        u32 cnt\
-    \ = 0;\n        for (auto&& x : A) {\n          int y = x ^ xor_val;\n       \
-    \   if (lo <= y && y < hi) ++cnt;\n        }\n        assert(cnt == X.count(root,\
-    \ lo, hi, xor_val));\n      }\n    }\n  }\n}\n\nvoid solve() {\n  int a, b;\n\
-    \  cin >> a >> b;\n  cout << a + b << \"\\n\";\n}\n\nsigned main() {\n  test();\n\
-    \  solve();\n\n  return 0;\n}\n"
+    // Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\n//\
+    \ SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 5 \"\
+    test/1_mytest/binary_trie.test.cpp\"\n\nvoid test() {\n  const int LOG = 5;\n\
+    \  static Binary_Trie<LOG, false> X;\n\n  FOR(100) {\n    vector<int> A;\n   \
+    \ X.reset();\n    auto root = X.new_root();\n    FOR(1000) {\n      int t = RNG(0,\
+    \ 5);\n      if (t == 0) {  // add\n        int x = RNG(0, 1 << LOG);\n      \
+    \  A.eb(x);\n        root = X.add(root, x);\n      }\n      if (t == 1) {  //\
+    \ get all\n        sort(all(A));\n        vc<int> B;\n        X.enumerate(root,\
+    \ [&](int k, int cnt, bool) -> void {\n          FOR(cnt) B.eb(k);\n        });\n\
+    \        assert(A == B);\n      }\n      if (t == 2 && len(A)) {  // erase\n \
+    \       int k = RNG(len(A));\n        int x = A[k];\n        swap(A[k], A.back());\n\
+    \        A.pop_back();\n        X.add(root, x, -1);\n      }\n      if (t == 3\
+    \ && len(A)) {  // kth\n        int k = RNG(len(A));\n        int xor_val = RNG(0,\
+    \ 1 << LOG);\n        vc<int> B;\n        for (auto&& x : A) B.eb(x ^ xor_val);\n\
+    \        sort(all(B));\n        assert(B[k] == int(X.kth(root, k, xor_val)));\n\
+    \      }\n      if (t == 4) {  // freq\n        int lo = RNG(0, 1 << LOG);\n \
+    \       int hi = RNG(0, 1 << LOG);\n        int xor_val = RNG(0, 1 << LOG);\n\
+    \        if (lo > hi) swap(lo, hi);\n        ++hi;\n        u32 cnt = 0;\n   \
+    \     for (auto&& x : A) {\n          int y = x ^ xor_val;\n          if (lo <=\
+    \ y && y < hi) ++cnt;\n        }\n        assert(cnt == X.count(root, lo, hi,\
+    \ xor_val));\n      }\n    }\n  }\n}\n\nvoid solve() {\n  int a, b;\n  cin >>\
+    \ a >> b;\n  cout << a + b << \"\\n\";\n}\n\nsigned main() {\n  test();\n  solve();\n\
+    \n  return 0;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n#include \"my_template.hpp\"\
     \n#include \"ds/binary_trie.hpp\"\n#include \"random/base.hpp\"\n\nvoid test()\
     \ {\n  const int LOG = 5;\n  static Binary_Trie<LOG, false> X;\n\n  FOR(100) {\n\
@@ -270,7 +270,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/binary_trie.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/binary_trie.test.cpp

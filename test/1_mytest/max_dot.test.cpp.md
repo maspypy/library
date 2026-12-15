@@ -642,23 +642,23 @@ data:
     \u5916\uFF1A-1\n  int side(Point<T> p) {\n    int a = LOWER.side(p);\n    int\
     \ b = UPPER.side(-p);\n    if (a == 0 || b == 0) return 0;\n    return min(a,\
     \ b);\n  }\n};\n#line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 9 \"test/1_mytest/max_dot.test.cpp\"\
-    \n\nusing P = Point<ll>;\n\nvoid test() {\n  int N = RNG(3, 10);\n  vc<P> point(N);\n\
-    \  FOR(i, N) point[i] = P(RNG(-5, 5), RNG(-5, 5));\n\n  auto I = convex_hull(point);\n\
-    \  point = rearrange(point, I);\n  N = len(point);\n  if (N <= 2) return;\n\n\
-    \  Convex_Polygon<ll> X(point);\n\n  FOR(x, -10, 11) FOR(y, -10, 11) {\n    P\
-    \ p(x, y);\n    pair<int, int> ans = {infty<int>, -infty<int>};\n    FOR(i, N)\
-    \ { chmin(ans.fi, p.dot(point[i])); }\n    FOR(i, N) { chmax(ans.se, p.dot(point[i]));\
-    \ }\n    auto [mi, i, ii] = X.min_dot(p);\n    auto [ma, j, jj] = X.max_dot(p);\n\
-    \    assert(ans.fi == mi && ans.se == ma);\n    assert(mi == p.dot(point[i]));\n\
-    \    assert(ma == p.dot(point[j]));\n  }\n}\n\nvoid solve() {\n  int a, b;\n \
-    \ cin >> a >> b;\n  cout << a + b << \"\\n\";\n}\n\nsigned main() {\n  FOR(10000)\
-    \ test();\n  solve();\n  return 0;\n}\n"
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 9 \"\
+    test/1_mytest/max_dot.test.cpp\"\n\nusing P = Point<ll>;\n\nvoid test() {\n  int\
+    \ N = RNG(3, 10);\n  vc<P> point(N);\n  FOR(i, N) point[i] = P(RNG(-5, 5), RNG(-5,\
+    \ 5));\n\n  auto I = convex_hull(point);\n  point = rearrange(point, I);\n  N\
+    \ = len(point);\n  if (N <= 2) return;\n\n  Convex_Polygon<ll> X(point);\n\n \
+    \ FOR(x, -10, 11) FOR(y, -10, 11) {\n    P p(x, y);\n    pair<int, int> ans =\
+    \ {infty<int>, -infty<int>};\n    FOR(i, N) { chmin(ans.fi, p.dot(point[i]));\
+    \ }\n    FOR(i, N) { chmax(ans.se, p.dot(point[i])); }\n    auto [mi, i, ii] =\
+    \ X.min_dot(p);\n    auto [ma, j, jj] = X.max_dot(p);\n    assert(ans.fi == mi\
+    \ && ans.se == ma);\n    assert(mi == p.dot(point[i]));\n    assert(ma == p.dot(point[j]));\n\
+    \  }\n}\n\nvoid solve() {\n  int a, b;\n  cin >> a >> b;\n  cout << a + b << \"\
+    \\n\";\n}\n\nsigned main() {\n  FOR(10000) test();\n  solve();\n  return 0;\n\
+    }\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n#include \"my_template.hpp\"\
     \n\n#include \"geo/base.hpp\"\n#include \"geo/convex_hull.hpp\"\n#include \"geo/convex_polygon.hpp\"\
     \n#include \"geo/incremental_convex_hull.hpp\"\n#include \"random/base.hpp\"\n\
@@ -683,7 +683,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/max_dot.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/max_dot.test.cpp

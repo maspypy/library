@@ -105,18 +105,18 @@ data:
     \ X &x) {\n    assert(c);\n    // \u3082\u3046 c \u306F\u65B0\u3057\u304F\u3057\
     \u3066\u3042\u308B\n    if (r == l + 1) {\n      c->x = x;\n      return;\n  \
     \  }\n    ll m = (l + r) / 2;\n    if (l <= i && i < m) {\n      c->l = (c->l\
-    \ ? copy_node(c->l) : new_node());\n      set_rec(c->l, l, m, i, x);\n    }\n\
-    \    if (m <= i && i < r) {\n      c->r = (c->r ? copy_node(c->r) : new_node());\n\
-    \      set_rec(c->r, m, r, i, x);\n    }\n    X xl = (c->l ? c->l->x : default_prod(l,\
-    \ m));\n    X xr = (c->r ? c->r->x : default_prod(m, r));\n    c->x = MX::op(xl,\
-    \ xr);\n    return;\n  }\n\n  void multiply_rec(np c, ll l, ll r, ll i, const\
-    \ X &x) {\n    assert(c);\n    // \u3082\u3046 c \u306F\u65B0\u3057\u304F\u3057\
-    \u3066\u3042\u308B\n    if (r == l + 1) {\n      c->x = MX::op(c->x, x);\n   \
-    \   return;\n    }\n    ll m = (l + r) / 2;\n    if (l <= i && i < m) {\n    \
-    \  c->l = (c->l ? copy_node(c->l) : new_node());\n      multiply_rec(c->l, l,\
-    \ m, i, x);\n    }\n    if (m <= i && i < r) {\n      c->r = (c->r ? copy_node(c->r)\
-    \ : new_node());\n      multiply_rec(c->r, m, r, i, x);\n    }\n    X xl = (c->l\
-    \ ? c->l->x : default_prod(l, m));\n    X xr = (c->r ? c->r->x : default_prod(m,\
+    \ ? copy_node(c->l) : new_node(l, m));\n      set_rec(c->l, l, m, i, x);\n   \
+    \ }\n    if (m <= i && i < r) {\n      c->r = (c->r ? copy_node(c->r) : new_node(m,\
+    \ r));\n      set_rec(c->r, m, r, i, x);\n    }\n    X xl = (c->l ? c->l->x :\
+    \ default_prod(l, m));\n    X xr = (c->r ? c->r->x : default_prod(m, r));\n  \
+    \  c->x = MX::op(xl, xr);\n    return;\n  }\n\n  void multiply_rec(np c, ll l,\
+    \ ll r, ll i, const X &x) {\n    assert(c);\n    // \u3082\u3046 c \u306F\u65B0\
+    \u3057\u304F\u3057\u3066\u3042\u308B\n    if (r == l + 1) {\n      c->x = MX::op(c->x,\
+    \ x);\n      return;\n    }\n    ll m = (l + r) / 2;\n    if (l <= i && i < m)\
+    \ {\n      c->l = (c->l ? copy_node(c->l) : new_node(l, m));\n      multiply_rec(c->l,\
+    \ l, m, i, x);\n    }\n    if (m <= i && i < r) {\n      c->r = (c->r ? copy_node(c->r)\
+    \ : new_node(m, r));\n      multiply_rec(c->r, m, r, i, x);\n    }\n    X xl =\
+    \ (c->l ? c->l->x : default_prod(l, m));\n    X xr = (c->r ? c->r->x : default_prod(m,\
     \ r));\n    c->x = MX::op(xl, xr);\n    return;\n  }\n\n  void prod_rec(np c,\
     \ ll l, ll r, ll ql, ll qr, X &x) {\n    chmax(ql, l);\n    chmin(qr, r);\n  \
     \  if (ql >= qr) return;\n    if (!c) {\n      x = MX::op(x, default_prod(ql,\
@@ -182,18 +182,18 @@ data:
     \ X &x) {\n    assert(c);\n    // \u3082\u3046 c \u306F\u65B0\u3057\u304F\u3057\
     \u3066\u3042\u308B\n    if (r == l + 1) {\n      c->x = x;\n      return;\n  \
     \  }\n    ll m = (l + r) / 2;\n    if (l <= i && i < m) {\n      c->l = (c->l\
-    \ ? copy_node(c->l) : new_node());\n      set_rec(c->l, l, m, i, x);\n    }\n\
-    \    if (m <= i && i < r) {\n      c->r = (c->r ? copy_node(c->r) : new_node());\n\
-    \      set_rec(c->r, m, r, i, x);\n    }\n    X xl = (c->l ? c->l->x : default_prod(l,\
-    \ m));\n    X xr = (c->r ? c->r->x : default_prod(m, r));\n    c->x = MX::op(xl,\
-    \ xr);\n    return;\n  }\n\n  void multiply_rec(np c, ll l, ll r, ll i, const\
-    \ X &x) {\n    assert(c);\n    // \u3082\u3046 c \u306F\u65B0\u3057\u304F\u3057\
-    \u3066\u3042\u308B\n    if (r == l + 1) {\n      c->x = MX::op(c->x, x);\n   \
-    \   return;\n    }\n    ll m = (l + r) / 2;\n    if (l <= i && i < m) {\n    \
-    \  c->l = (c->l ? copy_node(c->l) : new_node());\n      multiply_rec(c->l, l,\
-    \ m, i, x);\n    }\n    if (m <= i && i < r) {\n      c->r = (c->r ? copy_node(c->r)\
-    \ : new_node());\n      multiply_rec(c->r, m, r, i, x);\n    }\n    X xl = (c->l\
-    \ ? c->l->x : default_prod(l, m));\n    X xr = (c->r ? c->r->x : default_prod(m,\
+    \ ? copy_node(c->l) : new_node(l, m));\n      set_rec(c->l, l, m, i, x);\n   \
+    \ }\n    if (m <= i && i < r) {\n      c->r = (c->r ? copy_node(c->r) : new_node(m,\
+    \ r));\n      set_rec(c->r, m, r, i, x);\n    }\n    X xl = (c->l ? c->l->x :\
+    \ default_prod(l, m));\n    X xr = (c->r ? c->r->x : default_prod(m, r));\n  \
+    \  c->x = MX::op(xl, xr);\n    return;\n  }\n\n  void multiply_rec(np c, ll l,\
+    \ ll r, ll i, const X &x) {\n    assert(c);\n    // \u3082\u3046 c \u306F\u65B0\
+    \u3057\u304F\u3057\u3066\u3042\u308B\n    if (r == l + 1) {\n      c->x = MX::op(c->x,\
+    \ x);\n      return;\n    }\n    ll m = (l + r) / 2;\n    if (l <= i && i < m)\
+    \ {\n      c->l = (c->l ? copy_node(c->l) : new_node(l, m));\n      multiply_rec(c->l,\
+    \ l, m, i, x);\n    }\n    if (m <= i && i < r) {\n      c->r = (c->r ? copy_node(c->r)\
+    \ : new_node(m, r));\n      multiply_rec(c->r, m, r, i, x);\n    }\n    X xl =\
+    \ (c->l ? c->l->x : default_prod(l, m));\n    X xr = (c->r ? c->r->x : default_prod(m,\
     \ r));\n    c->x = MX::op(xl, xr);\n    return;\n  }\n\n  void prod_rec(np c,\
     \ ll l, ll r, ll ql, ll qr, X &x) {\n    chmax(ql, l);\n    chmin(qr, r);\n  \
     \  if (ql >= qr) return;\n    if (!c) {\n      x = MX::op(x, default_prod(ql,\
@@ -220,7 +220,7 @@ data:
   isVerificationFile: false
   path: ds/segtree/dynamic_segtree.hpp
   requiredBy: []
-  timestamp: '2026-11-24 17:55:07+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/1649.test.cpp

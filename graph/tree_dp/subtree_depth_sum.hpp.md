@@ -280,7 +280,7 @@ data:
     \ : tree(tree) {\n    Data id = {0, 0};\n    auto f_ee = [&](Data A, Data B) ->\
     \ Data {\n      return {A.fi + B.fi, A.se + B.se};\n    };\n    auto f_ev = [&](Data\
     \ A, int) -> Data { return {A.fi + 1, A.se}; };\n    auto f_ve = [&](Data A, int\
-    \ r, int nxt_r) -> Data {\n      WT x = abs(tree.depth_weight[r] - tree.depth_weight[nxt_r]);\n\
+    \ r, int nxt_r) -> Data {\n      WT x = abs(tree.depth_weighted[r] - tree.depth_weighted[nxt_r]);\n\
     \      return {A.fi, A.se + A.fi * x};\n    };\n\n    Rerooting_DP<TREE, Data>\
     \ DP(tree, f_ee, f_ev, f_ve, id);\n    dp = DP.dp, dp_1 = DP.dp_subtree, dp_2\
     \ = DP.dp_parent;\n  }\n\n  // (cnt, sum)\n  // v \u3092\u6839\u3068\u3057\u305F\
@@ -297,7 +297,7 @@ data:
     \    auto f_ee = [&](Data A, Data B) -> Data {\n      return {A.fi + B.fi, A.se\
     \ + B.se};\n    };\n    auto f_ev = [&](Data A, int) -> Data { return {A.fi +\
     \ 1, A.se}; };\n    auto f_ve = [&](Data A, int r, int nxt_r) -> Data {\n    \
-    \  WT x = abs(tree.depth_weight[r] - tree.depth_weight[nxt_r]);\n      return\
+    \  WT x = abs(tree.depth_weighted[r] - tree.depth_weighted[nxt_r]);\n      return\
     \ {A.fi, A.se + A.fi * x};\n    };\n\n    Rerooting_DP<TREE, Data> DP(tree, f_ee,\
     \ f_ev, f_ve, id);\n    dp = DP.dp, dp_1 = DP.dp_subtree, dp_2 = DP.dp_parent;\n\
     \  }\n\n  // (cnt, sum)\n  // v \u3092\u6839\u3068\u3057\u305F\u3068\u304D\u306E\
@@ -314,7 +314,7 @@ data:
   isVerificationFile: false
   path: graph/tree_dp/subtree_depth_sum.hpp
   requiredBy: []
-  timestamp: '2026-11-16 13:02:54+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: graph/tree_dp/subtree_depth_sum.hpp

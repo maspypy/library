@@ -143,20 +143,20 @@ data:
     \ void {\n      if (!f(a + c, b + d)) return;\n      a += c, b += d, dfs(dfs,\
     \ c + c, d + d);\n      if (f(a + c, b + d)) a += c, b += d;\n    };\n    dfs(dfs,\
     \ c, d);\n  };\n\n  assert(!above(0, 0));\n  U x = 0, y = 0;\n  max_add([&](U\
-    \ x, U y) -> bool { return !above(x, y); }, x, y, 0, 1);\n  ++y;\n  T ANS = 2\
-    \ * (y - 1); //  [0,1) x [1,y)\n\n  auto add_ANS = [&](U& x, U& y, U a, U b) ->\
-    \ void {\n    U x0 = x, y0 = y;\n    max_add(check, x, y, a, b);\n    U n = (x\
-    \ - x0) / a;\n    //  (x0,y0) to (x,y)\n    ANS += 2 * (y0 - 1) * (x - x0);\n\
-    \    ANS += (x - x0 + 1) * (y - y0 + 1) - (n + 1);\n  };\n\n  add_ANS(x, y, 1,\
-    \ 0);\n  vc<tuple<U, U, U, U>> SBT;\n  SBT.eb(1, 0, 0, 1);\n  while (x < N - 1)\
-    \ {\n    U a, b, c, d;\n    tie(a, b, c, d) = SBT.back();\n    if (!check(x +\
-    \ c, y + d)) {\n      POP(SBT);\n      continue;\n    }\n    auto f = [&](u64\
+    \ x, U y) -> bool { return !above(x, y); }, x, y, 0, 1);\n  ++y;\n  T ANS = T(2)\
+    \ * T(y - 1);  //  [0,1) x [1,y)\n\n  auto add_ANS = [&](U& x, U& y, U a, U b)\
+    \ -> void {\n    U x0 = x, y0 = y;\n    max_add(check, x, y, a, b);\n    U n =\
+    \ (x - x0) / a;\n    //  (x0,y0) to (x,y)\n    ANS += T(2) * T(y0 - 1) * T(x -\
+    \ x0);\n    ANS += T(x - x0 + 1) * T(y - y0 + 1) - T(n + 1);\n  };\n\n  add_ANS(x,\
+    \ y, 1, 0);\n  vc<tuple<U, U, U, U>> SBT;\n  SBT.eb(1, 0, 0, 1);\n  while (x <\
+    \ N - 1) {\n    U a, b, c, d;\n    tie(a, b, c, d) = SBT.back();\n    if (!check(x\
+    \ + c, y + d)) {\n      POP(SBT);\n      continue;\n    }\n    auto f = [&](u64\
     \ a, u64 b) -> bool {\n      if (x + a >= N) return 0;\n      if (above(x + a,\
     \ y + b)) return 0;\n      if (slope(x + a, d, c)) return 0;\n      return 1;\n\
     \    };\n    max_add(f, a, b, c, d);\n    if (check(x + a + c, y + b + d)) {\n\
-    \      max_add([&](U a, U b) -> bool { return check(x + a, y + b); }, c, d, a,\
-    \ b);\n      SBT.eb(a, b, c, d);\n      continue;\n    }\n    add_ANS(x, y, c,\
-    \ d);\n  }\n  ANS /= T(2);\n  return ANS;\n}\n#line 3 \"test/5_ai_generated_test/convex_floor_sum_rational_polynomials.test.cpp\"\
+    \      max_add(\n          [&](U a, U b) -> bool { return check(x + a, y + b);\
+    \ }, c, d, a, b);\n      SBT.eb(a, b, c, d);\n      continue;\n    }\n    add_ANS(x,\
+    \ y, c, d);\n  }\n  ANS /= T(2);\n  return ANS;\n}\n#line 3 \"test/5_ai_generated_test/convex_floor_sum_rational_polynomials.test.cpp\"\
     \n\n// \u975E\u8CA0\u30FB\u5E83\u7FA9\u5358\u8ABF\u5897\u52A0\u306E\u51F8\u95A2\
     \u6570 f(x)=(Ax^3+Bx^2+Cx+D)/Q \u306B\u5BFE\u3057\u3001\n// [0,N) \u306E floor(f(x))\
     \ \u306E\u548C\u3092\u6574\u6570\u9664\u7B97\u306B\u3088\u308B\u76F4\u63A5\u8D70\
@@ -206,7 +206,7 @@ data:
   isVerificationFile: true
   path: test/5_ai_generated_test/convex_floor_sum_rational_polynomials.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 17:25:12+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/5_ai_generated_test/convex_floor_sum_rational_polynomials.test.cpp

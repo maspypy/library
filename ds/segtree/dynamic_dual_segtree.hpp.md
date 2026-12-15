@@ -61,8 +61,8 @@ data:
     \ root;\n    assert(root && L0 <= l && l < r && r <= R0);\n    root = clone(root);\n\
     \    apply_rec(root, L0, R0, l, r, x);\n    return root;\n  }\n\n  // root[l:r)\
     \ \u3092 other[l:r)*x \u3067\u4E0A\u66F8\u304D\u3057\u305F\u3082\u306E\u3092\u8FD4\
-    \u3059\n  np copy_interval(np root, np other, ll l, ll r, X x) {\n    if (root\
-    \ == other) return root;\n    root = clone(root);\n    copy_interval_rec(root,\
+    \u3059\n  np copy_interval(np root, np other, ll l, ll r, X x) {\n    +if (root\
+    \ == other) return apply(root, l, r, x);\n    root = clone(root);\n    copy_interval_rec(root,\
     \ other, L0, R0, l, r, x);\n    return root;\n  }\n\n  void reset() { pool.reset();\
     \ }\n\n  vc<X> get_all(np root) {\n    vc<X> res;\n    auto dfs = [&](auto &dfs,\
     \ np c, ll L, ll R, X x) -> void {\n      if (!c) {\n        FOR(R - L) res.eb(x);\n\
@@ -114,8 +114,8 @@ data:
     \ root;\n    assert(root && L0 <= l && l < r && r <= R0);\n    root = clone(root);\n\
     \    apply_rec(root, L0, R0, l, r, x);\n    return root;\n  }\n\n  // root[l:r)\
     \ \u3092 other[l:r)*x \u3067\u4E0A\u66F8\u304D\u3057\u305F\u3082\u306E\u3092\u8FD4\
-    \u3059\n  np copy_interval(np root, np other, ll l, ll r, X x) {\n    if (root\
-    \ == other) return root;\n    root = clone(root);\n    copy_interval_rec(root,\
+    \u3059\n  np copy_interval(np root, np other, ll l, ll r, X x) {\n    +if (root\
+    \ == other) return apply(root, l, r, x);\n    root = clone(root);\n    copy_interval_rec(root,\
     \ other, L0, R0, l, r, x);\n    return root;\n  }\n\n  void reset() { pool.reset();\
     \ }\n\n  vc<X> get_all(np root) {\n    vc<X> res;\n    auto dfs = [&](auto &dfs,\
     \ np c, ll L, ll R, X x) -> void {\n      if (!c) {\n        FOR(R - L) res.eb(x);\n\
@@ -152,7 +152,7 @@ data:
   isVerificationFile: false
   path: ds/segtree/dynamic_dual_segtree.hpp
   requiredBy: []
-  timestamp: '2026-10-15 19:54:56+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: ds/segtree/dynamic_dual_segtree.hpp

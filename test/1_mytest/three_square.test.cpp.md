@@ -195,14 +195,13 @@ data:
     // Source: https://github.com/maspypy/library/blob/main/nt/gaussian_integers.hpp\n\
     #line 1 \"nt/factor.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/nt/factor.hpp\n\
     \n#line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 1 \"nt/is_prime.hpp\"\n// Source:\
-    \ https://github.com/maspypy/library/blob/main/nt/is_prime.hpp\n#line 1 \"mod/montgomery_modint.hpp\"\
-    \n// Source: https://github.com/maspypy/library/blob/main/mod/montgomery_modint.hpp\n\
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 1 \"\
+    nt/is_prime.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/nt/is_prime.hpp\n\
+    #line 1 \"mod/montgomery_modint.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/mod/montgomery_modint.hpp\n\
     \n// odd mod.\n// x \u306E\u4EE3\u308F\u308A\u306B rx \u3092\u6301\u3064\ntemplate\
     \ <int id, typename U1, typename U2>\nstruct Montgomery_modint {\n  using mint\
     \ = Montgomery_modint;\n  inline static U1 m, r, n2;\n  static constexpr int W\
@@ -388,21 +387,20 @@ data:
     \ e = 0;\n  while (N % 4 == 0) N /= 4, ++e;\n  if (N % 8 == 7) return {-1, -1,\
     \ -1};\n  auto [a, b, c] = F(N);\n  return {a << e, b << e, c << e};\n}\n#line\
     \ 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 6 \"test/1_mytest/three_square.test.cpp\"\
-    \n\nvoid test() {\n  FOR(N, 1, 1000000) {\n    if (N % 4 == 0) continue;\n   \
-    \ ll n = N;\n    while (n % 4 == 0) n /= 4;\n    if (n % 8 == 7) continue;\n \
-    \   auto [a, b, c] = three_square(N);\n    assert(N == a * a + b * b + c * c);\n\
-    \  }\n  vi TEN = {1};\n  FOR(18) TEN.eb(TEN.back() * 10);\n  FOR(100000) {\n \
-    \   ll K = RNG(0, 18);\n    ll N = RNG(TEN[K], TEN[K + 1]);\n    ll n = N;\n \
-    \   while (n % 4 == 0) n /= 4;\n    if (n % 8 == 7) continue;\n    auto [a, b,\
-    \ c] = three_square(N);\n    assert(a * a + b * b + c * c == N);\n  }\n}\n\nvoid\
-    \ solve() {\n  int a, b;\n  cin >> a >> b;\n  cout << a + b << \"\\n\";\n}\n\n\
-    signed main() {\n  test();\n  solve();\n\n  return 0;\n}\n"
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 6 \"\
+    test/1_mytest/three_square.test.cpp\"\n\nvoid test() {\n  FOR(N, 1, 1000000) {\n\
+    \    if (N % 4 == 0) continue;\n    ll n = N;\n    while (n % 4 == 0) n /= 4;\n\
+    \    if (n % 8 == 7) continue;\n    auto [a, b, c] = three_square(N);\n    assert(N\
+    \ == a * a + b * b + c * c);\n  }\n  vi TEN = {1};\n  FOR(18) TEN.eb(TEN.back()\
+    \ * 10);\n  FOR(100000) {\n    ll K = RNG(0, 18);\n    ll N = RNG(TEN[K], TEN[K\
+    \ + 1]);\n    ll n = N;\n    while (n % 4 == 0) n /= 4;\n    if (n % 8 == 7) continue;\n\
+    \    auto [a, b, c] = three_square(N);\n    assert(a * a + b * b + c * c == N);\n\
+    \  }\n}\n\nvoid solve() {\n  int a, b;\n  cin >> a >> b;\n  cout << a + b << \"\
+    \\n\";\n}\n\nsigned main() {\n  test();\n  solve();\n\n  return 0;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n#include \"my_template.hpp\"\
     \n\n#include \"nt/three_square.hpp\"\n#include \"random/base.hpp\"\n\nvoid test()\
     \ {\n  FOR(N, 1, 1000000) {\n    if (N % 4 == 0) continue;\n    ll n = N;\n  \
@@ -427,7 +425,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/three_square.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/three_square.test.cpp

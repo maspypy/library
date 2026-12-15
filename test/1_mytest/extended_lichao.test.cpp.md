@@ -205,50 +205,48 @@ data:
     \    }\n    if (x >= node_m) {\n      chmin(res, query_rec(2 * i + 1, x, node_m,\
     \ node_r, laz));\n    }\n    return res;\n  }\n};\n#line 1 \"random/base.hpp\"\
     \n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\n\
-    u64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 1 \"random/shuffle.hpp\"\n// Source:\
-    \ https://github.com/maspypy/library/blob/main/random/shuffle.hpp\n#line 1 \"\
-    random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 3 \"random/shuffle.hpp\"\n\ntemplate\
-    \ <typename T>\nvoid shuffle(vc<T>& A) {\n  FOR(i, len(A)) {\n    int j = RNG(0,\
-    \ i + 1);\n    if (i != j) swap(A[i], A[j]);\n  }\n}\n#line 7 \"test/1_mytest/extended_lichao.test.cpp\"\
-    \n\nvoid test_minimize() {\n  ll N = RNG(1, 100);\n\n  vi X(201);\n  FOR(i, 201)\
-    \ X[i] = i - 100;\n  shuffle(X);\n  X.resize(N);\n\n  Extended_LiChao_Tree_1<true>\
-    \ LCT(X);\n  vi A(N, infty<ll>);\n\n  ll Q = 100;\n  FOR(Q) {\n    ll t = RNG(0,\
-    \ 3);\n    ll L = RNG(-100, 101);\n    ll R = RNG(-100, 101);\n    if (L > R)\
-    \ swap(L, R);\n    ++R;\n    ll a = RNG(-10, 10);\n    ll b = RNG(-100, 100);\n\
-    \    if (t == 0) {\n      // line\n      LCT.chmin_line(a, b);\n      FOR(i, N)\
-    \ chmin(A[i], a * X[i] + b);\n    }\n    if (t == 1) {\n      // segment\n   \
-    \   LCT.chmin_segment(L, R, a, b);\n      FOR(i, N) {\n        if (L <= X[i] &&\
-    \ X[i] < R) chmin(A[i], a * X[i] + b);\n      }\n    }\n    if (t == 2) {\n  \
-    \    // apply\n      LCT.add_segment(L, R, a, b);\n      FOR(i, N) {\n       \
-    \ if (L <= X[i] && X[i] < R && A[i] < infty<ll>) A[i] += a * X[i] + b;\n     \
-    \ }\n    }\n    FOR(i, N) {\n      ll god = A[i];\n      ll ans = LCT.query(X[i]);\n\
-    \      assert(god == ans);\n    }\n  }\n}\n\nvoid test_maximize() {\n  ll N =\
-    \ RNG(1, 100);\n\n  vi X(201);\n  FOR(i, 201) X[i] = i - 100;\n  shuffle(X);\n\
-    \  X.resize(N);\n\n  Extended_LiChao_Tree_1<false> LCT(X);\n  vi A(N, -infty<ll>);\n\
+    // SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 1 \"\
+    random/shuffle.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/shuffle.hpp\n\
+    #line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 3 \"\
+    random/shuffle.hpp\"\n\ntemplate <typename T>\nvoid shuffle(vc<T>& A) {\n  FOR(i,\
+    \ len(A)) {\n    int j = RNG(0, i + 1);\n    if (i != j) swap(A[i], A[j]);\n \
+    \ }\n}\n#line 7 \"test/1_mytest/extended_lichao.test.cpp\"\n\nvoid test_minimize()\
+    \ {\n  ll N = RNG(1, 100);\n\n  vi X(201);\n  FOR(i, 201) X[i] = i - 100;\n  shuffle(X);\n\
+    \  X.resize(N);\n\n  Extended_LiChao_Tree_1<true> LCT(X);\n  vi A(N, infty<ll>);\n\
     \n  ll Q = 100;\n  FOR(Q) {\n    ll t = RNG(0, 3);\n    ll L = RNG(-100, 101);\n\
     \    ll R = RNG(-100, 101);\n    if (L > R) swap(L, R);\n    ++R;\n    ll a =\
     \ RNG(-10, 10);\n    ll b = RNG(-100, 100);\n    if (t == 0) {\n      // line\n\
-    \      LCT.chmax_line(a, b);\n      FOR(i, N) chmax(A[i], a * X[i] + b);\n   \
-    \ }\n    if (t == 1) {\n      // segment\n      LCT.chmax_segment(L, R, a, b);\n\
-    \      FOR(i, N) {\n        if (L <= X[i] && X[i] < R) chmax(A[i], a * X[i] +\
+    \      LCT.chmin_line(a, b);\n      FOR(i, N) chmin(A[i], a * X[i] + b);\n   \
+    \ }\n    if (t == 1) {\n      // segment\n      LCT.chmin_segment(L, R, a, b);\n\
+    \      FOR(i, N) {\n        if (L <= X[i] && X[i] < R) chmin(A[i], a * X[i] +\
     \ b);\n      }\n    }\n    if (t == 2) {\n      // apply\n      LCT.add_segment(L,\
-    \ R, a, b);\n      FOR(i, N) {\n        if (L <= X[i] && X[i] < R && A[i] > -infty<ll>)\
+    \ R, a, b);\n      FOR(i, N) {\n        if (L <= X[i] && X[i] < R && A[i] < infty<ll>)\
     \ A[i] += a * X[i] + b;\n      }\n    }\n    FOR(i, N) {\n      ll god = A[i];\n\
     \      ll ans = LCT.query(X[i]);\n      assert(god == ans);\n    }\n  }\n}\n\n\
-    void solve() {\n  int a, b;\n  cin >> a >> b;\n  cout << a + b << \"\\n\";\n}\n\
-    \nsigned main() {\n  FOR(10000) test_minimize();\n  FOR(10000) test_maximize();\n\
-    \  solve();\n  return 0;\n}\n"
+    void test_maximize() {\n  ll N = RNG(1, 100);\n\n  vi X(201);\n  FOR(i, 201) X[i]\
+    \ = i - 100;\n  shuffle(X);\n  X.resize(N);\n\n  Extended_LiChao_Tree_1<false>\
+    \ LCT(X);\n  vi A(N, -infty<ll>);\n\n  ll Q = 100;\n  FOR(Q) {\n    ll t = RNG(0,\
+    \ 3);\n    ll L = RNG(-100, 101);\n    ll R = RNG(-100, 101);\n    if (L > R)\
+    \ swap(L, R);\n    ++R;\n    ll a = RNG(-10, 10);\n    ll b = RNG(-100, 100);\n\
+    \    if (t == 0) {\n      // line\n      LCT.chmax_line(a, b);\n      FOR(i, N)\
+    \ chmax(A[i], a * X[i] + b);\n    }\n    if (t == 1) {\n      // segment\n   \
+    \   LCT.chmax_segment(L, R, a, b);\n      FOR(i, N) {\n        if (L <= X[i] &&\
+    \ X[i] < R) chmax(A[i], a * X[i] + b);\n      }\n    }\n    if (t == 2) {\n  \
+    \    // apply\n      LCT.add_segment(L, R, a, b);\n      FOR(i, N) {\n       \
+    \ if (L <= X[i] && X[i] < R && A[i] > -infty<ll>) A[i] += a * X[i] + b;\n    \
+    \  }\n    }\n    FOR(i, N) {\n      ll god = A[i];\n      ll ans = LCT.query(X[i]);\n\
+    \      assert(god == ans);\n    }\n  }\n}\n\nvoid solve() {\n  int a, b;\n  cin\
+    \ >> a >> b;\n  cout << a + b << \"\\n\";\n}\n\nsigned main() {\n  FOR(10000)\
+    \ test_minimize();\n  FOR(10000) test_maximize();\n  solve();\n  return 0;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n#include \"my_template.hpp\"\
     \n\n#include \"convex/extended_lichao_1.hpp\"\n#include \"random/base.hpp\"\n\
     #include \"random/shuffle.hpp\"\n\nvoid test_minimize() {\n  ll N = RNG(1, 100);\n\
@@ -287,7 +285,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/extended_lichao.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/extended_lichao.test.cpp

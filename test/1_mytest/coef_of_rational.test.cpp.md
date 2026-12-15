@@ -912,20 +912,20 @@ data:
     \ + coef_of_rational_fps_ntt(P, Q, N);\n  }\n  mint x = (n <= 16 ? coef_of_rational_fps_small(P,\
     \ Q, N)\n                    : coef_of_rational_fps_convolution(P, Q, N));\n \
     \ return base + x;\n}\n#line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 6 \"test/1_mytest/coef_of_rational.test.cpp\"\
-    \n\ntemplate <typename mint>\nvoid test() {\n  FOR(N, 20) {\n    FOR(M, 20) {\n\
-    \      FOR(10) {\n        vc<mint> f(N), g(M);\n        FOR(i, N) f[i] = RNG(0,\
-    \ 3);\n        FOR(i, M) g[i] = RNG(0, 3);\n        vc<mint> F = f, G = g;\n \
-    \       F.resize(20);\n        G.resize(20);\n        if (G[0] == mint(0)) continue;\n\
-    \        F = fps_div(F, G);\n        FOR(k, 20) {\n          mint x = coef_of_rational_fps<mint>(f,\
-    \ g, k);\n          assert(x == F[k]);\n        }\n      }\n    }\n  }\n}\n\n\
-    void solve() {\n  int a, b;\n  cin >> a >> b;\n  cout << a + b << \"\\n\";\n}\n\
-    \nsigned main() {\n  test<modint998>();\n  test<modint107>();\n  solve();\n}\n"
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 6 \"\
+    test/1_mytest/coef_of_rational.test.cpp\"\n\ntemplate <typename mint>\nvoid test()\
+    \ {\n  FOR(N, 20) {\n    FOR(M, 20) {\n      FOR(10) {\n        vc<mint> f(N),\
+    \ g(M);\n        FOR(i, N) f[i] = RNG(0, 3);\n        FOR(i, M) g[i] = RNG(0,\
+    \ 3);\n        vc<mint> F = f, G = g;\n        F.resize(20);\n        G.resize(20);\n\
+    \        if (G[0] == mint(0)) continue;\n        F = fps_div(F, G);\n        FOR(k,\
+    \ 20) {\n          mint x = coef_of_rational_fps<mint>(f, g, k);\n          assert(x\
+    \ == F[k]);\n        }\n      }\n    }\n  }\n}\n\nvoid solve() {\n  int a, b;\n\
+    \  cin >> a >> b;\n  cout << a + b << \"\\n\";\n}\n\nsigned main() {\n  test<modint998>();\n\
+    \  test<modint107>();\n  solve();\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n#include \"my_template.hpp\"\
     \n\n#include \"poly/coef_of_rational_fps.hpp\"\n#include \"random/base.hpp\"\n\
     \ntemplate <typename mint>\nvoid test() {\n  FOR(N, 20) {\n    FOR(M, 20) {\n\
@@ -956,7 +956,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/coef_of_rational.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/coef_of_rational.test.cpp

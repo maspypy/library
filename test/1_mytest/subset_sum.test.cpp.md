@@ -381,18 +381,18 @@ data:
     \ subset_sum_solution_2(vals, target);\n  if (x3 == mi) return subset_sum_solution_3(vals,\
     \ target);\n  return subset_sum_solution_4(vals, target);\n}\n#line 1 \"random/base.hpp\"\
     \n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\n\
-    u64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 6 \"test/1_mytest/subset_sum.test.cpp\"\
-    \n\nvoid test() {\n  FOR(10) {\n    FOR(N, 10) {\n      vc<int> A(N);\n      FOR(i,\
-    \ N) A[i] = RNG(0, 100);\n      FOR(s, 1, 500) {\n        vc<int> I1 = subset_sum_solution_1<int>(A,\
-    \ s);\n        vc<int> I2 = subset_sum_solution_2<int>(A, s);\n        vc<int>\
-    \ I3 = subset_sum_solution_3<int>(A, s);\n        vc<int> I4 = subset_sum_solution_4<int>(A,\
-    \ s);\n        vc<int> I5 = subset_sum_solution_4<int>(A, s);\n        if (I1.empty())\
-    \ {\n          assert(I2.empty());\n          assert(I3.empty());\n          assert(I4.empty());\n\
+    // SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 6 \"\
+    test/1_mytest/subset_sum.test.cpp\"\n\nvoid test() {\n  FOR(10) {\n    FOR(N,\
+    \ 10) {\n      vc<int> A(N);\n      FOR(i, N) A[i] = RNG(0, 100);\n      FOR(s,\
+    \ 1, 500) {\n        vc<int> I1 = subset_sum_solution_1<int>(A, s);\n        vc<int>\
+    \ I2 = subset_sum_solution_2<int>(A, s);\n        vc<int> I3 = subset_sum_solution_3<int>(A,\
+    \ s);\n        vc<int> I4 = subset_sum_solution_4<int>(A, s);\n        vc<int>\
+    \ I5 = subset_sum_solution_4<int>(A, s);\n        if (I1.empty()) {\n        \
+    \  assert(I2.empty());\n          assert(I3.empty());\n          assert(I4.empty());\n\
     \          assert(I5.empty());\n          continue;\n        }\n        for (vc<int>\
     \ I : {I1, I2, I3, I4, I5}) {\n          FOR(i, len(I) - 1) assert(I[i] != I[i\
     \ + 1]);\n          int sm = 0;\n          for (auto& i : I) sm += A[i];\n   \
@@ -422,7 +422,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/subset_sum.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/subset_sum.test.cpp

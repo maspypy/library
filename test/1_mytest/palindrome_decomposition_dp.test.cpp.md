@@ -272,13 +272,12 @@ data:
     \ YA(!t); }\nvoid Alice(bool t = 1) { print(t ? \"Alice\" : \"Bob\"); }\nvoid\
     \ Bob(bool t = 1) { Alice(!t); }\n#line 4 \"test/1_mytest/palindrome_decomposition_dp.test.cpp\"\
     \n\n#line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 1 \"string/palindrome_decomposition_dp.hpp\"\
-    \n// Source: https://github.com/maspypy/library/blob/main/string/palindrome_decomposition_dp.hpp\n\
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 1 \"\
+    string/palindrome_decomposition_dp.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/string/palindrome_decomposition_dp.hpp\n\
     #line 1 \"string/palindromic_tree.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/string/palindromic_tree.hpp\n\
     template <int sigma>\nstruct Palindromic_Tree {\n  struct Node {\n    array<int,\
     \ sigma> TO;\n    int link;\n    int length;\n    int diff;            // link\
@@ -420,7 +419,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/palindrome_decomposition_dp.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/palindrome_decomposition_dp.test.cpp

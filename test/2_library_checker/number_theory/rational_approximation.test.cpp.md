@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: nt/rational_binary_search.hpp
     title: nt/rational_binary_search.hpp
   - icon: ':question:'
@@ -12,9 +12,9 @@ data:
     title: other/io.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/rational_approximation
@@ -278,16 +278,16 @@ data:
     \ b = 1, c = 1, d = 0;\n  while (fits(a, b, c, d)) {\n    dfs(dfs, true, a, b,\
     \ c, d), dfs(dfs, false, c, d, a, b);\n  }\n  return {a, b, c, d};\n}\n#line 5\
     \ \"test/2_library_checker/number_theory/rational_approximation.test.cpp\"\n\n\
-    void solve() {\n  U64(N, x, y);\n  auto [a, b, c, d] = rational_binary_search<u32>([&](u64\
-    \ a, u64 b) -> bool { return a * y <= b * x; }, N);\n  if (a * y == b * x) {\n\
-    \    print(a, b, a, b);\n  } else {\n    print(a, b, c, d);\n  }\n}\n\nint main()\
-    \ {\n  INT(T);\n  FOR(T) solve();\n  return 0;\n}\n"
+    void solve() {\n  U64(N, x, y);\n  auto [a, b, c, d] = rational_binary_search<u32>(\n\
+    \      [&](u64 a, u64 b) -> bool { return a * y <= b * x; }, N, N);\n  if (a *\
+    \ y == b * x) {\n    print(a, b, a, b);\n  } else {\n    print(a, b, c, d);\n\
+    \  }\n}\n\nint main() {\n  INT(T);\n  FOR(T) solve();\n  return 0;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/rational_approximation\"\
     \n#include \"my_template.hpp\"\n#include \"other/io.hpp\"\n#include \"nt/rational_binary_search.hpp\"\
-    \n\nvoid solve() {\n  U64(N, x, y);\n  auto [a, b, c, d] = rational_binary_search<u32>([&](u64\
-    \ a, u64 b) -> bool { return a * y <= b * x; }, N);\n  if (a * y == b * x) {\n\
-    \    print(a, b, a, b);\n  } else {\n    print(a, b, c, d);\n  }\n}\n\nint main()\
-    \ {\n  INT(T);\n  FOR(T) solve();\n  return 0;\n}"
+    \n\nvoid solve() {\n  U64(N, x, y);\n  auto [a, b, c, d] = rational_binary_search<u32>(\n\
+    \      [&](u64 a, u64 b) -> bool { return a * y <= b * x; }, N, N);\n  if (a *\
+    \ y == b * x) {\n    print(a, b, a, b);\n  } else {\n    print(a, b, c, d);\n\
+    \  }\n}\n\nint main() {\n  INT(T);\n  FOR(T) solve();\n  return 0;\n}"
   dependsOn:
   - my_template.hpp
   - other/io.hpp
@@ -295,8 +295,8 @@ data:
   isVerificationFile: true
   path: test/2_library_checker/number_theory/rational_approximation.test.cpp
   requiredBy: []
-  timestamp: '2026-12-13 15:43:46+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-12-15 21:09:18+09:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/2_library_checker/number_theory/rational_approximation.test.cpp
 layout: document

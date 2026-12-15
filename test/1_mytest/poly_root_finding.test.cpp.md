@@ -841,27 +841,26 @@ data:
     \ f;\n  auto F = get<0>(poly_ext_gcd(f, g));\n  T c = T(1) / F.back();\n  for\
     \ (auto& f : F) f *= c;\n  return F;\n}\n}  // namespace half_gcd\nusing half_gcd::poly_ext_gcd;\n\
     using half_gcd::poly_gcd;\n#line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 5 \"poly/find_roots_of_polynomial.hpp\"\
-    \n\n// F(a)=0 \u3092\u6E80\u305F\u3059 a \u5168\u4F53\u3092\u8FD4\u3059\n// \u6607\
-    \u9806\u306B\u30BD\u30FC\u30C8\u3057\u3066\u8FD4\u3059\u3053\u3068\u306B\ntemplate\
-    \ <typename mint>\nvc<mint> find_roots_of_polynomial(vc<mint> F) {\n  while (len(F)\
-    \ && F.back() == mint(0)) POP(F);\n  assert(!F.empty());\n\n  const int p = mint::get_mod();\n\
-    \  assert(p % 2 == 1);\n\n  vc<mint> g = {0, 1};\n  g = poly_mod_pow(g, p, F);\n\
-    \  if (len(g) <= 2) g.resize(2);\n  g[1] -= 1;\n  F = poly_gcd(F, g);\n\n  //\
-    \ F \u306F\u76F8\u7570\u306A\u308B 1 \u6B21\u5F0F\u306E\u7A4D\n  vc<mint> ANS;\n\
-    \  auto dfs = [&](auto& dfs, vc<mint> F) -> void {\n    if (len(F) == 1) return;\n\
-    \    if (len(F) == 2) {\n      mint a = F[0], b = F[1];\n      // a+bx=0\n   \
-    \   ANS.eb((-a) / b);\n      return;\n    }\n    vc<mint> g(2);\n    g[0] = RNG(0,\
-    \ p), g[1] = 1;\n    vc<mint> h = poly_mod_pow(g, (p - 1) / 2, F);\n    if (h.empty())\
-    \ {\n      return dfs(dfs, F);\n    }\n    h[0] -= 1;\n    vc<mint> f1 = poly_gcd(F,\
-    \ h);\n    vc<mint> f2 = poly_divmod(F, f1).fi;\n    dfs(dfs, f1), dfs(dfs, f2);\n\
-    \  };\n  dfs(dfs, F);\n  sort(all(ANS));\n  return ANS;\n}\n#line 1 \"poly/convolution_all.hpp\"\
-    \n// Source: https://github.com/maspypy/library/blob/main/poly/convolution_all.hpp\n\
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 5 \"\
+    poly/find_roots_of_polynomial.hpp\"\n\n// F(a)=0 \u3092\u6E80\u305F\u3059 a \u5168\
+    \u4F53\u3092\u8FD4\u3059\n// \u6607\u9806\u306B\u30BD\u30FC\u30C8\u3057\u3066\u8FD4\
+    \u3059\u3053\u3068\u306B\ntemplate <typename mint>\nvc<mint> find_roots_of_polynomial(vc<mint>\
+    \ F) {\n  while (len(F) && F.back() == mint(0)) POP(F);\n  assert(!F.empty());\n\
+    \n  const int p = mint::get_mod();\n  assert(p % 2 == 1);\n\n  vc<mint> g = {0,\
+    \ 1};\n  g = poly_mod_pow(g, p, F);\n  if (len(g) <= 2) g.resize(2);\n  g[1] -=\
+    \ 1;\n  F = poly_gcd(F, g);\n\n  // F \u306F\u76F8\u7570\u306A\u308B 1 \u6B21\u5F0F\
+    \u306E\u7A4D\n  vc<mint> ANS;\n  auto dfs = [&](auto& dfs, vc<mint> F) -> void\
+    \ {\n    if (len(F) == 1) return;\n    if (len(F) == 2) {\n      mint a = F[0],\
+    \ b = F[1];\n      // a+bx=0\n      ANS.eb((-a) / b);\n      return;\n    }\n\
+    \    vc<mint> g(2);\n    g[0] = RNG(0, p), g[1] = 1;\n    vc<mint> h = poly_mod_pow(g,\
+    \ (p - 1) / 2, F);\n    if (h.empty()) {\n      return dfs(dfs, F);\n    }\n \
+    \   h[0] -= 1;\n    vc<mint> f1 = poly_gcd(F, h);\n    vc<mint> f2 = poly_divmod(F,\
+    \ f1).fi;\n    dfs(dfs, f1), dfs(dfs, f2);\n  };\n  dfs(dfs, F);\n  sort(all(ANS));\n\
+    \  return ANS;\n}\n#line 1 \"poly/convolution_all.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/poly/convolution_all.hpp\n\
     \n#line 1 \"poly/convolution.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/poly/convolution.hpp\n\
     #line 1 \"mod/modint.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/mod/modint.hpp\n\
     #line 1 \"mod/modint_common.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/mod/modint_common.hpp\n\
@@ -1290,7 +1289,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/poly_root_finding.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/poly_root_finding.test.cpp

@@ -312,32 +312,31 @@ data:
     \ m, r, qr, x, a);\n      if (m < k) return k;\n    }\n    return min_left_rec(c\
     \ ? c->l : nullptr, check, l, m, qr, x, a);\n  }\n};\n#line 1 \"random/base.hpp\"\
     \n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\n\
-    u64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 6 \"test/1_mytest/dynamic_lazy_segtree.test.cpp\"\
-    \n\nvoid test() {\n  using AM = ActedMonoid_SumMax_Assign<int>;\n  using P = typename\
-    \ AM::X;\n\n  FOR(1000) {\n    int N = RNG(1, 1000);\n    int Q = RNG(1, 1000);\n\
-    \    vc<int> A(N, 10);\n\n    auto fun = [&](ll l, ll r) -> P { return {10 * (r\
-    \ - l), 10}; };\n    Dynamic_Lazy_SegTree<AM, false, decltype(fun)> X(0, N, fun);\n\
-    \n    auto root = X.new_node(0, N);\n\n    FOR(Q) {\n      int t = RNG(0, 4);\n\
-    \      int L = RNG(0, N);\n      int R = RNG(0, N);\n      if (L > R) swap(L,\
-    \ R);\n      ++R;\n      if (t == 0) {\n        int i = RNG(0, N);\n        int\
-    \ x = RNG(1, 100);\n        root = X.set(root, i, {x, x});\n        A[i] = x;\n\
-    \      }\n      if (t == 1) {\n        vc<int> B = {A.begin() + L, A.begin() +\
-    \ R};\n        assert(X.prod(root, L, R).fi == SUM<int>(B));\n        assert(X.prod(root,\
-    \ L, R).se == MAX(B));\n      }\n      if (t == 2) {\n        int x = RNG(1, 100);\n\
-    \        FOR(i, L, R) A[i] = x;\n        root = X.apply(root, L, R, x);\n    \
-    \  }\n      if (t == 3) {\n        // max_right\n        int LIM = R;\n      \
-    \  auto check = [&](auto e) -> bool { return e.se <= LIM; };\n        int naive\
-    \ = [&]() -> int {\n          ll mx = 0;\n          FOR(i, L, N) {\n         \
-    \   chmax(mx, A[i]);\n            if (mx > LIM) return i;\n          }\n     \
-    \     return N;\n        }();\n\n        assert(naive == X.max_right(root, check,\
-    \ L));\n      }\n    }\n  }\n}\n\nvoid solve() {\n  int a, b;\n  cin >> a >> b;\n\
-    \  cout << a + b << \"\\n\";\n}\n\nsigned main() {\n  test();\n  solve();\n\n\
-    \  return 0;\n}\n"
+    // SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 6 \"\
+    test/1_mytest/dynamic_lazy_segtree.test.cpp\"\n\nvoid test() {\n  using AM = ActedMonoid_SumMax_Assign<int>;\n\
+    \  using P = typename AM::X;\n\n  FOR(1000) {\n    int N = RNG(1, 1000);\n   \
+    \ int Q = RNG(1, 1000);\n    vc<int> A(N, 10);\n\n    auto fun = [&](ll l, ll\
+    \ r) -> P { return {10 * (r - l), 10}; };\n    Dynamic_Lazy_SegTree<AM, false,\
+    \ decltype(fun)> X(0, N, fun);\n\n    auto root = X.new_node(0, N);\n\n    FOR(Q)\
+    \ {\n      int t = RNG(0, 4);\n      int L = RNG(0, N);\n      int R = RNG(0,\
+    \ N);\n      if (L > R) swap(L, R);\n      ++R;\n      if (t == 0) {\n       \
+    \ int i = RNG(0, N);\n        int x = RNG(1, 100);\n        root = X.set(root,\
+    \ i, {x, x});\n        A[i] = x;\n      }\n      if (t == 1) {\n        vc<int>\
+    \ B = {A.begin() + L, A.begin() + R};\n        assert(X.prod(root, L, R).fi ==\
+    \ SUM<int>(B));\n        assert(X.prod(root, L, R).se == MAX(B));\n      }\n \
+    \     if (t == 2) {\n        int x = RNG(1, 100);\n        FOR(i, L, R) A[i] =\
+    \ x;\n        root = X.apply(root, L, R, x);\n      }\n      if (t == 3) {\n \
+    \       // max_right\n        int LIM = R;\n        auto check = [&](auto e) ->\
+    \ bool { return e.se <= LIM; };\n        int naive = [&]() -> int {\n        \
+    \  ll mx = 0;\n          FOR(i, L, N) {\n            chmax(mx, A[i]);\n      \
+    \      if (mx > LIM) return i;\n          }\n          return N;\n        }();\n\
+    \n        assert(naive == X.max_right(root, check, L));\n      }\n    }\n  }\n\
+    }\n\nvoid solve() {\n  int a, b;\n  cin >> a >> b;\n  cout << a + b << \"\\n\"\
+    ;\n}\n\nsigned main() {\n  test();\n  solve();\n\n  return 0;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n#include \"my_template.hpp\"\
     \n#include \"alg/acted_monoid/summax_assign.hpp\"\n#include \"ds/segtree/dynamic_lazy_segtree.hpp\"\
     \n#include \"random/base.hpp\"\n\nvoid test() {\n  using AM = ActedMonoid_SumMax_Assign<int>;\n\
@@ -371,7 +370,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/dynamic_lazy_segtree.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/dynamic_lazy_segtree.test.cpp

@@ -175,24 +175,24 @@ data:
     \    if (y2 >= R) continue;\n    ll y1 = (a * x1 + b) % mod;\n    ll d = (y1 -\
     \ y2) * DX[i] / (x2 - x1);\n    ll k = floor(y1 - R, d) + 1;\n    return x1 +\
     \ k * DX[i];\n  }\n  return -1;\n}\n#line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 6 \"test/1_mytest/first_mod_range_of_linear.test.cpp\"\
-    \n\nll naive(ll L, ll R, ll a, ll b, ll mod) {\n  FOR(x, mod) {\n    FOR(y, L,\
-    \ R) {\n      if (((a * x + b) - y) % mod == 0) return x;\n    }\n  }\n  return\
-    \ -1;\n}\n\nvoid test() {\n  ll K = 15;\n  FOR(L, -K, K) {\n    FOR(R, L, K) {\n\
-    \      FOR(mod, 1, K) {\n        FOR(a, -K, K) {\n          FOR(b, -K, K) {\n\
-    \            ll X = naive(L, R, a, b, mod);\n            ll Y = first_mod_range_of_linear(L,\
-    \ R, a, b, mod);\n            assert(X == Y);\n          }\n        }\n      }\n\
-    \    }\n  }\n\n  K = 10000;\n  FOR(100) {\n    ll L = RNG(-K, K);\n    ll R =\
-    \ RNG(-K, K);\n    if (L > R) swap(L, R);\n    ll mod = RNG(1, K);\n    ll a =\
-    \ RNG(-K, K);\n    ll b = RNG(-K, K);\n    ll X = naive(L, R, a, b, mod);\n  \
-    \  ll Y = first_mod_range_of_linear(L, R, a, b, mod);\n    assert(X == Y);\n \
-    \ }\n}\n\nvoid solve() {\n  int a, b;\n  cin >> a >> b;\n  cout << a + b << \"\
-    \\n\";\n}\n\nsigned main() {\n  test();\n  solve();\n  return 0;\n}\n"
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 6 \"\
+    test/1_mytest/first_mod_range_of_linear.test.cpp\"\n\nll naive(ll L, ll R, ll\
+    \ a, ll b, ll mod) {\n  FOR(x, mod) {\n    FOR(y, L, R) {\n      if (((a * x +\
+    \ b) - y) % mod == 0) return x;\n    }\n  }\n  return -1;\n}\n\nvoid test() {\n\
+    \  ll K = 15;\n  FOR(L, -K, K) {\n    FOR(R, L, K) {\n      FOR(mod, 1, K) {\n\
+    \        FOR(a, -K, K) {\n          FOR(b, -K, K) {\n            ll X = naive(L,\
+    \ R, a, b, mod);\n            ll Y = first_mod_range_of_linear(L, R, a, b, mod);\n\
+    \            assert(X == Y);\n          }\n        }\n      }\n    }\n  }\n\n\
+    \  K = 10000;\n  FOR(100) {\n    ll L = RNG(-K, K);\n    ll R = RNG(-K, K);\n\
+    \    if (L > R) swap(L, R);\n    ll mod = RNG(1, K);\n    ll a = RNG(-K, K);\n\
+    \    ll b = RNG(-K, K);\n    ll X = naive(L, R, a, b, mod);\n    ll Y = first_mod_range_of_linear(L,\
+    \ R, a, b, mod);\n    assert(X == Y);\n  }\n}\n\nvoid solve() {\n  int a, b;\n\
+    \  cin >> a >> b;\n  cout << a + b << \"\\n\";\n}\n\nsigned main() {\n  test();\n\
+    \  solve();\n  return 0;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n#include \"my_template.hpp\"\
     \n\n#include \"mod/first_mod_range_of_linear.hpp\"\n#include \"random/base.hpp\"\
     \n\nll naive(ll L, ll R, ll a, ll b, ll mod) {\n  FOR(x, mod) {\n    FOR(y, L,\
@@ -215,7 +215,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/first_mod_range_of_linear.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/first_mod_range_of_linear.test.cpp

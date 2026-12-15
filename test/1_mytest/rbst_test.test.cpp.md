@@ -284,26 +284,25 @@ data:
     \ root};\n    }\n    x = y;\n    auto [n1, n2] = split_max_right_rec(right, check,\
     \ x);\n    root->r = n1;\n    update(root);\n    return {root, n2};\n  }\n};\n\
     #line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 6 \"test/1_mytest/rbst_test.test.cpp\"\
-    \n\nvoid test() {\n  using Mono = Monoid_Min<int>;\n  RBST_Monoid<Mono, false>\
-    \ X;\n  FOR(1000) {\n    X.reset();\n    int N = RNG(1, 20);\n    int Q = RNG(1,\
-    \ 1000);\n    vc<int> A(N);\n    FOR(i, N) A[i] = RNG(1, 100);\n    auto root\
-    \ = X.new_node(A);\n\n    FOR(Q) {\n      int t = RNG(0, 5);\n      if (t == 0)\
-    \ {\n        int i = RNG(0, N);\n        assert(A[i] == X.get(root, i));\n   \
-    \   }\n      if (t == 1) {\n        int i = RNG(0, N);\n        int x = RNG(1,\
-    \ 100);\n        root = X.set(root, i, x);\n        A[i] = x;\n      }\n     \
-    \ if (t == 2) {\n        int i = RNG(0, N);\n        int x = RNG(1, 100);\n  \
-    \      root = X.multiply(root, i, x);\n        A[i] = Mono::op(A[i], x);\n   \
-    \   }\n      if (t == 3) {\n        int L = RNG(0, N);\n        int R = RNG(0,\
-    \ N);\n        if (L > R) swap(L, R);\n        ++R;\n        vc<int> B = {A.begin()\
-    \ + L, A.begin() + R};\n        assert(X.prod(root, L, R) == MIN(B));\n      }\n\
-    \      if (t == 4) {\n        int L = RNG(0, N);\n        int R = RNG(0, N);\n\
-    \        if (L > R) swap(L, R);\n        ++R;\n        root = X.reverse(root,\
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 6 \"\
+    test/1_mytest/rbst_test.test.cpp\"\n\nvoid test() {\n  using Mono = Monoid_Min<int>;\n\
+    \  RBST_Monoid<Mono, false> X;\n  FOR(1000) {\n    X.reset();\n    int N = RNG(1,\
+    \ 20);\n    int Q = RNG(1, 1000);\n    vc<int> A(N);\n    FOR(i, N) A[i] = RNG(1,\
+    \ 100);\n    auto root = X.new_node(A);\n\n    FOR(Q) {\n      int t = RNG(0,\
+    \ 5);\n      if (t == 0) {\n        int i = RNG(0, N);\n        assert(A[i] ==\
+    \ X.get(root, i));\n      }\n      if (t == 1) {\n        int i = RNG(0, N);\n\
+    \        int x = RNG(1, 100);\n        root = X.set(root, i, x);\n        A[i]\
+    \ = x;\n      }\n      if (t == 2) {\n        int i = RNG(0, N);\n        int\
+    \ x = RNG(1, 100);\n        root = X.multiply(root, i, x);\n        A[i] = Mono::op(A[i],\
+    \ x);\n      }\n      if (t == 3) {\n        int L = RNG(0, N);\n        int R\
+    \ = RNG(0, N);\n        if (L > R) swap(L, R);\n        ++R;\n        vc<int>\
+    \ B = {A.begin() + L, A.begin() + R};\n        assert(X.prod(root, L, R) == MIN(B));\n\
+    \      }\n      if (t == 4) {\n        int L = RNG(0, N);\n        int R = RNG(0,\
+    \ N);\n        if (L > R) swap(L, R);\n        ++R;\n        root = X.reverse(root,\
     \ L, R);\n        reverse(A.begin() + L, A.begin() + R);\n      }\n    }\n  }\n\
     }\n\nvoid solve() {\n  int a, b;\n  cin >> a >> b;\n  cout << a + b << \"\\n\"\
     ;\n}\n\nsigned main() {\n  test();\n  solve();\n\n  return 0;\n}\n"
@@ -335,7 +334,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/rbst_test.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/rbst_test.test.cpp

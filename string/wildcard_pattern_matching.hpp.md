@@ -365,25 +365,24 @@ data:
     \ a, vc<mint>& b) {\n  vc<mint> res(len(a) - len(b) + 1);\n  FOR(i, len(res))\
     \ FOR(j, len(b)) res[i] += b[j] * a[i + j];\n  return res;\n}\n#line 1 \"random/base.hpp\"\
     \n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\n\
-    u64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 6 \"string/wildcard_pattern_matching.hpp\"\
-    \n\n// S \u304C\u9577\u3044\u65B9\u3067\u3001S \u304B\u3089 T \u3092\u63A2\u3059\
-    \nvc<bool> wildcard_pattern_matching(string S, string T, char WILD = '?') {\n\
-    \  assert(WILD == '?');\n  using mint = modint998;\n\n  ll shift = RNG(0, mint::get_mod());\n\
-    \n  int N = len(S), M = len(T);\n  int mi = 1024;\n  for (auto&& x: S)\n    if\
-    \ (x != '?') chmin(mi, x);\n  for (auto&& x: T)\n    if (x != '?') chmin(mi, x);\n\
-    \  vc<mint> f1(N), g1(M);\n  FOR(i, N) f1[i] = (S[i] == '?' ? 0 : S[i] - mi +\
-    \ 1 + shift);\n  FOR(i, M) g1[i] = (T[i] == '?' ? 0 : T[i] - mi + 1 + shift);\n\
-    \  vc<mint> f2(N), f3(N), g2(M), g3(M);\n  FOR(i, N) f2[i] = f1[i] * f1[i], f3[i]\
-    \ = f2[i] * f1[i];\n  FOR(i, M) g2[i] = g1[i] * g1[i], g3[i] = g2[i] * g1[i];\n\
-    \  vc<mint> A = middle_product(f1, g3);\n  vc<mint> B = middle_product(f2, g2);\n\
-    \  vc<mint> C = middle_product(f3, g1);\n  FOR(i, len(A)) A[i] = A[i] - B[i] -\
-    \ B[i] + C[i];\n  vc<bool> res(len(A));\n  FOR(i, len(res)) res[i] = A[i] == mint(0);\n\
-    \  return res;\n}\n"
+    // SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 6 \"\
+    string/wildcard_pattern_matching.hpp\"\n\n// S \u304C\u9577\u3044\u65B9\u3067\u3001\
+    S \u304B\u3089 T \u3092\u63A2\u3059\nvc<bool> wildcard_pattern_matching(string\
+    \ S, string T, char WILD = '?') {\n  assert(WILD == '?');\n  using mint = modint998;\n\
+    \n  ll shift = RNG(0, mint::get_mod());\n\n  int N = len(S), M = len(T);\n  int\
+    \ mi = 1024;\n  for (auto&& x: S)\n    if (x != '?') chmin(mi, x);\n  for (auto&&\
+    \ x: T)\n    if (x != '?') chmin(mi, x);\n  vc<mint> f1(N), g1(M);\n  FOR(i, N)\
+    \ f1[i] = (S[i] == '?' ? 0 : S[i] - mi + 1 + shift);\n  FOR(i, M) g1[i] = (T[i]\
+    \ == '?' ? 0 : T[i] - mi + 1 + shift);\n  vc<mint> f2(N), f3(N), g2(M), g3(M);\n\
+    \  FOR(i, N) f2[i] = f1[i] * f1[i], f3[i] = f2[i] * f1[i];\n  FOR(i, M) g2[i]\
+    \ = g1[i] * g1[i], g3[i] = g2[i] * g1[i];\n  vc<mint> A = middle_product(f1, g3);\n\
+    \  vc<mint> B = middle_product(f2, g2);\n  vc<mint> C = middle_product(f3, g1);\n\
+    \  FOR(i, len(A)) A[i] = A[i] - B[i] - B[i] + C[i];\n  vc<bool> res(len(A));\n\
+    \  FOR(i, len(res)) res[i] = A[i] == mint(0);\n  return res;\n}\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/string/wildcard_pattern_matching.hpp\n\
     #include \"mod/modint.hpp\"\n#include \"poly/ntt.hpp\"\n#include \"poly/middle_product.hpp\"\
     \n#include \"random/base.hpp\"\n\n// S \u304C\u9577\u3044\u65B9\u3067\u3001S \u304B\
@@ -409,7 +408,7 @@ data:
   isVerificationFile: false
   path: string/wildcard_pattern_matching.hpp
   requiredBy: []
-  timestamp: '2026-11-23 02:04:21+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/2231.test.cpp

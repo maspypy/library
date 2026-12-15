@@ -411,30 +411,30 @@ data:
     \ typename Monoid_A::value_type;\n  static constexpr X act(const X &x, const A\
     \ &a, const ll &size) {\n    if (a == Monoid_A::id()) return x;\n    return a\
     \ * E(size);\n  }\n};\n#line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 9 \"test/1_mytest/range_assign.test.cpp\"\
-    \n\nstruct PROB {\n  int N, Q;\n  vc<ll> INIT;\n  vc<tuple<int, int, int>> QUERY;\n\
-    };\n\nPROB gen(int N, int Q) {\n  PROB p;\n  p.N = N, p.Q = Q;\n  FOR(N) { p.INIT.eb(RNG(0,\
-    \ 1 << 30)); }\n  FOR(Q) {\n    int t = RNG(0, 2);\n    int l = RNG(0, N), r =\
-    \ RNG(0, N);\n    int x = RNG(0, 1 << 30);\n    if (l > r) swap(l, r);\n    ++r;\n\
-    \    if (t == 0) p.QUERY.eb(l, r, x);\n    if (t == 1) p.QUERY.eb(l, r, -1);\n\
-    \  }\n  return p;\n}\n\nvi sol_1(PROB p) {\n  vi ANS;\n  Lazy_SegTree<ActedMonoid_Sum_Assign<ll>>\
-    \ seg(p.INIT);\n  for (auto& [l, r, x] : p.QUERY) {\n    if (x == -1) {\n    \
-    \  ANS.eb(seg.prod(l, r));\n    } else {\n      seg.apply(l, r, x);\n    }\n \
-    \ }\n  return ANS;\n}\n\nvi sol_2(PROB p) {\n  vi ANS;\n  Range_Assignment_SegTree<Monoid_Add<ll>>\
-    \ seg(p.INIT);\n  for (auto& [l, r, x] : p.QUERY) {\n    if (x == -1) {\n    \
-    \  ANS.eb(seg.prod(l, r));\n    } else {\n      seg.assign(l, r, x);\n    }\n\
-    \  }\n  return ANS;\n}\n\nvoid test() {\n  int N = 1 << 22, Q = 1 << 22;\n  PROB\
-    \ p = gen(N, Q);\n  double a = clock();\n  vi A = sol_1(p);\n  double b = clock();\n\
-    \  vi B = sol_2(p);\n  double c = clock();\n  a = (b - a) / CLOCKS_PER_SEC;\n\
-    \  b = (c - b) / CLOCKS_PER_SEC;\n  assert(A == B);\n  // cout << a << \"\\n\"\
-    ; 1.563 sec\n  // cout << b << \"\\n\"; 1.376 sec\n}\n\nvoid solve() {\n  int\
-    \ a, b;\n  cin >> a >> b;\n  cout << a + b << \"\\n\";\n}\n\nsigned main() {\n\
-    \  test();\n  solve();\n  return 0;\n}\n"
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 9 \"\
+    test/1_mytest/range_assign.test.cpp\"\n\nstruct PROB {\n  int N, Q;\n  vc<ll>\
+    \ INIT;\n  vc<tuple<int, int, int>> QUERY;\n};\n\nPROB gen(int N, int Q) {\n \
+    \ PROB p;\n  p.N = N, p.Q = Q;\n  FOR(N) { p.INIT.eb(RNG(0, 1 << 30)); }\n  FOR(Q)\
+    \ {\n    int t = RNG(0, 2);\n    int l = RNG(0, N), r = RNG(0, N);\n    int x\
+    \ = RNG(0, 1 << 30);\n    if (l > r) swap(l, r);\n    ++r;\n    if (t == 0) p.QUERY.eb(l,\
+    \ r, x);\n    if (t == 1) p.QUERY.eb(l, r, -1);\n  }\n  return p;\n}\n\nvi sol_1(PROB\
+    \ p) {\n  vi ANS;\n  Lazy_SegTree<ActedMonoid_Sum_Assign<ll>> seg(p.INIT);\n \
+    \ for (auto& [l, r, x] : p.QUERY) {\n    if (x == -1) {\n      ANS.eb(seg.prod(l,\
+    \ r));\n    } else {\n      seg.apply(l, r, x);\n    }\n  }\n  return ANS;\n}\n\
+    \nvi sol_2(PROB p) {\n  vi ANS;\n  Range_Assignment_SegTree<Monoid_Add<ll>> seg(p.INIT);\n\
+    \  for (auto& [l, r, x] : p.QUERY) {\n    if (x == -1) {\n      ANS.eb(seg.prod(l,\
+    \ r));\n    } else {\n      seg.assign(l, r, x);\n    }\n  }\n  return ANS;\n\
+    }\n\nvoid test() {\n  int N = 1 << 22, Q = 1 << 22;\n  PROB p = gen(N, Q);\n \
+    \ double a = clock();\n  vi A = sol_1(p);\n  double b = clock();\n  vi B = sol_2(p);\n\
+    \  double c = clock();\n  a = (b - a) / CLOCKS_PER_SEC;\n  b = (c - b) / CLOCKS_PER_SEC;\n\
+    \  assert(A == B);\n  // cout << a << \"\\n\"; 1.563 sec\n  // cout << b << \"\
+    \\n\"; 1.376 sec\n}\n\nvoid solve() {\n  int a, b;\n  cin >> a >> b;\n  cout <<\
+    \ a + b << \"\\n\";\n}\n\nsigned main() {\n  test();\n  solve();\n  return 0;\n\
+    }\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n#include \"my_template.hpp\"\
     \n\n#include \"ds/segtree/range_assignment_segtree.hpp\"\n#include \"ds/segtree/lazy_segtree.hpp\"\
     \n#include \"alg/monoid/add.hpp\"\n#include \"alg/acted_monoid/sum_assign.hpp\"\
@@ -471,7 +471,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/range_assign.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/range_assign.test.cpp

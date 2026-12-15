@@ -232,30 +232,29 @@ data:
     \ = MX::op(node[c].x, x);\n      if (!check(x)) return node[c].idx + 1;\n    }\n\
     \    return min_left_rec(node[c].ch[0], check, l, m, qr, x);\n  }\n};\n#line 1\
     \ \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 6 \"test/1_mytest/dynamic_segtree_sparse.test.cpp\"\
-    \n\nvoid test() {\n  using Mono = Monoid_Min<int>;\n  int id = Mono::id();\n\n\
-    \  FOR(100) {\n    int N = RNG(1, 100);\n\n    vc<int> A(N, id);\n    Dynamic_SegTree_Sparse<Mono,\
-    \ false> X(0, N);\n    int root = 0;\n\n    int Q = RNG(1, 1000);\n\n    FOR(Q)\
-    \ {\n      int t = RNG(0, 4);\n      int L = RNG(0, N);\n      int R = RNG(0,\
-    \ N);\n      if (L > R) swap(L, R);\n      ++R;\n      if (t == 0) {\n       \
-    \ int i = RNG(0, N);\n        int x = RNG(1, 100);\n        root = X.set(root,\
-    \ i, x);\n        A[i] = x;\n      }\n      if (t == 1) {\n        int i = RNG(0,\
-    \ N);\n        int x = RNG(1, 100);\n        root = X.multiply(root, i, x);\n\
-    \        chmin(A[i], x);\n      }\n      if (t == 2) {\n        vc<int> B = {A.begin()\
-    \ + L, A.begin() + R};\n        assert(X.prod(root, L, R) == MIN(B));\n      }\n\
-    \      if (t == 3) {\n        // max_right\n        int LIM = RNG(1, 100);\n \
-    \       auto check = [&](auto e) -> bool { return e >= LIM; };\n        int naive\
-    \ = [&]() -> int {\n          ll mi = id;\n          FOR(i, L, N) {\n        \
-    \    chmin(mi, A[i]);\n            if (mi < LIM) return i;\n          }\n    \
-    \      return N;\n        }();\n        assert(naive == X.max_right(root, check,\
-    \ L));\n      }\n    }\n  }\n}\n\nvoid solve() {\n  int a, b;\n  cin >> a >> b;\n\
-    \  cout << a + b << \"\\n\";\n}\n\nsigned main() {\n  test();\n  solve();\n\n\
-    \  return 0;\n}\n"
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 6 \"\
+    test/1_mytest/dynamic_segtree_sparse.test.cpp\"\n\nvoid test() {\n  using Mono\
+    \ = Monoid_Min<int>;\n  int id = Mono::id();\n\n  FOR(100) {\n    int N = RNG(1,\
+    \ 100);\n\n    vc<int> A(N, id);\n    Dynamic_SegTree_Sparse<Mono, false> X(0,\
+    \ N);\n    int root = 0;\n\n    int Q = RNG(1, 1000);\n\n    FOR(Q) {\n      int\
+    \ t = RNG(0, 4);\n      int L = RNG(0, N);\n      int R = RNG(0, N);\n      if\
+    \ (L > R) swap(L, R);\n      ++R;\n      if (t == 0) {\n        int i = RNG(0,\
+    \ N);\n        int x = RNG(1, 100);\n        root = X.set(root, i, x);\n     \
+    \   A[i] = x;\n      }\n      if (t == 1) {\n        int i = RNG(0, N);\n    \
+    \    int x = RNG(1, 100);\n        root = X.multiply(root, i, x);\n        chmin(A[i],\
+    \ x);\n      }\n      if (t == 2) {\n        vc<int> B = {A.begin() + L, A.begin()\
+    \ + R};\n        assert(X.prod(root, L, R) == MIN(B));\n      }\n      if (t ==\
+    \ 3) {\n        // max_right\n        int LIM = RNG(1, 100);\n        auto check\
+    \ = [&](auto e) -> bool { return e >= LIM; };\n        int naive = [&]() -> int\
+    \ {\n          ll mi = id;\n          FOR(i, L, N) {\n            chmin(mi, A[i]);\n\
+    \            if (mi < LIM) return i;\n          }\n          return N;\n     \
+    \   }();\n        assert(naive == X.max_right(root, check, L));\n      }\n   \
+    \ }\n  }\n}\n\nvoid solve() {\n  int a, b;\n  cin >> a >> b;\n  cout << a + b\
+    \ << \"\\n\";\n}\n\nsigned main() {\n  test();\n  solve();\n\n  return 0;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n#include \"my_template.hpp\"\
     \n#include \"alg/monoid/min.hpp\"\n#include \"ds/segtree/dynamic_segtree_sparse.hpp\"\
     \n#include \"random/base.hpp\"\n\nvoid test() {\n  using Mono = Monoid_Min<int>;\n\
@@ -284,7 +283,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/dynamic_segtree_sparse.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/dynamic_segtree_sparse.test.cpp

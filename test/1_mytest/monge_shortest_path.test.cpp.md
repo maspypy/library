@@ -272,21 +272,20 @@ data:
     \ Bob(bool t = 1) { Alice(!t); }\n#line 4 \"test/1_mytest/monge_shortest_path.test.cpp\"\
     \n\n#line 1 \"random/random_monge.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/random_monge.hpp\n\
     #line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 3 \"random/random_monge.hpp\"\n\n\
-    // A[i1][j1] + A[i2][j2] <= A[i1][j2] + A[i2][j1] for i1 < i2, j1 < j2.\nvvc<ll>\
-    \ random_monge_matrix(int H, int W) {\n  ll LIM = 10;\n  vv(ll, D, H, W);\n  FOR(i,\
-    \ H) FOR(j, W) D[i][j] = RNG(0, LIM + 1);\n\n  vv(ll, A, H, W);\n  FOR(i, H) FOR(j,\
-    \ W) {\n    ll x = D[i][j];\n    if (i) x += A[i - 1][j];\n    if (j) x += A[i][j\
-    \ - 1];\n    if (i && j) x -= A[i - 1][j - 1];\n    A[i][j] = x;\n  }\n\n  vc<ll>\
-    \ row(H), col(W);\n  FOR(i, H) row[i] = RNG(-LIM * W, LIM * W + 1);\n  FOR(j,\
-    \ W) col[j] = RNG(-LIM * H, LIM * H + 1);\n\n  FOR(i, H) FOR(j, W) A[i][j] = -A[i][j]\
-    \ + row[i] + col[j];\n  return A;\n}\n#line 1 \"convex/monge/monge_shortest_path.hpp\"\
-    \n// Source: https://github.com/maspypy/library/blob/main/convex/monge/monge_shortest_path.hpp\n\
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 3 \"\
+    random/random_monge.hpp\"\n\n// A[i1][j1] + A[i2][j2] <= A[i1][j2] + A[i2][j1]\
+    \ for i1 < i2, j1 < j2.\nvvc<ll> random_monge_matrix(int H, int W) {\n  ll LIM\
+    \ = 10;\n  vv(ll, D, H, W);\n  FOR(i, H) FOR(j, W) D[i][j] = RNG(0, LIM + 1);\n\
+    \n  vv(ll, A, H, W);\n  FOR(i, H) FOR(j, W) {\n    ll x = D[i][j];\n    if (i)\
+    \ x += A[i - 1][j];\n    if (j) x += A[i][j - 1];\n    if (i && j) x -= A[i -\
+    \ 1][j - 1];\n    A[i][j] = x;\n  }\n\n  vc<ll> row(H), col(W);\n  FOR(i, H) row[i]\
+    \ = RNG(-LIM * W, LIM * W + 1);\n  FOR(j, W) col[j] = RNG(-LIM * H, LIM * H +\
+    \ 1);\n\n  FOR(i, H) FOR(j, W) A[i][j] = -A[i][j] + row[i] + col[j];\n  return\
+    \ A;\n}\n#line 1 \"convex/monge/monge_shortest_path.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/convex/monge/monge_shortest_path.hpp\n\
     \ntemplate <typename T>\nstruct Monge_Shortest_Path {\n  vc<T> dp;\n  vc<int>\
     \ cnt, frm;\n\n  template <typename F>\n  T solve(int N, F f, bool minimize_cnt\
     \ = true) {\n    dp.assign(N + 1, infty<T>);\n    cnt.assign(N + 1, infty<int>);\n\
@@ -351,7 +350,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/monge_shortest_path.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/monge_shortest_path.test.cpp

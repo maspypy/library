@@ -182,18 +182,18 @@ data:
     \ SAME, bool SMALL>\nusing Index_Compression =\n    typename std::conditional<SAME,\
     \ Index_Compression_SAME<T, SMALL>,\n        Index_Compression_DISTINCT<T, SMALL>>::type;\n\
     #line 1 \"random/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/random/base.hpp\n\
-    \nu64 RNG_64() {\n  static u64 x_ = u64(chrono::duration_cast<chrono::nanoseconds>(\n\
-    \                      chrono::high_resolution_clock::now().time_since_epoch())\n\
-    \                          .count()) *\n                  10150724397891781847ULL;\n\
-    \  x_ ^= x_ << 7;\n  return x_ ^= x_ >> 9;\n}\n\nu64 RNG(u64 lim) {\n  assert(lim\
-    \ > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll l, ll r) {\n  assert(l < r);\n\
-    \  return l + RNG_64() % (r - l);\n}\n#line 7 \"test/1_mytest/index_compression.test.cpp\"\
-    \n\ntemplate <bool SMALL>\nvoid test_distinct() {\n  vc<int> X = {3, 4, 7, 4,\
-    \ 3, 6, 6, 7, 3};\n  Index_Compression<int, false, SMALL> IDX;\n  vc<int> Y =\
-    \ IDX.build(X);\n  assert(Y == vc<int>({0, 3, 7, 4, 1, 5, 6, 8, 2}));\n  assert(IDX.val_to_idx(1)\
-    \ == 0 && IDX.val_to_idx(2) == 0 &&\n         IDX.val_to_idx(3) == 0);\n  assert(IDX.val_to_idx(4)\
-    \ == 3 && IDX.val_to_idx(5) == 5 &&\n         IDX.val_to_idx(6) == 5);\n  assert(IDX.val_to_idx(7)\
-    \ == 7 && IDX.val_to_idx(8) == 9 &&\n         IDX.val_to_idx(9) == 9);\n\n  FOR(100)\
+    \n// SplitMix64, (20261215, AI-generated)\nu64 RNG_64() {\n  static u64 x = chrono::steady_clock::now().time_since_epoch().count();\n\
+    \  u64 z = (x += 0x9e3779b97f4a7c15ULL);\n  z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \  z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n  return z ^ (z >> 31);\n}\n\n\
+    u64 RNG(u64 lim) {\n  assert(lim > 0);\n  return RNG_64() % lim;\n}\n\nll RNG(ll\
+    \ l, ll r) {\n  assert(l < r);\n  return l + RNG_64() % (r - l);\n}\n#line 7 \"\
+    test/1_mytest/index_compression.test.cpp\"\n\ntemplate <bool SMALL>\nvoid test_distinct()\
+    \ {\n  vc<int> X = {3, 4, 7, 4, 3, 6, 6, 7, 3};\n  Index_Compression<int, false,\
+    \ SMALL> IDX;\n  vc<int> Y = IDX.build(X);\n  assert(Y == vc<int>({0, 3, 7, 4,\
+    \ 1, 5, 6, 8, 2}));\n  assert(IDX.val_to_idx(1) == 0 && IDX.val_to_idx(2) == 0\
+    \ &&\n         IDX.val_to_idx(3) == 0);\n  assert(IDX.val_to_idx(4) == 3 && IDX.val_to_idx(5)\
+    \ == 5 &&\n         IDX.val_to_idx(6) == 5);\n  assert(IDX.val_to_idx(7) == 7\
+    \ && IDX.val_to_idx(8) == 9 &&\n         IDX.val_to_idx(9) == 9);\n\n  FOR(100)\
     \ {\n    FOR(N, 0, 300) {\n      vc<int> X(N);\n      FOR(i, N) X[i] = RNG(-100,\
     \ 100);\n      Index_Compression<int, false, SMALL> IDX;\n      vc<int> Y = IDX.build(X);\n\
     \      auto I = argsort(X);\n      FOR(i, N) assert(Y[I[i]] == i);\n      X =\
@@ -245,7 +245,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/index_compression.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/index_compression.test.cpp
