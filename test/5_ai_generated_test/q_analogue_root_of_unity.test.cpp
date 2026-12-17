@@ -1,7 +1,6 @@
 #include "my_template.hpp"
 #include "mod/q_analogue.hpp"
 
-// LIB-0322: 同じ q_Analogue に build() を再度呼んでも公開結果は不変であるべき。
 // q が1の冪根でも割り算なしで成り立つ q-Pascal 漸化式を独立オラクルにする。
 // q階乗も [n]_q を加算で作り、一つずつ掛ける。LIM は素数法未満に限定。
 namespace {
