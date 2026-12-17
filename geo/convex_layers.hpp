@@ -16,9 +16,13 @@ vvc<int> convex_layers(vc<Point<ll>> points) {
     auto A = DLH.get();
     auto B = DUH.get();
     if (len(A) >= 2) {
-      POP(A), POP(B);
-      A.insert(A.end(), all(B));
-      reverse(all(A));
+      if (len(A) == len(B) && equal(A.begin(), A.end(), B.rbegin())) {
+        A = std::move(B);
+      } else {
+        POP(A), POP(B);
+        A.insert(A.end(), all(B));
+        reverse(all(A));
+      }
     }
     ANS.eb(A);
     for (auto&& i : A) {
