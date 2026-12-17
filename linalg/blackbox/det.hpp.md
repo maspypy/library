@@ -135,10 +135,10 @@ data:
   - test/3_yukicoder/310.test.cpp
   - test/2_library_checker/linear_algebra/sparse_matrix_det.test.cpp
   - test/2_library_checker/graph/counting_eulerian_dense.test.cpp
-  - test/2_library_checker/graph/count_spanning_tree_undirected_dense.test.cpp
-  - test/2_library_checker/graph/count_spanning_tree_directed_dense.test.cpp
   - test/2_library_checker/graph/count_spanning_tree_directed_sparse.test.cpp
   - test/2_library_checker/graph/count_spanning_tree_undirected_sparse.test.cpp
+  - test/2_library_checker/graph/count_spanning_tree_undirected_dense.test.cpp
+  - test/2_library_checker/graph/count_spanning_tree_directed_dense.test.cpp
   - test/2_library_checker/graph/counting_eulerian_sparse.test.cpp
 documentation_of: linalg/blackbox/det.hpp
 layout: document

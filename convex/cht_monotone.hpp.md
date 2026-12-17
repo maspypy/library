@@ -89,9 +89,9 @@ data:
   timestamp: '2026-12-01 12:55:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/static_segment_cht_sparse_dense_ranges.test.cpp
   - test/3_yukicoder/1297.test.cpp
   - test/3_yukicoder/913.test.cpp
-  - test/5_ai_generated_test/static_segment_cht_sparse_dense_ranges.test.cpp
 documentation_of: convex/cht_monotone.hpp
 layout: document
 redirect_from:

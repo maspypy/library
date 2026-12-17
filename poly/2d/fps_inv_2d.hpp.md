@@ -101,8 +101,8 @@ data:
   isVerificationFile: false
   path: poly/2d/fps_inv_2d.hpp
   requiredBy:
-  - poly/2d/fps_log_2d.hpp
   - poly/2d/fps_exp_2d.hpp
+  - poly/2d/fps_log_2d.hpp
   timestamp: '2026-12-17 22:26:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

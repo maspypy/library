@@ -69,8 +69,8 @@ data:
   timestamp: '2026-10-27 03:17:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/3_yukicoder/2293.test.cpp
   - test/5_ai_generated_test/rollback_potentialized_permutation.test.cpp
+  - test/3_yukicoder/2293.test.cpp
 documentation_of: ds/unionfind/rollback_potentialized_unionfind.hpp
 layout: document
 redirect_from:

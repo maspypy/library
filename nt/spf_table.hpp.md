@@ -68,16 +68,16 @@ data:
   path: nt/spf_table.hpp
   requiredBy:
   - mod/modfast.hpp
-  - nt/find_coprime_pair.hpp
   - nt/all_lcm.hpp
+  - nt/find_coprime_pair.hpp
   timestamp: '2026-10-24 09:51:44+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/3_yukicoder/1881.test.cpp
-  - test/3_yukicoder/1575.test.cpp
-  - test/3_yukicoder/1411.test.cpp
-  - test/1_mytest/modfast.test.cpp
   - test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
+  - test/1_mytest/modfast.test.cpp
+  - test/3_yukicoder/1575.test.cpp
+  - test/3_yukicoder/1881.test.cpp
+  - test/3_yukicoder/1411.test.cpp
 documentation_of: nt/spf_table.hpp
 layout: document
 redirect_from:

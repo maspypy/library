@@ -171,14 +171,14 @@ data:
   isVerificationFile: false
   path: graph/path_cycle_decomposition.hpp
   requiredBy:
-  - graph/count/count_clique.hpp
   - graph/count/count_independent_set.hpp
+  - graph/count/count_clique.hpp
   timestamp: '2026-11-24 17:55:07+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
   - test/1_mytest/count_indep_set.test.cpp
   - test/1_mytest/count_clique.test.cpp
-  - test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
 documentation_of: graph/path_cycle_decomposition.hpp
 layout: document
 redirect_from:

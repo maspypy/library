@@ -1550,6 +1550,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: linalg/hafnian.hpp
       title: linalg/hafnian.hpp
+    - icon: ':warning:'
+      path: linalg/integer_programming.hpp
+      title: linalg/integer_programming.hpp
     - icon: ':heavy_check_mark:'
       path: linalg/matrix_inv.hpp
       title: linalg/matrix_inv.hpp
