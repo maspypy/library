@@ -1,5 +1,8 @@
 // Source: https://github.com/maspypy/library/blob/main/poly/ntt.hpp
 
+#ifdef SIMD_NTT
+#include "poly/simd_ntt.hpp"
+#else
 template <class mint>
 void ntt(vector<mint>& a, bool inverse) {
   assert(mint::can_ntt());
@@ -125,3 +128,5 @@ void ntt(vector<mint>& a, bool inverse) {
     }
   }
 }
+
+#endif

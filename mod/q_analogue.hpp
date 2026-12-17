@@ -14,19 +14,6 @@ struct q_Analogue {
     build();
   }
 
-  void build() {
-    factorial.reserve(LIM + 1);
-    factorial.eb(1);
-    mint x = 1;
-    FOR(i, 1, LIM + 1) {
-      if (x == mint(0)) break;
-      factorial.eb(factorial.back() * x);
-      x = q * x + mint(1);
-    }
-    ifactorial = all_inverse(factorial);
-    D = len(factorial);
-  }
-
   mint fact(int N) {
     assert(0 <= N && N <= LIM);
     return (N < D ? factorial[N] : mint(0));
@@ -42,5 +29,19 @@ struct q_Analogue {
     auto [n1, n2] = divmod(N, D);
     auto [k1, k2] = divmod(K, D);
     return C<mint>(n1, k1) * binom(n2, k2);
+  }
+
+ private:
+  void build() {
+    factorial.reserve(LIM + 1);
+    factorial.eb(1);
+    mint x = 1;
+    FOR(i, 1, LIM + 1) {
+      if (x == mint(0)) break;
+      factorial.eb(factorial.back() * x);
+      x = q * x + mint(1);
+    }
+    ifactorial = all_inverse(factorial);
+    D = len(factorial);
   }
 };
