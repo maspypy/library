@@ -62,7 +62,7 @@ struct Dynamic_Upper_Hull {
       i /= 2;
     }
   }
-  void remove(int i) { insert(i); }
+  void remove(int i) { erase(i); }
 
   inline bool exist(int i) { return seg[i].r != -1; }
 
