@@ -1,26 +1,26 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: mod/all_inverse.hpp
     title: mod/all_inverse.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: mod/modint.hpp
     title: mod/modint.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: mod/modint_common.hpp
     title: mod/modint_common.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: mod/q_analogue.hpp
     title: mod/q_analogue.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     links: []
@@ -234,79 +234,79 @@ data:
     \ return res;\n}\n#line 4 \"mod/q_analogue.hpp\"\n\ntemplate <typename mint>\n\
     struct q_Analogue {\n  const mint q;\n  const int LIM;\n  int D;\n  vc<mint> factorial,\
     \ ifactorial;\n\n  q_Analogue(mint q, int LIM) : q(q), LIM(LIM) {\n    assert(LIM\
-    \ < mint::get_mod());\n    build();\n  }\n\n  void build() {\n    factorial.reserve(LIM\
-    \ + 1);\n    factorial.eb(1);\n    mint x = 1;\n    FOR(i, 1, LIM + 1) {\n   \
-    \   if (x == mint(0)) break;\n      factorial.eb(factorial.back() * x);\n    \
-    \  x = q * x + mint(1);\n    }\n    ifactorial = all_inverse(factorial);\n   \
-    \ D = len(factorial);\n  }\n\n  mint fact(int N) {\n    assert(0 <= N && N <=\
-    \ LIM);\n    return (N < D ? factorial[N] : mint(0));\n  }\n  mint fact_inv(int\
-    \ N) {\n    assert(0 <= N && N < D);\n    return (N < D ? ifactorial[N] : mint(0));\n\
-    \  }\n  mint binom(int N, int K) {\n    assert(0 <= N && N <= LIM);\n    if (K\
-    \ < 0 || K > N) return mint(0);\n    if (N < D) return factorial[N] * ifactorial[K]\
-    \ * ifactorial[N - K];\n    auto [n1, n2] = divmod(N, D);\n    auto [k1, k2] =\
-    \ divmod(K, D);\n    return C<mint>(n1, k1) * binom(n2, k2);\n  }\n};\n#line 3\
-    \ \"test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp\"\n\n//\
-    \ LIB-0322: \u540C\u3058 q_Analogue \u306B build() \u3092\u518D\u5EA6\u547C\u3093\
-    \u3067\u3082\u516C\u958B\u7D50\u679C\u306F\u4E0D\u5909\u3067\u3042\u308B\u3079\
-    \u304D\u3002\n// q \u304C1\u306E\u51AA\u6839\u3067\u3082\u5272\u308A\u7B97\u306A\
-    \u3057\u3067\u6210\u308A\u7ACB\u3064 q-Pascal \u6F38\u5316\u5F0F\u3092\u72EC\u7ACB\
-    \u30AA\u30E9\u30AF\u30EB\u306B\u3059\u308B\u3002\n// q\u968E\u4E57\u3082 [n]_q\
-    \ \u3092\u52A0\u7B97\u3067\u4F5C\u308A\u3001\u4E00\u3064\u305A\u3064\u639B\u3051\
-    \u308B\u3002LIM \u306F\u7D20\u6570\u6CD5\u672A\u6E80\u306B\u9650\u5B9A\u3002\n\
-    namespace {\nint configurations = 0;\narray<int,3> binom_bad{}, fact_bad{};\n\
-    template<int P>\nvoid check(int q, int lim) {\n  using Mint = modint<P>;\n  q_Analogue<Mint>\
-    \ a{Mint(q), lim};\n  vvc<int> g(lim+1, vc<int>(lim+1));\n  vc<int> power(lim+1,1),\
-    \ fact(lim+1,1);\n  g[0][0] = 1;\n  int sum = 0;\n  for (int n = 1; n <= lim;\
-    \ ++n) {\n    sum = (sum + power[n-1]) % P;\n    fact[n] = fact[n-1]*sum % P;\n\
-    \    power[n] = power[n-1]*q % P;\n    for (int k = 0; k <= n; ++k) {\n      g[n][k]\
-    \ = ((k == 0 ? 0 : g[n-1][k-1]) + power[k]*g[n-1][k]) % P;\n    }\n  }\n  ++configurations;\n\
-    \  for (int stage = 0; stage < 3; ++stage) {\n    if (stage) a.build();\n    for\
-    \ (int n = 0; n <= lim; ++n) {\n      fact_bad[stage] += a.fact(n) != Mint(fact[n]);\n\
-    \      for (int k = -1; k <= n+1; ++k) {\n        int expected = (0 <= k && k\
-    \ <= n) ? g[n][k] : 0;\n        Mint got = a.binom(n,k);\n        if (got != Mint(expected))\
-    \ {\n          if (++binom_bad[stage] == 1 || (P == 7 && q == 2 && lim == 5 &&\
-    \ n == 3 && k == 1)) {\n            cerr << \"P=\" << P << \" q=\" << q << \"\
-    \ LIM=\" << lim\n                 << \" build=\" << stage+1 << \" n=\" << n <<\
-    \ \" k=\" << k\n                 << \" got=\" << got.val << \" expected=\" <<\
-    \ expected << '\\n';\n          }\n        }\n      }\n    }\n  }\n}\ntemplate<int\
-    \ P>\nvoid sample() {\n  for (int q = 0; q < P; ++q)\n    for (int lim = 0; lim\
-    \ < P; ++lim) check<P>(q,lim);\n}\n}  // namespace\n\nint main() {\n  sample<3>();\
-    \ sample<5>(); sample<7>(); sample<11>(); sample<17>();\n  for (int i = 0; i <\
-    \ 3; ++i) {\n    cerr << \"build \" << i+1 << \": binom mismatches=\" << binom_bad[i]\n\
-    \         << \", fact mismatches=\" << fact_bad[i] << \" across \"\n         <<\
-    \ configurations << \" configurations\\n\";\n  }\n  return accumulate(binom_bad.begin(),binom_bad.end(),0)\n\
-    \       + accumulate(fact_bad.begin(),fact_bad.end(),0) != 0;\n}\n"
-  code: "#include \"my_template.hpp\"\n#include \"mod/q_analogue.hpp\"\n\n// LIB-0322:\
-    \ \u540C\u3058 q_Analogue \u306B build() \u3092\u518D\u5EA6\u547C\u3093\u3067\u3082\
-    \u516C\u958B\u7D50\u679C\u306F\u4E0D\u5909\u3067\u3042\u308B\u3079\u304D\u3002\
-    \n// q \u304C1\u306E\u51AA\u6839\u3067\u3082\u5272\u308A\u7B97\u306A\u3057\u3067\
-    \u6210\u308A\u7ACB\u3064 q-Pascal \u6F38\u5316\u5F0F\u3092\u72EC\u7ACB\u30AA\u30E9\
-    \u30AF\u30EB\u306B\u3059\u308B\u3002\n// q\u968E\u4E57\u3082 [n]_q \u3092\u52A0\
-    \u7B97\u3067\u4F5C\u308A\u3001\u4E00\u3064\u305A\u3064\u639B\u3051\u308B\u3002\
-    LIM \u306F\u7D20\u6570\u6CD5\u672A\u6E80\u306B\u9650\u5B9A\u3002\nnamespace {\n\
-    int configurations = 0;\narray<int,3> binom_bad{}, fact_bad{};\ntemplate<int P>\n\
-    void check(int q, int lim) {\n  using Mint = modint<P>;\n  q_Analogue<Mint> a{Mint(q),\
-    \ lim};\n  vvc<int> g(lim+1, vc<int>(lim+1));\n  vc<int> power(lim+1,1), fact(lim+1,1);\n\
-    \  g[0][0] = 1;\n  int sum = 0;\n  for (int n = 1; n <= lim; ++n) {\n    sum =\
-    \ (sum + power[n-1]) % P;\n    fact[n] = fact[n-1]*sum % P;\n    power[n] = power[n-1]*q\
-    \ % P;\n    for (int k = 0; k <= n; ++k) {\n      g[n][k] = ((k == 0 ? 0 : g[n-1][k-1])\
-    \ + power[k]*g[n-1][k]) % P;\n    }\n  }\n  ++configurations;\n  for (int stage\
-    \ = 0; stage < 3; ++stage) {\n    if (stage) a.build();\n    for (int n = 0; n\
-    \ <= lim; ++n) {\n      fact_bad[stage] += a.fact(n) != Mint(fact[n]);\n     \
-    \ for (int k = -1; k <= n+1; ++k) {\n        int expected = (0 <= k && k <= n)\
-    \ ? g[n][k] : 0;\n        Mint got = a.binom(n,k);\n        if (got != Mint(expected))\
-    \ {\n          if (++binom_bad[stage] == 1 || (P == 7 && q == 2 && lim == 5 &&\
-    \ n == 3 && k == 1)) {\n            cerr << \"P=\" << P << \" q=\" << q << \"\
-    \ LIM=\" << lim\n                 << \" build=\" << stage+1 << \" n=\" << n <<\
-    \ \" k=\" << k\n                 << \" got=\" << got.val << \" expected=\" <<\
-    \ expected << '\\n';\n          }\n        }\n      }\n    }\n  }\n}\ntemplate<int\
-    \ P>\nvoid sample() {\n  for (int q = 0; q < P; ++q)\n    for (int lim = 0; lim\
-    \ < P; ++lim) check<P>(q,lim);\n}\n}  // namespace\n\nint main() {\n  sample<3>();\
-    \ sample<5>(); sample<7>(); sample<11>(); sample<17>();\n  for (int i = 0; i <\
-    \ 3; ++i) {\n    cerr << \"build \" << i+1 << \": binom mismatches=\" << binom_bad[i]\n\
-    \         << \", fact mismatches=\" << fact_bad[i] << \" across \"\n         <<\
-    \ configurations << \" configurations\\n\";\n  }\n  return accumulate(binom_bad.begin(),binom_bad.end(),0)\n\
-    \       + accumulate(fact_bad.begin(),fact_bad.end(),0) != 0;\n}\n"
+    \ < mint::get_mod());\n    build();\n  }\n\n  mint fact(int N) {\n    assert(0\
+    \ <= N && N <= LIM);\n    return (N < D ? factorial[N] : mint(0));\n  }\n  mint\
+    \ fact_inv(int N) {\n    assert(0 <= N && N < D);\n    return (N < D ? ifactorial[N]\
+    \ : mint(0));\n  }\n  mint binom(int N, int K) {\n    assert(0 <= N && N <= LIM);\n\
+    \    if (K < 0 || K > N) return mint(0);\n    if (N < D) return factorial[N] *\
+    \ ifactorial[K] * ifactorial[N - K];\n    auto [n1, n2] = divmod(N, D);\n    auto\
+    \ [k1, k2] = divmod(K, D);\n    return C<mint>(n1, k1) * binom(n2, k2);\n  }\n\
+    \n private:\n  void build() {\n    factorial.reserve(LIM + 1);\n    factorial.eb(1);\n\
+    \    mint x = 1;\n    FOR(i, 1, LIM + 1) {\n      if (x == mint(0)) break;\n \
+    \     factorial.eb(factorial.back() * x);\n      x = q * x + mint(1);\n    }\n\
+    \    ifactorial = all_inverse(factorial);\n    D = len(factorial);\n  }\n};\n\
+    #line 3 \"test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp\"\n\n// q\
+    \ \u304C1\u306E\u51AA\u6839\u3067\u3082\u5272\u308A\u7B97\u306A\u3057\u3067\u6210\
+    \u308A\u7ACB\u3064 q-Pascal \u6F38\u5316\u5F0F\u3092\u72EC\u7ACB\u30AA\u30E9\u30AF\
+    \u30EB\u306B\u3059\u308B\u3002\n// q\u968E\u4E57\u3082 [n]_q \u3092\u52A0\u7B97\
+    \u3067\u4F5C\u308A\u3001\u4E00\u3064\u305A\u3064\u639B\u3051\u308B\u3002LIM \u306F\
+    \u7D20\u6570\u6CD5\u672A\u6E80\u306B\u9650\u5B9A\u3002\nnamespace {\nint configurations\
+    \ = 0;\narray<int, 3> binom_bad{}, fact_bad{};\ntemplate <int P>\nvoid check(int\
+    \ q, int lim) {\n  using Mint = modint<P>;\n  q_Analogue<Mint> a{Mint(q), lim};\n\
+    \  vvc<int> g(lim + 1, vc<int>(lim + 1));\n  vc<int> power(lim + 1, 1), fact(lim\
+    \ + 1, 1);\n  g[0][0] = 1;\n  int sum = 0;\n  for (int n = 1; n <= lim; ++n) {\n\
+    \    sum = (sum + power[n - 1]) % P;\n    fact[n] = fact[n - 1] * sum % P;\n \
+    \   power[n] = power[n - 1] * q % P;\n    for (int k = 0; k <= n; ++k) {\n   \
+    \   g[n][k] = ((k == 0 ? 0 : g[n - 1][k - 1]) + power[k] * g[n - 1][k]) % P;\n\
+    \    }\n  }\n  ++configurations;\n  for (int stage = 0; stage < 3; ++stage) {\n\
+    \    // if (stage) a.build();\n    for (int n = 0; n <= lim; ++n) {\n      fact_bad[stage]\
+    \ += a.fact(n) != Mint(fact[n]);\n      for (int k = -1; k <= n + 1; ++k) {\n\
+    \        int expected = (0 <= k && k <= n) ? g[n][k] : 0;\n        Mint got =\
+    \ a.binom(n, k);\n        if (got != Mint(expected)) {\n          if (++binom_bad[stage]\
+    \ == 1 ||\n              (P == 7 && q == 2 && lim == 5 && n == 3 && k == 1)) {\n\
+    \            cerr << \"P=\" << P << \" q=\" << q << \" LIM=\" << lim\n       \
+    \          << \" build=\" << stage + 1 << \" n=\" << n << \" k=\" << k\n     \
+    \            << \" got=\" << got.val << \" expected=\" << expected << '\\n';\n\
+    \          }\n        }\n      }\n    }\n  }\n}\ntemplate <int P>\nvoid sample()\
+    \ {\n  for (int q = 0; q < P; ++q)\n    for (int lim = 0; lim < P; ++lim) check<P>(q,\
+    \ lim);\n}\n}  // namespace\n\nint main() {\n  sample<3>();\n  sample<5>();\n\
+    \  sample<7>();\n  sample<11>();\n  sample<17>();\n  for (int i = 0; i < 3; ++i)\
+    \ {\n    cerr << \"build \" << i + 1 << \": binom mismatches=\" << binom_bad[i]\n\
+    \         << \", fact mismatches=\" << fact_bad[i] << \" across \" << configurations\n\
+    \         << \" configurations\\n\";\n  }\n  return accumulate(binom_bad.begin(),\
+    \ binom_bad.end(), 0) +\n             accumulate(fact_bad.begin(), fact_bad.end(),\
+    \ 0) !=\n         0;\n}\n"
+  code: "#include \"my_template.hpp\"\n#include \"mod/q_analogue.hpp\"\n\n// q \u304C\
+    1\u306E\u51AA\u6839\u3067\u3082\u5272\u308A\u7B97\u306A\u3057\u3067\u6210\u308A\
+    \u7ACB\u3064 q-Pascal \u6F38\u5316\u5F0F\u3092\u72EC\u7ACB\u30AA\u30E9\u30AF\u30EB\
+    \u306B\u3059\u308B\u3002\n// q\u968E\u4E57\u3082 [n]_q \u3092\u52A0\u7B97\u3067\
+    \u4F5C\u308A\u3001\u4E00\u3064\u305A\u3064\u639B\u3051\u308B\u3002LIM \u306F\u7D20\
+    \u6570\u6CD5\u672A\u6E80\u306B\u9650\u5B9A\u3002\nnamespace {\nint configurations\
+    \ = 0;\narray<int, 3> binom_bad{}, fact_bad{};\ntemplate <int P>\nvoid check(int\
+    \ q, int lim) {\n  using Mint = modint<P>;\n  q_Analogue<Mint> a{Mint(q), lim};\n\
+    \  vvc<int> g(lim + 1, vc<int>(lim + 1));\n  vc<int> power(lim + 1, 1), fact(lim\
+    \ + 1, 1);\n  g[0][0] = 1;\n  int sum = 0;\n  for (int n = 1; n <= lim; ++n) {\n\
+    \    sum = (sum + power[n - 1]) % P;\n    fact[n] = fact[n - 1] * sum % P;\n \
+    \   power[n] = power[n - 1] * q % P;\n    for (int k = 0; k <= n; ++k) {\n   \
+    \   g[n][k] = ((k == 0 ? 0 : g[n - 1][k - 1]) + power[k] * g[n - 1][k]) % P;\n\
+    \    }\n  }\n  ++configurations;\n  for (int stage = 0; stage < 3; ++stage) {\n\
+    \    // if (stage) a.build();\n    for (int n = 0; n <= lim; ++n) {\n      fact_bad[stage]\
+    \ += a.fact(n) != Mint(fact[n]);\n      for (int k = -1; k <= n + 1; ++k) {\n\
+    \        int expected = (0 <= k && k <= n) ? g[n][k] : 0;\n        Mint got =\
+    \ a.binom(n, k);\n        if (got != Mint(expected)) {\n          if (++binom_bad[stage]\
+    \ == 1 ||\n              (P == 7 && q == 2 && lim == 5 && n == 3 && k == 1)) {\n\
+    \            cerr << \"P=\" << P << \" q=\" << q << \" LIM=\" << lim\n       \
+    \          << \" build=\" << stage + 1 << \" n=\" << n << \" k=\" << k\n     \
+    \            << \" got=\" << got.val << \" expected=\" << expected << '\\n';\n\
+    \          }\n        }\n      }\n    }\n  }\n}\ntemplate <int P>\nvoid sample()\
+    \ {\n  for (int q = 0; q < P; ++q)\n    for (int lim = 0; lim < P; ++lim) check<P>(q,\
+    \ lim);\n}\n}  // namespace\n\nint main() {\n  sample<3>();\n  sample<5>();\n\
+    \  sample<7>();\n  sample<11>();\n  sample<17>();\n  for (int i = 0; i < 3; ++i)\
+    \ {\n    cerr << \"build \" << i + 1 << \": binom mismatches=\" << binom_bad[i]\n\
+    \         << \", fact mismatches=\" << fact_bad[i] << \" across \" << configurations\n\
+    \         << \" configurations\\n\";\n  }\n  return accumulate(binom_bad.begin(),\
+    \ binom_bad.end(), 0) +\n             accumulate(fact_bad.begin(), fact_bad.end(),\
+    \ 0) !=\n         0;\n}\n"
   dependsOn:
   - my_template.hpp
   - mod/q_analogue.hpp
@@ -314,15 +314,15 @@ data:
   - mod/modint_common.hpp
   - mod/all_inverse.hpp
   isVerificationFile: true
-  path: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
+  path: test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
   requiredBy: []
-  timestamp: '2026-12-15 22:16:24+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-12-17 22:38:58+09:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
-documentation_of: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
+documentation_of: test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
 layout: document
 redirect_from:
-- /verify/test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
-- /verify/test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp.html
-title: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
+- /verify/test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
+- /verify/test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp.html
+title: test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
 ---

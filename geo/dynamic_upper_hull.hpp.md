@@ -1,26 +1,26 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: geo/base.hpp
     title: geo/base.hpp
   _extendedRequiredBy:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: geo/convex_layers.hpp
     title: geo/convex_layers.hpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/geometry/convex_layers.test.cpp
     title: test/2_library_checker/geometry/convex_layers.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
     title: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
     title: test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://codeforces.com/blog/entry/75929
@@ -108,7 +108,7 @@ data:
     \    i /= 2;\n    }\n  }\n  void add(int i) { insert(i); }\n\n  void erase(int\
     \ i) {\n    i = to_seg_idx[i];\n    seg[sz + i] = {-1, -1, -1, -1};\n    i = (sz\
     \ + i) / 2;\n    while (i) {\n      update(i);\n      i /= 2;\n    }\n  }\n  void\
-    \ remove(int i) { insert(i); }\n\n  inline bool exist(int i) { return seg[i].r\
+    \ remove(int i) { erase(i); }\n\n  inline bool exist(int i) { return seg[i].r\
     \ != -1; }\n\n  void update(int i) {\n    if (!exist(2 * i + 0) && !exist(2 *\
     \ i + 1)) {\n      seg[i].r = -1;\n      return;\n    }\n    if (!exist(2 * i\
     \ + 0)) {\n      seg[i] = seg[2 * i + 1];\n      return;\n    }\n    if (!exist(2\
@@ -167,7 +167,7 @@ data:
     \    i /= 2;\n    }\n  }\n  void add(int i) { insert(i); }\n\n  void erase(int\
     \ i) {\n    i = to_seg_idx[i];\n    seg[sz + i] = {-1, -1, -1, -1};\n    i = (sz\
     \ + i) / 2;\n    while (i) {\n      update(i);\n      i /= 2;\n    }\n  }\n  void\
-    \ remove(int i) { insert(i); }\n\n  inline bool exist(int i) { return seg[i].r\
+    \ remove(int i) { erase(i); }\n\n  inline bool exist(int i) { return seg[i].r\
     \ != -1; }\n\n  void update(int i) {\n    if (!exist(2 * i + 0) && !exist(2 *\
     \ i + 1)) {\n      seg[i].r = -1;\n      return;\n    }\n    if (!exist(2 * i\
     \ + 0)) {\n      seg[i] = seg[2 * i + 1];\n      return;\n    }\n    if (!exist(2\
@@ -205,11 +205,11 @@ data:
   path: geo/dynamic_upper_hull.hpp
   requiredBy:
   - geo/convex_layers.hpp
-  timestamp: '2026-10-27 15:41:25+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  timestamp: '2026-12-17 22:42:35+09:00'
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
   - test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
+  - test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
   - test/2_library_checker/geometry/convex_layers.test.cpp
 documentation_of: geo/dynamic_upper_hull.hpp
 layout: document

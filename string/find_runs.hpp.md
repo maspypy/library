@@ -85,8 +85,8 @@ data:
   timestamp: '2026-11-29 04:16:05+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/2_library_checker/string/run_enumerate.test.cpp
   - test/2_library_checker/string/run_enumerate_vec.test.cpp
+  - test/2_library_checker/string/run_enumerate.test.cpp
 documentation_of: string/find_runs.hpp
 layout: document
 redirect_from:

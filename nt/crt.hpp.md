@@ -235,11 +235,11 @@ data:
   timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/crt_small_bruteforce.test.cpp
-  - test/3_yukicoder/187.test.cpp
-  - test/3_yukicoder/2119.test.cpp
-  - test/3_yukicoder/1956.test.cpp
   - test/3_yukicoder/590.test.cpp
+  - test/3_yukicoder/1956.test.cpp
+  - test/3_yukicoder/2119.test.cpp
+  - test/3_yukicoder/187.test.cpp
+  - test/5_ai_generated_test/crt_small_bruteforce.test.cpp
 documentation_of: nt/crt.hpp
 layout: document
 redirect_from:

@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: geo/base.hpp
     title: geo/base.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: geo/dynamic_upper_hull.hpp
     title: geo/dynamic_upper_hull.hpp
   _extendedRequiredBy: []
@@ -12,12 +12,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/geometry/convex_layers.test.cpp
     title: test/2_library_checker/geometry/convex_layers.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
     title: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://codeforces.com/contest/1599/problem/D
@@ -106,7 +106,7 @@ data:
     \    i /= 2;\n    }\n  }\n  void add(int i) { insert(i); }\n\n  void erase(int\
     \ i) {\n    i = to_seg_idx[i];\n    seg[sz + i] = {-1, -1, -1, -1};\n    i = (sz\
     \ + i) / 2;\n    while (i) {\n      update(i);\n      i /= 2;\n    }\n  }\n  void\
-    \ remove(int i) { insert(i); }\n\n  inline bool exist(int i) { return seg[i].r\
+    \ remove(int i) { erase(i); }\n\n  inline bool exist(int i) { return seg[i].r\
     \ != -1; }\n\n  void update(int i) {\n    if (!exist(2 * i + 0) && !exist(2 *\
     \ i + 1)) {\n      seg[i].r = -1;\n      return;\n    }\n    if (!exist(2 * i\
     \ + 0)) {\n      seg[i] = seg[2 * i + 1];\n      return;\n    }\n    if (!exist(2\
@@ -144,9 +144,11 @@ data:
     \ 1);\n  FOR(i, N) points[i] = -points[i];\n  Dynamic_Upper_Hull<Point<ll>> DLH(points,\
     \ 1);\n  vvc<int> ANS;\n  int done = 0;\n  int k = 0;\n  while (done < N) {\n\
     \    ++k;\n    auto A = DLH.get();\n    auto B = DUH.get();\n    if (len(A) >=\
-    \ 2) {\n      POP(A), POP(B);\n      A.insert(A.end(), all(B));\n      reverse(all(A));\n\
-    \    }\n    ANS.eb(A);\n    for (auto&& i : A) {\n      ++done;\n      DUH.erase(i);\n\
-    \      DLH.erase(i);\n    }\n  }\n  return ANS;\n}\n"
+    \ 2) {\n      if (len(A) == len(B) && equal(A.begin(), A.end(), B.rbegin())) {\n\
+    \        A = std::move(B);\n      } else {\n        POP(A), POP(B);\n        A.insert(A.end(),\
+    \ all(B));\n        reverse(all(A));\n      }\n    }\n    ANS.eb(A);\n    for\
+    \ (auto&& i : A) {\n      ++done;\n      DUH.erase(i);\n      DLH.erase(i);\n\
+    \    }\n  }\n  return ANS;\n}\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/geo/convex_layers.hpp\n\
     #include \"geo/dynamic_upper_hull.hpp\"\n\n// https://codeforces.com/contest/1599/problem/D\n\
     // \u51FA\u529B\u306F\u53CD\u6642\u8A08\u56DE\u308A\u3067\u3042\u308B\nvvc<int>\
@@ -154,8 +156,10 @@ data:
     \ DUH(points, 1);\n  FOR(i, N) points[i] = -points[i];\n  Dynamic_Upper_Hull<Point<ll>>\
     \ DLH(points, 1);\n  vvc<int> ANS;\n  int done = 0;\n  int k = 0;\n  while (done\
     \ < N) {\n    ++k;\n    auto A = DLH.get();\n    auto B = DUH.get();\n    if (len(A)\
-    \ >= 2) {\n      POP(A), POP(B);\n      A.insert(A.end(), all(B));\n      reverse(all(A));\n\
-    \    }\n    ANS.eb(A);\n    for (auto&& i : A) {\n      ++done;\n      DUH.erase(i);\n\
+    \ >= 2) {\n      if (len(A) == len(B) && equal(A.begin(), A.end(), B.rbegin()))\
+    \ {\n        A = std::move(B);\n      } else {\n        POP(A), POP(B);\n    \
+    \    A.insert(A.end(), all(B));\n        reverse(all(A));\n      }\n    }\n  \
+    \  ANS.eb(A);\n    for (auto&& i : A) {\n      ++done;\n      DUH.erase(i);\n\
     \      DLH.erase(i);\n    }\n  }\n  return ANS;\n}"
   dependsOn:
   - geo/dynamic_upper_hull.hpp
@@ -163,8 +167,8 @@ data:
   isVerificationFile: false
   path: geo/convex_layers.hpp
   requiredBy: []
-  timestamp: '2026-10-27 15:41:25+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  timestamp: '2026-12-17 22:45:24+09:00'
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
   - test/2_library_checker/geometry/convex_layers.test.cpp

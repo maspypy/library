@@ -1,13 +1,13 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: mod/all_inverse.hpp
     title: mod/all_inverse.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: mod/modint.hpp
     title: mod/modint.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: mod/modint_common.hpp
     title: mod/modint_common.hpp
   _extendedRequiredBy: []
@@ -15,12 +15,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/qbinom.test.cpp
     title: test/1_mytest/qbinom.test.cpp
-  - icon: ':x:'
-    path: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
-    title: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
-  _isVerificationFailed: true
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
+    title: test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/mod/q_analogue.hpp
@@ -117,32 +117,33 @@ data:
     \ return res;\n}\n#line 4 \"mod/q_analogue.hpp\"\n\ntemplate <typename mint>\n\
     struct q_Analogue {\n  const mint q;\n  const int LIM;\n  int D;\n  vc<mint> factorial,\
     \ ifactorial;\n\n  q_Analogue(mint q, int LIM) : q(q), LIM(LIM) {\n    assert(LIM\
-    \ < mint::get_mod());\n    build();\n  }\n\n  void build() {\n    factorial.reserve(LIM\
-    \ + 1);\n    factorial.eb(1);\n    mint x = 1;\n    FOR(i, 1, LIM + 1) {\n   \
-    \   if (x == mint(0)) break;\n      factorial.eb(factorial.back() * x);\n    \
-    \  x = q * x + mint(1);\n    }\n    ifactorial = all_inverse(factorial);\n   \
-    \ D = len(factorial);\n  }\n\n  mint fact(int N) {\n    assert(0 <= N && N <=\
-    \ LIM);\n    return (N < D ? factorial[N] : mint(0));\n  }\n  mint fact_inv(int\
-    \ N) {\n    assert(0 <= N && N < D);\n    return (N < D ? ifactorial[N] : mint(0));\n\
-    \  }\n  mint binom(int N, int K) {\n    assert(0 <= N && N <= LIM);\n    if (K\
-    \ < 0 || K > N) return mint(0);\n    if (N < D) return factorial[N] * ifactorial[K]\
-    \ * ifactorial[N - K];\n    auto [n1, n2] = divmod(N, D);\n    auto [k1, k2] =\
-    \ divmod(K, D);\n    return C<mint>(n1, k1) * binom(n2, k2);\n  }\n};\n"
+    \ < mint::get_mod());\n    build();\n  }\n\n  mint fact(int N) {\n    assert(0\
+    \ <= N && N <= LIM);\n    return (N < D ? factorial[N] : mint(0));\n  }\n  mint\
+    \ fact_inv(int N) {\n    assert(0 <= N && N < D);\n    return (N < D ? ifactorial[N]\
+    \ : mint(0));\n  }\n  mint binom(int N, int K) {\n    assert(0 <= N && N <= LIM);\n\
+    \    if (K < 0 || K > N) return mint(0);\n    if (N < D) return factorial[N] *\
+    \ ifactorial[K] * ifactorial[N - K];\n    auto [n1, n2] = divmod(N, D);\n    auto\
+    \ [k1, k2] = divmod(K, D);\n    return C<mint>(n1, k1) * binom(n2, k2);\n  }\n\
+    \n private:\n  void build() {\n    factorial.reserve(LIM + 1);\n    factorial.eb(1);\n\
+    \    mint x = 1;\n    FOR(i, 1, LIM + 1) {\n      if (x == mint(0)) break;\n \
+    \     factorial.eb(factorial.back() * x);\n      x = q * x + mint(1);\n    }\n\
+    \    ifactorial = all_inverse(factorial);\n    D = len(factorial);\n  }\n};\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/mod/q_analogue.hpp\n\
     #include \"mod/modint.hpp\"\n#include \"mod/all_inverse.hpp\"\n\ntemplate <typename\
     \ mint>\nstruct q_Analogue {\n  const mint q;\n  const int LIM;\n  int D;\n  vc<mint>\
     \ factorial, ifactorial;\n\n  q_Analogue(mint q, int LIM) : q(q), LIM(LIM) {\n\
-    \    assert(LIM < mint::get_mod());\n    build();\n  }\n\n  void build() {\n \
-    \   factorial.reserve(LIM + 1);\n    factorial.eb(1);\n    mint x = 1;\n    FOR(i,\
-    \ 1, LIM + 1) {\n      if (x == mint(0)) break;\n      factorial.eb(factorial.back()\
-    \ * x);\n      x = q * x + mint(1);\n    }\n    ifactorial = all_inverse(factorial);\n\
-    \    D = len(factorial);\n  }\n\n  mint fact(int N) {\n    assert(0 <= N && N\
-    \ <= LIM);\n    return (N < D ? factorial[N] : mint(0));\n  }\n  mint fact_inv(int\
-    \ N) {\n    assert(0 <= N && N < D);\n    return (N < D ? ifactorial[N] : mint(0));\n\
-    \  }\n  mint binom(int N, int K) {\n    assert(0 <= N && N <= LIM);\n    if (K\
-    \ < 0 || K > N) return mint(0);\n    if (N < D) return factorial[N] * ifactorial[K]\
-    \ * ifactorial[N - K];\n    auto [n1, n2] = divmod(N, D);\n    auto [k1, k2] =\
-    \ divmod(K, D);\n    return C<mint>(n1, k1) * binom(n2, k2);\n  }\n};\n"
+    \    assert(LIM < mint::get_mod());\n    build();\n  }\n\n  mint fact(int N) {\n\
+    \    assert(0 <= N && N <= LIM);\n    return (N < D ? factorial[N] : mint(0));\n\
+    \  }\n  mint fact_inv(int N) {\n    assert(0 <= N && N < D);\n    return (N <\
+    \ D ? ifactorial[N] : mint(0));\n  }\n  mint binom(int N, int K) {\n    assert(0\
+    \ <= N && N <= LIM);\n    if (K < 0 || K > N) return mint(0);\n    if (N < D)\
+    \ return factorial[N] * ifactorial[K] * ifactorial[N - K];\n    auto [n1, n2]\
+    \ = divmod(N, D);\n    auto [k1, k2] = divmod(K, D);\n    return C<mint>(n1, k1)\
+    \ * binom(n2, k2);\n  }\n\n private:\n  void build() {\n    factorial.reserve(LIM\
+    \ + 1);\n    factorial.eb(1);\n    mint x = 1;\n    FOR(i, 1, LIM + 1) {\n   \
+    \   if (x == mint(0)) break;\n      factorial.eb(factorial.back() * x);\n    \
+    \  x = q * x + mint(1);\n    }\n    ifactorial = all_inverse(factorial);\n   \
+    \ D = len(factorial);\n  }\n};\n"
   dependsOn:
   - mod/modint.hpp
   - mod/modint_common.hpp
@@ -150,11 +151,11 @@ data:
   isVerificationFile: false
   path: mod/q_analogue.hpp
   requiredBy: []
-  timestamp: '2026-11-23 02:04:21+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  timestamp: '2026-12-17 22:26:31+09:00'
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
   - test/1_mytest/qbinom.test.cpp
+  - test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
 documentation_of: mod/q_analogue.hpp
 layout: document
 redirect_from:

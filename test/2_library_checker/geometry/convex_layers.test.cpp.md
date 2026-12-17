@@ -1,19 +1,19 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: geo/base.hpp
     title: geo/base.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: geo/convex_layers.hpp
     title: geo/convex_layers.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: geo/dynamic_upper_hull.hpp
     title: geo/dynamic_upper_hull.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: my_template.hpp
     title: my_template.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: other/io.hpp
     title: other/io.hpp
   _extendedRequiredBy: []
@@ -355,7 +355,7 @@ data:
     \    i /= 2;\n    }\n  }\n  void add(int i) { insert(i); }\n\n  void erase(int\
     \ i) {\n    i = to_seg_idx[i];\n    seg[sz + i] = {-1, -1, -1, -1};\n    i = (sz\
     \ + i) / 2;\n    while (i) {\n      update(i);\n      i /= 2;\n    }\n  }\n  void\
-    \ remove(int i) { insert(i); }\n\n  inline bool exist(int i) { return seg[i].r\
+    \ remove(int i) { erase(i); }\n\n  inline bool exist(int i) { return seg[i].r\
     \ != -1; }\n\n  void update(int i) {\n    if (!exist(2 * i + 0) && !exist(2 *\
     \ i + 1)) {\n      seg[i].r = -1;\n      return;\n    }\n    if (!exist(2 * i\
     \ + 0)) {\n      seg[i] = seg[2 * i + 1];\n      return;\n    }\n    if (!exist(2\
@@ -393,9 +393,11 @@ data:
     \ 1);\n  FOR(i, N) points[i] = -points[i];\n  Dynamic_Upper_Hull<Point<ll>> DLH(points,\
     \ 1);\n  vvc<int> ANS;\n  int done = 0;\n  int k = 0;\n  while (done < N) {\n\
     \    ++k;\n    auto A = DLH.get();\n    auto B = DUH.get();\n    if (len(A) >=\
-    \ 2) {\n      POP(A), POP(B);\n      A.insert(A.end(), all(B));\n      reverse(all(A));\n\
-    \    }\n    ANS.eb(A);\n    for (auto&& i : A) {\n      ++done;\n      DUH.erase(i);\n\
-    \      DLH.erase(i);\n    }\n  }\n  return ANS;\n}\n#line 6 \"test/2_library_checker/geometry/convex_layers.test.cpp\"\
+    \ 2) {\n      if (len(A) == len(B) && equal(A.begin(), A.end(), B.rbegin())) {\n\
+    \        A = std::move(B);\n      } else {\n        POP(A), POP(B);\n        A.insert(A.end(),\
+    \ all(B));\n        reverse(all(A));\n      }\n    }\n    ANS.eb(A);\n    for\
+    \ (auto&& i : A) {\n      ++done;\n      DUH.erase(i);\n      DLH.erase(i);\n\
+    \    }\n  }\n  return ANS;\n}\n#line 6 \"test/2_library_checker/geometry/convex_layers.test.cpp\"\
     \n\r\nusing P = Point<ll>;\r\nvoid solve() {\r\n  LL(N);\r\n  vc<P> A(N);\r\n\
     \  FOR(i, N) read(A[i]);\r\n  auto layer = convex_layers(A);\r\n  vc<int> ANS(N);\r\
     \n  FOR(i, len(layer)) {\r\n    for (auto& j : layer[i]) ANS[j] = 1 + i;\r\n \
@@ -423,7 +425,7 @@ data:
   isVerificationFile: true
   path: test/2_library_checker/geometry/convex_layers.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-17 22:45:24+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/2_library_checker/geometry/convex_layers.test.cpp

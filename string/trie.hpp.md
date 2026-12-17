@@ -75,14 +75,14 @@ data:
   isVerificationFile: false
   path: string/trie.hpp
   requiredBy:
-  - string/generalized_suffix_automaton.hpp
   - string/enumerate_occurrences.hpp
+  - string/generalized_suffix_automaton.hpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
-  - test/5_ai_generated_test/trie_suffix_multiplicity_and_fallback.test.cpp
   - test/3_yukicoder/1269.test.cpp
+  - test/5_ai_generated_test/trie_suffix_multiplicity_and_fallback.test.cpp
+  - test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
 documentation_of: string/trie.hpp
 layout: document
 redirect_from:

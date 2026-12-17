@@ -1,19 +1,19 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: mod/all_inverse.hpp
     title: mod/all_inverse.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: mod/modint.hpp
     title: mod/modint.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: mod/modint_common.hpp
     title: mod/modint_common.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: mod/q_analogue.hpp
     title: mod/q_analogue.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []
@@ -238,18 +238,18 @@ data:
     \ return res;\n}\n#line 4 \"mod/q_analogue.hpp\"\n\ntemplate <typename mint>\n\
     struct q_Analogue {\n  const mint q;\n  const int LIM;\n  int D;\n  vc<mint> factorial,\
     \ ifactorial;\n\n  q_Analogue(mint q, int LIM) : q(q), LIM(LIM) {\n    assert(LIM\
-    \ < mint::get_mod());\n    build();\n  }\n\n  void build() {\n    factorial.reserve(LIM\
-    \ + 1);\n    factorial.eb(1);\n    mint x = 1;\n    FOR(i, 1, LIM + 1) {\n   \
-    \   if (x == mint(0)) break;\n      factorial.eb(factorial.back() * x);\n    \
-    \  x = q * x + mint(1);\n    }\n    ifactorial = all_inverse(factorial);\n   \
-    \ D = len(factorial);\n  }\n\n  mint fact(int N) {\n    assert(0 <= N && N <=\
-    \ LIM);\n    return (N < D ? factorial[N] : mint(0));\n  }\n  mint fact_inv(int\
-    \ N) {\n    assert(0 <= N && N < D);\n    return (N < D ? ifactorial[N] : mint(0));\n\
-    \  }\n  mint binom(int N, int K) {\n    assert(0 <= N && N <= LIM);\n    if (K\
-    \ < 0 || K > N) return mint(0);\n    if (N < D) return factorial[N] * ifactorial[K]\
-    \ * ifactorial[N - K];\n    auto [n1, n2] = divmod(N, D);\n    auto [k1, k2] =\
-    \ divmod(K, D);\n    return C<mint>(n1, k1) * binom(n2, k2);\n  }\n};\n#line 5\
-    \ \"test/1_mytest/qbinom.test.cpp\"\n\ntemplate <typename mint>\nvoid test(i128\
+    \ < mint::get_mod());\n    build();\n  }\n\n  mint fact(int N) {\n    assert(0\
+    \ <= N && N <= LIM);\n    return (N < D ? factorial[N] : mint(0));\n  }\n  mint\
+    \ fact_inv(int N) {\n    assert(0 <= N && N < D);\n    return (N < D ? ifactorial[N]\
+    \ : mint(0));\n  }\n  mint binom(int N, int K) {\n    assert(0 <= N && N <= LIM);\n\
+    \    if (K < 0 || K > N) return mint(0);\n    if (N < D) return factorial[N] *\
+    \ ifactorial[K] * ifactorial[N - K];\n    auto [n1, n2] = divmod(N, D);\n    auto\
+    \ [k1, k2] = divmod(K, D);\n    return C<mint>(n1, k1) * binom(n2, k2);\n  }\n\
+    \n private:\n  void build() {\n    factorial.reserve(LIM + 1);\n    factorial.eb(1);\n\
+    \    mint x = 1;\n    FOR(i, 1, LIM + 1) {\n      if (x == mint(0)) break;\n \
+    \     factorial.eb(factorial.back() * x);\n      x = q * x + mint(1);\n    }\n\
+    \    ifactorial = all_inverse(factorial);\n    D = len(factorial);\n  }\n};\n\
+    #line 5 \"test/1_mytest/qbinom.test.cpp\"\n\ntemplate <typename mint>\nvoid test(i128\
     \ q) {\n  vc<i128> fact(11);\n  fact[0] = 1;\n  i128 x = 1;\n  FOR(i, 1, 11) {\n\
     \    fact[i] = fact[i - 1] * x;\n    x = x * q + 1;\n  }\n\n  q_Analogue<mint>\
     \ X(mint(q), 10);\n  vv(mint, binom, 11, 11);\n  FOR(n, 11) FOR(k, n + 1) {\n\
@@ -279,7 +279,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/qbinom.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-17 22:26:31+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/qbinom.test.cpp

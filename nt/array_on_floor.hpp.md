@@ -58,13 +58,13 @@ data:
   isVerificationFile: false
   path: nt/array_on_floor.hpp
   requiredBy:
-  - nt/range_rational_count.hpp
   - nt/mertens.hpp
+  - nt/range_rational_count.hpp
   timestamp: '2026-11-16 13:22:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
   - test/3_yukicoder/2266.test.cpp
+  - test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
   - test/2_library_checker/number_theory/enumerate_quotients2.test.cpp
 documentation_of: nt/array_on_floor.hpp
 layout: document

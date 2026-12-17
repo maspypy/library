@@ -1,26 +1,26 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: geo/base.hpp
     title: geo/base.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: geo/convex_layers.hpp
     title: geo/convex_layers.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: geo/dynamic_upper_hull.hpp
     title: geo/dynamic_upper_hull.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: my_template.hpp
     title: my_template.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: other/io.hpp
     title: other/io.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     links: []
@@ -351,7 +351,7 @@ data:
     \    i /= 2;\n    }\n  }\n  void add(int i) { insert(i); }\n\n  void erase(int\
     \ i) {\n    i = to_seg_idx[i];\n    seg[sz + i] = {-1, -1, -1, -1};\n    i = (sz\
     \ + i) / 2;\n    while (i) {\n      update(i);\n      i /= 2;\n    }\n  }\n  void\
-    \ remove(int i) { insert(i); }\n\n  inline bool exist(int i) { return seg[i].r\
+    \ remove(int i) { erase(i); }\n\n  inline bool exist(int i) { return seg[i].r\
     \ != -1; }\n\n  void update(int i) {\n    if (!exist(2 * i + 0) && !exist(2 *\
     \ i + 1)) {\n      seg[i].r = -1;\n      return;\n    }\n    if (!exist(2 * i\
     \ + 0)) {\n      seg[i] = seg[2 * i + 1];\n      return;\n    }\n    if (!exist(2\
@@ -389,9 +389,11 @@ data:
     \ 1);\n  FOR(i, N) points[i] = -points[i];\n  Dynamic_Upper_Hull<Point<ll>> DLH(points,\
     \ 1);\n  vvc<int> ANS;\n  int done = 0;\n  int k = 0;\n  while (done < N) {\n\
     \    ++k;\n    auto A = DLH.get();\n    auto B = DUH.get();\n    if (len(A) >=\
-    \ 2) {\n      POP(A), POP(B);\n      A.insert(A.end(), all(B));\n      reverse(all(A));\n\
-    \    }\n    ANS.eb(A);\n    for (auto&& i : A) {\n      ++done;\n      DUH.erase(i);\n\
-    \      DLH.erase(i);\n    }\n  }\n  return ANS;\n}\n#line 4 \"test/5_ai_generated_test/convex_layers_unique_membership.test.cpp\"\
+    \ 2) {\n      if (len(A) == len(B) && equal(A.begin(), A.end(), B.rbegin())) {\n\
+    \        A = std::move(B);\n      } else {\n        POP(A), POP(B);\n        A.insert(A.end(),\
+    \ all(B));\n        reverse(all(A));\n      }\n    }\n    ANS.eb(A);\n    for\
+    \ (auto&& i : A) {\n      ++done;\n      DUH.erase(i);\n      DLH.erase(i);\n\
+    \    }\n  }\n  return ANS;\n}\n#line 4 \"test/5_ai_generated_test/convex_layers_unique_membership.test.cpp\"\
     \n\n// LIB-0314: \u5171\u7DDA\u306A\u70B9\u3092\u542B\u3080\u51F8\u5C64\u3067\u3082\
     \u3001\u5404\u70B9ID\u306F\u5168\u51FA\u529B\u4E2D\u3061\u3087\u3046\u30691\u56DE\
     \u3002\n// \u65E2\u5B58\u306E\u30B8\u30E3\u30C3\u30B8\u7528\u5909\u63DB\u306F\u540C\
@@ -470,8 +472,8 @@ data:
   isVerificationFile: true
   path: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
   requiredBy: []
-  timestamp: '2026-12-15 22:16:24+09:00'
-  verificationStatus: TEST_WRONG_ANSWER
+  timestamp: '2026-12-17 22:45:24+09:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
 layout: document

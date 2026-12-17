@@ -75,8 +75,8 @@ data:
   timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/sigma_0_sum_dispatch_square_boundaries.test.cpp
   - test/1_mytest/sigma_0_sum.test.cpp
+  - test/5_ai_generated_test/sigma_0_sum_dispatch_square_boundaries.test.cpp
 documentation_of: nt/sigma_0_sum.hpp
 layout: document
 redirect_from:

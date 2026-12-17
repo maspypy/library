@@ -880,7 +880,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: geo/apollonian_circle.hpp
       title: geo/apollonian_circle.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: geo/base.hpp
       title: geo/base.hpp
     - icon: ':heavy_check_mark:'
@@ -889,7 +889,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: geo/convex_hull.hpp
       title: geo/convex_hull.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: geo/convex_layers.hpp
       title: geo/convex_layers.hpp
     - icon: ':heavy_check_mark:'
@@ -925,7 +925,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: geo/distance.hpp
       title: geo/distance.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: geo/dynamic_upper_hull.hpp
       title: geo/dynamic_upper_hull.hpp
     - icon: ':heavy_check_mark:'
@@ -1662,7 +1662,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: mod/O1_inverse.hpp
       title: mod/O1_inverse.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: mod/all_inverse.hpp
       title: mod/all_inverse.hpp
     - icon: ':heavy_check_mark:'
@@ -1743,7 +1743,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: mod/modfast.hpp
       title: mod/modfast.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: mod/modint.hpp
       title: mod/modint.hpp
     - icon: ':heavy_check_mark:'
@@ -1752,7 +1752,7 @@ data:
     - icon: ':warning:'
       path: mod/modint_64bit.hpp
       title: mod/modint_64bit.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: mod/modint_common.hpp
       title: mod/modint_common.hpp
     - icon: ':heavy_check_mark:'
@@ -1776,7 +1776,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: mod/primitive_root.hpp
       title: mod/primitive_root.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: mod/q_analogue.hpp
       title: mod/q_analogue.hpp
     - icon: ':warning:'
@@ -1790,7 +1790,7 @@ data:
       title: mod/tetration.hpp
   - name: .
     pages:
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: my_template.hpp
       title: my_template.hpp
   - name: new_poly
@@ -1996,7 +1996,7 @@ data:
     - icon: ':warning:'
       path: other/greedy_coin_counter_example.hpp
       title: other/greedy_coin_counter_example.hpp
-    - icon: ':question:'
+    - icon: ':heavy_check_mark:'
       path: other/io.hpp
       title: other/io.hpp
     - icon: ':heavy_check_mark:'
@@ -2263,6 +2263,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: poly/schroder.hpp
       title: poly/schroder.hpp
+    - icon: ':warning:'
+      path: poly/simd_ntt.hpp
+      title: poly/simd_ntt.hpp
     - icon: ':heavy_check_mark:'
       path: poly/slice_rational_fps.hpp
       title: poly/slice_rational_fps.hpp
@@ -5411,7 +5414,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
       title: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
       title: test/5_ai_generated_test/convex_layers_unique_membership.test.cpp
     - icon: ':heavy_check_mark:'
@@ -5450,7 +5453,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
       title: test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
-    - icon: ':x:'
+    - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
       title: test/5_ai_generated_test/dynamic_upper_hull_remove_alias.test.cpp
     - icon: ':heavy_check_mark:'
@@ -5573,9 +5576,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
       title: test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
-    - icon: ':x:'
-      path: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
-      title: test/5_ai_generated_test/q_analogue_rebuild_root_of_unity.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
+      title: test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/range_add_range_maxidx_mixed_updates.test.cpp
       title: test/5_ai_generated_test/range_add_range_maxidx_mixed_updates.test.cpp
