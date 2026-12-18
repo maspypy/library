@@ -22,8 +22,10 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    links: []
-  bundledCode: "#line 1 \"graph/strongly_connected_component.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/graph/strongly_connected_component.hpp\n\
+    links:
+    - https://github.com/maspypy/library/blob/main/graph/shortest_path/goldberg_radzik.hpp
+  bundledCode: "#line 1 \"graph/shortest_path/goldberg_radzik.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/graph/shortest_path/goldberg_radzik.hpp\n\
+    #line 1 \"graph/strongly_connected_component.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/graph/strongly_connected_component.hpp\n\
     #line 1 \"graph/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/graph/base.hpp\n\
     #line 1 \"ds/hashmap.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/hashmap.hpp\n\
     \n// u64 -> Val\ntemplate <typename Val>\nstruct HashMap {\n  // n \u306F\u5165\
@@ -162,7 +164,7 @@ data:
     \ edges.add(x, y);\n  }\n  edges.build();\n  vc<bool> used(nc);\n\n  FOR(c, nc)\
     \ {\n    for (auto& x : edges[c]) {\n      if (used[x]) continue;\n      used[x]\
     \ = 1;\n      DAG.add(c, x);\n    }\n    for (auto& x : edges[c]) {\n      used[x]\
-    \ = 0;\n    }\n  }\n  DAG.build();\n  return DAG;\n}\n#line 2 \"graph/shortest_path/goldberg_radzik.hpp\"\
+    \ = 0;\n    }\n  }\n  DAG.build();\n  return DAG;\n}\n#line 3 \"graph/shortest_path/goldberg_radzik.hpp\"\
     \n\n// worst O(NM) \u3060\u304C\u9AD8\u901F\u306A\u3053\u3068\u3082\u3042\u308B\
     .\n// END=true: \u5230\u9054\u53EF\u80FD\u306A\u8CA0\u9589\u8DEF\u304C\u3042\u308C\
     \u3070\u7A7A\u914D\u5217\u3092\u8FD4\u3059.\n// END=false: \u8CA0\u9589\u8DEF\u306E\
@@ -211,13 +213,14 @@ data:
     \ GT>\npair<vc<T>, vc<int>> goldberg_radzik(GT& G, int s) {\n  vc<T> dist(G.N,\
     \ infty<T>);\n  dist[s] = 0;\n  return goldberg_radzik<T, END>(G, move(dist));\n\
     }\n"
-  code: "#include \"graph/strongly_connected_component.hpp\"\n\n// worst O(NM) \u3060\
-    \u304C\u9AD8\u901F\u306A\u3053\u3068\u3082\u3042\u308B.\n// END=true: \u5230\u9054\
-    \u53EF\u80FD\u306A\u8CA0\u9589\u8DEF\u304C\u3042\u308C\u3070\u7A7A\u914D\u5217\
-    \u3092\u8FD4\u3059.\n// END=false: \u8CA0\u9589\u8DEF\u306E\u5F71\u97FF\u3092\u53D7\
-    \u3051\u308B\u9802\u70B9\u3092 -infty<T> \u3068\u3059\u308B.\n// dist: \u521D\u671F\
-    \u8DDD\u96E2\uFF08\u6709\u9650\u5024\u307E\u305F\u306F infty<T>\uFF09\ntemplate\
-    \ <typename T, bool END = false, typename GT>\npair<vc<T>, vc<int>> goldberg_radzik(GT&\
+  code: "// Source: https://github.com/maspypy/library/blob/main/graph/shortest_path/goldberg_radzik.hpp\n\
+    #include \"graph/strongly_connected_component.hpp\"\n\n// worst O(NM) \u3060\u304C\
+    \u9AD8\u901F\u306A\u3053\u3068\u3082\u3042\u308B.\n// END=true: \u5230\u9054\u53EF\
+    \u80FD\u306A\u8CA0\u9589\u8DEF\u304C\u3042\u308C\u3070\u7A7A\u914D\u5217\u3092\
+    \u8FD4\u3059.\n// END=false: \u8CA0\u9589\u8DEF\u306E\u5F71\u97FF\u3092\u53D7\u3051\
+    \u308B\u9802\u70B9\u3092 -infty<T> \u3068\u3059\u308B.\n// dist: \u521D\u671F\u8DDD\
+    \u96E2\uFF08\u6709\u9650\u5024\u307E\u305F\u306F infty<T>\uFF09\ntemplate <typename\
+    \ T, bool END = false, typename GT>\npair<vc<T>, vc<int>> goldberg_radzik(GT&\
     \ G, vc<T> dist) {\n  const int N = G.N;\n  const T INF = infty<T>;\n  assert(len(dist)\
     \ == N);\n\n  vc<int> par(N, -1);\n  auto [nc, comp] = strongly_connected_component(G);\n\
     \n  CSR<int> V(nc);\n  FOR(v, N) V.add(comp[v], v);\n  V.build();\n\n  vc<int>\
@@ -267,7 +270,7 @@ data:
   isVerificationFile: false
   path: graph/shortest_path/goldberg_radzik.hpp
   requiredBy: []
-  timestamp: '2026-12-06 22:28:16+09:00'
+  timestamp: '2026-12-18 12:27:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/4_aoj/GRL_1_B_2.test.cpp

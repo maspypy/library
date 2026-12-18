@@ -265,6 +265,7 @@ data:
     \ YA(bool t = 1) { print(t ? \"YA\" : \"TIDAK\"); }\nvoid TIDAK(bool t = 1) {\
     \ YA(!t); }\nvoid Alice(bool t = 1) { print(t ? \"Alice\" : \"Bob\"); }\nvoid\
     \ Bob(bool t = 1) { Alice(!t); }\n#line 1 \"nt/rational_binary_search.hpp\"\n\
+    // Source: https://github.com/maspypy/library/blob/main/nt/rational_binary_search.hpp\n\
     // 0/1 OK, 1/0 NG. unsigned OK.\n// 1 <= NUM_LIM, DEN_LIM <= numeric_limits<T>::max().\n\
     // return : (a,b,c,d) such that a/b OK, c/d NG.\ntemplate <typename T, typename\
     \ F>\ntuple<T, T, T, T> rational_binary_search(F check, T NUM_LIM, T DEN_LIM)\
@@ -295,7 +296,7 @@ data:
   isVerificationFile: true
   path: test/2_library_checker/number_theory/rational_approximation.test.cpp
   requiredBy: []
-  timestamp: '2026-12-15 21:09:18+09:00'
+  timestamp: '2026-12-18 12:27:11+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/2_library_checker/number_theory/rational_approximation.test.cpp

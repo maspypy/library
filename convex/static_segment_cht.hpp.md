@@ -13,8 +13,10 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    links: []
-  bundledCode: "#line 1 \"convex/cht_monotone.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/convex/cht_monotone.hpp\n\
+    links:
+    - https://github.com/maspypy/library/blob/main/convex/static_segment_cht.hpp
+  bundledCode: "#line 1 \"convex/static_segment_cht.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/convex/static_segment_cht.hpp\n\
+    #line 1 \"convex/cht_monotone.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/convex/cht_monotone.hpp\n\
     template <typename T, bool isMin>\nstruct CHT_Monotone {\n  static_assert(is_same_v<T,\
     \ ll> || std::is_floating_point_v<T>);\n  struct Line {\n    T a, b;\n    int\
     \ idx;\n  };\n  deque<Line> H;\n  int nxt_idx = 0;\n\n  CHT_Monotone() = default;\n\
@@ -43,7 +45,7 @@ data:
     \n  pair<T, int> query_monotone_dec(T x) {\n    assert(!empty());\n    while (H.size()\
     \ >= 2 && get_y(H.back(), x) >= get_y(H[H.size() - 2], x))\n      H.pop_back();\n\
     \    if (isMin) return {get_y(H.back(), x), H.back().idx};\n    return {-get_y(H.back(),\
-    \ x), H.back().idx};\n  }\n};\n#line 2 \"convex/static_segment_cht.hpp\"\n\n//\
+    \ x), H.back().idx};\n  }\n};\n#line 3 \"convex/static_segment_cht.hpp\"\n\n//\
     \ \u8FFD\u52A0\u7DDA\u5206\u3092\u3059\u3079\u3066\u8FFD\u52A0\u3057\u305F\u3042\
     \u3068\u53D6\u5F97\u3059\u308B\ntemplate <bool MINIMIZE>\nstruct Static_Segment_CHT\
     \ {\n  void add(ll l, ll r, ll a, ll b) {\n    assert(!prepared && l <= r);\n\
@@ -74,11 +76,12 @@ data:
     \ IR = process(m, R, I);\n      vc<int>().swap(I);\n      dfs(dfs, L, m, move(IL));\n\
     \      dfs(dfs, m, R, move(IR));\n    };\n\n    vc<int> I(len(dat));\n    iota(all(I),\
     \ 0);\n    dfs(dfs, 0, N, process(0, N, I));\n    return ANS;\n  }\n};\n"
-  code: "#include \"convex/cht_monotone.hpp\"\n\n// \u8FFD\u52A0\u7DDA\u5206\u3092\
-    \u3059\u3079\u3066\u8FFD\u52A0\u3057\u305F\u3042\u3068\u53D6\u5F97\u3059\u308B\
-    \ntemplate <bool MINIMIZE>\nstruct Static_Segment_CHT {\n  void add(ll l, ll r,\
-    \ ll a, ll b) {\n    assert(!prepared && l <= r);\n    assert(abs(a) <= infty<int>\
-    \ && abs(b) <= infty<ll> / 2);\n    assert(abs(l) <= infty<int> && abs(r) <= infty<int>);\n\
+  code: "// Source: https://github.com/maspypy/library/blob/main/convex/static_segment_cht.hpp\n\
+    #include \"convex/cht_monotone.hpp\"\n\n// \u8FFD\u52A0\u7DDA\u5206\u3092\u3059\
+    \u3079\u3066\u8FFD\u52A0\u3057\u305F\u3042\u3068\u53D6\u5F97\u3059\u308B\ntemplate\
+    \ <bool MINIMIZE>\nstruct Static_Segment_CHT {\n  void add(ll l, ll r, ll a, ll\
+    \ b) {\n    assert(!prepared && l <= r);\n    assert(abs(a) <= infty<int> && abs(b)\
+    \ <= infty<ll> / 2);\n    assert(abs(l) <= infty<int> && abs(r) <= infty<int>);\n\
     \    if (l < r) dat.eb(a, b, l, r);\n  }\n\n  vi calc(const vi& pts) {\n    vi\
     \ X = pts;\n    UNIQUE(X);\n    vi ANS = calc_impl(len(X), [&](ll i) { return\
     \ X[i]; });\n    vi ANS2(len(pts));\n    FOR(i, len(pts)) ANS2[i] = ANS[LB(X,\
@@ -110,7 +113,7 @@ data:
   isVerificationFile: false
   path: convex/static_segment_cht.hpp
   requiredBy: []
-  timestamp: '2026-12-01 12:55:54+09:00'
+  timestamp: '2026-12-18 12:27:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/static_segment_cht_sparse_dense_ranges.test.cpp

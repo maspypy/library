@@ -16,8 +16,10 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    links: []
-  bundledCode: "#line 1 \"geo/convex_polygon_edge_voronoi.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/geo/convex_polygon_edge_voronoi.hpp\n\
+    links:
+    - https://github.com/maspypy/library/blob/main/geo/convex_polygon_maximum_incircle.hpp
+  bundledCode: "#line 1 \"geo/convex_polygon_maximum_incircle.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/geo/convex_polygon_maximum_incircle.hpp\n\
+    #line 1 \"geo/convex_polygon_edge_voronoi.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/geo/convex_polygon_edge_voronoi.hpp\n\
     \n#line 1 \"geo/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/geo/base.hpp\n\
     template <typename T>\nstruct Point {\n  T x, y;\n\n  Point() : x(0), y(0) {}\n\
     \n  template <typename A, typename B>\n  Point(A x, B y) : x(x), y(y) {}\n\n \
@@ -138,16 +140,17 @@ data:
     \ nxt[a], c = nxt[b];\n    assert(nxt[c] == a);\n\n    auto [x, r] = event(a,\
     \ b, c);\n    add_edge(a, b, born_point[a], born_radius[a], x, r);\n    add_edge(b,\
     \ c, born_point[b], born_radius[b], x, r);\n    add_edge(c, a, born_point[c],\
-    \ born_radius[c], x, r);\n  }\n};\n#line 2 \"geo/convex_polygon_maximum_incircle.hpp\"\
+    \ born_radius[c], x, r);\n  }\n};\n#line 3 \"geo/convex_polygon_maximum_incircle.hpp\"\
     \n\n// \u6700\u5927\u5185\u63A5\u5186, 3 \u3064\u306E\u8FBA\u756A\u53F7\ntemplate\
     \ <typename P, typename Re>\npair<Circle<Re>, array<int, 3>> convex_polygon_maximum_incircle(vc<P>\
     \ A) {\n  Convex_Polygon_Edge_Voronoi<P, Re> V(move(A));\n  auto& e = V.edges.back();\n\
     \  auto& f = V.edges[len(V.edges) - 3];\n  return {{e.p2, e.r2}, {f.i, f.j, e.i}};\n\
     }\n"
-  code: "#include \"geo/convex_polygon_edge_voronoi.hpp\"\n\n// \u6700\u5927\u5185\
-    \u63A5\u5186, 3 \u3064\u306E\u8FBA\u756A\u53F7\ntemplate <typename P, typename\
-    \ Re>\npair<Circle<Re>, array<int, 3>> convex_polygon_maximum_incircle(vc<P> A)\
-    \ {\n  Convex_Polygon_Edge_Voronoi<P, Re> V(move(A));\n  auto& e = V.edges.back();\n\
+  code: "// Source: https://github.com/maspypy/library/blob/main/geo/convex_polygon_maximum_incircle.hpp\n\
+    #include \"geo/convex_polygon_edge_voronoi.hpp\"\n\n// \u6700\u5927\u5185\u63A5\
+    \u5186, 3 \u3064\u306E\u8FBA\u756A\u53F7\ntemplate <typename P, typename Re>\n\
+    pair<Circle<Re>, array<int, 3>> convex_polygon_maximum_incircle(vc<P> A) {\n \
+    \ Convex_Polygon_Edge_Voronoi<P, Re> V(move(A));\n  auto& e = V.edges.back();\n\
     \  auto& f = V.edges[len(V.edges) - 3];\n  return {{e.p2, e.r2}, {f.i, f.j, e.i}};\n\
     }\n"
   dependsOn:
@@ -156,7 +159,7 @@ data:
   isVerificationFile: false
   path: geo/convex_polygon_maximum_incircle.hpp
   requiredBy: []
-  timestamp: '2026-12-01 12:55:54+09:00'
+  timestamp: '2026-12-18 12:27:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp

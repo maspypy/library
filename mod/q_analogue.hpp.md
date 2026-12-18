@@ -154,8 +154,8 @@ data:
   timestamp: '2026-12-17 22:26:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
   - test/1_mytest/qbinom.test.cpp
+  - test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
 documentation_of: mod/q_analogue.hpp
 layout: document
 redirect_from:

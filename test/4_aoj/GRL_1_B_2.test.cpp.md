@@ -277,6 +277,7 @@ data:
     \ YA(bool t = 1) { print(t ? \"YA\" : \"TIDAK\"); }\nvoid TIDAK(bool t = 1) {\
     \ YA(!t); }\nvoid Alice(bool t = 1) { print(t ? \"Alice\" : \"Bob\"); }\nvoid\
     \ Bob(bool t = 1) { Alice(!t); }\n#line 5 \"test/4_aoj/GRL_1_B_2.test.cpp\"\n\n\
+    #line 1 \"graph/shortest_path/goldberg_radzik.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/graph/shortest_path/goldberg_radzik.hpp\n\
     #line 1 \"graph/strongly_connected_component.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/graph/strongly_connected_component.hpp\n\
     #line 1 \"graph/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/graph/base.hpp\n\
     #line 1 \"ds/hashmap.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/hashmap.hpp\n\
@@ -416,7 +417,7 @@ data:
     \ edges.add(x, y);\n  }\n  edges.build();\n  vc<bool> used(nc);\n\n  FOR(c, nc)\
     \ {\n    for (auto& x : edges[c]) {\n      if (used[x]) continue;\n      used[x]\
     \ = 1;\n      DAG.add(c, x);\n    }\n    for (auto& x : edges[c]) {\n      used[x]\
-    \ = 0;\n    }\n  }\n  DAG.build();\n  return DAG;\n}\n#line 2 \"graph/shortest_path/goldberg_radzik.hpp\"\
+    \ = 0;\n    }\n  }\n  DAG.build();\n  return DAG;\n}\n#line 3 \"graph/shortest_path/goldberg_radzik.hpp\"\
     \n\n// worst O(NM) \u3060\u304C\u9AD8\u901F\u306A\u3053\u3068\u3082\u3042\u308B\
     .\n// END=true: \u5230\u9054\u53EF\u80FD\u306A\u8CA0\u9589\u8DEF\u304C\u3042\u308C\
     \u3070\u7A7A\u914D\u5217\u3092\u8FD4\u3059.\n// END=false: \u8CA0\u9589\u8DEF\u306E\
@@ -488,7 +489,7 @@ data:
   isVerificationFile: true
   path: test/4_aoj/GRL_1_B_2.test.cpp
   requiredBy: []
-  timestamp: '2026-12-06 22:28:16+09:00'
+  timestamp: '2026-12-18 12:27:11+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/4_aoj/GRL_1_B_2.test.cpp

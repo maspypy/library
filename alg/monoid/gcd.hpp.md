@@ -39,11 +39,11 @@ data:
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/segtree_2d_dense_rectangles.test.cpp
-  - test/3_yukicoder/1036_3.test.cpp
   - test/3_yukicoder/1036_4.test.cpp
-  - test/3_yukicoder/1036.test.cpp
   - test/3_yukicoder/1036_2.test.cpp
+  - test/3_yukicoder/1036.test.cpp
+  - test/3_yukicoder/1036_3.test.cpp
+  - test/5_ai_generated_test/segtree_2d_dense_rectangles.test.cpp
 documentation_of: alg/monoid/gcd.hpp
 layout: document
 redirect_from:

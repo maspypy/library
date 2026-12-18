@@ -71,9 +71,9 @@ data:
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/static_range_product_group_noncommutative.test.cpp
-  - test/3_yukicoder/2065.test.cpp
   - test/3_yukicoder/924.test.cpp
+  - test/3_yukicoder/2065.test.cpp
+  - test/5_ai_generated_test/static_range_product_group_noncommutative.test.cpp
   - test/2_library_checker/data_structure/static_range_sum.test.cpp
   - test/2_library_checker/data_structure/rectangle_sum_wm.test.cpp
   - test/2_library_checker/data_structure/rectangle_sum_wm_abel.test.cpp

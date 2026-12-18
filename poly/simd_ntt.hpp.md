@@ -7,7 +7,8 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
+    links:
+    - https://github.com/maspypy/library/blob/main/poly/simd_ntt.hpp
   bundledCode: "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/onlinejudge_verify/documentation/build.py\"\
     , line 71, in _render_source_code_stat\n    bundled_code = language.bundle(stat.path,\
     \ basedir=basedir, options={'include_paths': [basedir]}).decode()\n          \
@@ -16,10 +17,11 @@ data:
     , line 187, in bundle\n    bundler.update(path)\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
     , line 291, in update\n    assert len(lines) == len(uncommented_lines)\n     \
     \      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
-  code: "#pragma once\n#include <immintrin.h>\n\n// 2026.12.16 AI generated\n\n//\
-    \ Opt-in backend for poly/ntt.hpp. Requires AVX2, or AVX-512F when selected.\n\
-    // No runtime ISA dispatch. Define SIMD_NTT_AVX512 to force 512-bit vectors.\n\
-    // Inspired by qandori/cp-library, components/ntt.hpp (CC0).\n#pragma GCC push_options\n\
+  code: "// Source: https://github.com/maspypy/library/blob/main/poly/simd_ntt.hpp\n\
+    #pragma once\n#include <immintrin.h>\n\n// 2026.12.16 AI generated\n\n// Opt-in\
+    \ backend for poly/ntt.hpp. Requires AVX2, or AVX-512F when selected.\n// No runtime\
+    \ ISA dispatch. Define SIMD_NTT_AVX512 to force 512-bit vectors.\n// Inspired\
+    \ by qandori/cp-library, components/ntt.hpp (CC0).\n#pragma GCC push_options\n\
     #if defined(SIMD_NTT_AVX512) || defined(__AVX512F__)\n#pragma GCC target(\"avx2,avx512f\"\
     )\n#define MASPY_NTT_WIDE 1\n#else\n#pragma GCC target(\"avx2\")\n#define MASPY_NTT_WIDE\
     \ 0\n#endif\n\nnamespace simd_ntt_detail {\n#if MASPY_NTT_WIDE\nusing V = __m512i;\n\
@@ -168,7 +170,7 @@ data:
   isVerificationFile: false
   path: poly/simd_ntt.hpp
   requiredBy: []
-  timestamp: '2026-12-17 22:26:31+09:00'
+  timestamp: '2026-12-18 12:27:11+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: poly/simd_ntt.hpp

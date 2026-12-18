@@ -135,6 +135,7 @@ data:
     \ i128>, int> = 0>\nconstexpr i128 abs(T x) {\n  return x < 0 ? -x : x;\n}\n\n\
     constexpr i128 gcd(i128 a, i128 b) {\n  while (b != 0) {\n    i128 c = a % b;\n\
     \    a = b, b = c;\n  }\n  return abs(a);\n}\n#endif  // MASPY_TEMPLATE_BODY\n\
+    #line 1 \"convex/static_segment_cht.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/convex/static_segment_cht.hpp\n\
     #line 1 \"convex/cht_monotone.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/convex/cht_monotone.hpp\n\
     template <typename T, bool isMin>\nstruct CHT_Monotone {\n  static_assert(is_same_v<T,\
     \ ll> || std::is_floating_point_v<T>);\n  struct Line {\n    T a, b;\n    int\
@@ -164,7 +165,7 @@ data:
     \n  pair<T, int> query_monotone_dec(T x) {\n    assert(!empty());\n    while (H.size()\
     \ >= 2 && get_y(H.back(), x) >= get_y(H[H.size() - 2], x))\n      H.pop_back();\n\
     \    if (isMin) return {get_y(H.back(), x), H.back().idx};\n    return {-get_y(H.back(),\
-    \ x), H.back().idx};\n  }\n};\n#line 2 \"convex/static_segment_cht.hpp\"\n\n//\
+    \ x), H.back().idx};\n  }\n};\n#line 3 \"convex/static_segment_cht.hpp\"\n\n//\
     \ \u8FFD\u52A0\u7DDA\u5206\u3092\u3059\u3079\u3066\u8FFD\u52A0\u3057\u305F\u3042\
     \u3068\u53D6\u5F97\u3059\u308B\ntemplate <bool MINIMIZE>\nstruct Static_Segment_CHT\
     \ {\n  void add(ll l, ll r, ll a, ll b) {\n    assert(!prepared && l <= r);\n\
@@ -280,7 +281,7 @@ data:
   isVerificationFile: true
   path: test/5_ai_generated_test/static_segment_cht_sparse_dense_ranges.test.cpp
   requiredBy: []
-  timestamp: '2026-12-04 17:25:12+09:00'
+  timestamp: '2026-12-18 12:27:11+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/5_ai_generated_test/static_segment_cht_sparse_dense_ranges.test.cpp
