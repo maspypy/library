@@ -1,3 +1,4 @@
+// Source: https://github.com/maspypy/library/blob/main/linalg/integer_programming.hpp
 #pragma once
 
 /*

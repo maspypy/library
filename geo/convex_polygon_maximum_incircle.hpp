@@ -1,3 +1,4 @@
+// Source: https://github.com/maspypy/library/blob/main/geo/convex_polygon_maximum_incircle.hpp
 #include "geo/convex_polygon_edge_voronoi.hpp"
 
 // 最大内接円, 3 つの辺番号

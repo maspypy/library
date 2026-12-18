@@ -1,3 +1,4 @@
+// Source: https://github.com/maspypy/library/blob/main/convex/static_segment_cht.hpp
 #include "convex/cht_monotone.hpp"
 
 // 追加線分をすべて追加したあと取得する

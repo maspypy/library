@@ -1,3 +1,4 @@
+// Source: https://github.com/maspypy/library/blob/main/poly/simd_ntt.hpp
 #pragma once
 #include <immintrin.h>
 

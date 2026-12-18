@@ -1,3 +1,4 @@
+// Source: https://github.com/maspypy/library/blob/main/graph/shortest_path/goldberg_radzik.hpp
 #include "graph/strongly_connected_component.hpp"
 
 // worst O(NM) だが高速なこともある.
