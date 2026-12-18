@@ -19,6 +19,9 @@ struct Rational {
     return a;
   }
 
+  T ceil() { return ::ceil<T>(num, den); }
+  T floor() { return ::floor<T>(num, den); }
+
   void reduce() {
     if constexpr (!REDUCE) {
       return;
