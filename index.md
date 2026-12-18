@@ -1124,6 +1124,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: graph/maximum_matching.hpp
       title: graph/maximum_matching.hpp
+    - icon: ':warning:'
+      path: graph/maximum_matching_ai.hpp
+      title: graph/maximum_matching_ai.hpp
     - icon: ':heavy_check_mark:'
       path: graph/maximum_matching_between_vertex_edge.hpp
       title: graph/maximum_matching_between_vertex_edge.hpp
@@ -1136,6 +1139,9 @@ data:
     - icon: ':warning:'
       path: graph/maximum_weighted_antichain.hpp
       title: graph/maximum_weighted_antichain.hpp
+    - icon: ':warning:'
+      path: graph/maximum_weighted_matching_ai.hpp
+      title: graph/maximum_weighted_matching_ai.hpp
     - icon: ':heavy_check_mark:'
       path: graph/minimum_cost_cycle.hpp
       title: graph/minimum_cost_cycle.hpp
