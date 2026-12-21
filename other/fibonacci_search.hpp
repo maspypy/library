@@ -1,33 +1,27 @@
 // Source: https://github.com/maspypy/library/blob/main/other/fibonacci_search.hpp
+
 // returns: {fx, x}
 // [L, R) での極小値をひとつ求める、単峰は不要
+// https://info.atcoder.jp/entry/algorithm_lectures/extremum_search
 template <typename T, bool MINIMIZE, typename F>
 pair<T, ll> fibonacci_search(F f, ll L, ll R) {
   assert(L < R);
-  --R;
-  ll a = L, b = L + 1, c = L + 2, d = L + 3;
-  int n = 0;
-  while (d < R) { b = c, c = d, d = b + c - a, ++n; }
+  ll a = 1, b = 1;
+  while (a + b < R - L + 1) tie(a, b) = mp(b, a + b);
+  ll l = L - 1, m = L - 1 + a, r = L - 1 + a + b;
+  // f(l)>=f(m)<=f(r)
   auto get = [&](ll x) -> T {
     if (R < x) return infty<T>;
     return (MINIMIZE ? f(x) : -f(x));
   };
-  T ya = get(a), yb = get(b), yc = get(c), yd = get(d);
-  // この中で極小ならば全体でも極小、を維持する
-  FOR(n) {
-    if (yb <= yc) {
-      d = c, c = b, b = a + d - c;
-      yd = yc, yc = yb, yb = get(b);
-    } else {
-      a = b, b = c, c = a + d - b;
-      ya = yb, yb = yc, yc = get(c);
+  T fm = f(m);
+  while (1) {
+    ll x = l + r - m;
+    T fx = f(x);
+    if (fx < fm) {
+      swap(m, x), swap(fm, fx);
     }
+    (x < m ? l : r) = x;
   }
-  ll x = a;
-  T y = ya;
-  if (chmin(y, yb)) x = b;
-  if (chmin(y, yc)) x = c;
-  if (chmin(y, yd)) x = d;
-  if (MINIMIZE) return {y, x};
-  return {-y, x};
+  return (MINIMIZE ? {fm, m} : {-fm, m});
 }
