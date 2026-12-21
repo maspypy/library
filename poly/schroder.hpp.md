@@ -151,8 +151,8 @@ data:
   timestamp: '2026-12-17 22:26:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/3_yukicoder/3619.test.cpp
   - test/3_yukicoder/3621.test.cpp
+  - test/3_yukicoder/3619.test.cpp
 documentation_of: poly/schroder.hpp
 layout: document
 redirect_from:

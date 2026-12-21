@@ -787,6 +787,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: enumerate/triangle.hpp
       title: enumerate/triangle.hpp
+    - icon: ':warning:'
+      path: enumerate/triangulation.hpp
+      title: enumerate/triangulation.hpp
     - icon: ':heavy_check_mark:'
       path: enumerate/unlabeled_tree.hpp
       title: enumerate/unlabeled_tree.hpp

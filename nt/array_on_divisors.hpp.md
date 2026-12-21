@@ -258,9 +258,9 @@ data:
   timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/3_yukicoder/2578.test.cpp
   - test/3_yukicoder/2264.test.cpp
   - test/3_yukicoder/1728.test.cpp
+  - test/3_yukicoder/2578.test.cpp
   - test/5_ai_generated_test/array_on_divisors_transform_directions.test.cpp
 documentation_of: nt/array_on_divisors.hpp
 layout: document
