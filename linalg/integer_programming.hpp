@@ -6,8 +6,9 @@
 
 使い方
 
-Integer_Program ip(N);  // N 変数（デフォルトは 0-1 変数）
+cp_ip::Integer_Program ip(N);  // N 変数（デフォルトは 0-1 変数）
 
+// [lo, hi]，何もしないと [0, 1]
 ip.set_bound(i, lo, hi);  // 変数 x_i の整数上下界
 
 // 疎形式：{変数番号, 係数} の列
@@ -36,6 +37,7 @@ value, assignment は has_solution が true の場合のみ有効。
 最適性が保証されるのは OPTIMAL の場合のみ。
 */
 #include <algorithm>
+#include <type_traits>
 #include <array>
 #include <cassert>
 #include <chrono>
@@ -138,20 +140,27 @@ inline i128 floor_div(i128 a, i128 b) {
 // Small dense two-phase simplex. It is an untrusted numerical oracle:
 // no infeasibility or optimality result from this class is used as a proof.
 // Bland-style index tie-breaking, with a pivot budget for degeneracy.
+#if defined(__SIZEOF_FLOAT128__)
+using Wide = __float128;
+#else
+using Wide = long double;
+#endif
+template <class Real>
 struct NumericalLP {
-  static constexpr double eps = 1e-9;
+  static Real mag(Real z) { return z < 0 ? -z : z; }
+  static constexpr Real eps = 1e-9;
   int m, n, limit, pivots = 0, infeasible_row = -1;
   std::chrono::steady_clock::time_point deadline =
       std::chrono::steady_clock::time_point::max();
   std::vector<int> B, N;
-  std::vector<std::vector<double>> D;
+  std::vector<std::vector<Real>> D;
   NumericalLP(int m_, int n_, int lim)
       : m(m_),
         n(n_),
         limit(lim),
         B(m),
         N(n + 1),
-        D(m + 2, std::vector<double>(n + 2)) {
+        D(m + 2, std::vector<Real>(n + 2)) {
     for (int i = 0; i < m; ++i) B[i] = n + i, D[i][n] = -1;
     for (int j = 0; j < n; ++j) N[j] = j;
     N[n] = -1;
@@ -161,14 +170,14 @@ struct NumericalLP {
     if (pivots >= limit || std::chrono::steady_clock::now() >= deadline)
       return false;
     ++pivots;
-    double p = D[r][s];
-    if (!std::isfinite(p) || std::abs(p) < eps) return false;
-    double inv = 1 / p;
-    double* __restrict__ row = D[r].data();
+    Real p = D[r][s];
+    if (!__builtin_isfinite(p) || mag(p) < eps) return false;
+    Real inv = 1 / p;
+    Real* __restrict__ row = D[r].data();
     for (int i = 0; i < m + 2; ++i)
       if (i != r) {
-        double* __restrict__ v = D[i].data();
-        double t = v[s] * inv;
+        Real* __restrict__ v = D[i].data();
+        Real t = v[s] * inv;
         if (t != 0) {
           for (int j = 0; j < s; ++j) v[j] -= row[j] * t;
           for (int j = s + 1; j < n + 2; ++j) v[j] -= row[j] * t;
@@ -187,37 +196,37 @@ struct NumericalLP {
       int s = -1;
       for (int j = 0; j <= n; ++j) {
         if (phase == 2 && N[j] == -1) continue;
-        if (!std::isfinite(D[x][j])) return false;
+        if (!__builtin_isfinite(D[x][j])) return false;
         if (s == -1 || D[x][j] < D[x][s] - eps ||
-            (std::abs(D[x][j] - D[x][s]) <= eps && N[j] < N[s]))
+            (mag(D[x][j] - D[x][s]) <= eps && N[j] < N[s]))
           s = j;
       }
       if (s < 0 || D[x][s] >= -eps) return true;
       int r = -1;
       for (int i = 0; i < m; ++i)
         if (D[i][s] > eps) {
-          double val = D[i][n + 1] / D[i][s];
-          if (!std::isfinite(val)) return false;
+          Real val = D[i][n + 1] / D[i][s];
+          if (!__builtin_isfinite(val)) return false;
           if (r < 0 || val < D[r][n + 1] / D[r][s] - eps ||
-              (std::abs(val - D[r][n + 1] / D[r][s]) <= eps && B[i] < B[r]))
+              (mag(val - D[r][n + 1] / D[r][s]) <= eps && B[i] < B[r]))
             r = i;
         }
       if (r < 0 || !pivot(r, s)) return false;
     }
   }
-  bool solve(std::vector<double>& x, std::vector<double>& y) {
+  bool solve(std::vector<Real>& x, std::vector<double>& y) {
     int r = -1;
     for (int i = 0; i < m; ++i)
       if (r < 0 || D[i][n + 1] < D[r][n + 1]) r = i;
     if (r >= 0 && D[r][n + 1] < -eps) {
-      if (!pivot(r, n) || !simplex(1) || std::abs(D[m + 1][n + 1]) > eps)
+      if (!pivot(r, n) || !simplex(1) || mag(D[m + 1][n + 1]) > eps)
         return false;
       for (int i = 0; i < m; ++i)
         if (B[i] == -1) {
           int s = -1;
           for (int j = 0; j <= n; ++j)
-            if (N[j] != -1 && std::abs(D[i][j]) > eps &&
-                (s < 0 || std::abs(D[i][j]) > std::abs(D[i][s])))
+            if (N[j] != -1 && mag(D[i][j]) > eps &&
+                (s < 0 || mag(D[i][j]) > mag(D[i][s])))
               s = j;
           if (s >= 0 && !pivot(i, s)) return false;
         }
@@ -226,7 +235,7 @@ struct NumericalLP {
     extract(x, y);
     return true;
   }
-  void extract(std::vector<double>& x, std::vector<double>& y) const {
+  void extract(std::vector<Real>& x, std::vector<double>& y) const {
     x.assign(n, 0);
     y.assign(m, 0);
     for (int i = 0; i < m; ++i)
@@ -373,8 +382,8 @@ struct Integer_Program {
     std::vector<std::vector<u64>> adjacent;
     std::vector<int> weight_order, rank;
     bool clique_dominant = false, dynamic_lp_enabled = false;
-    std::unique_ptr<detail::NumericalLP> warm;
-    std::vector<int> warm_active;
+    std::unique_ptr<detail::NumericalLP<double>> warm;
+    std::vector<int> warm_active, warm_neg;
     std::vector<i64> warm_base, warm_lo, warm_hi;
     std::vector<double> warm_scale;
     double warm_obj_scale = 1;
@@ -722,36 +731,39 @@ struct Integer_Program {
       ++R.stats.lp_certificates;
       return C;
     }
+    template <class Real>
     detail::Certificate accept_lp(const std::vector<int>& active,
-        const std::vector<i64>& base, const std::vector<double>& scale,
-        double os, const std::vector<double>& x, std::vector<double>& y,
-        bool hints) {
+        const std::vector<i64>& base, const std::vector<int>& neg,
+        const std::vector<double>& scale, double os, const std::vector<Real>& x,
+        std::vector<double>& y, bool hints) {
       for (int i = 0; i < m; ++i) y[i] *= os / scale[i];
       std::vector<i64> candidate = l;
       bool candidate_ok = true;
       if (hints) hint.assign(n, std::numeric_limits<double>::quiet_NaN());
       for (int j = 0; j < int(active.size()); ++j) {
         int v = active[j];
-        double z = x[j] + double(base[v]);
-        if (!std::isfinite(z)) {
+        Real offset = x[j] - (neg[j] < 0 ? 0.0 : x[neg[j]]);
+        Real z = offset + Real(base[v]);
+        if (!__builtin_isfinite(z)) {
           candidate_ok = false;
           continue;
         }
-        if (hints && std::abs(z) < 1e15) hint[v] = z;
-        double r = std::round(z);
-        if (r <= double(l[v]))
-          candidate[v] = l[v];
-        else if (r >= double(h[v]))
-          candidate[v] = h[v];
-        else if (r > -0x1p63 && r < 0x1p63)
-          candidate[v] = i64(r);
-        else
+        if (hints && -1e15 < z && z < 1e15) hint[v] = double(z);
+        // Round the displacement before restoring a large integer base.
+        if (!(offset > -0x1p65 && offset < 0x1p65)) {
           candidate_ok = false;
+          continue;
+        }
+        i128 d = i128(offset);
+        Real frac = offset - Real(d);
+        i128 r = i128(base[v]) + d + (frac >= 0.5) - (frac <= -0.5);
+        candidate[v] = i64(std::clamp(r, i128(l[v]), i128(h[v])));
       }
       if (candidate_ok) feasible_candidate(candidate);
       return make_certificate(y);
     }
-    void set_deadline(detail::NumericalLP& L) const {
+    template <class Real>
+    void set_deadline(detail::NumericalLP<Real>& L) const {
       if (O.time_limit > 0 && O.time_limit < 1e8)
         L.deadline =
             start +
@@ -782,18 +794,37 @@ struct Integer_Program {
           auto proof = make_certificate(y, true);
           if (proof.valid && proof.upper < 0) lp_proven_infeasible = true;
         }
-        return {};  // A later RHS change may restore primal feasibility.
+        // Discard an uncertified failed basis. The next node can rebuild.
+        if (!lp_proven_infeasible) warm.reset();
+        return {};
       }
       std::vector<double> x, y;
       warm->extract(x, y);
-      return accept_lp(warm_active, warm_base, warm_scale, warm_obj_scale, x, y,
-          O.local_lp_hint);
+      return accept_lp(warm_active, warm_base, warm_neg, warm_scale,
+          warm_obj_scale, x, y, O.local_lp_hint);
     }
     // LP dimensions exclude root-fixed variables. All solver results
     // are heuristic suggestions; only the exact certificate is trusted.
     detail::Certificate lp(bool root) {
       lp_proven_infeasible = false;
       if (!root && warm) return reoptimize();
+      auto c = cold_lp<double>(root);
+      // Retry only small, poorly scaled root LPs that did not close
+      // the integer gap. Never relax Phase I or trust a numerical bound.
+      if (root && !lp_proven_infeasible && n <= 32 && m <= 64 &&
+          (!c.valid || !R.has_solution ||
+              detail::floor_div(c.upper, c.scale) > R.value)) {
+        for (int v = 0; v < n; ++v) {
+          if (i128(h[v]) - l[v] < (i128(1) << 48)) continue;
+          auto d = cold_lp<detail::Wide>(root);
+          if (d.valid && (!c.valid || d.upper < c.upper)) return d;
+          break;
+        }
+      }
+      return c;
+    }
+    template <class Real>
+    detail::Certificate cold_lp(bool root) {
       std::vector<int> active, index(n, -1);
       for (int v = 0; v < n; ++v)
         if (l[v] != h[v]) {
@@ -802,45 +833,66 @@ struct Integer_Program {
         }
       int k = int(active.size());
       if (!k || k > 1000 || m > 10000) return {};
-      bool remember = root && O.warm_lp && dynamic_lp_enabled;
-      if (remember &&
-          (std::size_t(m) + 2 * k + 2) * (std::size_t(k) + 2) > O.lp_cell_limit)
-        remember = false;
-      int bound_rows = k * (remember ? 2 : 1);
-      if ((std::size_t(m) + bound_rows + 2) * (std::size_t(k) + 2) >
-          O.lp_cell_limit)
-        return {};
-      if (expired()) return {};
+      // For wide signed domains use x = p - q, p,q >= 0. Shifting
+      // by l can otherwise destroy small RHS differences in Phase I.
+      // Bounds stay on p - q so warm RHS updates work across zero.
+      std::vector<i64> base = l;
+      std::vector<int> neg(k, -1);
+      int cols = k;
+      for (int j = 0; j < k; ++j) {
+        int v = active[j];
+        if (l[v] <= -(i64(1) << 32) && h[v] >= 0) {
+          base[v] = 0;
+          neg[j] = cols++;
+        }
+      }
+      auto fits = [&](int rows, int width) {
+        return (std::size_t(m) + rows + 2) * (width + 2) <= O.lp_cell_limit;
+      };
+      // Keep the old compact formulation if extra columns do not fit.
+      if (!fits(2 * k, cols)) {
+        cols = k;
+        base = l;
+        std::fill(neg.begin(), neg.end(), -1);
+      }
+      bool remember = std::is_same_v<Real, double> && root && O.warm_lp &&
+                      dynamic_lp_enabled && fits(2 * k, cols);
+      int bound_rows = (remember || cols > k) ? 2 * k : k;
+      if (!fits(bound_rows, cols) || expired()) return {};
       ++R.stats.lp_calls;
-      auto ptr = std::make_unique<detail::NumericalLP>(
-          m + bound_rows, k, O.lp_pivot_limit);
+      auto ptr = std::make_unique<detail::NumericalLP<Real>>(
+          m + bound_rows, cols, O.lp_pivot_limit);
       auto& L = *ptr;
       set_deadline(L);
-      // Shift x=l+z, 0<=z<=h-l. Normalize rows and undo the
-      // scaling when interpreting multipliers.
       std::vector<double> scale(m, 1);
       for (int i = 0; i < m; ++i) {
         i128 rhs = P.rows[i].rhs;
         double s = 1;
         for (auto [v, c] : P.rows[i].a) {
-          rhs -= i128(c) * l[v];
+          rhs -= i128(c) * base[v];
           if (index[v] >= 0) s = std::max(s, std::abs(double(c)));
         }
         scale[i] = s;
         for (auto [v, c] : P.rows[i].a)
-          if (index[v] >= 0) L.D[i][index[v]] = double(c) / s;
-        L.D[i][k + 1] = double(rhs) / s;
+          if (index[v] >= 0) L.D[i][index[v]] = Real(c) / s;
+        L.D[i][cols + 1] = Real(rhs) / s;
       }
       double os = 1;
       for (int v : active) os = std::max(os, std::abs(double(P.objective[v])));
       for (int j = 0; j < k; ++j) {
         int v = active[j];
         L.D[m + j][j] = 1;
-        L.D[m + j][k + 1] = double(i128(h[v]) - l[v]);
-        if (remember) L.D[m + k + j][j] = -1;
-        L.D[m + bound_rows][j] = -double(P.objective[v]) / os;
+        L.D[m + j][cols + 1] = Real(i128(h[v]) - base[v]);
+        if (bound_rows == 2 * k) {
+          L.D[m + k + j][j] = -1;
+          L.D[m + k + j][cols + 1] = Real(i128(base[v]) - l[v]);
+        }
+        L.D[m + bound_rows][j] = -Real(P.objective[v]) / os;
+        if (neg[j] >= 0)
+          for (int i = 0; i <= m + bound_rows; ++i) L.D[i][neg[j]] = -L.D[i][j];
       }
-      std::vector<double> x, y;
+      std::vector<Real> x;
+      std::vector<double> y;
       bool solved = L.solve(x, y);
       R.stats.lp_pivots += L.pivots;
       if (!solved) {
@@ -852,11 +904,15 @@ struct Integer_Program {
         if (proof.valid && proof.upper < 0) lp_proven_infeasible = true;
         return {};
       }
-      auto C = accept_lp(active, l, scale, os, x, y, root || O.local_lp_hint);
-      if (remember) {
+      auto C = accept_lp(
+          active, base, neg, scale, os, x, y, root || O.local_lp_hint);
+      if constexpr (std::is_same_v<Real, double>) {
+        if (!remember) return C;
         warm = std::move(ptr);
         warm_active = std::move(active);
-        warm_base = warm_lo = l;
+        warm_neg = std::move(neg);
+        warm_base = std::move(base);
+        warm_lo = l;
         warm_hi = h;
         warm_scale = std::move(scale);
         warm_obj_scale = os;
@@ -1479,7 +1535,10 @@ struct Integer_Program {
           (!O.adaptive_lp ||
               (!clique_dominant && (i64(m) <= i64(n) * 3 || m <= 16))))
         cert = lp(true);
-      if (O.adaptive_reopt && O.warm_lp && !warm) dynamic_lp_enabled = false;
+      // A failed root Phase I does not rule out a useful cold solve
+      // after branching. Preserve adaptive skips when no LP was attempted.
+      if (O.adaptive_reopt && O.warm_lp && !warm && !R.stats.lp_calls)
+        dynamic_lp_enabled = false;
       if (lp_proven_infeasible) {
         assert(!R.has_solution);
         ++R.stats.lp_infeasible_prunes;
