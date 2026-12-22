@@ -2048,6 +2048,9 @@ data:
       path: other/optimize_2d.hpp
       title: other/optimize_2d.hpp
     - icon: ':warning:'
+      path: other/periodic_extremum_search.hpp
+      title: other/periodic_extremum_search.hpp
+    - icon: ':warning:'
       path: other/poker.hpp
       title: other/poker.hpp
     - icon: ':heavy_check_mark:'
