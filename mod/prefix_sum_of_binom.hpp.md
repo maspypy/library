@@ -119,8 +119,8 @@ data:
   timestamp: '2026-12-06 22:28:16+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/3_yukicoder/2206_2.test.cpp
   - test/3_yukicoder/2206.test.cpp
+  - test/3_yukicoder/2206_2.test.cpp
   - test/1_mytest/prefix_sum_of_binom.test.cpp
 documentation_of: mod/prefix_sum_of_binom.hpp
 layout: document

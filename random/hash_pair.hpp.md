@@ -50,10 +50,10 @@ data:
   timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/4_aoj/CGL_5_A.test.cpp
   - test/3_yukicoder/2167.test.cpp
-  - test/2_library_checker/geometry/closest_pair_dc.test.cpp
+  - test/4_aoj/CGL_5_A.test.cpp
   - test/2_library_checker/geometry/closest_pair.test.cpp
+  - test/2_library_checker/geometry/closest_pair_dc.test.cpp
 documentation_of: random/hash_pair.hpp
 layout: document
 redirect_from:

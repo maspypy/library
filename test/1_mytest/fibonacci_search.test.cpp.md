@@ -1,20 +1,20 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: enumerate/product.hpp
     title: enumerate/product.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: other/fibonacci_search.hpp
     title: other/fibonacci_search.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/aplusb
@@ -139,20 +139,16 @@ data:
     constexpr i128 gcd(i128 a, i128 b) {\n  while (b != 0) {\n    i128 c = a % b;\n\
     \    a = b, b = c;\n  }\n  return abs(a);\n}\n#endif  // MASPY_TEMPLATE_BODY\n\
     #line 1 \"other/fibonacci_search.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/other/fibonacci_search.hpp\n\
-    // returns: {fx, x}\n// [L, R) \u3067\u306E\u6975\u5C0F\u5024\u3092\u3072\u3068\
-    \u3064\u6C42\u3081\u308B\u3001\u5358\u5CF0\u306F\u4E0D\u8981\ntemplate <typename\
-    \ T, bool MINIMIZE, typename F>\npair<T, ll> fibonacci_search(F f, ll L, ll R)\
-    \ {\n  assert(L < R);\n  --R;\n  ll a = L, b = L + 1, c = L + 2, d = L + 3;\n\
-    \  int n = 0;\n  while (d < R) { b = c, c = d, d = b + c - a, ++n; }\n  auto get\
-    \ = [&](ll x) -> T {\n    if (R < x) return infty<T>;\n    return (MINIMIZE ?\
-    \ f(x) : -f(x));\n  };\n  T ya = get(a), yb = get(b), yc = get(c), yd = get(d);\n\
-    \  // \u3053\u306E\u4E2D\u3067\u6975\u5C0F\u306A\u3089\u3070\u5168\u4F53\u3067\
-    \u3082\u6975\u5C0F\u3001\u3092\u7DAD\u6301\u3059\u308B\n  FOR(n) {\n    if (yb\
-    \ <= yc) {\n      d = c, c = b, b = a + d - c;\n      yd = yc, yc = yb, yb = get(b);\n\
-    \    } else {\n      a = b, b = c, c = a + d - b;\n      ya = yb, yb = yc, yc\
-    \ = get(c);\n    }\n  }\n  ll x = a;\n  T y = ya;\n  if (chmin(y, yb)) x = b;\n\
-    \  if (chmin(y, yc)) x = c;\n  if (chmin(y, yd)) x = d;\n  if (MINIMIZE) return\
-    \ {y, x};\n  return {-y, x};\n}\n#line 1 \"enumerate/product.hpp\"\n// Source:\
+    \n// returns: {fx, x}\n// [L, R) \u3067\u306E\u6975\u5C0F\u5024\u3092\u3072\u3068\
+    \u3064\u6C42\u3081\u308B\u3001\u5358\u5CF0\u306F\u4E0D\u8981\n// https://info.atcoder.jp/entry/algorithm_lectures/extremum_search\n\
+    template <typename T, bool MINIMIZE, typename F>\npair<T, ll> fibonacci_search(F\
+    \ f, ll L, ll R) {\n  assert(L < R);\n  ll a = 1, b = 1;\n  while (a + b < R -\
+    \ L + 1) tie(a, b) = mp(b, a + b);\n  ll l = L - 1, m = L - 1 + a, r = L - 1 +\
+    \ a + b;\n  // f(l)>=f(m)<=f(r)\n  auto get = [&](ll x) -> T {\n    if (R < x)\
+    \ return infty<T>;\n    return (MINIMIZE ? f(x) : -f(x));\n  };\n  T fm = f(m);\n\
+    \  while (1) {\n    ll x = l + r - m;\n    T fx = f(x);\n    if (fx < fm) {\n\
+    \      swap(m, x), swap(fm, fx);\n    }\n    (x < m ? l : r) = x;\n  }\n  return\
+    \ (MINIMIZE ? {fm, m} : {-fm, m});\n}\n#line 1 \"enumerate/product.hpp\"\n// Source:\
     \ https://github.com/maspypy/library/blob/main/enumerate/product.hpp\n\n// [0,\
     \ A0) x [0, A1) x ...\ntemplate <typename F>\nvoid enumerate_product(const vc<int>&\
     \ A, F query) {\n  int N = len(A);\n  bool end = false;\n  auto dfs = [&](auto&\
@@ -200,8 +196,8 @@ data:
   isVerificationFile: true
   path: test/1_mytest/fibonacci_search.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-22 08:55:35+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: test/1_mytest/fibonacci_search.test.cpp
 layout: document

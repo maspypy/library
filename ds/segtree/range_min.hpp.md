@@ -416,15 +416,15 @@ data:
   requiredBy:
   - ds/range_mex_change.hpp
   - ds/segtree/range_max.hpp
-  - string/many_string_compare.hpp
-  - string/basic_substring_structure.hpp
   - string/suffix_lcp_change.hpp
+  - string/suffix_tree.hpp
+  - string/many_string_compare.hpp
+  - string/longest_common_substring.hpp
+  - string/lex_max_suffix_for_all_prefix.hpp
+  - string/basic_substring_structure.hpp
   - string/substring_shortest_border.hpp
   - string/suffix_array.hpp
-  - string/lex_max_suffix_for_all_prefix.hpp
   - string/sort_substrings.hpp
-  - string/longest_common_substring.hpp
-  - string/suffix_tree.hpp
   timestamp: '2026-11-30 13:11:39+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
@@ -432,15 +432,15 @@ data:
   - test/1_mytest/longest_common_substr.test.cpp
   - test/1_mytest/lex_minmax_suffix.test.cpp
   - test/1_mytest/suffix_lcp_change.test.cpp
-  - test/5_ai_generated_test/range_extremum_indices.test.cpp
-  - test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
   - test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
   - test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
+  - test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
+  - test/5_ai_generated_test/range_extremum_indices.test.cpp
   - test/2_library_checker/data_structure/staticrmq_simd.test.cpp
   - test/2_library_checker/string/suffix_array.test.cpp
-  - test/2_library_checker/string/number_of_substrings.test.cpp
   - test/2_library_checker/string/suffix_array_vec.test.cpp
   - test/2_library_checker/string/longest_common_substring.test.cpp
+  - test/2_library_checker/string/number_of_substrings.test.cpp
 documentation_of: ds/segtree/range_min.hpp
 layout: document
 redirect_from:
