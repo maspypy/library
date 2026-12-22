@@ -1,11 +1,23 @@
 ---
 data:
   _extendedDependsOn: []
-  _extendedRequiredBy: []
-  _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _extendedRequiredBy:
+  - icon: ':x:'
+    path: geo/convex_polygon.hpp
+    title: geo/convex_polygon.hpp
+  _extendedVerifiedWith:
+  - icon: ':x:'
+    path: test/1_mytest/convex_polygon_side.test.cpp
+    title: test/1_mytest/convex_polygon_side.test.cpp
+  - icon: ':x:'
+    path: test/1_mytest/convex_polygon_visible_range.test.cpp
+    title: test/1_mytest/convex_polygon_visible_range.test.cpp
+  - icon: ':x:'
+    path: test/1_mytest/max_dot.test.cpp
+    title: test/1_mytest/max_dot.test.cpp
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
     - https://info.atcoder.jp/entry/algorithm_lectures/extremum_search
@@ -70,10 +82,14 @@ data:
   dependsOn: []
   isVerificationFile: false
   path: other/periodic_extremum_search.hpp
-  requiredBy: []
+  requiredBy:
+  - geo/convex_polygon.hpp
   timestamp: '2026-12-22 09:21:22+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_WA
+  verifiedWith:
+  - test/1_mytest/convex_polygon_side.test.cpp
+  - test/1_mytest/convex_polygon_visible_range.test.cpp
+  - test/1_mytest/max_dot.test.cpp
 documentation_of: other/periodic_extremum_search.hpp
 layout: document
 redirect_from:

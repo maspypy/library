@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: geo/base.hpp
     title: geo/base.hpp
   _extendedRequiredBy:
@@ -24,19 +24,16 @@ data:
     path: convex/lower_integer_hull.hpp
     title: convex/lower_integer_hull.hpp
   - icon: ':heavy_check_mark:'
-    path: geo/convex_polygon.hpp
-    title: geo/convex_polygon.hpp
-  - icon: ':heavy_check_mark:'
     path: geo/furthest_pair.hpp
     title: geo/furthest_pair.hpp
   - icon: ':heavy_check_mark:'
     path: random/random_polygon.hpp
     title: random/random_polygon.hpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/1_mytest/convex_polygon_side.test.cpp
     title: test/1_mytest/convex_polygon_side.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/1_mytest/convex_polygon_visible_range.test.cpp
     title: test/1_mytest/convex_polygon_visible_range.test.cpp
   - icon: ':heavy_check_mark:'
@@ -48,7 +45,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/lattice_point_sum_polynomial_pq.test.cpp
     title: test/1_mytest/lattice_point_sum_polynomial_pq.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/1_mytest/max_dot.test.cpp
     title: test/1_mytest/max_dot.test.cpp
   - icon: ':heavy_check_mark:'
@@ -63,9 +60,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
     title: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/geo/convex_hull.hpp
@@ -176,7 +173,6 @@ data:
   requiredBy:
   - random/random_polygon.hpp
   - geo/furthest_pair.hpp
-  - geo/convex_polygon.hpp
   - convex/fenchel.hpp
   - convex/lattice_point_sum_polynomial_pq.hpp
   - convex/line_min_function.hpp
@@ -184,7 +180,7 @@ data:
   - convex/lower_integer_hull.hpp
   - convex/lattice_point_count.hpp
   timestamp: '2026-10-27 15:41:25+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - test/1_mytest/lattice_point_sum_polynomial_pq.test.cpp
   - test/1_mytest/convex_polygon_side.test.cpp
