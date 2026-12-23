@@ -7,10 +7,10 @@ struct WBT_Acted_Node {
   WBT_Acted_Node *l, *r;
   X x, prod, rev_prod;
   A lazy;
-  u32 size;
+  UINT size;
   bool rev;
 };
-template <class ActedMonoid, bool PERSISTENT>
+template <class ActedMonoid, bool PERSISTENT, typename UINT = u32>
 struct WBT_ActedMonoid
     : WBT_Sequence_Base<WBT_ActedMonoid<ActedMonoid, PERSISTENT>,
           WBT_Acted_Node<typename ActedMonoid::Monoid_X::value_type,
@@ -35,9 +35,9 @@ struct WBT_ActedMonoid
     return t;
   }
   np new_node(const vc<X> &a) {
-    auto f = [&](auto &&f, u32 l, u32 r) -> np {
+    auto f = [&](auto &&f, UINT l, UINT r) -> np {
       if (l == r) return nullptr;
-      u32 m = (l + r) >> 1;
+      UINT m = (l + r) >> 1;
       np t = new_node(a[m]);
       t->l = f(f, l, m), t->r = f(f, m + 1, r);
       pull(t);
@@ -84,7 +84,7 @@ struct WBT_ActedMonoid
         }
     t->rev = 0;
   }
-  np reverse(np t, u32 l, u32 r) {
+  np reverse(np t, UINT l, UINT r) {
     assert(l <= r && r <= t->size);
     if (r - l <= 1) return t;
     auto [a, b, c] = this->split3(t, l, r);
@@ -100,12 +100,12 @@ struct WBT_ActedMonoid
     all_apply(t, a);
     return t;
   }
-  np apply(np t, u32 l, u32 r, const A &a) {
+  np apply(np t, UINT l, UINT r, const A &a) {
     auto [x, y, z] = this->split3(t, l, r);
     y = apply(y, a);
     return this->merge3(x, y, z);
   }
-  np set(np t, u32 k, const X &x) {
+  np set(np t, UINT k, const X &x) {
     auto [a, b, c] = this->split3(t, k, k + 1);
     b = clone(b);
     push(b);
@@ -113,20 +113,20 @@ struct WBT_ActedMonoid
     pull(b);
     return this->merge3(a, b, c);
   }
-  np multiply(np t, u32 k, const X &x) {
+  np multiply(np t, UINT k, const X &x) {
     return set(t, k, MX::op(get(t, k), x));
   }
   X prod(np t) { return t ? t->prod : MX::id(); }
-  X prod(np t, u32 l, u32 r) {
+  X prod(np t, UINT l, UINT r) {
     assert(l <= r && r <= t->size);
     return prod_rec(t, l, r, 0, MA::id());
   }
-  X get(np t, u32 k) {
+  X get(np t, UINT k) {
     bool z = 0;
     A a = MA::id();
     while (1) {
       np l = z ? t->r : t->l, r = z ? t->l : t->r;
-      u32 s = l ? l->size : 0;
+      UINT s = l ? l->size : 0;
       if (k == s) return ActedMonoid::act(t->x, a, 1);
       a = MA::op(t->lazy, a);
       z ^= t->rev;
@@ -166,11 +166,11 @@ struct WBT_ActedMonoid
   }
 
  private:
-  X prod_rec(np t, u32 l, u32 r, bool z, A a) {
+  X prod_rec(np t, UINT l, UINT r, bool z, A a) {
     if (l == 0 && r == t->size)
       return ActedMonoid::act(z ? t->rev_prod : t->prod, a, t->size);
     np q = z ? t->r : t->l, w = z ? t->l : t->r;
-    u32 s = q ? q->size : 0;
+    UINT s = q ? q->size : 0;
     A b = MA::op(t->lazy, a);
     X x = MX::id();
     if (l < s) x = MX::op(x, prod_rec(q, l, min(r, s), z ^ t->rev, b));

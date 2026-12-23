@@ -6,11 +6,13 @@
 template <class Derived, class Node, bool PERSISTENT>
 struct WBT_Sequence_Base {
   using np = Node*;
-  static constexpr u32 DELTA = 3, RATIO = 2;
+  using UINT = decltype(Node::size);
+
+  static constexpr UINT DELTA = 3, RATIO = 2;
 
  protected:
   Derived& self() { return static_cast<Derived&>(*this); }
-  u32 sz(np t) const { return t ? t->size : 0; }
+  UINT sz(np t) const { return t ? t->size : 0; }
   u64 wt(np t) const { return u64(sz(t)) + 1; }
 
   np join(np l, np x, np r) {
@@ -100,12 +102,12 @@ struct WBT_Sequence_Base {
   np merge3(np a, np b, np c) { return merge(merge(a, b), c); }
   np merge4(np a, np b, np c, np d) { return merge(merge(merge(a, b), c), d); }
 
-  pair<np, np> split(np t, u32 k) {
+  pair<np, np> split(np t, UINT k) {
     assert(k <= sz(t));
     if (!t) return {nullptr, nullptr};
     t = self().clone(t);
     self().push(t);
-    u32 sl = sz(t->l);
+    UINT sl = sz(t->l);
     np l = t->l, r = t->r;
     t->l = t->r = nullptr;
     self().pull(t);
@@ -116,13 +118,13 @@ struct WBT_Sequence_Base {
     auto [a, b] = split(r, k - sl - 1);
     return {join(l, t, a), b};
   }
-  tuple<np, np, np> split3(np t, u32 l, u32 r) {
+  tuple<np, np, np> split3(np t, UINT l, UINT r) {
     assert(l <= r && r <= sz(t));
     auto [a, bc] = split(t, l);
     auto [b, c] = split(bc, r - l);
     return {a, b, c};
   }
-  tuple<np, np, np, np> split4(np t, u32 i, u32 j, u32 k) {
+  tuple<np, np, np, np> split4(np t, UINT i, UINT j, UINT k) {
     auto [a, bcd] = split(t, i);
     auto [b, cd] = split(bcd, j - i);
     auto [c, d] = split(cd, k - j);

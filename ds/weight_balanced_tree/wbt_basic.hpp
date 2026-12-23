@@ -3,11 +3,11 @@
 #include "ds/node_pool.hpp"
 #include "ds/weight_balanced_tree/wbt_base.hpp"
 
-template <typename S>
+template <typename S, typename UINT = u32>
 struct WBT_Basic_Node {
   WBT_Basic_Node *l, *r;
   S s;
-  u32 size;
+  UINT size;
   bool rev;
 };
 
@@ -26,9 +26,9 @@ struct WBT_Basic : WBT_Sequence_Base<WBT_Basic<S, PERSISTENT>,
     return t;
   }
   np new_node(const vc<S>& a) {
-    auto f = [&](auto&& f, u32 l, u32 r) -> np {
+    auto f = [&](auto&& f, UINT l, UINT r) -> np {
       if (l == r) return nullptr;
-      u32 m = (l + r) >> 1;
+      UINT m = (l + r) >> 1;
       np t = new_node(a[m]);
       t->l = f(f, l, m), t->r = f(f, m + 1, r);
       pull(t);
@@ -54,7 +54,7 @@ struct WBT_Basic : WBT_Sequence_Base<WBT_Basic<S, PERSISTENT>,
     }
     t->rev = 0;
   }
-  np reverse(np t, u32 l, u32 r) {
+  np reverse(np t, UINT l, UINT r) {
     assert(l <= r && r <= t->size);
     if (r - l <= 1) return t;
     auto [a, b, c] = this->split3(t, l, r);
@@ -63,18 +63,18 @@ struct WBT_Basic : WBT_Sequence_Base<WBT_Basic<S, PERSISTENT>,
     swap(b->l, b->r);
     return this->merge3(a, b, c);
   }
-  np set(np t, u32 k, const S& x) {
+  np set(np t, UINT k, const S& x) {
     auto [a, b, c] = this->split3(t, k, k + 1);
     b = clone(b);
     b->s = x;
     pull(b);
     return this->merge3(a, b, c);
   }
-  S get(np t, u32 k) {
+  S get(np t, UINT k) {
     bool z = 0;
     while (1) {
       np l = z ? t->r : t->l, r = z ? t->l : t->r;
-      u32 s = l ? l->size : 0;
+      UINT s = l ? l->size : 0;
       if (k == s) return t->s;
       z ^= t->rev;
       if (k < s)

@@ -1,4 +1,4 @@
-// Source: https://github.com/maspypy/library/blob/main/nt/GF2.hpp
+
 #include <emmintrin.h>
 #include <smmintrin.h>
 #include <wmmintrin.h>
@@ -8,8 +8,9 @@ __attribute__((target("pclmul"))) inline __m128i myclmul(
   return _mm_clmulepi64_si128(a, b, 0);
 }
 
-// 2^n 元体
-template <int K>
+// 2^K 元体
+// 使用前に set_K(K) を呼ぶこと
+template <int ID = 0>
 struct GF2 {
   // https://oeis.org/A344141
   // irreducible poly x^K + ...
@@ -18,29 +19,36 @@ struct GF2 {
       5, 53, 63, 99, 17, 57, 9, 39, 89, 33, 27, 3, 33, 45, 113, 29, 75, 9, 71,
       125, 71, 149, 17, 99, 123, 3, 39, 105, 3, 27};
 
-  static constexpr u64 mask() { return u64(-1) >> (64 - K); }
+  static inline int K = 0;
+  static inline u64 MASK = 0;
+  static inline u64 MEMO[8][65536];
 
-  __attribute__((target("sse4.2"))) static u64 mul(u64 a, u64 b) {
-    static bool prepared = 0;
-    static u64 MEMO[8][65536];
-    if (!prepared) {
-      prepared = 1;
-      vc<u64> tmp(128);
-      tmp[0] = 1;
-      FOR(i, 127) {
-        tmp[i + 1] = tmp[i] << 1;
-        if (tmp[i] >> (K - 1) & 1) {
-          tmp[i + 1] ^= POLY[K];
-          tmp[i + 1] &= mask();
-        }
+  static u64 mask() { return MASK; }
+
+  static void set_K(int k) {
+    assert(1 <= k && k <= 64);
+    if (K == k) return;
+    K = k;
+    MASK = u64(-1) >> (64 - K);
+
+    u64 tmp[128];
+    tmp[0] = 1;
+    FOR(i, 127) {
+      tmp[i + 1] = tmp[i] << 1;
+      if (tmp[i] >> (K - 1) & 1) {
+        tmp[i + 1] ^= POLY[K];
       }
-      FOR(k, 8) {
-        MEMO[k][0] = 0;
-        FOR(i, 16) {
-          FOR(s, 1 << i) { MEMO[k][s | 1 << i] = MEMO[k][s] ^ tmp[16 * k + i]; }
-        }
+      tmp[i + 1] &= MASK;
+    }
+    FOR(k, 8) {
+      MEMO[k][0] = 0;
+      FOR(i, 16) {
+        FOR(s, 1 << i) { MEMO[k][s | 1 << i] = MEMO[k][s] ^ tmp[16 * k + i]; }
       }
     }
+  }
+
+  __attribute__((target("sse4.2"))) static u64 mul(u64 a, u64 b) {
     const __m128i a_ = _mm_set_epi64x(0, a);
     const __m128i b_ = _mm_set_epi64x(0, b);
     const __m128i c_ = myclmul(a_, b_);
@@ -59,7 +67,8 @@ struct GF2 {
   }
 
   u64 val;
-  constexpr GF2(const u64 val = 0) noexcept : val(val & mask()) {}
+  GF2(const u64 val = 0) noexcept : val(val & MASK) {}
+
   bool operator<(const GF2 &other) const {
     return val < other.val;
   }  // To use std::map
@@ -75,7 +84,6 @@ struct GF2 {
     val = mul(val, p.val);
     return *this;
   }
-
   GF2 &operator/=(const GF2 &p) {
     *this *= p.inverse();
     return *this;
@@ -87,7 +95,11 @@ struct GF2 {
   GF2 operator/(const GF2 &p) const { return GF2(*this) /= p; }
   bool operator==(const GF2 &p) const { return val == p.val; }
   bool operator!=(const GF2 &p) const { return val != p.val; }
-  GF2 inverse() const { return pow((u64(1) << K) - 2); }
+
+  GF2 inverse() const {
+    assert(val != 0);
+    return pow(MASK - 1);
+  }
   GF2 pow(u64 n) const {
     GF2 ret(1), mul(val);
     while (n > 0) {
@@ -100,13 +112,13 @@ struct GF2 {
 };
 
 #ifdef FASTIO
-template <int K>
-void rd(GF2<K> &x) {
+template <int ID>
+void rd(GF2<ID> &x) {
   fastio::rd(x.val);
-  x.val &= GF2<K>::mask();
+  x.val &= GF2<ID>::mask();
 }
-template <int K>
-void wt(GF2<K> x) {
+template <int ID>
+void wt(GF2<ID> x) {
   fastio::wt(x.val);
 }
 #endif

@@ -3,11 +3,11 @@
 #include "ds/node_pool.hpp"
 #include "ds/weight_balanced_tree/wbt_base.hpp"
 
-template <class X>
+template <class X, typename UINT = u32>
 struct WBT_Monoid_Node {
   WBT_Monoid_Node *l, *r;
   X x, prod, rev_prod;
-  u32 size;
+  UINT size;
   bool rev;
 };
 template <class Monoid, bool PERSISTENT>
@@ -30,9 +30,9 @@ struct WBT_Monoid
     return t;
   }
   np new_node(const vc<X>& a) {
-    auto f = [&](auto&& f, u32 l, u32 r) -> np {
+    auto f = [&](auto&& f, UINT l, UINT r) -> np {
       if (l == r) return nullptr;
-      u32 m = (l + r) >> 1;
+      UINT m = (l + r) >> 1;
       np t = new_node(a[m]);
       t->l = f(f, l, m), t->r = f(f, m + 1, r);
       pull(t);
@@ -66,7 +66,7 @@ struct WBT_Monoid
       }
     t->rev = 0;
   }
-  np reverse(np t, u32 l, u32 r) {
+  np reverse(np t, UINT l, UINT r) {
     assert(l <= r && r <= t->size);
     if (r - l <= 1) return t;
     auto [a, b, c] = this->split3(t, l, r);
@@ -76,26 +76,26 @@ struct WBT_Monoid
     swap(b->prod, b->rev_prod);
     return this->merge3(a, b, c);
   }
-  np set(np t, u32 k, const X& x) {
+  np set(np t, UINT k, const X& x) {
     auto [a, b, c] = this->split3(t, k, k + 1);
     b = clone(b);
     b->x = x;
     pull(b);
     return this->merge3(a, b, c);
   }
-  np multiply(np t, u32 k, const X& x) {
+  np multiply(np t, UINT k, const X& x) {
     return set(t, k, Monoid::op(get(t, k), x));
   }
   X prod(np t) { return t ? t->prod : Monoid::id(); }
-  X prod(np t, u32 l, u32 r) {
+  X prod(np t, UINT l, UINT r) {
     assert(l <= r && r <= t->size);
     return prod_rec(t, l, r, 0);
   }
-  X get(np t, u32 k) {
+  X get(np t, UINT k) {
     bool z = 0;
     while (1) {
       np l = z ? t->r : t->l, r = z ? t->l : t->r;
-      u32 s = l ? l->size : 0;
+      UINT s = l ? l->size : 0;
       if (k == s) return t->x;
       z ^= t->rev;
       if (k < s)
@@ -134,10 +134,10 @@ struct WBT_Monoid
   }
 
  private:
-  X prod_rec(np t, u32 l, u32 r, bool z) {
+  X prod_rec(np t, UINT l, UINT r, bool z) {
     if (l == 0 && r == t->size) return z ? t->rev_prod : t->prod;
     np a = z ? t->r : t->l, b = z ? t->l : t->r;
-    u32 s = a ? a->size : 0;
+    UINT s = a ? a->size : 0;
     X x = Monoid::id();
     if (l < s) x = Monoid::op(x, prod_rec(a, l, min(r, s), z ^ t->rev));
     if (l <= s && s < r) x = Monoid::op(x, t->x);

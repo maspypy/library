@@ -1,5 +1,9 @@
 // Source: https://github.com/maspypy/library/blob/main/ds/node_pool.hpp
+
+// Source: https://github.com/maspypy/library/blob/main/ds/node_pool.hpp
 // マルチテストケースでも確保済み chunk を再利用する
+// reset() と ~Node_Pool() は生存中の Node のデストラクタを呼ばない。
+// 破棄処理が必要な Node は事前に destroy() すること。
 template <class Node>
 struct Node_Pool {
   union Slot {
@@ -19,6 +23,7 @@ struct Node_Pool {
   Slot* free_head = nullptr;
 
   ~Node_Pool() {
+    if (chunks.empty()) return;
     auto& cache = chunk_cache();
     for (auto& p : chunks) cache.eb(std::move(p));
   }
@@ -49,15 +54,25 @@ struct Node_Pool {
     free_head = nullptr;
     chunk_id = 0;
     pos = 0;
+    base = nullptr;
   }
 
+  // reset() 以降に新たに使用した Slot 数。destroy() しても減らない。
   int used() const { return chunk_id * CHUNK_SIZE + pos; }
 
  private:
+  // pos != 0 のとき chunks[chunk_id].get() と一致する。
+  Slot* base = nullptr;
+
   static vc<unique_ptr<Slot[]>>& chunk_cache() {
     // static Node_Pool の destructor より先に破棄されないようにする。
     static auto* cache = new vc<unique_ptr<Slot[]>>();
     return *cache;
+  }
+
+  void start_chunk() {
+    if (chunk_id == len(chunks)) alloc_chunk();
+    base = chunks[chunk_id].get();
   }
 
   void alloc_chunk() {
@@ -77,9 +92,8 @@ struct Node_Pool {
       return s;
     }
 
-    if (chunk_id == len(chunks)) alloc_chunk();
-
-    Slot* s = &chunks[chunk_id][pos++];
+    if (pos == 0) start_chunk();
+    Slot* s = base + pos++;
     if (pos == CHUNK_SIZE) {
       ++chunk_id;
       pos = 0;

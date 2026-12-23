@@ -90,8 +90,14 @@ struct SplayTree {
   }
 
   tuple<np, np, np> split_L_root_R(np root) {
-    u32 s = (root->l ? root->l->size : 0);
-    return split3(root, s, s + 1);
+    assert(root && !root->p);
+    root->push();
+    np l = root->l, r = root->r;
+    if (l) l->p = nullptr;
+    if (r) r->p = nullptr;
+    root->l = root->r = nullptr;
+    root->update();
+    return {l, root, r};
   }
 
   // 部分木が区間 [l,r) に対応するようなノードを作って返す
@@ -266,126 +272,193 @@ struct SplayTree {
     splay(root, true);
   }
 
+  // find_max_right 系の直後に使う。
+  // root は最後に探索した点、c は最後の ok（なければ nullptr）。
+  pair<np, np> split_after_search(np root, np c) {
+    if (!root) return {nullptr, nullptr};
+    if (root == c) {
+      // root は最後の ok
+      np r = root->r;
+      if (r) {
+        r->p = nullptr;
+        root->r = nullptr;
+        root->update();
+      }
+      return {root, r};
+    } else {
+      // root は最初の ng
+      np l = root->l;
+      if (l) {
+        l->p = nullptr;
+        root->l = nullptr;
+        root->update();
+      }
+      return {l, root};
+    }
+  }
+
   // check(x), 左側のノード全体が check を満たすように切る
   template <typename F>
   pair<np, np> split_max_right(np root, F check) {
-    if (!root) return {nullptr, nullptr};
-    assert(!root->p);
     np c = find_max_right(root, check);
-    if (!c) {
-      splay(root, true);
-      return {nullptr, root};
-    }
-    splay(c, true);
-    np right = c->r;
-    if (!right) return {c, nullptr};
-    right->p = nullptr;
-    c->r = nullptr;
-    c->update();
-    return {c, right};
+    return split_after_search(root, c);
   }
 
-  // check(x, cnt), 左側のノード全体が check を満たすように切る
+  // check(x, cnt), cnt はそのノードまでを含めた要素数
   template <typename F>
   pair<np, np> split_max_right_cnt(np root, F check) {
-    if (!root) return {nullptr, nullptr};
-    assert(!root->p);
     np c = find_max_right_cnt(root, check);
-    if (!c) {
-      splay(root, true);
-      return {nullptr, root};
-    }
-    splay(c, true);
-    np right = c->r;
-    if (!right) return {c, nullptr};
-    right->p = nullptr;
-    c->r = nullptr;
-    c->update();
-    return {c, right};
+    return split_after_search(root, c);
   }
 
   // 左側のノード全体の prod が check を満たすように切る
   template <typename F>
   pair<np, np> split_max_right_prod(np root, F check) {
-    if (!root) return {nullptr, nullptr};
-    assert(!root->p);
     np c = find_max_right_prod(root, check);
-    if (!c) {
-      splay(root, true);
-      return {nullptr, root};
-    }
-    splay(c, true);
-    np right = c->r;
-    if (!right) return {c, nullptr};
-    right->p = nullptr;
-    c->r = nullptr;
-    c->update();
-    return {c, right};
+    return split_after_search(root, c);
   }
 
+  // 以下の find_max_right 系：
+  // 最後の ok を返す（存在しなければ nullptr）。
+  // 最後に探索した点（最後の ok または最初の ng）を splay し、
+  // root を更新する。返り値が root とは限らない。
   template <typename F>
-  np find_max_right(np root, const F &check) {
-    // 最後に見つけた ok の点、最後に探索した点
-    np last_ok = nullptr, last = nullptr;
-    while (root) {
-      last = root;
-      root->push();
-      if (check(root->x)) {
-        last_ok = root;
-        root = root->r;
+  np find_max_right(np &root, const F &check) {
+    if (!root) return nullptr;
+    assert(!root->p);
+    np c = root, last_ok = nullptr;
+    while (c) {
+      root = c;
+      c->push();
+      if (check(c->x)) {
+        last_ok = c;
+        c = c->r;
       } else {
-        root = root->l;
+        c = c->l;
       }
     }
-    splay(last, true);
+    splay(root, true);
     return last_ok;
   }
 
   template <typename F>
-  np find_max_right_cnt(np root, const F &check) {
-    // 最後に見つけた ok の点、最後に探索した点
-    np last_ok = nullptr, last = nullptr;
+  np find_max_right_cnt(np &root, const F &check) {
+    if (!root) return nullptr;
+    assert(!root->p);
+    np c = root, last_ok = nullptr;
     ll n = 0;
-    while (root) {
-      last = root;
-      root->push();
-      ll k = (root->size) - (root->r ? root->r->size : 0);
-      if (check(root->x, n + k)) {
-        last_ok = root;
+    while (c) {
+      root = c;
+      c->push();
+      ll k = c->size - (c->r ? c->r->size : 0);
+      if (check(c->x, n + k)) {
+        last_ok = c;
         n += k;
-        root = root->r;
+        c = c->r;
       } else {
-        root = root->l;
+        c = c->l;
       }
     }
-    splay(last, true);
+    splay(root, true);
     return last_ok;
   }
 
+  // 各ノード自身のモノイド要素が x であることを仮定
   template <typename F>
-  np find_max_right_prod(np root, const F &check) {
+  np find_max_right_prod(np &root, const F &check) {
+    if (!root) return nullptr;
+    assert(!root->p);
     using Mono = typename Node::Monoid_X;
     X prod = Mono::id();
-    // 最後に見つけた ok の点、最後に探索した点
-    np last_ok = nullptr, last = nullptr;
-    while (root) {
-      last = root;
-      root->push();
-      np tmp = root->r;
-      root->r = nullptr;
-      root->update();
-      X lprod = Mono::op(prod, root->prod);
-      root->r = tmp;
-      root->update();
+    np c = root, last_ok = nullptr;
+    while (c) {
+      root = c;
+      c->push();
+      X lprod = prod;
+      if (c->l) lprod = Mono::op(lprod, c->l->prod);
+      lprod = Mono::op(lprod, c->x);
       if (check(lprod)) {
         prod = lprod;
-        last_ok = root;
-        root = root->r;
+        last_ok = c;
+        c = c->r;
       } else {
-        root = root->l;
+        c = c->l;
       }
     }
-    splay(last, true);
+    splay(root, true);
     return last_ok;
+  }
+
+  // a, b は comp に関してソート済み。重複を許す。
+  // 償却 O(k log N), k は meld 後の同一入力木由来の連続ブロック数。
+  // [0,V) の整数キーだけで比較するとき、
+  // split, shift, meld の Q 回の反復は O((N+Q) log(V+1) log N).
+  template <typename F>
+  np meld(np a, np b, F comp) {
+    if (!a) return b;
+    if (!b) return a;
+    assert(!a->p && !b->p);
+
+    splay_kth(a, 0);
+    splay_kth(b, 0);
+    if (comp(b->x, a->x)) swap(a, b);
+
+    np res = nullptr;
+    while (1) {
+      // a, b は最小要素が根、a->x <= b->x
+      np c = a->r;
+      np l = nullptr, r = nullptr;
+      if (c) {
+        c->p = nullptr;
+        while (1) {
+          c->push();
+          if (comp(b->x, c->x)) {
+            if (c->l) {
+              c = c->l;
+              continue;
+            }
+            // c は最初の ng
+            if (c->p) splay(c, true);
+            r = c;
+            l = c->l;
+            if (l) {
+              l->p = nullptr;
+              c->l = nullptr;
+              c->update();
+            }
+            break;
+          } else {
+            if (c->r) {
+              c = c->r;
+              continue;
+            }
+            // c は最後の ok
+            if (c->p) splay(c, true);
+            l = c;
+            r = c->r;
+            if (r) {
+              r->p = nullptr;
+              c->r = nullptr;
+              c->update();
+              splay_kth(r, 0);
+            }
+            break;
+          }
+        }
+      }
+      a->l = res, a->r = l;
+      if (res) res->p = a;
+      if (l) l->p = a;
+      a->update();
+      res = a;
+
+      if (!r) {
+        b->l = res;
+        res->p = b;
+        b->update();
+        return b;
+      }
+      a = b, b = r;
+    }
   }
 };
