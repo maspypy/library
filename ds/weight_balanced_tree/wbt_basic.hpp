@@ -11,10 +11,10 @@ struct WBT_Basic_Node {
   bool rev;
 };
 
-template <typename S, bool PERSISTENT>
-struct WBT_Basic : WBT_Sequence_Base<WBT_Basic<S, PERSISTENT>,
-                       WBT_Basic_Node<S>, PERSISTENT> {
-  using Node = WBT_Basic_Node<S>;
+template <typename S, bool PERSISTENT, typename UINT = u32>
+struct WBT_Basic : WBT_Sequence_Base<WBT_Basic<S, PERSISTENT, UINT>,
+                       WBT_Basic_Node<S, UINT>, PERSISTENT> {
+  using Node = WBT_Basic_Node<S, UINT>;
   using Base = WBT_Sequence_Base<WBT_Basic, Node, PERSISTENT>;
   using np = Node*;
   Node_Pool<Node> pool;

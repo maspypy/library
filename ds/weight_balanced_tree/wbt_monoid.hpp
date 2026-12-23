@@ -10,14 +10,12 @@ struct WBT_Monoid_Node {
   UINT size;
   bool rev;
 };
-template <class Monoid, bool PERSISTENT>
+template <class Monoid, bool PERSISTENT, typename UINT = u32>
 struct WBT_Monoid
-    : WBT_Sequence_Base<WBT_Monoid<Monoid, PERSISTENT>,
-          WBT_Monoid_Node<typename Monoid::value_type>, PERSISTENT> {
+    : WBT_Sequence_Base<WBT_Monoid<Monoid, PERSISTENT, UINT>,
+          WBT_Monoid_Node<typename Monoid::value_type, UINT>, PERSISTENT> {
   using X = typename Monoid::value_type;
-  using Node = WBT_Monoid_Node<X>;
-  using np = Node*;
-  using Base = WBT_Sequence_Base<WBT_Monoid, Node, PERSISTENT>;
+  using Node = WBT_Monoid_Node<X, UINT>;
   Node_Pool<Node> pool;
   void reset() { pool.reset(); }
   np new_root() { return nullptr; }

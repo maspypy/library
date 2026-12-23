@@ -2,7 +2,7 @@
 #pragma once
 #include "ds/node_pool.hpp"
 #include "ds/weight_balanced_tree/wbt_base.hpp"
-template <class X, class A>
+template <class X, class A, typename UINT = u32>
 struct WBT_Acted_Node {
   WBT_Acted_Node *l, *r;
   X x, prod, rev_prod;
@@ -12,9 +12,9 @@ struct WBT_Acted_Node {
 };
 template <class ActedMonoid, bool PERSISTENT, typename UINT = u32>
 struct WBT_ActedMonoid
-    : WBT_Sequence_Base<WBT_ActedMonoid<ActedMonoid, PERSISTENT>,
+    : WBT_Sequence_Base<WBT_ActedMonoid<ActedMonoid, PERSISTENT, UINT>,
           WBT_Acted_Node<typename ActedMonoid::Monoid_X::value_type,
-              typename ActedMonoid::Monoid_A::value_type>,
+              typename ActedMonoid::Monoid_A::value_type, UINT>,
           PERSISTENT> {
   using MX = typename ActedMonoid::Monoid_X;
   using MA = typename ActedMonoid::Monoid_A;
