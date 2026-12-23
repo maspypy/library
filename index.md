@@ -735,6 +735,11 @@ data:
     - icon: ':warning:'
       path: ds/wavelet_matrix/wavelet_matrix_old.hpp
       title: ds/wavelet_matrix/wavelet_matrix_old.hpp
+  - name: ds/weight_balanced_leafy_tree
+    pages:
+    - icon: ':warning:'
+      path: ds/weight_balanced_leafy_tree/wblt.hpp
+      title: ds/weight_balanced_leafy_tree/wblt.hpp
   - name: ds/weight_balanced_tree
     pages:
     - icon: ':warning:'

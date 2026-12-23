@@ -29,12 +29,11 @@ data:
     #pragma once\n#include \"ds/node_pool.hpp\"\n#include \"ds/weight_balanced_tree/wbt_base.hpp\"\
     \n\ntemplate <class X, typename UINT = u32>\nstruct WBT_Monoid_Node {\n  WBT_Monoid_Node\
     \ *l, *r;\n  X x, prod, rev_prod;\n  UINT size;\n  bool rev;\n};\ntemplate <class\
-    \ Monoid, bool PERSISTENT>\nstruct WBT_Monoid\n    : WBT_Sequence_Base<WBT_Monoid<Monoid,\
-    \ PERSISTENT>,\n          WBT_Monoid_Node<typename Monoid::value_type>, PERSISTENT>\
-    \ {\n  using X = typename Monoid::value_type;\n  using Node = WBT_Monoid_Node<X>;\n\
-    \  using np = Node*;\n  using Base = WBT_Sequence_Base<WBT_Monoid, Node, PERSISTENT>;\n\
-    \  Node_Pool<Node> pool;\n  void reset() { pool.reset(); }\n  np new_root() {\
-    \ return nullptr; }\n  np new_node(const X& x) {\n    np t = pool.create();\n\
+    \ Monoid, bool PERSISTENT, typename UINT = u32>\nstruct WBT_Monoid\n    : WBT_Sequence_Base<WBT_Monoid<Monoid,\
+    \ PERSISTENT, UINT>,\n          WBT_Monoid_Node<typename Monoid::value_type, UINT>,\
+    \ PERSISTENT> {\n  using X = typename Monoid::value_type;\n  using Node = WBT_Monoid_Node<X,\
+    \ UINT>;\n  Node_Pool<Node> pool;\n  void reset() { pool.reset(); }\n  np new_root()\
+    \ { return nullptr; }\n  np new_node(const X& x) {\n    np t = pool.create();\n\
     \    t->l = t->r = nullptr;\n    t->x = t->prod = t->rev_prod = x;\n    t->size\
     \ = 1;\n    t->rev = 0;\n    return t;\n  }\n  np new_node(const vc<X>& a) {\n\
     \    auto f = [&](auto&& f, UINT l, UINT r) -> np {\n      if (l == r) return\
@@ -94,7 +93,7 @@ data:
   isVerificationFile: false
   path: ds/weight_balanced_tree/wbt_monoid.hpp
   requiredBy: []
-  timestamp: '2026-12-24 04:52:25+09:00'
+  timestamp: '2026-12-24 05:25:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: ds/weight_balanced_tree/wbt_monoid.hpp

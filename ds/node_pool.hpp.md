@@ -87,6 +87,9 @@ data:
     path: ds/unionfind/dynamic_unionfind.hpp
     title: ds/unionfind/dynamic_unionfind.hpp
   - icon: ':warning:'
+    path: ds/weight_balanced_leafy_tree/wblt.hpp
+    title: ds/weight_balanced_leafy_tree/wblt.hpp
+  - icon: ':warning:'
     path: ds/weight_balanced_tree/wbt_acted_monoid.hpp
     title: ds/weight_balanced_tree/wbt_acted_monoid.hpp
   - icon: ':warning:'
@@ -398,6 +401,7 @@ data:
   - ds/splaytree/splaytree.hpp
   - ds/splaytree/splaytree_basic.hpp
   - ds/splaytree/splaytree_commutative_monoid.hpp
+  - ds/weight_balanced_leafy_tree/wblt.hpp
   - geo/polygon_triangulation.hpp
   - graph/shortest_path/K_shortest_walk.hpp
   - convex/slope_trick/slope_trick_super.hpp

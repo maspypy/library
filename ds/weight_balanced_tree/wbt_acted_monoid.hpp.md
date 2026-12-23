@@ -27,27 +27,27 @@ data:
     \ a non-first line\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/ds/weight_balanced_tree/wbt_acted_monoid.hpp\n\
     #pragma once\n#include \"ds/node_pool.hpp\"\n#include \"ds/weight_balanced_tree/wbt_base.hpp\"\
-    \ntemplate <class X, class A>\nstruct WBT_Acted_Node {\n  WBT_Acted_Node *l, *r;\n\
-    \  X x, prod, rev_prod;\n  A lazy;\n  UINT size;\n  bool rev;\n};\ntemplate <class\
-    \ ActedMonoid, bool PERSISTENT, typename UINT = u32>\nstruct WBT_ActedMonoid\n\
-    \    : WBT_Sequence_Base<WBT_ActedMonoid<ActedMonoid, PERSISTENT>,\n         \
-    \ WBT_Acted_Node<typename ActedMonoid::Monoid_X::value_type,\n              typename\
-    \ ActedMonoid::Monoid_A::value_type>,\n          PERSISTENT> {\n  using MX = typename\
-    \ ActedMonoid::Monoid_X;\n  using MA = typename ActedMonoid::Monoid_A;\n  using\
-    \ X = typename MX::value_type;\n  using A = typename MA::value_type;\n  using\
-    \ Node = WBT_Acted_Node<X, A>;\n  using np = Node *;\n  Node_Pool<Node> pool;\n\
-    \  void reset() { pool.reset(); }\n  np new_root() { return nullptr; }\n  np new_node(const\
-    \ X &x) {\n    np t = pool.create();\n    t->l = t->r = nullptr;\n    t->x = t->prod\
-    \ = t->rev_prod = x;\n    t->lazy = MA::id();\n    t->size = 1;\n    t->rev =\
-    \ 0;\n    return t;\n  }\n  np new_node(const vc<X> &a) {\n    auto f = [&](auto\
-    \ &&f, UINT l, UINT r) -> np {\n      if (l == r) return nullptr;\n      UINT\
-    \ m = (l + r) >> 1;\n      np t = new_node(a[m]);\n      t->l = f(f, l, m), t->r\
-    \ = f(f, m + 1, r);\n      pull(t);\n      return t;\n    };\n    return f(f,\
-    \ 0, a.size());\n  }\n  np clone(np t) { return (!t || !PERSISTENT) ? t : pool.clone(t);\
-    \ }\n  void pull(np t) {\n    t->size = 1;\n    t->prod = t->rev_prod = t->x;\n\
-    \    if (t->l) {\n      t->size += t->l->size;\n      t->prod = MX::op(t->l->prod,\
-    \ t->prod);\n      t->rev_prod = MX::op(t->rev_prod, t->l->rev_prod);\n    }\n\
-    \    if (t->r) {\n      t->size += t->r->size;\n      t->prod = MX::op(t->prod,\
+    \ntemplate <class X, class A, typename UINT = u32>\nstruct WBT_Acted_Node {\n\
+    \  WBT_Acted_Node *l, *r;\n  X x, prod, rev_prod;\n  A lazy;\n  UINT size;\n \
+    \ bool rev;\n};\ntemplate <class ActedMonoid, bool PERSISTENT, typename UINT =\
+    \ u32>\nstruct WBT_ActedMonoid\n    : WBT_Sequence_Base<WBT_ActedMonoid<ActedMonoid,\
+    \ PERSISTENT, UINT>,\n          WBT_Acted_Node<typename ActedMonoid::Monoid_X::value_type,\n\
+    \              typename ActedMonoid::Monoid_A::value_type, UINT>,\n          PERSISTENT>\
+    \ {\n  using MX = typename ActedMonoid::Monoid_X;\n  using MA = typename ActedMonoid::Monoid_A;\n\
+    \  using X = typename MX::value_type;\n  using A = typename MA::value_type;\n\
+    \  using Node = WBT_Acted_Node<X, A>;\n  using np = Node *;\n  Node_Pool<Node>\
+    \ pool;\n  void reset() { pool.reset(); }\n  np new_root() { return nullptr; }\n\
+    \  np new_node(const X &x) {\n    np t = pool.create();\n    t->l = t->r = nullptr;\n\
+    \    t->x = t->prod = t->rev_prod = x;\n    t->lazy = MA::id();\n    t->size =\
+    \ 1;\n    t->rev = 0;\n    return t;\n  }\n  np new_node(const vc<X> &a) {\n \
+    \   auto f = [&](auto &&f, UINT l, UINT r) -> np {\n      if (l == r) return nullptr;\n\
+    \      UINT m = (l + r) >> 1;\n      np t = new_node(a[m]);\n      t->l = f(f,\
+    \ l, m), t->r = f(f, m + 1, r);\n      pull(t);\n      return t;\n    };\n   \
+    \ return f(f, 0, a.size());\n  }\n  np clone(np t) { return (!t || !PERSISTENT)\
+    \ ? t : pool.clone(t); }\n  void pull(np t) {\n    t->size = 1;\n    t->prod =\
+    \ t->rev_prod = t->x;\n    if (t->l) {\n      t->size += t->l->size;\n      t->prod\
+    \ = MX::op(t->l->prod, t->prod);\n      t->rev_prod = MX::op(t->rev_prod, t->l->rev_prod);\n\
+    \    }\n    if (t->r) {\n      t->size += t->r->size;\n      t->prod = MX::op(t->prod,\
     \ t->r->prod);\n      t->rev_prod = MX::op(t->r->rev_prod, t->rev_prod);\n   \
     \ }\n  }\n  void all_apply(np t, const A &a) {\n    t->x = ActedMonoid::act(t->x,\
     \ a, 1);\n    t->prod = ActedMonoid::act(t->prod, a, t->size);\n    t->rev_prod\
@@ -108,7 +108,7 @@ data:
   isVerificationFile: false
   path: ds/weight_balanced_tree/wbt_acted_monoid.hpp
   requiredBy: []
-  timestamp: '2026-12-24 04:52:25+09:00'
+  timestamp: '2026-12-24 05:25:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: ds/weight_balanced_tree/wbt_acted_monoid.hpp

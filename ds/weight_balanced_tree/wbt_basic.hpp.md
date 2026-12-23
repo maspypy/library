@@ -29,26 +29,26 @@ data:
     #pragma once\n#include \"ds/node_pool.hpp\"\n#include \"ds/weight_balanced_tree/wbt_base.hpp\"\
     \n\ntemplate <typename S, typename UINT = u32>\nstruct WBT_Basic_Node {\n  WBT_Basic_Node\
     \ *l, *r;\n  S s;\n  UINT size;\n  bool rev;\n};\n\ntemplate <typename S, bool\
-    \ PERSISTENT>\nstruct WBT_Basic : WBT_Sequence_Base<WBT_Basic<S, PERSISTENT>,\n\
-    \                       WBT_Basic_Node<S>, PERSISTENT> {\n  using Node = WBT_Basic_Node<S>;\n\
-    \  using Base = WBT_Sequence_Base<WBT_Basic, Node, PERSISTENT>;\n  using np =\
-    \ Node*;\n  Node_Pool<Node> pool;\n  void reset() { pool.reset(); }\n  np new_root()\
-    \ { return nullptr; }\n  np new_node(const S& s) {\n    np t = pool.create();\n\
-    \    t->l = t->r = nullptr, t->s = s, t->size = 1, t->rev = 0;\n    return t;\n\
-    \  }\n  np new_node(const vc<S>& a) {\n    auto f = [&](auto&& f, UINT l, UINT\
-    \ r) -> np {\n      if (l == r) return nullptr;\n      UINT m = (l + r) >> 1;\n\
-    \      np t = new_node(a[m]);\n      t->l = f(f, l, m), t->r = f(f, m + 1, r);\n\
-    \      pull(t);\n      return t;\n    };\n    return f(f, 0, a.size());\n  }\n\
-    \  np clone(np t) { return (!t || !PERSISTENT) ? t : pool.clone(t); }\n  void\
-    \ pull(np t) {\n    t->size = 1 + (t->l ? t->l->size : 0) + (t->r ? t->r->size\
-    \ : 0);\n  }\n  void push(np t) {\n    if (!t->rev) return;\n    if (t->l) {\n\
-    \      t->l = clone(t->l);\n      t->l->rev ^= 1;\n      swap(t->l->l, t->l->r);\n\
-    \    }\n    if (t->r) {\n      t->r = clone(t->r);\n      t->r->rev ^= 1;\n  \
-    \    swap(t->r->l, t->r->r);\n    }\n    t->rev = 0;\n  }\n  np reverse(np t,\
-    \ UINT l, UINT r) {\n    assert(l <= r && r <= t->size);\n    if (r - l <= 1)\
-    \ return t;\n    auto [a, b, c] = this->split3(t, l, r);\n    b = clone(b);\n\
-    \    b->rev ^= 1;\n    swap(b->l, b->r);\n    return this->merge3(a, b, c);\n\
-    \  }\n  np set(np t, UINT k, const S& x) {\n    auto [a, b, c] = this->split3(t,\
+    \ PERSISTENT, typename UINT = u32>\nstruct WBT_Basic : WBT_Sequence_Base<WBT_Basic<S,\
+    \ PERSISTENT, UINT>,\n                       WBT_Basic_Node<S, UINT>, PERSISTENT>\
+    \ {\n  using Node = WBT_Basic_Node<S, UINT>;\n  using Base = WBT_Sequence_Base<WBT_Basic,\
+    \ Node, PERSISTENT>;\n  using np = Node*;\n  Node_Pool<Node> pool;\n  void reset()\
+    \ { pool.reset(); }\n  np new_root() { return nullptr; }\n  np new_node(const\
+    \ S& s) {\n    np t = pool.create();\n    t->l = t->r = nullptr, t->s = s, t->size\
+    \ = 1, t->rev = 0;\n    return t;\n  }\n  np new_node(const vc<S>& a) {\n    auto\
+    \ f = [&](auto&& f, UINT l, UINT r) -> np {\n      if (l == r) return nullptr;\n\
+    \      UINT m = (l + r) >> 1;\n      np t = new_node(a[m]);\n      t->l = f(f,\
+    \ l, m), t->r = f(f, m + 1, r);\n      pull(t);\n      return t;\n    };\n   \
+    \ return f(f, 0, a.size());\n  }\n  np clone(np t) { return (!t || !PERSISTENT)\
+    \ ? t : pool.clone(t); }\n  void pull(np t) {\n    t->size = 1 + (t->l ? t->l->size\
+    \ : 0) + (t->r ? t->r->size : 0);\n  }\n  void push(np t) {\n    if (!t->rev)\
+    \ return;\n    if (t->l) {\n      t->l = clone(t->l);\n      t->l->rev ^= 1;\n\
+    \      swap(t->l->l, t->l->r);\n    }\n    if (t->r) {\n      t->r = clone(t->r);\n\
+    \      t->r->rev ^= 1;\n      swap(t->r->l, t->r->r);\n    }\n    t->rev = 0;\n\
+    \  }\n  np reverse(np t, UINT l, UINT r) {\n    assert(l <= r && r <= t->size);\n\
+    \    if (r - l <= 1) return t;\n    auto [a, b, c] = this->split3(t, l, r);\n\
+    \    b = clone(b);\n    b->rev ^= 1;\n    swap(b->l, b->r);\n    return this->merge3(a,\
+    \ b, c);\n  }\n  np set(np t, UINT k, const S& x) {\n    auto [a, b, c] = this->split3(t,\
     \ k, k + 1);\n    b = clone(b);\n    b->s = x;\n    pull(b);\n    return this->merge3(a,\
     \ b, c);\n  }\n  S get(np t, UINT k) {\n    bool z = 0;\n    while (1) {\n   \
     \   np l = z ? t->r : t->l, r = z ? t->l : t->r;\n      UINT s = l ? l->size :\
@@ -74,7 +74,7 @@ data:
   isVerificationFile: false
   path: ds/weight_balanced_tree/wbt_basic.hpp
   requiredBy: []
-  timestamp: '2026-12-24 04:52:25+09:00'
+  timestamp: '2026-12-24 05:25:38+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: ds/weight_balanced_tree/wbt_basic.hpp
