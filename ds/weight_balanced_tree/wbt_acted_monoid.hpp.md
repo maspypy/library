@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/node_pool.hpp
     title: ds/node_pool.hpp
   - icon: ':warning:'
@@ -28,25 +28,26 @@ data:
   code: "// Source: https://github.com/maspypy/library/blob/main/ds/weight_balanced_tree/wbt_acted_monoid.hpp\n\
     #pragma once\n#include \"ds/node_pool.hpp\"\n#include \"ds/weight_balanced_tree/wbt_base.hpp\"\
     \ntemplate <class X, class A>\nstruct WBT_Acted_Node {\n  WBT_Acted_Node *l, *r;\n\
-    \  X x, prod, rev_prod;\n  A lazy;\n  u32 size;\n  bool rev;\n};\ntemplate <class\
-    \ ActedMonoid, bool PERSISTENT>\nstruct WBT_ActedMonoid\n    : WBT_Sequence_Base<WBT_ActedMonoid<ActedMonoid,\
-    \ PERSISTENT>,\n          WBT_Acted_Node<typename ActedMonoid::Monoid_X::value_type,\n\
-    \              typename ActedMonoid::Monoid_A::value_type>,\n          PERSISTENT>\
-    \ {\n  using MX = typename ActedMonoid::Monoid_X;\n  using MA = typename ActedMonoid::Monoid_A;\n\
-    \  using X = typename MX::value_type;\n  using A = typename MA::value_type;\n\
-    \  using Node = WBT_Acted_Node<X, A>;\n  using np = Node *;\n  Node_Pool<Node>\
-    \ pool;\n  void reset() { pool.reset(); }\n  np new_root() { return nullptr; }\n\
-    \  np new_node(const X &x) {\n    np t = pool.create();\n    t->l = t->r = nullptr;\n\
-    \    t->x = t->prod = t->rev_prod = x;\n    t->lazy = MA::id();\n    t->size =\
-    \ 1;\n    t->rev = 0;\n    return t;\n  }\n  np new_node(const vc<X> &a) {\n \
-    \   auto f = [&](auto &&f, u32 l, u32 r) -> np {\n      if (l == r) return nullptr;\n\
-    \      u32 m = (l + r) >> 1;\n      np t = new_node(a[m]);\n      t->l = f(f,\
-    \ l, m), t->r = f(f, m + 1, r);\n      pull(t);\n      return t;\n    };\n   \
-    \ return f(f, 0, a.size());\n  }\n  np clone(np t) { return (!t || !PERSISTENT)\
-    \ ? t : pool.clone(t); }\n  void pull(np t) {\n    t->size = 1;\n    t->prod =\
-    \ t->rev_prod = t->x;\n    if (t->l) {\n      t->size += t->l->size;\n      t->prod\
-    \ = MX::op(t->l->prod, t->prod);\n      t->rev_prod = MX::op(t->rev_prod, t->l->rev_prod);\n\
-    \    }\n    if (t->r) {\n      t->size += t->r->size;\n      t->prod = MX::op(t->prod,\
+    \  X x, prod, rev_prod;\n  A lazy;\n  UINT size;\n  bool rev;\n};\ntemplate <class\
+    \ ActedMonoid, bool PERSISTENT, typename UINT = u32>\nstruct WBT_ActedMonoid\n\
+    \    : WBT_Sequence_Base<WBT_ActedMonoid<ActedMonoid, PERSISTENT>,\n         \
+    \ WBT_Acted_Node<typename ActedMonoid::Monoid_X::value_type,\n              typename\
+    \ ActedMonoid::Monoid_A::value_type>,\n          PERSISTENT> {\n  using MX = typename\
+    \ ActedMonoid::Monoid_X;\n  using MA = typename ActedMonoid::Monoid_A;\n  using\
+    \ X = typename MX::value_type;\n  using A = typename MA::value_type;\n  using\
+    \ Node = WBT_Acted_Node<X, A>;\n  using np = Node *;\n  Node_Pool<Node> pool;\n\
+    \  void reset() { pool.reset(); }\n  np new_root() { return nullptr; }\n  np new_node(const\
+    \ X &x) {\n    np t = pool.create();\n    t->l = t->r = nullptr;\n    t->x = t->prod\
+    \ = t->rev_prod = x;\n    t->lazy = MA::id();\n    t->size = 1;\n    t->rev =\
+    \ 0;\n    return t;\n  }\n  np new_node(const vc<X> &a) {\n    auto f = [&](auto\
+    \ &&f, UINT l, UINT r) -> np {\n      if (l == r) return nullptr;\n      UINT\
+    \ m = (l + r) >> 1;\n      np t = new_node(a[m]);\n      t->l = f(f, l, m), t->r\
+    \ = f(f, m + 1, r);\n      pull(t);\n      return t;\n    };\n    return f(f,\
+    \ 0, a.size());\n  }\n  np clone(np t) { return (!t || !PERSISTENT) ? t : pool.clone(t);\
+    \ }\n  void pull(np t) {\n    t->size = 1;\n    t->prod = t->rev_prod = t->x;\n\
+    \    if (t->l) {\n      t->size += t->l->size;\n      t->prod = MX::op(t->l->prod,\
+    \ t->prod);\n      t->rev_prod = MX::op(t->rev_prod, t->l->rev_prod);\n    }\n\
+    \    if (t->r) {\n      t->size += t->r->size;\n      t->prod = MX::op(t->prod,\
     \ t->r->prod);\n      t->rev_prod = MX::op(t->r->rev_prod, t->rev_prod);\n   \
     \ }\n  }\n  void all_apply(np t, const A &a) {\n    t->x = ActedMonoid::act(t->x,\
     \ a, 1);\n    t->prod = ActedMonoid::act(t->prod, a, t->size);\n    t->rev_prod\
@@ -56,37 +57,37 @@ data:
     \ t->lazy);\n        }\n    t->lazy = MA::id();\n    if (t->rev)\n      for (np\
     \ *q : {&t->l, &t->r})\n        if (*q) {\n          *q = clone(*q);\n       \
     \   (*q)->rev ^= 1;\n          swap((*q)->l, (*q)->r);\n          swap((*q)->prod,\
-    \ (*q)->rev_prod);\n        }\n    t->rev = 0;\n  }\n  np reverse(np t, u32 l,\
-    \ u32 r) {\n    assert(l <= r && r <= t->size);\n    if (r - l <= 1) return t;\n\
+    \ (*q)->rev_prod);\n        }\n    t->rev = 0;\n  }\n  np reverse(np t, UINT l,\
+    \ UINT r) {\n    assert(l <= r && r <= t->size);\n    if (r - l <= 1) return t;\n\
     \    auto [a, b, c] = this->split3(t, l, r);\n    b = clone(b);\n    b->rev ^=\
     \ 1;\n    swap(b->l, b->r);\n    swap(b->prod, b->rev_prod);\n    return this->merge3(a,\
     \ b, c);\n  }\n  np apply(np t, const A &a) {\n    if (!t) return t;\n    t =\
-    \ clone(t);\n    all_apply(t, a);\n    return t;\n  }\n  np apply(np t, u32 l,\
-    \ u32 r, const A &a) {\n    auto [x, y, z] = this->split3(t, l, r);\n    y = apply(y,\
-    \ a);\n    return this->merge3(x, y, z);\n  }\n  np set(np t, u32 k, const X &x)\
-    \ {\n    auto [a, b, c] = this->split3(t, k, k + 1);\n    b = clone(b);\n    push(b);\n\
-    \    b->x = x;\n    pull(b);\n    return this->merge3(a, b, c);\n  }\n  np multiply(np\
-    \ t, u32 k, const X &x) {\n    return set(t, k, MX::op(get(t, k), x));\n  }\n\
-    \  X prod(np t) { return t ? t->prod : MX::id(); }\n  X prod(np t, u32 l, u32\
-    \ r) {\n    assert(l <= r && r <= t->size);\n    return prod_rec(t, l, r, 0, MA::id());\n\
-    \  }\n  X get(np t, u32 k) {\n    bool z = 0;\n    A a = MA::id();\n    while\
-    \ (1) {\n      np l = z ? t->r : t->l, r = z ? t->l : t->r;\n      u32 s = l ?\
-    \ l->size : 0;\n      if (k == s) return ActedMonoid::act(t->x, a, 1);\n     \
-    \ a = MA::op(t->lazy, a);\n      z ^= t->rev;\n      if (k < s)\n        t = l;\n\
-    \      else\n        k -= s + 1, t = r;\n    }\n  }\n  vc<X> get_all(np t) {\n\
-    \    vc<X> a;\n    auto f = [&](auto &&f, np q, bool z, A b) -> void {\n     \
-    \ if (!q) return;\n      f(f, z ? q->r : q->l, z ^ q->rev, MA::op(q->lazy, b));\n\
-    \      a.eb(ActedMonoid::act(q->x, b, 1));\n      f(f, z ? q->l : q->r, z ^ q->rev,\
-    \ MA::op(q->lazy, b));\n    };\n    f(f, t, 0, MA::id());\n    return a;\n  }\n\
-    \  template <class F>\n  pair<np, np> split_max_right(np t, const F &check) {\n\
-    \    assert(check(MX::id()));\n    X x = MX::id();\n    return split_max_right_rec(t,\
+    \ clone(t);\n    all_apply(t, a);\n    return t;\n  }\n  np apply(np t, UINT l,\
+    \ UINT r, const A &a) {\n    auto [x, y, z] = this->split3(t, l, r);\n    y =\
+    \ apply(y, a);\n    return this->merge3(x, y, z);\n  }\n  np set(np t, UINT k,\
+    \ const X &x) {\n    auto [a, b, c] = this->split3(t, k, k + 1);\n    b = clone(b);\n\
+    \    push(b);\n    b->x = x;\n    pull(b);\n    return this->merge3(a, b, c);\n\
+    \  }\n  np multiply(np t, UINT k, const X &x) {\n    return set(t, k, MX::op(get(t,\
+    \ k), x));\n  }\n  X prod(np t) { return t ? t->prod : MX::id(); }\n  X prod(np\
+    \ t, UINT l, UINT r) {\n    assert(l <= r && r <= t->size);\n    return prod_rec(t,\
+    \ l, r, 0, MA::id());\n  }\n  X get(np t, UINT k) {\n    bool z = 0;\n    A a\
+    \ = MA::id();\n    while (1) {\n      np l = z ? t->r : t->l, r = z ? t->l : t->r;\n\
+    \      UINT s = l ? l->size : 0;\n      if (k == s) return ActedMonoid::act(t->x,\
+    \ a, 1);\n      a = MA::op(t->lazy, a);\n      z ^= t->rev;\n      if (k < s)\n\
+    \        t = l;\n      else\n        k -= s + 1, t = r;\n    }\n  }\n  vc<X> get_all(np\
+    \ t) {\n    vc<X> a;\n    auto f = [&](auto &&f, np q, bool z, A b) -> void {\n\
+    \      if (!q) return;\n      f(f, z ? q->r : q->l, z ^ q->rev, MA::op(q->lazy,\
+    \ b));\n      a.eb(ActedMonoid::act(q->x, b, 1));\n      f(f, z ? q->l : q->r,\
+    \ z ^ q->rev, MA::op(q->lazy, b));\n    };\n    f(f, t, 0, MA::id());\n    return\
+    \ a;\n  }\n  template <class F>\n  pair<np, np> split_max_right(np t, const F\
+    \ &check) {\n    assert(check(MX::id()));\n    X x = MX::id();\n    return split_max_right_rec(t,\
     \ check, x);\n  }\n\n  template <class F>\n  pair<np, np> split_max_right_prod(np\
     \ t, const F &f) {\n    return split_max_right(t, f);\n  }\n  void free_subtree(np\
     \ t) {\n    if (!t) return;\n    free_subtree(t->l);\n    free_subtree(t->r);\n\
-    \    pool.destroy(t);\n  }\n\n private:\n  X prod_rec(np t, u32 l, u32 r, bool\
+    \    pool.destroy(t);\n  }\n\n private:\n  X prod_rec(np t, UINT l, UINT r, bool\
     \ z, A a) {\n    if (l == 0 && r == t->size)\n      return ActedMonoid::act(z\
     \ ? t->rev_prod : t->prod, a, t->size);\n    np q = z ? t->r : t->l, w = z ? t->l\
-    \ : t->r;\n    u32 s = q ? q->size : 0;\n    A b = MA::op(t->lazy, a);\n    X\
+    \ : t->r;\n    UINT s = q ? q->size : 0;\n    A b = MA::op(t->lazy, a);\n    X\
     \ x = MX::id();\n    if (l < s) x = MX::op(x, prod_rec(q, l, min(r, s), z ^ t->rev,\
     \ b));\n    if (l <= s && s < r) x = MX::op(x, ActedMonoid::act(t->x, a, 1));\n\
     \    if (s + 1 < r)\n      x = MX::op(\n          x, prod_rec(w, max(l, s + 1)\
@@ -107,7 +108,7 @@ data:
   isVerificationFile: false
   path: ds/weight_balanced_tree/wbt_acted_monoid.hpp
   requiredBy: []
-  timestamp: '2026-10-15 19:54:56+09:00'
+  timestamp: '2026-12-24 04:52:25+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: ds/weight_balanced_tree/wbt_acted_monoid.hpp

@@ -4,10 +4,10 @@ data:
   - icon: ':question:'
     path: alg/monoid/add_pair.hpp
     title: alg/monoid/add_pair.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/node_pool.hpp
     title: ds/node_pool.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/splaytree/splaytree.hpp
     title: ds/splaytree/splaytree.hpp
   - icon: ':heavy_check_mark:'
@@ -153,48 +153,58 @@ data:
     \n// Source: https://github.com/maspypy/library/blob/main/ds/splaytree/splaytree_acted_set.hpp\n\
     #line 1 \"ds/splaytree/splaytree.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/splaytree/splaytree.hpp\n\
     #line 1 \"ds/node_pool.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/node_pool.hpp\n\
-    // \u30DE\u30EB\u30C1\u30C6\u30B9\u30C8\u30B1\u30FC\u30B9\u3067\u3082\u78BA\u4FDD\
-    \u6E08\u307F chunk \u3092\u518D\u5229\u7528\u3059\u308B\ntemplate <class Node>\n\
-    struct Node_Pool {\n  union Slot {\n    Node node;\n    Slot* next;\n\n    Slot()\
-    \ {}\n    ~Slot() {}\n  };\n  using np = Node*;\n\n  static constexpr int CHUNK_SIZE\
-    \ = 1 << 12;\n\n  vc<unique_ptr<Slot[]>> chunks;\n  int chunk_id = 0;\n  int pos\
-    \ = 0;\n  Slot* free_head = nullptr;\n\n  ~Node_Pool() {\n    auto& cache = chunk_cache();\n\
-    \    for (auto& p : chunks) cache.eb(std::move(p));\n  }\n\n  template <class...\
-    \ Args>\n  np create(Args&&... args) {\n    Slot* s = new_slot();\n    return\
-    \ ::new (&s->node) Node(forward<Args>(args)...);\n  }\n\n  np clone(const np x)\
-    \ {\n    assert(x);\n    Slot* s = new_slot();\n    return ::new (&s->node) Node(*x);\n\
-    \  }\n\n  void destroy(np x) {\n    if (!x) return;\n    x->~Node();\n    Slot*\
-    \ s = reinterpret_cast<Slot*>(x);\n    s->next = free_head;\n    free_head = s;\n\
-    \  }\n\n  // \u5168 node \u3092\u7121\u52B9\u5316\u3059\u308B\u3002\n  // \u78BA\
-    \u4FDD\u6E08\u307F chunk \u306F\u89E3\u653E\u305B\u305A\u3001\u6B21\u56DE\u4EE5\
-    \u964D\u306B\u518D\u5229\u7528\u3059\u308B\u3002\n  void reset() {\n    free_head\
-    \ = nullptr;\n    chunk_id = 0;\n    pos = 0;\n  }\n\n  int used() const { return\
-    \ chunk_id * CHUNK_SIZE + pos; }\n\n private:\n  static vc<unique_ptr<Slot[]>>&\
+    \n// Source: https://github.com/maspypy/library/blob/main/ds/node_pool.hpp\n//\
+    \ \u30DE\u30EB\u30C1\u30C6\u30B9\u30C8\u30B1\u30FC\u30B9\u3067\u3082\u78BA\u4FDD\
+    \u6E08\u307F chunk \u3092\u518D\u5229\u7528\u3059\u308B\n// reset() \u3068 ~Node_Pool()\
+    \ \u306F\u751F\u5B58\u4E2D\u306E Node \u306E\u30C7\u30B9\u30C8\u30E9\u30AF\u30BF\
+    \u3092\u547C\u3070\u306A\u3044\u3002\n// \u7834\u68C4\u51E6\u7406\u304C\u5FC5\u8981\
+    \u306A Node \u306F\u4E8B\u524D\u306B destroy() \u3059\u308B\u3053\u3068\u3002\n\
+    template <class Node>\nstruct Node_Pool {\n  union Slot {\n    Node node;\n  \
+    \  Slot* next;\n\n    Slot() {}\n    ~Slot() {}\n  };\n  using np = Node*;\n\n\
+    \  static constexpr int CHUNK_SIZE = 1 << 12;\n\n  vc<unique_ptr<Slot[]>> chunks;\n\
+    \  int chunk_id = 0;\n  int pos = 0;\n  Slot* free_head = nullptr;\n\n  ~Node_Pool()\
+    \ {\n    if (chunks.empty()) return;\n    auto& cache = chunk_cache();\n    for\
+    \ (auto& p : chunks) cache.eb(std::move(p));\n  }\n\n  template <class... Args>\n\
+    \  np create(Args&&... args) {\n    Slot* s = new_slot();\n    return ::new (&s->node)\
+    \ Node(forward<Args>(args)...);\n  }\n\n  np clone(const np x) {\n    assert(x);\n\
+    \    Slot* s = new_slot();\n    return ::new (&s->node) Node(*x);\n  }\n\n  void\
+    \ destroy(np x) {\n    if (!x) return;\n    x->~Node();\n    Slot* s = reinterpret_cast<Slot*>(x);\n\
+    \    s->next = free_head;\n    free_head = s;\n  }\n\n  // \u5168 node \u3092\u7121\
+    \u52B9\u5316\u3059\u308B\u3002\n  // \u78BA\u4FDD\u6E08\u307F chunk \u306F\u89E3\
+    \u653E\u305B\u305A\u3001\u6B21\u56DE\u4EE5\u964D\u306B\u518D\u5229\u7528\u3059\
+    \u308B\u3002\n  void reset() {\n    free_head = nullptr;\n    chunk_id = 0;\n\
+    \    pos = 0;\n    base = nullptr;\n  }\n\n  // reset() \u4EE5\u964D\u306B\u65B0\
+    \u305F\u306B\u4F7F\u7528\u3057\u305F Slot \u6570\u3002destroy() \u3057\u3066\u3082\
+    \u6E1B\u3089\u306A\u3044\u3002\n  int used() const { return chunk_id * CHUNK_SIZE\
+    \ + pos; }\n\n private:\n  // pos != 0 \u306E\u3068\u304D chunks[chunk_id].get()\
+    \ \u3068\u4E00\u81F4\u3059\u308B\u3002\n  Slot* base = nullptr;\n\n  static vc<unique_ptr<Slot[]>>&\
     \ chunk_cache() {\n    // static Node_Pool \u306E destructor \u3088\u308A\u5148\
     \u306B\u7834\u68C4\u3055\u308C\u306A\u3044\u3088\u3046\u306B\u3059\u308B\u3002\
     \n    static auto* cache = new vc<unique_ptr<Slot[]>>();\n    return *cache;\n\
-    \  }\n\n  void alloc_chunk() {\n    auto& cache = chunk_cache();\n    if (cache.empty())\
-    \ {\n      chunks.eb(make_unique<Slot[]>(CHUNK_SIZE));\n    } else {\n      chunks.eb(std::move(cache.back()));\n\
-    \      cache.pop_back();\n    }\n  }\n\n  Slot* new_slot() {\n    if (free_head)\
-    \ {\n      Slot* s = free_head;\n      free_head = free_head->next;\n      return\
-    \ s;\n    }\n\n    if (chunk_id == len(chunks)) alloc_chunk();\n\n    Slot* s\
-    \ = &chunks[chunk_id][pos++];\n    if (pos == CHUNK_SIZE) {\n      ++chunk_id;\n\
-    \      pos = 0;\n    }\n    return s;\n  }\n};\n#line 3 \"ds/splaytree/splaytree.hpp\"\
-    \n\n// Node \u578B\u3092\u5225\u306B\u5B9A\u7FA9\u3057\u3066\u4F7F\u3046\ntemplate\
-    \ <typename Node>\nstruct SplayTree {\n  Node_Pool<Node> pool;\n  using np = Node\
-    \ *;\n  using X = typename Node::value_type;\n  using A = typename Node::operator_type;\n\
-    \n  vc<np> buf;\n\n  void free_subtree(np c) {\n    if (!c) return;\n    buf.clear();\n\
-    \    buf.eb(c);\n    while (len(buf)) {\n      auto c = POP(buf);\n      if (c->l)\
-    \ buf.eb(c->l);\n      if (c->r) buf.eb(c->r);\n      c->p = c->l = c->r = nullptr;\n\
-    \      pool.destroy(c);\n    }\n  }\n\n  void reset() { pool.reset(); }\n\n  np\
-    \ new_root() { return nullptr; }\n\n  np new_node(const X &x) {\n    np n = pool.create();\n\
-    \    Node::new_node(n, x);\n    return n;\n  }\n\n  np new_node(const vc<X> &dat)\
-    \ {\n    auto dfs = [&](auto &dfs, int l, int r) -> np {\n      if (l == r) return\
-    \ nullptr;\n      if (r == l + 1) return new_node(dat[l]);\n      int m = (l +\
-    \ r) / 2;\n      np l_root = dfs(dfs, l, m);\n      np r_root = dfs(dfs, m + 1,\
-    \ r);\n      np root = new_node(dat[m]);\n      root->l = l_root, root->r = r_root;\n\
-    \      if (l_root) l_root->p = root;\n      if (r_root) r_root->p = root;\n  \
-    \    root->update();\n      return root;\n    };\n    return dfs(dfs, 0, len(dat));\n\
+    \  }\n\n  void start_chunk() {\n    if (chunk_id == len(chunks)) alloc_chunk();\n\
+    \    base = chunks[chunk_id].get();\n  }\n\n  void alloc_chunk() {\n    auto&\
+    \ cache = chunk_cache();\n    if (cache.empty()) {\n      chunks.eb(make_unique<Slot[]>(CHUNK_SIZE));\n\
+    \    } else {\n      chunks.eb(std::move(cache.back()));\n      cache.pop_back();\n\
+    \    }\n  }\n\n  Slot* new_slot() {\n    if (free_head) {\n      Slot* s = free_head;\n\
+    \      free_head = free_head->next;\n      return s;\n    }\n\n    if (pos ==\
+    \ 0) start_chunk();\n    Slot* s = base + pos++;\n    if (pos == CHUNK_SIZE) {\n\
+    \      ++chunk_id;\n      pos = 0;\n    }\n    return s;\n  }\n};\n#line 3 \"\
+    ds/splaytree/splaytree.hpp\"\n\n// Node \u578B\u3092\u5225\u306B\u5B9A\u7FA9\u3057\
+    \u3066\u4F7F\u3046\ntemplate <typename Node>\nstruct SplayTree {\n  Node_Pool<Node>\
+    \ pool;\n  using np = Node *;\n  using X = typename Node::value_type;\n  using\
+    \ A = typename Node::operator_type;\n\n  vc<np> buf;\n\n  void free_subtree(np\
+    \ c) {\n    if (!c) return;\n    buf.clear();\n    buf.eb(c);\n    while (len(buf))\
+    \ {\n      auto c = POP(buf);\n      if (c->l) buf.eb(c->l);\n      if (c->r)\
+    \ buf.eb(c->r);\n      c->p = c->l = c->r = nullptr;\n      pool.destroy(c);\n\
+    \    }\n  }\n\n  void reset() { pool.reset(); }\n\n  np new_root() { return nullptr;\
+    \ }\n\n  np new_node(const X &x) {\n    np n = pool.create();\n    Node::new_node(n,\
+    \ x);\n    return n;\n  }\n\n  np new_node(const vc<X> &dat) {\n    auto dfs =\
+    \ [&](auto &dfs, int l, int r) -> np {\n      if (l == r) return nullptr;\n  \
+    \    if (r == l + 1) return new_node(dat[l]);\n      int m = (l + r) / 2;\n  \
+    \    np l_root = dfs(dfs, l, m);\n      np r_root = dfs(dfs, m + 1, r);\n    \
+    \  np root = new_node(dat[m]);\n      root->l = l_root, root->r = r_root;\n  \
+    \    if (l_root) l_root->p = root;\n      if (r_root) r_root->p = root;\n    \
+    \  root->update();\n      return root;\n    };\n    return dfs(dfs, 0, len(dat));\n\
     \  }\n\n  u32 get_size(np root) { return (root ? root->size : 0); }\n\n  np merge(np\
     \ l_root, np r_root) {\n    if (!l_root) return r_root;\n    if (!r_root) return\
     \ l_root;\n    assert((!l_root->p) && (!r_root->p));\n    splay_kth(r_root, 0);\
@@ -210,21 +220,23 @@ data:
     \    tie(root, nm) = split(root, l);\n    return {root, nm, nr};\n  }\n  tuple<np,\
     \ np, np, np> split4(np root, u32 i, u32 j, u32 k) {\n    np d;\n    tie(root,\
     \ d) = split(root, k);\n    auto [a, b, c] = split3(root, i, j);\n    return {a,\
-    \ b, c, d};\n  }\n\n  tuple<np, np, np> split_L_root_R(np root) {\n    u32 s =\
-    \ (root->l ? root->l->size : 0);\n    return split3(root, s, s + 1);\n  }\n\n\
-    \  // \u90E8\u5206\u6728\u304C\u533A\u9593 [l,r) \u306B\u5BFE\u5FDC\u3059\u308B\
-    \u3088\u3046\u306A\u30CE\u30FC\u30C9\u3092\u4F5C\u3063\u3066\u8FD4\u3059\n  //\
-    \ \u305D\u306E\u30CE\u30FC\u30C9\u304C root \u306B\u306A\u308B\u308F\u3051\u3067\
-    \u306F\u306A\u3044\u306E\u3067\u3001\n  // \u3053\u306E\u30CE\u30FC\u30C9\u3092\
-    \u53C2\u7167\u3057\u305F\u5F8C\u306B\u3059\u3050\u306B splay \u3057\u3066\u6839\
-    \u306B\u6301\u3061\u4E0A\u3052\u308B\u3053\u3068\n  void goto_between(np &root,\
-    \ u32 l, u32 r) {\n    if (l == 0 && r == root->size) return;\n    if (l == 0)\
-    \ {\n      splay_kth(root, r);\n      root = root->l;\n      return;\n    }\n\
-    \    if (r == root->size) {\n      splay_kth(root, l - 1);\n      root = root->r;\n\
-    \      return;\n    }\n    splay_kth(root, r);\n    np rp = root;\n    root =\
-    \ rp->l;\n    root->p = nullptr;\n    splay_kth(root, l - 1);\n    root->p = rp;\n\
-    \    rp->l = root;\n    rp->update();\n    root = root->r;\n  }\n\n  vc<X> get_all(const\
-    \ np &root) {\n    vc<X> res;\n    if (root) res.reserve(root->size);\n    buf.clear();\n\
+    \ b, c, d};\n  }\n\n  tuple<np, np, np> split_L_root_R(np root) {\n    assert(root\
+    \ && !root->p);\n    root->push();\n    np l = root->l, r = root->r;\n    if (l)\
+    \ l->p = nullptr;\n    if (r) r->p = nullptr;\n    root->l = root->r = nullptr;\n\
+    \    root->update();\n    return {l, root, r};\n  }\n\n  // \u90E8\u5206\u6728\
+    \u304C\u533A\u9593 [l,r) \u306B\u5BFE\u5FDC\u3059\u308B\u3088\u3046\u306A\u30CE\
+    \u30FC\u30C9\u3092\u4F5C\u3063\u3066\u8FD4\u3059\n  // \u305D\u306E\u30CE\u30FC\
+    \u30C9\u304C root \u306B\u306A\u308B\u308F\u3051\u3067\u306F\u306A\u3044\u306E\
+    \u3067\u3001\n  // \u3053\u306E\u30CE\u30FC\u30C9\u3092\u53C2\u7167\u3057\u305F\
+    \u5F8C\u306B\u3059\u3050\u306B splay \u3057\u3066\u6839\u306B\u6301\u3061\u4E0A\
+    \u3052\u308B\u3053\u3068\n  void goto_between(np &root, u32 l, u32 r) {\n    if\
+    \ (l == 0 && r == root->size) return;\n    if (l == 0) {\n      splay_kth(root,\
+    \ r);\n      root = root->l;\n      return;\n    }\n    if (r == root->size) {\n\
+    \      splay_kth(root, l - 1);\n      root = root->r;\n      return;\n    }\n\
+    \    splay_kth(root, r);\n    np rp = root;\n    root = rp->l;\n    root->p =\
+    \ nullptr;\n    splay_kth(root, l - 1);\n    root->p = rp;\n    rp->l = root;\n\
+    \    rp->update();\n    root = root->r;\n  }\n\n  vc<X> get_all(const np &root)\
+    \ {\n    vc<X> res;\n    if (root) res.reserve(root->size);\n    buf.clear();\n\
     \n    np c = root;\n    while (c || len(buf)) {\n      while (c) {\n        c->push();\n\
     \        buf.eb(c);\n        c = c->l;\n      }\n      c = POP(buf);\n      res.eb(c->get());\n\
     \      c = c->r;\n    }\n    return res;\n  }\n\n  X get(np &root, u32 k) {\n\
@@ -270,75 +282,102 @@ data:
     \ : 0);\n      u32 s2 = (root->size) - (root->r ? root->r->size : 0);\n      if\
     \ (k < s1) root = root->l;\n      elif (k < s2) { break; }\n      else {\n   \
     \     k -= s2;\n        root = root->r;\n      }\n    }\n    splay(root, true);\n\
-    \  }\n\n  // check(x), \u5DE6\u5074\u306E\u30CE\u30FC\u30C9\u5168\u4F53\u304C\
-    \ check \u3092\u6E80\u305F\u3059\u3088\u3046\u306B\u5207\u308B\n  template <typename\
-    \ F>\n  pair<np, np> split_max_right(np root, F check) {\n    if (!root) return\
-    \ {nullptr, nullptr};\n    assert(!root->p);\n    np c = find_max_right(root,\
-    \ check);\n    if (!c) {\n      splay(root, true);\n      return {nullptr, root};\n\
-    \    }\n    splay(c, true);\n    np right = c->r;\n    if (!right) return {c,\
-    \ nullptr};\n    right->p = nullptr;\n    c->r = nullptr;\n    c->update();\n\
-    \    return {c, right};\n  }\n\n  // check(x, cnt), \u5DE6\u5074\u306E\u30CE\u30FC\
-    \u30C9\u5168\u4F53\u304C check \u3092\u6E80\u305F\u3059\u3088\u3046\u306B\u5207\
-    \u308B\n  template <typename F>\n  pair<np, np> split_max_right_cnt(np root, F\
-    \ check) {\n    if (!root) return {nullptr, nullptr};\n    assert(!root->p);\n\
-    \    np c = find_max_right_cnt(root, check);\n    if (!c) {\n      splay(root,\
-    \ true);\n      return {nullptr, root};\n    }\n    splay(c, true);\n    np right\
-    \ = c->r;\n    if (!right) return {c, nullptr};\n    right->p = nullptr;\n   \
-    \ c->r = nullptr;\n    c->update();\n    return {c, right};\n  }\n\n  // \u5DE6\
-    \u5074\u306E\u30CE\u30FC\u30C9\u5168\u4F53\u306E prod \u304C check \u3092\u6E80\
-    \u305F\u3059\u3088\u3046\u306B\u5207\u308B\n  template <typename F>\n  pair<np,\
-    \ np> split_max_right_prod(np root, F check) {\n    if (!root) return {nullptr,\
-    \ nullptr};\n    assert(!root->p);\n    np c = find_max_right_prod(root, check);\n\
-    \    if (!c) {\n      splay(root, true);\n      return {nullptr, root};\n    }\n\
-    \    splay(c, true);\n    np right = c->r;\n    if (!right) return {c, nullptr};\n\
-    \    right->p = nullptr;\n    c->r = nullptr;\n    c->update();\n    return {c,\
-    \ right};\n  }\n\n  template <typename F>\n  np find_max_right(np root, const\
-    \ F &check) {\n    // \u6700\u5F8C\u306B\u898B\u3064\u3051\u305F ok \u306E\u70B9\
-    \u3001\u6700\u5F8C\u306B\u63A2\u7D22\u3057\u305F\u70B9\n    np last_ok = nullptr,\
-    \ last = nullptr;\n    while (root) {\n      last = root;\n      root->push();\n\
-    \      if (check(root->x)) {\n        last_ok = root;\n        root = root->r;\n\
-    \      } else {\n        root = root->l;\n      }\n    }\n    splay(last, true);\n\
-    \    return last_ok;\n  }\n\n  template <typename F>\n  np find_max_right_cnt(np\
-    \ root, const F &check) {\n    // \u6700\u5F8C\u306B\u898B\u3064\u3051\u305F ok\
-    \ \u306E\u70B9\u3001\u6700\u5F8C\u306B\u63A2\u7D22\u3057\u305F\u70B9\n    np last_ok\
-    \ = nullptr, last = nullptr;\n    ll n = 0;\n    while (root) {\n      last =\
-    \ root;\n      root->push();\n      ll k = (root->size) - (root->r ? root->r->size\
-    \ : 0);\n      if (check(root->x, n + k)) {\n        last_ok = root;\n       \
-    \ n += k;\n        root = root->r;\n      } else {\n        root = root->l;\n\
-    \      }\n    }\n    splay(last, true);\n    return last_ok;\n  }\n\n  template\
-    \ <typename F>\n  np find_max_right_prod(np root, const F &check) {\n    using\
-    \ Mono = typename Node::Monoid_X;\n    X prod = Mono::id();\n    // \u6700\u5F8C\
-    \u306B\u898B\u3064\u3051\u305F ok \u306E\u70B9\u3001\u6700\u5F8C\u306B\u63A2\u7D22\
-    \u3057\u305F\u70B9\n    np last_ok = nullptr, last = nullptr;\n    while (root)\
-    \ {\n      last = root;\n      root->push();\n      np tmp = root->r;\n      root->r\
-    \ = nullptr;\n      root->update();\n      X lprod = Mono::op(prod, root->prod);\n\
-    \      root->r = tmp;\n      root->update();\n      if (check(lprod)) {\n    \
-    \    prod = lprod;\n        last_ok = root;\n        root = root->r;\n      }\
-    \ else {\n        root = root->l;\n      }\n    }\n    splay(last, true);\n  \
-    \  return last_ok;\n  }\n};\n#line 3 \"ds/splaytree/splaytree_acted_set.hpp\"\n\
-    \nnamespace SplayTreeNodes {\ntemplate <typename ActedSet>\nstruct Node_AS {\n\
-    \  using Monoid_A = typename ActedSet::Monoid_A;\n  using A = typename ActedSet::A;\n\
-    \  using S = typename ActedSet::S;\n  using value_type = S;\n  using operator_type\
-    \ = A;\n  using np = Node_AS *;\n\n  np p, l, r;\n  S x;\n  A lazy;\n  u32 size;\n\
-    \  bool rev;\n\n  u32 lsize() { return (l ? l->size : 0); }\n  static void new_node(np\
-    \ n, const S &x) {\n    n->p = n->l = n->r = nullptr;\n    n->x = x;\n    n->lazy\
-    \ = Monoid_A::id();\n    n->size = 1;\n    n->rev = 0;\n  }\n\n  void update()\
-    \ {\n    size = 1;\n    if (l) {\n      size += l->size;\n    }\n    if (r) {\n\
-    \      size += r->size;\n    }\n  }\n\n  void push() {\n    if (lazy != Monoid_A::id())\
-    \ {\n      if (l) {\n        l->apply(lazy);\n      }\n      if (r) {\n      \
-    \  r->apply(lazy);\n      }\n      lazy = Monoid_A::id();\n    }\n    if (rev)\
-    \ {\n      if (l) {\n        l->rev ^= 1;\n        swap(l->l, l->r);\n      }\n\
-    \      if (r) {\n        r->rev ^= 1;\n        swap(r->l, r->r);\n      }\n  \
-    \    rev = 0;\n    }\n  }\n\n  // update, push \u4EE5\u5916\u3067\u547C\u3070\u308C\
-    \u308B\u3082\u306E\u306F\u3001splay \u5F8C\u3067\u3042\u308B\u3053\u3068\u304C\
-    \u60F3\u5B9A\u3055\u308C\u3066\u3044\u308B\u3002\n  // \u3057\u305F\u304C\u3063\
-    \u3066\u305D\u306E\u6642\u70B9\u3067 update, push \u6E08\u3067\u3042\u308B\u3053\
-    \u3068\u3092\u4EEE\u5B9A\u3057\u3066\u3088\u3044\u3002\n  S get() { return x;\
-    \ }\n  void set(const S &xx) {\n    x = xx;\n    update();\n  }\n  void apply(const\
-    \ A &a) {\n    x = ActedSet::act(x, a);\n    lazy = Monoid_A::op(lazy, a);\n \
-    \ }\n  void reverse() {\n    swap(l, r);\n    rev ^= 1;\n  }\n};\ntemplate <typename\
-    \ ActedSet>\nusing SplayTree_ActedSet = SplayTree<Node_AS<ActedSet>>;\n}  // namespace\
-    \ SplayTreeNodes\n\nusing SplayTreeNodes::SplayTree_ActedSet;\n#line 5 \"test/1_mytest/cf702_F_splay.test.cpp\"\
+    \  }\n\n  // find_max_right \u7CFB\u306E\u76F4\u5F8C\u306B\u4F7F\u3046\u3002\n\
+    \  // root \u306F\u6700\u5F8C\u306B\u63A2\u7D22\u3057\u305F\u70B9\u3001c \u306F\
+    \u6700\u5F8C\u306E ok\uFF08\u306A\u3051\u308C\u3070 nullptr\uFF09\u3002\n  pair<np,\
+    \ np> split_after_search(np root, np c) {\n    if (!root) return {nullptr, nullptr};\n\
+    \    if (root == c) {\n      // root \u306F\u6700\u5F8C\u306E ok\n      np r =\
+    \ root->r;\n      if (r) {\n        r->p = nullptr;\n        root->r = nullptr;\n\
+    \        root->update();\n      }\n      return {root, r};\n    } else {\n   \
+    \   // root \u306F\u6700\u521D\u306E ng\n      np l = root->l;\n      if (l) {\n\
+    \        l->p = nullptr;\n        root->l = nullptr;\n        root->update();\n\
+    \      }\n      return {l, root};\n    }\n  }\n\n  // check(x), \u5DE6\u5074\u306E\
+    \u30CE\u30FC\u30C9\u5168\u4F53\u304C check \u3092\u6E80\u305F\u3059\u3088\u3046\
+    \u306B\u5207\u308B\n  template <typename F>\n  pair<np, np> split_max_right(np\
+    \ root, F check) {\n    np c = find_max_right(root, check);\n    return split_after_search(root,\
+    \ c);\n  }\n\n  // check(x, cnt), cnt \u306F\u305D\u306E\u30CE\u30FC\u30C9\u307E\
+    \u3067\u3092\u542B\u3081\u305F\u8981\u7D20\u6570\n  template <typename F>\n  pair<np,\
+    \ np> split_max_right_cnt(np root, F check) {\n    np c = find_max_right_cnt(root,\
+    \ check);\n    return split_after_search(root, c);\n  }\n\n  // \u5DE6\u5074\u306E\
+    \u30CE\u30FC\u30C9\u5168\u4F53\u306E prod \u304C check \u3092\u6E80\u305F\u3059\
+    \u3088\u3046\u306B\u5207\u308B\n  template <typename F>\n  pair<np, np> split_max_right_prod(np\
+    \ root, F check) {\n    np c = find_max_right_prod(root, check);\n    return split_after_search(root,\
+    \ c);\n  }\n\n  // \u4EE5\u4E0B\u306E find_max_right \u7CFB\uFF1A\n  // \u6700\
+    \u5F8C\u306E ok \u3092\u8FD4\u3059\uFF08\u5B58\u5728\u3057\u306A\u3051\u308C\u3070\
+    \ nullptr\uFF09\u3002\n  // \u6700\u5F8C\u306B\u63A2\u7D22\u3057\u305F\u70B9\uFF08\
+    \u6700\u5F8C\u306E ok \u307E\u305F\u306F\u6700\u521D\u306E ng\uFF09\u3092 splay\
+    \ \u3057\u3001\n  // root \u3092\u66F4\u65B0\u3059\u308B\u3002\u8FD4\u308A\u5024\
+    \u304C root \u3068\u306F\u9650\u3089\u306A\u3044\u3002\n  template <typename F>\n\
+    \  np find_max_right(np &root, const F &check) {\n    if (!root) return nullptr;\n\
+    \    assert(!root->p);\n    np c = root, last_ok = nullptr;\n    while (c) {\n\
+    \      root = c;\n      c->push();\n      if (check(c->x)) {\n        last_ok\
+    \ = c;\n        c = c->r;\n      } else {\n        c = c->l;\n      }\n    }\n\
+    \    splay(root, true);\n    return last_ok;\n  }\n\n  template <typename F>\n\
+    \  np find_max_right_cnt(np &root, const F &check) {\n    if (!root) return nullptr;\n\
+    \    assert(!root->p);\n    np c = root, last_ok = nullptr;\n    ll n = 0;\n \
+    \   while (c) {\n      root = c;\n      c->push();\n      ll k = c->size - (c->r\
+    \ ? c->r->size : 0);\n      if (check(c->x, n + k)) {\n        last_ok = c;\n\
+    \        n += k;\n        c = c->r;\n      } else {\n        c = c->l;\n     \
+    \ }\n    }\n    splay(root, true);\n    return last_ok;\n  }\n\n  // \u5404\u30CE\
+    \u30FC\u30C9\u81EA\u8EAB\u306E\u30E2\u30CE\u30A4\u30C9\u8981\u7D20\u304C x \u3067\
+    \u3042\u308B\u3053\u3068\u3092\u4EEE\u5B9A\n  template <typename F>\n  np find_max_right_prod(np\
+    \ &root, const F &check) {\n    if (!root) return nullptr;\n    assert(!root->p);\n\
+    \    using Mono = typename Node::Monoid_X;\n    X prod = Mono::id();\n    np c\
+    \ = root, last_ok = nullptr;\n    while (c) {\n      root = c;\n      c->push();\n\
+    \      X lprod = prod;\n      if (c->l) lprod = Mono::op(lprod, c->l->prod);\n\
+    \      lprod = Mono::op(lprod, c->x);\n      if (check(lprod)) {\n        prod\
+    \ = lprod;\n        last_ok = c;\n        c = c->r;\n      } else {\n        c\
+    \ = c->l;\n      }\n    }\n    splay(root, true);\n    return last_ok;\n  }\n\n\
+    \  // a, b \u306F comp \u306B\u95A2\u3057\u3066\u30BD\u30FC\u30C8\u6E08\u307F\u3002\
+    \u91CD\u8907\u3092\u8A31\u3059\u3002\n  // \u511F\u5374 O(k log N), k \u306F meld\
+    \ \u5F8C\u306E\u540C\u4E00\u5165\u529B\u6728\u7531\u6765\u306E\u9023\u7D9A\u30D6\
+    \u30ED\u30C3\u30AF\u6570\u3002\n  // [0,V) \u306E\u6574\u6570\u30AD\u30FC\u3060\
+    \u3051\u3067\u6BD4\u8F03\u3059\u308B\u3068\u304D\u3001\n  // split, shift, meld\
+    \ \u306E Q \u56DE\u306E\u53CD\u5FA9\u306F O((N+Q) log(V+1) log N).\n  template\
+    \ <typename F>\n  np meld(np a, np b, F comp) {\n    if (!a) return b;\n    if\
+    \ (!b) return a;\n    assert(!a->p && !b->p);\n\n    splay_kth(a, 0);\n    splay_kth(b,\
+    \ 0);\n    if (comp(b->x, a->x)) swap(a, b);\n\n    np res = nullptr;\n    while\
+    \ (1) {\n      // a, b \u306F\u6700\u5C0F\u8981\u7D20\u304C\u6839\u3001a->x <=\
+    \ b->x\n      np c = a->r;\n      np l = nullptr, r = nullptr;\n      if (c) {\n\
+    \        c->p = nullptr;\n        while (1) {\n          c->push();\n        \
+    \  if (comp(b->x, c->x)) {\n            if (c->l) {\n              c = c->l;\n\
+    \              continue;\n            }\n            // c \u306F\u6700\u521D\u306E\
+    \ ng\n            if (c->p) splay(c, true);\n            r = c;\n            l\
+    \ = c->l;\n            if (l) {\n              l->p = nullptr;\n             \
+    \ c->l = nullptr;\n              c->update();\n            }\n            break;\n\
+    \          } else {\n            if (c->r) {\n              c = c->r;\n      \
+    \        continue;\n            }\n            // c \u306F\u6700\u5F8C\u306E ok\n\
+    \            if (c->p) splay(c, true);\n            l = c;\n            r = c->r;\n\
+    \            if (r) {\n              r->p = nullptr;\n              c->r = nullptr;\n\
+    \              c->update();\n              splay_kth(r, 0);\n            }\n \
+    \           break;\n          }\n        }\n      }\n      a->l = res, a->r =\
+    \ l;\n      if (res) res->p = a;\n      if (l) l->p = a;\n      a->update();\n\
+    \      res = a;\n\n      if (!r) {\n        b->l = res;\n        res->p = b;\n\
+    \        b->update();\n        return b;\n      }\n      a = b, b = r;\n    }\n\
+    \  }\n};\n#line 3 \"ds/splaytree/splaytree_acted_set.hpp\"\n\nnamespace SplayTreeNodes\
+    \ {\ntemplate <typename ActedSet>\nstruct Node_AS {\n  using Monoid_A = typename\
+    \ ActedSet::Monoid_A;\n  using A = typename ActedSet::A;\n  using S = typename\
+    \ ActedSet::S;\n  using value_type = S;\n  using operator_type = A;\n  using np\
+    \ = Node_AS *;\n\n  np p, l, r;\n  S x;\n  A lazy;\n  u32 size;\n  bool rev;\n\
+    \n  u32 lsize() { return (l ? l->size : 0); }\n  static void new_node(np n, const\
+    \ S &x) {\n    n->p = n->l = n->r = nullptr;\n    n->x = x;\n    n->lazy = Monoid_A::id();\n\
+    \    n->size = 1;\n    n->rev = 0;\n  }\n\n  void update() {\n    size = 1;\n\
+    \    if (l) {\n      size += l->size;\n    }\n    if (r) {\n      size += r->size;\n\
+    \    }\n  }\n\n  void push() {\n    if (lazy != Monoid_A::id()) {\n      if (l)\
+    \ {\n        l->apply(lazy);\n      }\n      if (r) {\n        r->apply(lazy);\n\
+    \      }\n      lazy = Monoid_A::id();\n    }\n    if (rev) {\n      if (l) {\n\
+    \        l->rev ^= 1;\n        swap(l->l, l->r);\n      }\n      if (r) {\n  \
+    \      r->rev ^= 1;\n        swap(r->l, r->r);\n      }\n      rev = 0;\n    }\n\
+    \  }\n\n  // update, push \u4EE5\u5916\u3067\u547C\u3070\u308C\u308B\u3082\u306E\
+    \u306F\u3001splay \u5F8C\u3067\u3042\u308B\u3053\u3068\u304C\u60F3\u5B9A\u3055\
+    \u308C\u3066\u3044\u308B\u3002\n  // \u3057\u305F\u304C\u3063\u3066\u305D\u306E\
+    \u6642\u70B9\u3067 update, push \u6E08\u3067\u3042\u308B\u3053\u3068\u3092\u4EEE\
+    \u5B9A\u3057\u3066\u3088\u3044\u3002\n  S get() { return x; }\n  void set(const\
+    \ S &xx) {\n    x = xx;\n    update();\n  }\n  void apply(const A &a) {\n    x\
+    \ = ActedSet::act(x, a);\n    lazy = Monoid_A::op(lazy, a);\n  }\n  void reverse()\
+    \ {\n    swap(l, r);\n    rev ^= 1;\n  }\n};\ntemplate <typename ActedSet>\nusing\
+    \ SplayTree_ActedSet = SplayTree<Node_AS<ActedSet>>;\n}  // namespace SplayTreeNodes\n\
+    \nusing SplayTreeNodes::SplayTree_ActedSet;\n#line 5 \"test/1_mytest/cf702_F_splay.test.cpp\"\
     \n\n// (\u6240\u6301\u91D1, \u64CD\u4F5C\u56DE\u6570, query index)\nstruct AS\
     \ {\n  using Monoid_A = Monoid_Add_Pair<int>;\n  using A = Monoid_A::value_type;\n\
     \  using S = tuple<int, int, int>;\n  static S act(const S& s, const A& x) {\n\
@@ -404,7 +443,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/cf702_F_splay.test.cpp
   requiredBy: []
-  timestamp: '2026-11-30 13:11:39+09:00'
+  timestamp: '2026-12-24 04:52:25+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/cf702_F_splay.test.cpp

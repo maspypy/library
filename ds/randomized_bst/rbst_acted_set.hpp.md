@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: ds/node_pool.hpp
     title: ds/node_pool.hpp
   _extendedRequiredBy: []
@@ -17,59 +17,68 @@ data:
     - https://github.com/maspypy/library/blob/main/ds/randomized_bst/rbst_acted_set.hpp
   bundledCode: "#line 1 \"ds/randomized_bst/rbst_acted_set.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/randomized_bst/rbst_acted_set.hpp\n\
     #line 1 \"ds/node_pool.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/node_pool.hpp\n\
-    // \u30DE\u30EB\u30C1\u30C6\u30B9\u30C8\u30B1\u30FC\u30B9\u3067\u3082\u78BA\u4FDD\
-    \u6E08\u307F chunk \u3092\u518D\u5229\u7528\u3059\u308B\ntemplate <class Node>\n\
-    struct Node_Pool {\n  union Slot {\n    Node node;\n    Slot* next;\n\n    Slot()\
-    \ {}\n    ~Slot() {}\n  };\n  using np = Node*;\n\n  static constexpr int CHUNK_SIZE\
-    \ = 1 << 12;\n\n  vc<unique_ptr<Slot[]>> chunks;\n  int chunk_id = 0;\n  int pos\
-    \ = 0;\n  Slot* free_head = nullptr;\n\n  ~Node_Pool() {\n    auto& cache = chunk_cache();\n\
-    \    for (auto& p : chunks) cache.eb(std::move(p));\n  }\n\n  template <class...\
-    \ Args>\n  np create(Args&&... args) {\n    Slot* s = new_slot();\n    return\
-    \ ::new (&s->node) Node(forward<Args>(args)...);\n  }\n\n  np clone(const np x)\
-    \ {\n    assert(x);\n    Slot* s = new_slot();\n    return ::new (&s->node) Node(*x);\n\
-    \  }\n\n  void destroy(np x) {\n    if (!x) return;\n    x->~Node();\n    Slot*\
-    \ s = reinterpret_cast<Slot*>(x);\n    s->next = free_head;\n    free_head = s;\n\
-    \  }\n\n  // \u5168 node \u3092\u7121\u52B9\u5316\u3059\u308B\u3002\n  // \u78BA\
-    \u4FDD\u6E08\u307F chunk \u306F\u89E3\u653E\u305B\u305A\u3001\u6B21\u56DE\u4EE5\
-    \u964D\u306B\u518D\u5229\u7528\u3059\u308B\u3002\n  void reset() {\n    free_head\
-    \ = nullptr;\n    chunk_id = 0;\n    pos = 0;\n  }\n\n  int used() const { return\
-    \ chunk_id * CHUNK_SIZE + pos; }\n\n private:\n  static vc<unique_ptr<Slot[]>>&\
+    \n// Source: https://github.com/maspypy/library/blob/main/ds/node_pool.hpp\n//\
+    \ \u30DE\u30EB\u30C1\u30C6\u30B9\u30C8\u30B1\u30FC\u30B9\u3067\u3082\u78BA\u4FDD\
+    \u6E08\u307F chunk \u3092\u518D\u5229\u7528\u3059\u308B\n// reset() \u3068 ~Node_Pool()\
+    \ \u306F\u751F\u5B58\u4E2D\u306E Node \u306E\u30C7\u30B9\u30C8\u30E9\u30AF\u30BF\
+    \u3092\u547C\u3070\u306A\u3044\u3002\n// \u7834\u68C4\u51E6\u7406\u304C\u5FC5\u8981\
+    \u306A Node \u306F\u4E8B\u524D\u306B destroy() \u3059\u308B\u3053\u3068\u3002\n\
+    template <class Node>\nstruct Node_Pool {\n  union Slot {\n    Node node;\n  \
+    \  Slot* next;\n\n    Slot() {}\n    ~Slot() {}\n  };\n  using np = Node*;\n\n\
+    \  static constexpr int CHUNK_SIZE = 1 << 12;\n\n  vc<unique_ptr<Slot[]>> chunks;\n\
+    \  int chunk_id = 0;\n  int pos = 0;\n  Slot* free_head = nullptr;\n\n  ~Node_Pool()\
+    \ {\n    if (chunks.empty()) return;\n    auto& cache = chunk_cache();\n    for\
+    \ (auto& p : chunks) cache.eb(std::move(p));\n  }\n\n  template <class... Args>\n\
+    \  np create(Args&&... args) {\n    Slot* s = new_slot();\n    return ::new (&s->node)\
+    \ Node(forward<Args>(args)...);\n  }\n\n  np clone(const np x) {\n    assert(x);\n\
+    \    Slot* s = new_slot();\n    return ::new (&s->node) Node(*x);\n  }\n\n  void\
+    \ destroy(np x) {\n    if (!x) return;\n    x->~Node();\n    Slot* s = reinterpret_cast<Slot*>(x);\n\
+    \    s->next = free_head;\n    free_head = s;\n  }\n\n  // \u5168 node \u3092\u7121\
+    \u52B9\u5316\u3059\u308B\u3002\n  // \u78BA\u4FDD\u6E08\u307F chunk \u306F\u89E3\
+    \u653E\u305B\u305A\u3001\u6B21\u56DE\u4EE5\u964D\u306B\u518D\u5229\u7528\u3059\
+    \u308B\u3002\n  void reset() {\n    free_head = nullptr;\n    chunk_id = 0;\n\
+    \    pos = 0;\n    base = nullptr;\n  }\n\n  // reset() \u4EE5\u964D\u306B\u65B0\
+    \u305F\u306B\u4F7F\u7528\u3057\u305F Slot \u6570\u3002destroy() \u3057\u3066\u3082\
+    \u6E1B\u3089\u306A\u3044\u3002\n  int used() const { return chunk_id * CHUNK_SIZE\
+    \ + pos; }\n\n private:\n  // pos != 0 \u306E\u3068\u304D chunks[chunk_id].get()\
+    \ \u3068\u4E00\u81F4\u3059\u308B\u3002\n  Slot* base = nullptr;\n\n  static vc<unique_ptr<Slot[]>>&\
     \ chunk_cache() {\n    // static Node_Pool \u306E destructor \u3088\u308A\u5148\
     \u306B\u7834\u68C4\u3055\u308C\u306A\u3044\u3088\u3046\u306B\u3059\u308B\u3002\
     \n    static auto* cache = new vc<unique_ptr<Slot[]>>();\n    return *cache;\n\
-    \  }\n\n  void alloc_chunk() {\n    auto& cache = chunk_cache();\n    if (cache.empty())\
-    \ {\n      chunks.eb(make_unique<Slot[]>(CHUNK_SIZE));\n    } else {\n      chunks.eb(std::move(cache.back()));\n\
-    \      cache.pop_back();\n    }\n  }\n\n  Slot* new_slot() {\n    if (free_head)\
-    \ {\n      Slot* s = free_head;\n      free_head = free_head->next;\n      return\
-    \ s;\n    }\n\n    if (chunk_id == len(chunks)) alloc_chunk();\n\n    Slot* s\
-    \ = &chunks[chunk_id][pos++];\n    if (pos == CHUNK_SIZE) {\n      ++chunk_id;\n\
-    \      pos = 0;\n    }\n    return s;\n  }\n};\n#line 3 \"ds/randomized_bst/rbst_acted_set.hpp\"\
-    \n\ntemplate <typename ActedSet, bool PERSISTENT>\nstruct RBST_ActedSet {\n  using\
-    \ Monoid_A = typename ActedSet::Monoid_A;\n  using A = typename ActedSet::A;\n\
-    \  using S = typename ActedSet::S;\n\n  struct Node {\n    Node *l, *r;\n    S\
-    \ s;\n    A lazy;\n    u32 size;\n    bool rev;\n  };\n\n  Node_Pool<Node> pool;\n\
-    \  using np = Node *;\n\n  void reset() { pool.reset(); }\n\n  np new_node(const\
-    \ S &s) {\n    np c = pool.create();\n    c->l = c->r = nullptr;\n    c->s = s,\
-    \ c->lazy = Monoid_A::id();\n    c->size = 1, c->rev = 0;\n    return c;\n  }\n\
-    \n  np new_node(const vc<S> &dat) {\n    auto dfs = [&](auto &dfs, u32 l, u32\
-    \ r) -> np {\n      if (l == r) return nullptr;\n      if (r == l + 1) return\
-    \ new_node(dat[l]);\n      u32 m = (l + r) / 2;\n      np l_root = dfs(dfs, l,\
-    \ m);\n      np r_root = dfs(dfs, m + 1, r);\n      np root = new_node(dat[m]);\n\
-    \      root->l = l_root, root->r = r_root;\n      update(root);\n      return\
-    \ root;\n    };\n    return dfs(dfs, 0, len(dat));\n  }\n\n  np clone(np n) {\n\
-    \    if (!n || !PERSISTENT) return n;\n    return pool.clone(n);\n  }\n\n  np\
-    \ merge(np l_root, np r_root) { return merge_rec(l_root, r_root); }\n  np merge3(np\
-    \ a, np b, np c) { return merge(merge(a, b), c); }\n  np merge4(np a, np b, np\
-    \ c, np d) { return merge(merge(merge(a, b), c), d); }\n  pair<np, np> split(np\
-    \ root, u32 k) {\n    if (!root) {\n      assert(k == 0);\n      return {nullptr,\
-    \ nullptr};\n    }\n    assert(0 <= k && k <= root->size);\n    return split_rec(root,\
-    \ k);\n  }\n  tuple<np, np, np> split3(np root, u32 l, u32 r) {\n    np nm, nr;\n\
-    \    tie(root, nr) = split(root, r);\n    tie(root, nm) = split(root, l);\n  \
-    \  return {root, nm, nr};\n  }\n  tuple<np, np, np, np> split4(np root, u32 i,\
-    \ u32 j, u32 k) {\n    np d;\n    tie(root, d) = split(root, k);\n    auto [a,\
-    \ b, c] = split3(root, i, j);\n    return {a, b, c, d};\n  }\n\n  np reverse(np\
-    \ root, u32 l, u32 r) {\n    assert(0 <= l && l <= r && r <= root->size);\n  \
-    \  if (r - l <= 1) return root;\n    auto [nl, nm, nr] = split3(root, l, r);\n\
+    \  }\n\n  void start_chunk() {\n    if (chunk_id == len(chunks)) alloc_chunk();\n\
+    \    base = chunks[chunk_id].get();\n  }\n\n  void alloc_chunk() {\n    auto&\
+    \ cache = chunk_cache();\n    if (cache.empty()) {\n      chunks.eb(make_unique<Slot[]>(CHUNK_SIZE));\n\
+    \    } else {\n      chunks.eb(std::move(cache.back()));\n      cache.pop_back();\n\
+    \    }\n  }\n\n  Slot* new_slot() {\n    if (free_head) {\n      Slot* s = free_head;\n\
+    \      free_head = free_head->next;\n      return s;\n    }\n\n    if (pos ==\
+    \ 0) start_chunk();\n    Slot* s = base + pos++;\n    if (pos == CHUNK_SIZE) {\n\
+    \      ++chunk_id;\n      pos = 0;\n    }\n    return s;\n  }\n};\n#line 3 \"\
+    ds/randomized_bst/rbst_acted_set.hpp\"\n\ntemplate <typename ActedSet, bool PERSISTENT>\n\
+    struct RBST_ActedSet {\n  using Monoid_A = typename ActedSet::Monoid_A;\n  using\
+    \ A = typename ActedSet::A;\n  using S = typename ActedSet::S;\n\n  struct Node\
+    \ {\n    Node *l, *r;\n    S s;\n    A lazy;\n    u32 size;\n    bool rev;\n \
+    \ };\n\n  Node_Pool<Node> pool;\n  using np = Node *;\n\n  void reset() { pool.reset();\
+    \ }\n\n  np new_node(const S &s) {\n    np c = pool.create();\n    c->l = c->r\
+    \ = nullptr;\n    c->s = s, c->lazy = Monoid_A::id();\n    c->size = 1, c->rev\
+    \ = 0;\n    return c;\n  }\n\n  np new_node(const vc<S> &dat) {\n    auto dfs\
+    \ = [&](auto &dfs, u32 l, u32 r) -> np {\n      if (l == r) return nullptr;\n\
+    \      if (r == l + 1) return new_node(dat[l]);\n      u32 m = (l + r) / 2;\n\
+    \      np l_root = dfs(dfs, l, m);\n      np r_root = dfs(dfs, m + 1, r);\n  \
+    \    np root = new_node(dat[m]);\n      root->l = l_root, root->r = r_root;\n\
+    \      update(root);\n      return root;\n    };\n    return dfs(dfs, 0, len(dat));\n\
+    \  }\n\n  np clone(np n) {\n    if (!n || !PERSISTENT) return n;\n    return pool.clone(n);\n\
+    \  }\n\n  np merge(np l_root, np r_root) { return merge_rec(l_root, r_root); }\n\
+    \  np merge3(np a, np b, np c) { return merge(merge(a, b), c); }\n  np merge4(np\
+    \ a, np b, np c, np d) { return merge(merge(merge(a, b), c), d); }\n  pair<np,\
+    \ np> split(np root, u32 k) {\n    if (!root) {\n      assert(k == 0);\n     \
+    \ return {nullptr, nullptr};\n    }\n    assert(0 <= k && k <= root->size);\n\
+    \    return split_rec(root, k);\n  }\n  tuple<np, np, np> split3(np root, u32\
+    \ l, u32 r) {\n    np nm, nr;\n    tie(root, nr) = split(root, r);\n    tie(root,\
+    \ nm) = split(root, l);\n    return {root, nm, nr};\n  }\n  tuple<np, np, np,\
+    \ np> split4(np root, u32 i, u32 j, u32 k) {\n    np d;\n    tie(root, d) = split(root,\
+    \ k);\n    auto [a, b, c] = split3(root, i, j);\n    return {a, b, c, d};\n  }\n\
+    \n  np reverse(np root, u32 l, u32 r) {\n    assert(0 <= l && l <= r && r <= root->size);\n\
+    \    if (r - l <= 1) return root;\n    auto [nl, nm, nr] = split3(root, l, r);\n\
     \    nm->rev ^= 1;\n    swap(nm->l, nm->r);\n    return merge3(nl, nm, nr);\n\
     \  }\n\n  np apply(np root, u32 l, u32 r, const A a) {\n    assert(0 <= l && l\
     \ <= r && r <= root->size);\n    return apply_rec(root, l, r, a);\n  }\n  np apply(np\
@@ -246,7 +255,7 @@ data:
   isVerificationFile: false
   path: ds/randomized_bst/rbst_acted_set.hpp
   requiredBy: []
-  timestamp: '2026-10-15 19:54:56+09:00'
+  timestamp: '2026-12-24 04:52:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/cf702_F.test.cpp
