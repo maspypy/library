@@ -60,7 +60,7 @@ pair<int, int> periodic_extremum_both_comp(int N, F comp) {
   while (1) {
     m = l + (r - l) / 2;
     if (!lt(m, m + 1)) break;
-    if (lt(m, l + 1) ? r : l) = m;
+    (lt(m, l + 1) ? r : l) = m;
   }
 
   // [l,m] で極大点、[m,r] で極小点を探す
