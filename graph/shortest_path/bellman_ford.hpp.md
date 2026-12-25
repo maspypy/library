@@ -171,8 +171,8 @@ data:
   timestamp: '2026-12-06 22:28:16+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
   - test/4_aoj/GRL_1_B.test.cpp
+  - test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
 documentation_of: graph/shortest_path/bellman_ford.hpp
 layout: document
 redirect_from:

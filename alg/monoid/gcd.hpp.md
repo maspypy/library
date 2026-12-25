@@ -40,8 +40,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/1036_4.test.cpp
-  - test/3_yukicoder/1036_2.test.cpp
   - test/3_yukicoder/1036.test.cpp
+  - test/3_yukicoder/1036_2.test.cpp
   - test/3_yukicoder/1036_3.test.cpp
   - test/5_ai_generated_test/segtree_2d_dense_rectangles.test.cpp
 documentation_of: alg/monoid/gcd.hpp
