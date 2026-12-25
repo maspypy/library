@@ -3,12 +3,12 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/incremental_bridge_connectivity_prefixes.test.cpp
     title: test/5_ai_generated_test/incremental_bridge_connectivity_prefixes.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/graph/ds/incremental_bridge_connectivity.hpp
@@ -72,7 +72,7 @@ data:
   path: graph/ds/incremental_bridge_connectivity.hpp
   requiredBy: []
   timestamp: '2026-10-15 19:54:56+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/incremental_bridge_connectivity_prefixes.test.cpp
 documentation_of: graph/ds/incremental_bridge_connectivity.hpp

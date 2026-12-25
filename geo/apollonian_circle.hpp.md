@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: geo/base.hpp
     title: geo/base.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/apollonian_circle_integral_coordinates.test.cpp
     title: test/5_ai_generated_test/apollonian_circle_integral_coordinates.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://codeforces.com/contest/2/problem/C
@@ -92,7 +92,7 @@ data:
   path: geo/apollonian_circle.hpp
   requiredBy: []
   timestamp: '2026-12-04 22:32:58+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/apollonian_circle_integral_coordinates.test.cpp
 documentation_of: geo/apollonian_circle.hpp

@@ -1,20 +1,20 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: geo/base.hpp
     title: geo/base.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: geo/convex_polygon_edge_voronoi.hpp
     title: geo/convex_polygon_edge_voronoi.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
     title: test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/geo/convex_polygon_maximum_incircle.hpp
@@ -160,7 +160,7 @@ data:
   path: geo/convex_polygon_maximum_incircle.hpp
   requiredBy: []
   timestamp: '2026-12-18 12:27:11+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
 documentation_of: geo/convex_polygon_maximum_incircle.hpp
