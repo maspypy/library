@@ -7,7 +7,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/pick_formula.hpp
     title: geo/pick_formula.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []

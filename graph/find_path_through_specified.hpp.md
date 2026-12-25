@@ -1,29 +1,29 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: ds/hashmap.hpp
     title: ds/hashmap.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: graph/base.hpp
     title: graph/base.hpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: nt/GF2.hpp
     title: nt/GF2.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: random/base.hpp
     title: random/base.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/1775.test.cpp
     title: test/3_yukicoder/1775.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/1776.test.cpp
     title: test/3_yukicoder/1776.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/graph/find_path_through_specified.hpp
@@ -186,22 +186,23 @@ data:
     \u308B.\n// {length, first v}. \u306A\u3051\u308C\u3070 {-1,-1}.\n// O(2^K(N+M)L),\
     \ L = shortest path length\ntemplate <typename GT>\npair<int, int> find_path_through_specified(GT&\
     \ G, int s, int t, vc<int> need) {\n  static_assert(!GT::is_directed);\n  int\
-    \ N = G.N;\n  assert(0 <= s && s < N && 0 <= t && t < N);\n  using F = GF2<64>;\n\
-    \  // frm, to, wt\n  vc<tuple<int, int, F>> edges;\n  vc<int> S, T;\n  for (auto&\
-    \ e: G.edges) {\n    int a = e.frm, b = e.to;\n    if ((a == s && b == t) || (a\
-    \ == t && b == s)) {\n      if (need.empty()) return {1, t};\n      continue;\n\
-    \    }\n    if (a == s || b == s) { S.eb(a ^ b ^ s); }\n    if (a == t || b ==\
-    \ t) { T.eb(a ^ b ^ t); }\n    if (a != s && a != t && b != s && b != t) {\n \
-    \     F x = RNG_64();\n      edges.eb(a, b, x), edges.eb(b, a, x);\n    }\n  }\n\
-    \  int K = len(need);\n  vc<int> get(N);\n  FOR(k, K) get[need[k]] = 1 << k;\n\
-    \  int M = len(edges);\n\n  vv(F, dp_e, 1 << K, M);\n  vv(F, dp_v, 1 << K, N);\n\
-    \  for (auto& v: T) dp_v[get[v]][v] = RNG_64();\n  FOR(L, 1, N) {\n    for (auto&\
-    \ v: S) {\n      if (dp_v.back()[v] != F(0)) return {1 + L, v};\n    }\n    vv(F,\
-    \ newdp_e, 1 << K, M);\n    vv(F, newdp_v, 1 << K, N);\n    FOR(s, 1 << K) {\n\
-    \      FOR(m, M) {\n        auto [a, b, c] = edges[m];\n        int t = s | get[b];\n\
-    \        if (get[b] && s == t) continue;\n        F x = (dp_v[s][a] + dp_e[s][m\
-    \ ^ 1]) * c;\n        newdp_e[t][m] += x, newdp_v[t][b] += x;\n      }\n    }\n\
-    \    swap(dp_v, newdp_v), swap(dp_e, newdp_e);\n  }\n  return {-1, -1};\n}\n"
+    \ N = G.N;\n  assert(0 <= s && s < N && 0 <= t && t < N);\n  using F = GF2<0>;\n\
+    \  F::set_K(64);\n  // frm, to, wt\n  vc<tuple<int, int, F>> edges;\n  vc<int>\
+    \ S, T;\n  for (auto& e : G.edges) {\n    int a = e.frm, b = e.to;\n    if ((a\
+    \ == s && b == t) || (a == t && b == s)) {\n      if (need.empty()) return {1,\
+    \ t};\n      continue;\n    }\n    if (a == s || b == s) {\n      S.eb(a ^ b ^\
+    \ s);\n    }\n    if (a == t || b == t) {\n      T.eb(a ^ b ^ t);\n    }\n   \
+    \ if (a != s && a != t && b != s && b != t) {\n      F x = RNG_64();\n      edges.eb(a,\
+    \ b, x), edges.eb(b, a, x);\n    }\n  }\n  int K = len(need);\n  vc<int> get(N);\n\
+    \  FOR(k, K) get[need[k]] = 1 << k;\n  int M = len(edges);\n\n  vv(F, dp_e, 1\
+    \ << K, M);\n  vv(F, dp_v, 1 << K, N);\n  for (auto& v : T) dp_v[get[v]][v] =\
+    \ RNG_64();\n  FOR(L, 1, N) {\n    for (auto& v : S) {\n      if (dp_v.back()[v]\
+    \ != F(0)) return {1 + L, v};\n    }\n    vv(F, newdp_e, 1 << K, M);\n    vv(F,\
+    \ newdp_v, 1 << K, N);\n    FOR(s, 1 << K) {\n      FOR(m, M) {\n        auto\
+    \ [a, b, c] = edges[m];\n        int t = s | get[b];\n        if (get[b] && s\
+    \ == t) continue;\n        F x = (dp_v[s][a] + dp_e[s][m ^ 1]) * c;\n        newdp_e[t][m]\
+    \ += x, newdp_v[t][b] += x;\n      }\n    }\n    swap(dp_v, newdp_v), swap(dp_e,\
+    \ newdp_e);\n  }\n  return {-1, -1};\n}\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/graph/find_path_through_specified.hpp\n\
     #include \"graph/base.hpp\"\n#include \"random/base.hpp\"\n#include \"nt/GF2.hpp\"\
     \n\n// (s,t) path \u3067\u3042\u3063\u3066 need \u3092\u3059\u3079\u3066\u901A\
@@ -210,22 +211,23 @@ data:
     \u308B.\n// {length, first v}. \u306A\u3051\u308C\u3070 {-1,-1}.\n// O(2^K(N+M)L),\
     \ L = shortest path length\ntemplate <typename GT>\npair<int, int> find_path_through_specified(GT&\
     \ G, int s, int t, vc<int> need) {\n  static_assert(!GT::is_directed);\n  int\
-    \ N = G.N;\n  assert(0 <= s && s < N && 0 <= t && t < N);\n  using F = GF2<64>;\n\
-    \  // frm, to, wt\n  vc<tuple<int, int, F>> edges;\n  vc<int> S, T;\n  for (auto&\
-    \ e: G.edges) {\n    int a = e.frm, b = e.to;\n    if ((a == s && b == t) || (a\
-    \ == t && b == s)) {\n      if (need.empty()) return {1, t};\n      continue;\n\
-    \    }\n    if (a == s || b == s) { S.eb(a ^ b ^ s); }\n    if (a == t || b ==\
-    \ t) { T.eb(a ^ b ^ t); }\n    if (a != s && a != t && b != s && b != t) {\n \
-    \     F x = RNG_64();\n      edges.eb(a, b, x), edges.eb(b, a, x);\n    }\n  }\n\
-    \  int K = len(need);\n  vc<int> get(N);\n  FOR(k, K) get[need[k]] = 1 << k;\n\
-    \  int M = len(edges);\n\n  vv(F, dp_e, 1 << K, M);\n  vv(F, dp_v, 1 << K, N);\n\
-    \  for (auto& v: T) dp_v[get[v]][v] = RNG_64();\n  FOR(L, 1, N) {\n    for (auto&\
-    \ v: S) {\n      if (dp_v.back()[v] != F(0)) return {1 + L, v};\n    }\n    vv(F,\
-    \ newdp_e, 1 << K, M);\n    vv(F, newdp_v, 1 << K, N);\n    FOR(s, 1 << K) {\n\
-    \      FOR(m, M) {\n        auto [a, b, c] = edges[m];\n        int t = s | get[b];\n\
-    \        if (get[b] && s == t) continue;\n        F x = (dp_v[s][a] + dp_e[s][m\
-    \ ^ 1]) * c;\n        newdp_e[t][m] += x, newdp_v[t][b] += x;\n      }\n    }\n\
-    \    swap(dp_v, newdp_v), swap(dp_e, newdp_e);\n  }\n  return {-1, -1};\n}"
+    \ N = G.N;\n  assert(0 <= s && s < N && 0 <= t && t < N);\n  using F = GF2<0>;\n\
+    \  F::set_K(64);\n  // frm, to, wt\n  vc<tuple<int, int, F>> edges;\n  vc<int>\
+    \ S, T;\n  for (auto& e : G.edges) {\n    int a = e.frm, b = e.to;\n    if ((a\
+    \ == s && b == t) || (a == t && b == s)) {\n      if (need.empty()) return {1,\
+    \ t};\n      continue;\n    }\n    if (a == s || b == s) {\n      S.eb(a ^ b ^\
+    \ s);\n    }\n    if (a == t || b == t) {\n      T.eb(a ^ b ^ t);\n    }\n   \
+    \ if (a != s && a != t && b != s && b != t) {\n      F x = RNG_64();\n      edges.eb(a,\
+    \ b, x), edges.eb(b, a, x);\n    }\n  }\n  int K = len(need);\n  vc<int> get(N);\n\
+    \  FOR(k, K) get[need[k]] = 1 << k;\n  int M = len(edges);\n\n  vv(F, dp_e, 1\
+    \ << K, M);\n  vv(F, dp_v, 1 << K, N);\n  for (auto& v : T) dp_v[get[v]][v] =\
+    \ RNG_64();\n  FOR(L, 1, N) {\n    for (auto& v : S) {\n      if (dp_v.back()[v]\
+    \ != F(0)) return {1 + L, v};\n    }\n    vv(F, newdp_e, 1 << K, M);\n    vv(F,\
+    \ newdp_v, 1 << K, N);\n    FOR(s, 1 << K) {\n      FOR(m, M) {\n        auto\
+    \ [a, b, c] = edges[m];\n        int t = s | get[b];\n        if (get[b] && s\
+    \ == t) continue;\n        F x = (dp_v[s][a] + dp_e[s][m ^ 1]) * c;\n        newdp_e[t][m]\
+    \ += x, newdp_v[t][b] += x;\n      }\n    }\n    swap(dp_v, newdp_v), swap(dp_e,\
+    \ newdp_e);\n  }\n  return {-1, -1};\n}"
   dependsOn:
   - graph/base.hpp
   - ds/hashmap.hpp
@@ -234,8 +236,8 @@ data:
   isVerificationFile: false
   path: graph/find_path_through_specified.hpp
   requiredBy: []
-  timestamp: '2026-12-26 01:51:22+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  timestamp: '2026-12-26 04:04:29+09:00'
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/1775.test.cpp
   - test/3_yukicoder/1776.test.cpp
