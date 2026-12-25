@@ -15,26 +15,26 @@ data:
     1 + iter\n// \u5E45\u304C 1/phi^{iter} \u500D\u306B\u306A\u308B. iter = 44: 1e-9.\n\
     // https://info.atcoder.jp/entry/algorithm_lectures/extremum_search\ntemplate\
     \ <typename Re, bool MINIMIZE, typename F>\npair<Re, Re> golden_search(F f, Re\
-    \ lx, Re rx, int iter = 50) {\n  Re l = L, r = R;\n  Re t = (3.0 - sqrtl(5)) /\
-    \ 2;\n  Re fm = f(m);\n  FOR(iter) {\n    Re x = (m - l < r - m : r - t * (r -\
-    \ l) : l + t * (r - l));\n    Re fx = f(x);\n    bool better = (MINIMIZE ? fx\
-    \ < fm : fx > fm);\n    if (better) swap(m, x), swap(fm, fx);\n    (x < m ? l\
-    \ : r) = x;\n  }\n  return {fm, m};\n}\n"
+    \ lx, Re rx, int iter = 50) {\n  Re l = lx, r = rx;\n  Re t = (3.0 - sqrtl(5))\
+    \ / 2;\n  Re m = l + t * (r - l);\n  Re fm = f(m);\n  FOR(iter) {\n    Re x =\
+    \ (m - l < r - m ? r - t * (r - l) : l + t * (r - l));\n    Re fx = f(x);\n  \
+    \  bool better = (MINIMIZE ? fx < fm : fx > fm);\n    if (better) swap(m, x),\
+    \ swap(fm, fx);\n    (x < m ? l : r) = x;\n  }\n  return {fm, m};\n}\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/other/golden_search.hpp\n\
     \n// return : (fx, x)\n// f \u304C\u8A55\u4FA1\u3055\u308C\u308B\u56DE\u6570\uFF1A\
     1 + iter\n// \u5E45\u304C 1/phi^{iter} \u500D\u306B\u306A\u308B. iter = 44: 1e-9.\n\
     // https://info.atcoder.jp/entry/algorithm_lectures/extremum_search\ntemplate\
     \ <typename Re, bool MINIMIZE, typename F>\npair<Re, Re> golden_search(F f, Re\
-    \ lx, Re rx, int iter = 50) {\n  Re l = L, r = R;\n  Re t = (3.0 - sqrtl(5)) /\
-    \ 2;\n  Re fm = f(m);\n  FOR(iter) {\n    Re x = (m - l < r - m : r - t * (r -\
-    \ l) : l + t * (r - l));\n    Re fx = f(x);\n    bool better = (MINIMIZE ? fx\
-    \ < fm : fx > fm);\n    if (better) swap(m, x), swap(fm, fx);\n    (x < m ? l\
-    \ : r) = x;\n  }\n  return {fm, m};\n}"
+    \ lx, Re rx, int iter = 50) {\n  Re l = lx, r = rx;\n  Re t = (3.0 - sqrtl(5))\
+    \ / 2;\n  Re m = l + t * (r - l);\n  Re fm = f(m);\n  FOR(iter) {\n    Re x =\
+    \ (m - l < r - m ? r - t * (r - l) : l + t * (r - l));\n    Re fx = f(x);\n  \
+    \  bool better = (MINIMIZE ? fx < fm : fx > fm);\n    if (better) swap(m, x),\
+    \ swap(fm, fx);\n    (x < m ? l : r) = x;\n  }\n  return {fm, m};\n}"
   dependsOn: []
   isVerificationFile: false
   path: other/golden_search.hpp
   requiredBy: []
-  timestamp: '2026-12-22 08:55:35+09:00'
+  timestamp: '2026-12-25 19:34:23+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: other/golden_search.hpp
