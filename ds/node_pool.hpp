@@ -1,6 +1,5 @@
 // Source: https://github.com/maspypy/library/blob/main/ds/node_pool.hpp
 
-// Source: https://github.com/maspypy/library/blob/main/ds/node_pool.hpp
 // マルチテストケースでも確保済み chunk を再利用する
 // reset() と ~Node_Pool() は生存中の Node のデストラクタを呼ばない。
 // 破棄処理が必要な Node は事前に destroy() すること。

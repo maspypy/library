@@ -1,3 +1,4 @@
+// Source: https://github.com/maspypy/library/blob/main/ds/weight_balanced_leafy_tree/wblt.hpp
 #pragma once
 #include "ds/node_pool.hpp"
 

@@ -1,3 +1,4 @@
+// Source: https://github.com/maspypy/library/blob/main/enumerate/triangulation.hpp
 // f(vc<array<int,3>> tris, bool& end)
 template <typename F>
 void enumerate_triangulation(int N, F f) {

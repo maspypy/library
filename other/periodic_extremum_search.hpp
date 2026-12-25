@@ -1,3 +1,4 @@
+// Source: https://github.com/maspypy/library/blob/main/other/periodic_extremum_search.hpp
 // https://info.atcoder.jp/entry/algorithm_lectures/extremum_search
 // N >= 1. f, comp に渡す添字は [0,N). 単峰性は不要。
 
