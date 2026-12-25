@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: ds/node_pool.hpp
     title: ds/node_pool.hpp
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: convex/slope_trick/slope_trick_super.hpp
     title: convex/slope_trick/slope_trick_super.hpp
   - icon: ':heavy_check_mark:'
@@ -48,7 +48,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/polygon_triangulation.test.cpp
     title: test/1_mytest/polygon_triangulation.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_mytest/slope_super.test.cpp
     title: test/1_mytest/slope_super.test.cpp
   - icon: ':heavy_check_mark:'
@@ -78,9 +78,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
     title: test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/ds/splaytree/splaytree.hpp
@@ -256,37 +256,37 @@ data:
     \ &root, const F &check) {\n    if (!root) return nullptr;\n    assert(!root->p);\n\
     \    using Mono = typename Node::Monoid_X;\n    X prod = Mono::id();\n    np c\
     \ = root, last_ok = nullptr;\n    while (c) {\n      root = c;\n      c->push();\n\
-    \      X lprod = prod;\n      if (c->l) lprod = Mono::op(lprod, c->l->prod);\n\
-    \      lprod = Mono::op(lprod, c->x);\n      if (check(lprod)) {\n        prod\
-    \ = lprod;\n        last_ok = c;\n        c = c->r;\n      } else {\n        c\
-    \ = c->l;\n      }\n    }\n    splay(root, true);\n    return last_ok;\n  }\n\n\
-    \  // a, b \u306F comp \u306B\u95A2\u3057\u3066\u30BD\u30FC\u30C8\u6E08\u307F\u3002\
-    \u91CD\u8907\u3092\u8A31\u3059\u3002\n  // \u511F\u5374 O(k log N), k \u306F meld\
-    \ \u5F8C\u306E\u540C\u4E00\u5165\u529B\u6728\u7531\u6765\u306E\u9023\u7D9A\u30D6\
-    \u30ED\u30C3\u30AF\u6570\u3002\n  // [0,V) \u306E\u6574\u6570\u30AD\u30FC\u3060\
-    \u3051\u3067\u6BD4\u8F03\u3059\u308B\u3068\u304D\u3001\n  // split, shift, meld\
-    \ \u306E Q \u56DE\u306E\u53CD\u5FA9\u306F O((N+Q) log(V+1) log N).\n  template\
-    \ <typename F>\n  np meld(np a, np b, F comp) {\n    if (!a) return b;\n    if\
-    \ (!b) return a;\n    assert(!a->p && !b->p);\n\n    splay_kth(a, 0);\n    splay_kth(b,\
-    \ 0);\n    if (comp(b->x, a->x)) swap(a, b);\n\n    np res = nullptr;\n    while\
-    \ (1) {\n      // a, b \u306F\u6700\u5C0F\u8981\u7D20\u304C\u6839\u3001a->x <=\
-    \ b->x\n      np c = a->r;\n      np l = nullptr, r = nullptr;\n      if (c) {\n\
-    \        c->p = nullptr;\n        while (1) {\n          c->push();\n        \
-    \  if (comp(b->x, c->x)) {\n            if (c->l) {\n              c = c->l;\n\
-    \              continue;\n            }\n            // c \u306F\u6700\u521D\u306E\
-    \ ng\n            if (c->p) splay(c, true);\n            r = c;\n            l\
-    \ = c->l;\n            if (l) {\n              l->p = nullptr;\n             \
-    \ c->l = nullptr;\n              c->update();\n            }\n            break;\n\
-    \          } else {\n            if (c->r) {\n              c = c->r;\n      \
-    \        continue;\n            }\n            // c \u306F\u6700\u5F8C\u306E ok\n\
-    \            if (c->p) splay(c, true);\n            l = c;\n            r = c->r;\n\
-    \            if (r) {\n              r->p = nullptr;\n              c->r = nullptr;\n\
-    \              c->update();\n              splay_kth(r, 0);\n            }\n \
-    \           break;\n          }\n        }\n      }\n      a->l = res, a->r =\
-    \ l;\n      if (res) res->p = a;\n      if (l) l->p = a;\n      a->update();\n\
-    \      res = a;\n\n      if (!r) {\n        b->l = res;\n        res->p = b;\n\
-    \        b->update();\n        return b;\n      }\n      a = b, b = r;\n    }\n\
-    \  }\n};\n"
+    \      np tmp = c->r;\n      c->r = nullptr;\n      c->update();\n      X lprod\
+    \ = Mono::op(prod, c->prod);\n      c->r = tmp;\n      c->update();\n      if\
+    \ (check(lprod)) {\n        prod = lprod;\n        last_ok = c;\n        c = c->r;\n\
+    \      } else {\n        c = c->l;\n      }\n    }\n    splay(root, true);\n \
+    \   return last_ok;\n  }\n\n  // a, b \u306F comp \u306B\u95A2\u3057\u3066\u30BD\
+    \u30FC\u30C8\u6E08\u307F\u3002\u91CD\u8907\u3092\u8A31\u3059\u3002\n  // \u511F\
+    \u5374 O(k log N), k \u306F meld \u5F8C\u306E\u540C\u4E00\u5165\u529B\u6728\u7531\
+    \u6765\u306E\u9023\u7D9A\u30D6\u30ED\u30C3\u30AF\u6570\u3002\n  // [0,V) \u306E\
+    \u6574\u6570\u30AD\u30FC\u3060\u3051\u3067\u6BD4\u8F03\u3059\u308B\u3068\u304D\
+    \u3001\n  // split, shift, meld \u306E Q \u56DE\u306E\u53CD\u5FA9\u306F O((N+Q)\
+    \ log(V+1) log N).\n  template <typename F>\n  np meld(np a, np b, F comp) {\n\
+    \    if (!a) return b;\n    if (!b) return a;\n    assert(!a->p && !b->p);\n\n\
+    \    splay_kth(a, 0);\n    splay_kth(b, 0);\n    if (comp(b->x, a->x)) swap(a,\
+    \ b);\n\n    np res = nullptr;\n    while (1) {\n      // a, b \u306F\u6700\u5C0F\
+    \u8981\u7D20\u304C\u6839\u3001a->x <= b->x\n      np c = a->r;\n      np l = nullptr,\
+    \ r = nullptr;\n      if (c) {\n        c->p = nullptr;\n        while (1) {\n\
+    \          c->push();\n          if (comp(b->x, c->x)) {\n            if (c->l)\
+    \ {\n              c = c->l;\n              continue;\n            }\n       \
+    \     // c \u306F\u6700\u521D\u306E ng\n            if (c->p) splay(c, true);\n\
+    \            r = c;\n            l = c->l;\n            if (l) {\n           \
+    \   l->p = nullptr;\n              c->l = nullptr;\n              c->update();\n\
+    \            }\n            break;\n          } else {\n            if (c->r)\
+    \ {\n              c = c->r;\n              continue;\n            }\n       \
+    \     // c \u306F\u6700\u5F8C\u306E ok\n            if (c->p) splay(c, true);\n\
+    \            l = c;\n            r = c->r;\n            if (r) {\n           \
+    \   r->p = nullptr;\n              c->r = nullptr;\n              c->update();\n\
+    \              splay_kth(r, 0);\n            }\n            break;\n         \
+    \ }\n        }\n      }\n      a->l = res, a->r = l;\n      if (res) res->p =\
+    \ a;\n      if (l) l->p = a;\n      a->update();\n      res = a;\n\n      if (!r)\
+    \ {\n        b->l = res;\n        res->p = b;\n        b->update();\n        return\
+    \ b;\n      }\n      a = b, b = r;\n    }\n  }\n};\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/ds/splaytree/splaytree.hpp\n\
     #include \"ds/node_pool.hpp\"\n\n// Node \u578B\u3092\u5225\u306B\u5B9A\u7FA9\u3057\
     \u3066\u4F7F\u3046\ntemplate <typename Node>\nstruct SplayTree {\n  Node_Pool<Node>\
@@ -423,37 +423,37 @@ data:
     \ &root, const F &check) {\n    if (!root) return nullptr;\n    assert(!root->p);\n\
     \    using Mono = typename Node::Monoid_X;\n    X prod = Mono::id();\n    np c\
     \ = root, last_ok = nullptr;\n    while (c) {\n      root = c;\n      c->push();\n\
-    \      X lprod = prod;\n      if (c->l) lprod = Mono::op(lprod, c->l->prod);\n\
-    \      lprod = Mono::op(lprod, c->x);\n      if (check(lprod)) {\n        prod\
-    \ = lprod;\n        last_ok = c;\n        c = c->r;\n      } else {\n        c\
-    \ = c->l;\n      }\n    }\n    splay(root, true);\n    return last_ok;\n  }\n\n\
-    \  // a, b \u306F comp \u306B\u95A2\u3057\u3066\u30BD\u30FC\u30C8\u6E08\u307F\u3002\
-    \u91CD\u8907\u3092\u8A31\u3059\u3002\n  // \u511F\u5374 O(k log N), k \u306F meld\
-    \ \u5F8C\u306E\u540C\u4E00\u5165\u529B\u6728\u7531\u6765\u306E\u9023\u7D9A\u30D6\
-    \u30ED\u30C3\u30AF\u6570\u3002\n  // [0,V) \u306E\u6574\u6570\u30AD\u30FC\u3060\
-    \u3051\u3067\u6BD4\u8F03\u3059\u308B\u3068\u304D\u3001\n  // split, shift, meld\
-    \ \u306E Q \u56DE\u306E\u53CD\u5FA9\u306F O((N+Q) log(V+1) log N).\n  template\
-    \ <typename F>\n  np meld(np a, np b, F comp) {\n    if (!a) return b;\n    if\
-    \ (!b) return a;\n    assert(!a->p && !b->p);\n\n    splay_kth(a, 0);\n    splay_kth(b,\
-    \ 0);\n    if (comp(b->x, a->x)) swap(a, b);\n\n    np res = nullptr;\n    while\
-    \ (1) {\n      // a, b \u306F\u6700\u5C0F\u8981\u7D20\u304C\u6839\u3001a->x <=\
-    \ b->x\n      np c = a->r;\n      np l = nullptr, r = nullptr;\n      if (c) {\n\
-    \        c->p = nullptr;\n        while (1) {\n          c->push();\n        \
-    \  if (comp(b->x, c->x)) {\n            if (c->l) {\n              c = c->l;\n\
-    \              continue;\n            }\n            // c \u306F\u6700\u521D\u306E\
-    \ ng\n            if (c->p) splay(c, true);\n            r = c;\n            l\
-    \ = c->l;\n            if (l) {\n              l->p = nullptr;\n             \
-    \ c->l = nullptr;\n              c->update();\n            }\n            break;\n\
-    \          } else {\n            if (c->r) {\n              c = c->r;\n      \
-    \        continue;\n            }\n            // c \u306F\u6700\u5F8C\u306E ok\n\
-    \            if (c->p) splay(c, true);\n            l = c;\n            r = c->r;\n\
-    \            if (r) {\n              r->p = nullptr;\n              c->r = nullptr;\n\
-    \              c->update();\n              splay_kth(r, 0);\n            }\n \
-    \           break;\n          }\n        }\n      }\n      a->l = res, a->r =\
-    \ l;\n      if (res) res->p = a;\n      if (l) l->p = a;\n      a->update();\n\
-    \      res = a;\n\n      if (!r) {\n        b->l = res;\n        res->p = b;\n\
-    \        b->update();\n        return b;\n      }\n      a = b, b = r;\n    }\n\
-    \  }\n};"
+    \      np tmp = c->r;\n      c->r = nullptr;\n      c->update();\n      X lprod\
+    \ = Mono::op(prod, c->prod);\n      c->r = tmp;\n      c->update();\n      if\
+    \ (check(lprod)) {\n        prod = lprod;\n        last_ok = c;\n        c = c->r;\n\
+    \      } else {\n        c = c->l;\n      }\n    }\n    splay(root, true);\n \
+    \   return last_ok;\n  }\n\n  // a, b \u306F comp \u306B\u95A2\u3057\u3066\u30BD\
+    \u30FC\u30C8\u6E08\u307F\u3002\u91CD\u8907\u3092\u8A31\u3059\u3002\n  // \u511F\
+    \u5374 O(k log N), k \u306F meld \u5F8C\u306E\u540C\u4E00\u5165\u529B\u6728\u7531\
+    \u6765\u306E\u9023\u7D9A\u30D6\u30ED\u30C3\u30AF\u6570\u3002\n  // [0,V) \u306E\
+    \u6574\u6570\u30AD\u30FC\u3060\u3051\u3067\u6BD4\u8F03\u3059\u308B\u3068\u304D\
+    \u3001\n  // split, shift, meld \u306E Q \u56DE\u306E\u53CD\u5FA9\u306F O((N+Q)\
+    \ log(V+1) log N).\n  template <typename F>\n  np meld(np a, np b, F comp) {\n\
+    \    if (!a) return b;\n    if (!b) return a;\n    assert(!a->p && !b->p);\n\n\
+    \    splay_kth(a, 0);\n    splay_kth(b, 0);\n    if (comp(b->x, a->x)) swap(a,\
+    \ b);\n\n    np res = nullptr;\n    while (1) {\n      // a, b \u306F\u6700\u5C0F\
+    \u8981\u7D20\u304C\u6839\u3001a->x <= b->x\n      np c = a->r;\n      np l = nullptr,\
+    \ r = nullptr;\n      if (c) {\n        c->p = nullptr;\n        while (1) {\n\
+    \          c->push();\n          if (comp(b->x, c->x)) {\n            if (c->l)\
+    \ {\n              c = c->l;\n              continue;\n            }\n       \
+    \     // c \u306F\u6700\u521D\u306E ng\n            if (c->p) splay(c, true);\n\
+    \            r = c;\n            l = c->l;\n            if (l) {\n           \
+    \   l->p = nullptr;\n              c->l = nullptr;\n              c->update();\n\
+    \            }\n            break;\n          } else {\n            if (c->r)\
+    \ {\n              c = c->r;\n              continue;\n            }\n       \
+    \     // c \u306F\u6700\u5F8C\u306E ok\n            if (c->p) splay(c, true);\n\
+    \            l = c;\n            r = c->r;\n            if (r) {\n           \
+    \   r->p = nullptr;\n              c->r = nullptr;\n              c->update();\n\
+    \              splay_kth(r, 0);\n            }\n            break;\n         \
+    \ }\n        }\n      }\n      a->l = res, a->r = l;\n      if (res) res->p =\
+    \ a;\n      if (l) l->p = a;\n      a->update();\n      res = a;\n\n      if (!r)\
+    \ {\n        b->l = res;\n        res->p = b;\n        b->update();\n        return\
+    \ b;\n      }\n      a = b, b = r;\n    }\n  }\n};"
   dependsOn:
   - ds/node_pool.hpp
   isVerificationFile: false
@@ -471,8 +471,8 @@ data:
   - geo/polygon_triangulation.hpp
   - convex/slope_trick/slope_trick_super.hpp
   - seq/cycle_decomposition.hpp
-  timestamp: '2026-12-26 01:51:22+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  timestamp: '2026-12-26 03:54:49+09:00'
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/1441.test.cpp
   - test/1_mytest/splay_monoid.test.cpp

@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: ds/node_pool.hpp
     title: ds/node_pool.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: ds/splaytree/splaytree.hpp
     title: ds/splaytree/splaytree.hpp
   _extendedRequiredBy:
@@ -197,53 +197,54 @@ data:
     \ &root, const F &check) {\n    if (!root) return nullptr;\n    assert(!root->p);\n\
     \    using Mono = typename Node::Monoid_X;\n    X prod = Mono::id();\n    np c\
     \ = root, last_ok = nullptr;\n    while (c) {\n      root = c;\n      c->push();\n\
-    \      X lprod = prod;\n      if (c->l) lprod = Mono::op(lprod, c->l->prod);\n\
-    \      lprod = Mono::op(lprod, c->x);\n      if (check(lprod)) {\n        prod\
-    \ = lprod;\n        last_ok = c;\n        c = c->r;\n      } else {\n        c\
-    \ = c->l;\n      }\n    }\n    splay(root, true);\n    return last_ok;\n  }\n\n\
-    \  // a, b \u306F comp \u306B\u95A2\u3057\u3066\u30BD\u30FC\u30C8\u6E08\u307F\u3002\
-    \u91CD\u8907\u3092\u8A31\u3059\u3002\n  // \u511F\u5374 O(k log N), k \u306F meld\
-    \ \u5F8C\u306E\u540C\u4E00\u5165\u529B\u6728\u7531\u6765\u306E\u9023\u7D9A\u30D6\
-    \u30ED\u30C3\u30AF\u6570\u3002\n  // [0,V) \u306E\u6574\u6570\u30AD\u30FC\u3060\
-    \u3051\u3067\u6BD4\u8F03\u3059\u308B\u3068\u304D\u3001\n  // split, shift, meld\
-    \ \u306E Q \u56DE\u306E\u53CD\u5FA9\u306F O((N+Q) log(V+1) log N).\n  template\
-    \ <typename F>\n  np meld(np a, np b, F comp) {\n    if (!a) return b;\n    if\
-    \ (!b) return a;\n    assert(!a->p && !b->p);\n\n    splay_kth(a, 0);\n    splay_kth(b,\
-    \ 0);\n    if (comp(b->x, a->x)) swap(a, b);\n\n    np res = nullptr;\n    while\
-    \ (1) {\n      // a, b \u306F\u6700\u5C0F\u8981\u7D20\u304C\u6839\u3001a->x <=\
-    \ b->x\n      np c = a->r;\n      np l = nullptr, r = nullptr;\n      if (c) {\n\
-    \        c->p = nullptr;\n        while (1) {\n          c->push();\n        \
-    \  if (comp(b->x, c->x)) {\n            if (c->l) {\n              c = c->l;\n\
-    \              continue;\n            }\n            // c \u306F\u6700\u521D\u306E\
-    \ ng\n            if (c->p) splay(c, true);\n            r = c;\n            l\
-    \ = c->l;\n            if (l) {\n              l->p = nullptr;\n             \
-    \ c->l = nullptr;\n              c->update();\n            }\n            break;\n\
-    \          } else {\n            if (c->r) {\n              c = c->r;\n      \
-    \        continue;\n            }\n            // c \u306F\u6700\u5F8C\u306E ok\n\
-    \            if (c->p) splay(c, true);\n            l = c;\n            r = c->r;\n\
-    \            if (r) {\n              r->p = nullptr;\n              c->r = nullptr;\n\
-    \              c->update();\n              splay_kth(r, 0);\n            }\n \
-    \           break;\n          }\n        }\n      }\n      a->l = res, a->r =\
-    \ l;\n      if (res) res->p = a;\n      if (l) l->p = a;\n      a->update();\n\
-    \      res = a;\n\n      if (!r) {\n        b->l = res;\n        res->p = b;\n\
-    \        b->update();\n        return b;\n      }\n      a = b, b = r;\n    }\n\
-    \  }\n};\n#line 3 \"ds/splaytree/splaytree_basic.hpp\"\n\nnamespace SplayTreeNodes\
-    \ {\ntemplate <typename S>\nstruct Node_Basic {\n  using value_type = S;\n  using\
-    \ operator_type = int;\n  using np = Node_Basic *;\n\n  np p, l, r;\n  bool rev;\n\
-    \  S x;\n  u32 size;\n\n  static void new_node(np n, const S &x) {\n    n->p =\
-    \ n->l = n->r = nullptr;\n    n->x = x, n->size = 1, n->rev = 0;\n  }\n\n  void\
-    \ update() {\n    size = 1;\n    if (l) {\n      size += l->size;\n    }\n   \
-    \ if (r) {\n      size += r->size;\n    }\n  }\n\n  void push() {\n    if (rev)\
-    \ {\n      if (l) {\n        l->rev ^= 1, swap(l->l, l->r);\n      }\n      if\
-    \ (r) {\n        r->rev ^= 1, swap(r->l, r->r);\n      }\n      rev = 0;\n   \
-    \ }\n  }\n\n  // update, push \u4EE5\u5916\u3067\u547C\u3070\u308C\u308B\u3082\
-    \u306E\u306F\u3001splay \u5F8C\u3067\u3042\u308B\u3053\u3068\u304C\u60F3\u5B9A\
-    \u3055\u308C\u3066\u3044\u308B\u3002\n  // \u3057\u305F\u304C\u3063\u3066\u305D\
-    \u306E\u6642\u70B9\u3067 update, push \u6E08\u3067\u3042\u308B\u3053\u3068\u3092\
-    \u4EEE\u5B9A\u3057\u3066\u3088\u3044\u3002\n  S get() { return x; }\n  void set(const\
-    \ S &xx) {\n    x = xx;\n    update();\n  }\n  void reverse() {\n    swap(l, r);\n\
-    \    rev ^= 1;\n  }\n};\ntemplate <typename S>\nusing SplayTree_Basic = SplayTree<Node_Basic<S>>;\n\
-    }  // namespace SplayTreeNodes\n\nusing SplayTreeNodes::SplayTree_Basic;\n"
+    \      np tmp = c->r;\n      c->r = nullptr;\n      c->update();\n      X lprod\
+    \ = Mono::op(prod, c->prod);\n      c->r = tmp;\n      c->update();\n      if\
+    \ (check(lprod)) {\n        prod = lprod;\n        last_ok = c;\n        c = c->r;\n\
+    \      } else {\n        c = c->l;\n      }\n    }\n    splay(root, true);\n \
+    \   return last_ok;\n  }\n\n  // a, b \u306F comp \u306B\u95A2\u3057\u3066\u30BD\
+    \u30FC\u30C8\u6E08\u307F\u3002\u91CD\u8907\u3092\u8A31\u3059\u3002\n  // \u511F\
+    \u5374 O(k log N), k \u306F meld \u5F8C\u306E\u540C\u4E00\u5165\u529B\u6728\u7531\
+    \u6765\u306E\u9023\u7D9A\u30D6\u30ED\u30C3\u30AF\u6570\u3002\n  // [0,V) \u306E\
+    \u6574\u6570\u30AD\u30FC\u3060\u3051\u3067\u6BD4\u8F03\u3059\u308B\u3068\u304D\
+    \u3001\n  // split, shift, meld \u306E Q \u56DE\u306E\u53CD\u5FA9\u306F O((N+Q)\
+    \ log(V+1) log N).\n  template <typename F>\n  np meld(np a, np b, F comp) {\n\
+    \    if (!a) return b;\n    if (!b) return a;\n    assert(!a->p && !b->p);\n\n\
+    \    splay_kth(a, 0);\n    splay_kth(b, 0);\n    if (comp(b->x, a->x)) swap(a,\
+    \ b);\n\n    np res = nullptr;\n    while (1) {\n      // a, b \u306F\u6700\u5C0F\
+    \u8981\u7D20\u304C\u6839\u3001a->x <= b->x\n      np c = a->r;\n      np l = nullptr,\
+    \ r = nullptr;\n      if (c) {\n        c->p = nullptr;\n        while (1) {\n\
+    \          c->push();\n          if (comp(b->x, c->x)) {\n            if (c->l)\
+    \ {\n              c = c->l;\n              continue;\n            }\n       \
+    \     // c \u306F\u6700\u521D\u306E ng\n            if (c->p) splay(c, true);\n\
+    \            r = c;\n            l = c->l;\n            if (l) {\n           \
+    \   l->p = nullptr;\n              c->l = nullptr;\n              c->update();\n\
+    \            }\n            break;\n          } else {\n            if (c->r)\
+    \ {\n              c = c->r;\n              continue;\n            }\n       \
+    \     // c \u306F\u6700\u5F8C\u306E ok\n            if (c->p) splay(c, true);\n\
+    \            l = c;\n            r = c->r;\n            if (r) {\n           \
+    \   r->p = nullptr;\n              c->r = nullptr;\n              c->update();\n\
+    \              splay_kth(r, 0);\n            }\n            break;\n         \
+    \ }\n        }\n      }\n      a->l = res, a->r = l;\n      if (res) res->p =\
+    \ a;\n      if (l) l->p = a;\n      a->update();\n      res = a;\n\n      if (!r)\
+    \ {\n        b->l = res;\n        res->p = b;\n        b->update();\n        return\
+    \ b;\n      }\n      a = b, b = r;\n    }\n  }\n};\n#line 3 \"ds/splaytree/splaytree_basic.hpp\"\
+    \n\nnamespace SplayTreeNodes {\ntemplate <typename S>\nstruct Node_Basic {\n \
+    \ using value_type = S;\n  using operator_type = int;\n  using np = Node_Basic\
+    \ *;\n\n  np p, l, r;\n  bool rev;\n  S x;\n  u32 size;\n\n  static void new_node(np\
+    \ n, const S &x) {\n    n->p = n->l = n->r = nullptr;\n    n->x = x, n->size =\
+    \ 1, n->rev = 0;\n  }\n\n  void update() {\n    size = 1;\n    if (l) {\n    \
+    \  size += l->size;\n    }\n    if (r) {\n      size += r->size;\n    }\n  }\n\
+    \n  void push() {\n    if (rev) {\n      if (l) {\n        l->rev ^= 1, swap(l->l,\
+    \ l->r);\n      }\n      if (r) {\n        r->rev ^= 1, swap(r->l, r->r);\n  \
+    \    }\n      rev = 0;\n    }\n  }\n\n  // update, push \u4EE5\u5916\u3067\u547C\
+    \u3070\u308C\u308B\u3082\u306E\u306F\u3001splay \u5F8C\u3067\u3042\u308B\u3053\
+    \u3068\u304C\u60F3\u5B9A\u3055\u308C\u3066\u3044\u308B\u3002\n  // \u3057\u305F\
+    \u304C\u3063\u3066\u305D\u306E\u6642\u70B9\u3067 update, push \u6E08\u3067\u3042\
+    \u308B\u3053\u3068\u3092\u4EEE\u5B9A\u3057\u3066\u3088\u3044\u3002\n  S get()\
+    \ { return x; }\n  void set(const S &xx) {\n    x = xx;\n    update();\n  }\n\
+    \  void reverse() {\n    swap(l, r);\n    rev ^= 1;\n  }\n};\ntemplate <typename\
+    \ S>\nusing SplayTree_Basic = SplayTree<Node_Basic<S>>;\n}  // namespace SplayTreeNodes\n\
+    \nusing SplayTreeNodes::SplayTree_Basic;\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/ds/splaytree/splaytree_basic.hpp\n\
     #include \"ds/splaytree/splaytree.hpp\"\n\nnamespace SplayTreeNodes {\ntemplate\
     \ <typename S>\nstruct Node_Basic {\n  using value_type = S;\n  using operator_type\
@@ -270,7 +271,7 @@ data:
   requiredBy:
   - geo/polygon_triangulation.hpp
   - seq/cycle_decomposition.hpp
-  timestamp: '2026-12-26 01:51:22+09:00'
+  timestamp: '2026-12-26 03:54:49+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/polygon_triangulation.test.cpp
