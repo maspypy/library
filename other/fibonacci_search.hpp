@@ -10,18 +10,13 @@ pair<T, ll> fibonacci_search(F f, ll L, ll R) {
   while (a + b < R - L + 1) tie(a, b) = mp(b, a + b);
   ll l = L - 1, m = L - 1 + a, r = L - 1 + a + b;
   // f(l)>=f(m)<=f(r)
-  auto get = [&](ll x) -> T {
-    if (R < x) return infty<T>;
-    return (MINIMIZE ? f(x) : -f(x));
-  };
   T fm = f(m);
   while (1) {
     ll x = l + r - m;
     T fx = f(x);
-    if (fx < fm) {
-      swap(m, x), swap(fm, fx);
-    }
+    bool change = (MINIMIZE ? fx < fm : fx > fm);
+    if (change) swap(m, x), swap(fm, fx);
     (x < m ? l : r) = x;
   }
-  return (MINIMIZE ? {fm, m} : {-fm, m});
+  return (MINIMIZE ? pair<T, ll>{fm, m} : pair<T, ll>{-fm, m});
 }
