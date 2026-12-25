@@ -374,9 +374,12 @@ struct SplayTree {
     while (c) {
       root = c;
       c->push();
-      X lprod = prod;
-      if (c->l) lprod = Mono::op(lprod, c->l->prod);
-      lprod = Mono::op(lprod, c->x);
+      np tmp = c->r;
+      c->r = nullptr;
+      c->update();
+      X lprod = Mono::op(prod, c->prod);
+      c->r = tmp;
+      c->update();
       if (check(lprod)) {
         prod = lprod;
         last_ok = c;
