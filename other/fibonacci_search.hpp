@@ -4,19 +4,23 @@
 // [L, R) での極小値をひとつ求める、単峰は不要
 // https://info.atcoder.jp/entry/algorithm_lectures/extremum_search
 template <typename T, bool MINIMIZE, typename F>
-pair<T, ll> fibonacci_search(F f, ll L, ll R) {
+pair<T, i128> fibonacci_search(F f, i128 L, i128 R) {
   assert(L < R);
-  ll a = 1, b = 1;
+  i128 a = 1, b = 1;
   while (a + b < R - L + 1) tie(a, b) = mp(b, a + b);
-  ll l = L - 1, m = L - 1 + a, r = L - 1 + a + b;
-  // f(l)>=f(m)<=f(r)
+
+  i128 l = i128(L) - 1;
+  i128 m = l + a, r = m + b;
   T fm = f(m);
-  while (1) {
-    ll x = l + r - m;
-    T fx = f(x);
-    bool change = (MINIMIZE ? fx < fm : fx > fm);
-    if (change) swap(m, x), swap(fm, fx);
+
+  while (r - l > 2) {
+    i128 x = l + r - m;
+    if (x < R) {
+      T fx = f(x);
+      bool change = (MINIMIZE ? fx < fm : fx > fm);
+      if (change) swap(m, x), swap(fm, fx);
+    }
     (x < m ? l : r) = x;
   }
-  return (MINIMIZE ? pair<T, ll>{fm, m} : pair<T, ll>{-fm, m});
+  return {fm, m};
 }
