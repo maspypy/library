@@ -9,12 +9,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/binary_trie_compressed_full_width.test.cpp
     title: test/5_ai_generated_test/binary_trie_compressed_full_width.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/binary_trie_compressed_split.test.cpp
     title: test/5_ai_generated_test/binary_trie_compressed_split.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/ds/binary_trie_compressed.hpp
@@ -186,7 +186,7 @@ data:
   path: ds/binary_trie_compressed.hpp
   requiredBy: []
   timestamp: '2026-12-26 01:51:22+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/binary_trie_compressed_full_width.test.cpp
   - test/5_ai_generated_test/binary_trie_compressed_split.test.cpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: ds/binary_trie_compressed.hpp
     title: ds/binary_trie_compressed.hpp
   - icon: ':question:'
