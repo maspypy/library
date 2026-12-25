@@ -12,18 +12,23 @@ pair<int, int> find_path_through_specified(GT& G, int s, int t, vc<int> need) {
   static_assert(!GT::is_directed);
   int N = G.N;
   assert(0 <= s && s < N && 0 <= t && t < N);
-  using F = GF2<64>;
+  using F = GF2<0>;
+  F::set_K(64);
   // frm, to, wt
   vc<tuple<int, int, F>> edges;
   vc<int> S, T;
-  for (auto& e: G.edges) {
+  for (auto& e : G.edges) {
     int a = e.frm, b = e.to;
     if ((a == s && b == t) || (a == t && b == s)) {
       if (need.empty()) return {1, t};
       continue;
     }
-    if (a == s || b == s) { S.eb(a ^ b ^ s); }
-    if (a == t || b == t) { T.eb(a ^ b ^ t); }
+    if (a == s || b == s) {
+      S.eb(a ^ b ^ s);
+    }
+    if (a == t || b == t) {
+      T.eb(a ^ b ^ t);
+    }
     if (a != s && a != t && b != s && b != t) {
       F x = RNG_64();
       edges.eb(a, b, x), edges.eb(b, a, x);
@@ -36,9 +41,9 @@ pair<int, int> find_path_through_specified(GT& G, int s, int t, vc<int> need) {
 
   vv(F, dp_e, 1 << K, M);
   vv(F, dp_v, 1 << K, N);
-  for (auto& v: T) dp_v[get[v]][v] = RNG_64();
+  for (auto& v : T) dp_v[get[v]][v] = RNG_64();
   FOR(L, 1, N) {
-    for (auto& v: S) {
+    for (auto& v : S) {
       if (dp_v.back()[v] != F(0)) return {1 + L, v};
     }
     vv(F, newdp_e, 1 << K, M);
