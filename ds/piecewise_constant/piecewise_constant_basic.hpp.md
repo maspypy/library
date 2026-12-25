@@ -4,7 +4,7 @@ data:
   - icon: ':question:'
     path: ds/node_pool.hpp
     title: ds/node_pool.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: ds/piecewise_constant/piecewise_constant.hpp
     title: ds/piecewise_constant/piecewise_constant.hpp
   - icon: ':question:'
@@ -12,12 +12,12 @@ data:
     title: ds/splaytree/splaytree.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
     title: test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/ds/piecewise_constant/piecewise_constant_basic.hpp
@@ -379,7 +379,7 @@ data:
   path: ds/piecewise_constant/piecewise_constant_basic.hpp
   requiredBy: []
   timestamp: '2026-12-24 04:52:25+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
 documentation_of: ds/piecewise_constant/piecewise_constant_basic.hpp

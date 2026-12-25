@@ -14,16 +14,16 @@ data:
   - icon: ':warning:'
     path: ds/piecewise_constant/piecewise_constant_acted_RMQ.hpp
     title: ds/piecewise_constant/piecewise_constant_acted_RMQ.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: ds/piecewise_constant/piecewise_constant_basic.hpp
     title: ds/piecewise_constant/piecewise_constant_basic.hpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
     title: test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
     - https://atcoder.jp/contests/arc174/tasks/arc174_f
@@ -445,7 +445,7 @@ data:
   - ds/piecewise_constant/piecewise_constant_acted_RMQ.hpp
   - ds/piecewise_constant/piecewise_constant_basic.hpp
   timestamp: '2026-12-24 04:52:25+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
 documentation_of: ds/piecewise_constant/piecewise_constant.hpp

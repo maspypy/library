@@ -3,12 +3,12 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
     title: test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/geo/pick_formula.hpp
@@ -31,7 +31,7 @@ data:
   path: geo/pick_formula.hpp
   requiredBy: []
   timestamp: '2026-11-24 17:55:07+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
 documentation_of: geo/pick_formula.hpp
