@@ -6,7 +6,7 @@
 // https://info.atcoder.jp/entry/algorithm_lectures/extremum_search
 template <typename Re, bool MINIMIZE, typename F>
 pair<Re, Re> golden_search(F f, Re lx, Re rx, int iter = 50) {
-  Re l = L, r = R;
+  Re l = lx, r = rx;
   Re t = (3.0 - sqrtl(5)) / 2;
   Re fm = f(m);
   FOR(iter) {
