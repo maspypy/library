@@ -2,22 +2,22 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: geo/convex_polygon.hpp
     title: geo/convex_polygon.hpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_mytest/convex_polygon_side.test.cpp
     title: test/1_mytest/convex_polygon_side.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_mytest/convex_polygon_visible_range.test.cpp
     title: test/1_mytest/convex_polygon_visible_range.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_mytest/max_dot.test.cpp
     title: test/1_mytest/max_dot.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://info.atcoder.jp/entry/algorithm_lectures/extremum_search
@@ -44,12 +44,12 @@ data:
     \    return rev ? comp(j, i) : comp(i, j);\n  };\n\n  // \u5927\u5C0F\u95A2\u4FC2\
     \u306E\u53CD\u8EE2\u5F8C\u3001f(l) <= f(l+1) >= f(r) <= f(r+1)\n  int l = 0, r\
     \ = N, m;\n  while (1) {\n    m = l + (r - l) / 2;\n    if (!lt(m, m + 1)) break;\n\
-    \    if (lt(m, l + 1) ? r : l) = m;\n  }\n\n  // [l,m] \u3067\u6975\u5927\u70B9\
-    \u3001[m,r] \u3067\u6975\u5C0F\u70B9\u3092\u63A2\u3059\n  auto search = [&](int\
-    \ a, int b, bool find_max) {\n    while (b - a > 1) {\n      int x = a + (b -\
-    \ a) / 2;\n      (lt(x, x + 1) == find_max ? a : b) = x;\n    }\n    return b\
-    \ == N ? 0 : b;\n  };\n  int a = search(m, r, false), b = search(l, m, true);\n\
-    \  if (rev) swap(a, b);\n  return {a, b};\n}\n"
+    \    (lt(m, l + 1) ? r : l) = m;\n  }\n\n  // [l,m] \u3067\u6975\u5927\u70B9\u3001\
+    [m,r] \u3067\u6975\u5C0F\u70B9\u3092\u63A2\u3059\n  auto search = [&](int a, int\
+    \ b, bool find_max) {\n    while (b - a > 1) {\n      int x = a + (b - a) / 2;\n\
+    \      (lt(x, x + 1) == find_max ? a : b) = x;\n    }\n    return b == N ? 0 :\
+    \ b;\n  };\n  int a = search(m, r, false), b = search(l, m, true);\n  if (rev)\
+    \ swap(a, b);\n  return {a, b};\n}\n"
   code: "// https://info.atcoder.jp/entry/algorithm_lectures/extremum_search\n// N\
     \ >= 1. f, comp \u306B\u6E21\u3059\u6DFB\u5B57\u306F [0,N). \u5358\u5CF0\u6027\
     \u306F\u4E0D\u8981\u3002\n\n// return: {f(x), x}\ntemplate <typename T, bool MINIMIZE\
@@ -73,19 +73,19 @@ data:
     \    return rev ? comp(j, i) : comp(i, j);\n  };\n\n  // \u5927\u5C0F\u95A2\u4FC2\
     \u306E\u53CD\u8EE2\u5F8C\u3001f(l) <= f(l+1) >= f(r) <= f(r+1)\n  int l = 0, r\
     \ = N, m;\n  while (1) {\n    m = l + (r - l) / 2;\n    if (!lt(m, m + 1)) break;\n\
-    \    if (lt(m, l + 1) ? r : l) = m;\n  }\n\n  // [l,m] \u3067\u6975\u5927\u70B9\
-    \u3001[m,r] \u3067\u6975\u5C0F\u70B9\u3092\u63A2\u3059\n  auto search = [&](int\
-    \ a, int b, bool find_max) {\n    while (b - a > 1) {\n      int x = a + (b -\
-    \ a) / 2;\n      (lt(x, x + 1) == find_max ? a : b) = x;\n    }\n    return b\
-    \ == N ? 0 : b;\n  };\n  int a = search(m, r, false), b = search(l, m, true);\n\
-    \  if (rev) swap(a, b);\n  return {a, b};\n}"
+    \    (lt(m, l + 1) ? r : l) = m;\n  }\n\n  // [l,m] \u3067\u6975\u5927\u70B9\u3001\
+    [m,r] \u3067\u6975\u5C0F\u70B9\u3092\u63A2\u3059\n  auto search = [&](int a, int\
+    \ b, bool find_max) {\n    while (b - a > 1) {\n      int x = a + (b - a) / 2;\n\
+    \      (lt(x, x + 1) == find_max ? a : b) = x;\n    }\n    return b == N ? 0 :\
+    \ b;\n  };\n  int a = search(m, r, false), b = search(l, m, true);\n  if (rev)\
+    \ swap(a, b);\n  return {a, b};\n}"
   dependsOn: []
   isVerificationFile: false
   path: other/periodic_extremum_search.hpp
   requiredBy:
   - geo/convex_polygon.hpp
-  timestamp: '2026-12-22 09:21:22+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  timestamp: '2026-12-25 13:39:53+09:00'
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/convex_polygon_side.test.cpp
   - test/1_mytest/convex_polygon_visible_range.test.cpp
