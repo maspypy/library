@@ -10,12 +10,16 @@
 #endif
 
 #else  // MASPY_TEMPLATE_BODY
-#include <bits/stdc++.h>
-#include <cassert>
 
 #if defined(__GNUC__)
 #pragma GCC optimize("Ofast,unroll-loops")
+#if !defined(MASPY_NON_AVX2)
+#pragma GCC target("avx2,popcnt")
 #endif
+#endif
+
+#include <bits/stdc++.h>
+#include <cassert>
 
 using namespace std;
 
