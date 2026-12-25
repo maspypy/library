@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: alg/monoid/add.hpp
     title: alg/monoid/add.hpp
   - icon: ':heavy_check_mark:'
@@ -407,9 +407,9 @@ data:
   timestamp: '2026-11-16 13:02:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/4_aoj/2636.test.cpp
-  - test/3_yukicoder/1641.test.cpp
   - test/3_yukicoder/1326.test.cpp
+  - test/3_yukicoder/1641.test.cpp
+  - test/4_aoj/2636.test.cpp
   - test/2_library_checker/tree/vertex_add_path_sum_abelgroup.test.cpp
 documentation_of: graph/ds/tree_abeliangroup.hpp
 layout: document

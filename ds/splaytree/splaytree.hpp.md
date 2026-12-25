@@ -86,8 +86,7 @@ data:
     - https://github.com/maspypy/library/blob/main/ds/splaytree/splaytree.hpp
   bundledCode: "#line 1 \"ds/splaytree/splaytree.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/splaytree/splaytree.hpp\n\
     #line 1 \"ds/node_pool.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/node_pool.hpp\n\
-    \n// Source: https://github.com/maspypy/library/blob/main/ds/node_pool.hpp\n//\
-    \ \u30DE\u30EB\u30C1\u30C6\u30B9\u30C8\u30B1\u30FC\u30B9\u3067\u3082\u78BA\u4FDD\
+    \n// \u30DE\u30EB\u30C1\u30C6\u30B9\u30C8\u30B1\u30FC\u30B9\u3067\u3082\u78BA\u4FDD\
     \u6E08\u307F chunk \u3092\u518D\u5229\u7528\u3059\u308B\n// reset() \u3068 ~Node_Pool()\
     \ \u306F\u751F\u5B58\u4E2D\u306E Node \u306E\u30C7\u30B9\u30C8\u30E9\u30AF\u30BF\
     \u3092\u547C\u3070\u306A\u3044\u3002\n// \u7834\u68C4\u51E6\u7406\u304C\u5FC5\u8981\
@@ -460,33 +459,33 @@ data:
   isVerificationFile: false
   path: ds/splaytree/splaytree.hpp
   requiredBy:
-  - ds/splaytree/splaytree_basic.hpp
-  - ds/splaytree/splaytree_monoid.hpp
-  - ds/splaytree/splaytree_commutative_monoid.hpp
-  - ds/splaytree/splaytree_acted_monoid.hpp
-  - ds/splaytree/splaytree_acted_set.hpp
   - ds/piecewise_constant/piecewise_constant.hpp
-  - ds/piecewise_constant/piecewise_constant_basic.hpp
   - ds/piecewise_constant/piecewise_constant_acted.hpp
   - ds/piecewise_constant/piecewise_constant_acted_RMQ.hpp
-  - seq/cycle_decomposition.hpp
-  - convex/slope_trick/slope_trick_super.hpp
+  - ds/piecewise_constant/piecewise_constant_basic.hpp
+  - ds/splaytree/splaytree_monoid.hpp
+  - ds/splaytree/splaytree_acted_set.hpp
+  - ds/splaytree/splaytree_acted_monoid.hpp
+  - ds/splaytree/splaytree_basic.hpp
+  - ds/splaytree/splaytree_commutative_monoid.hpp
   - geo/polygon_triangulation.hpp
-  timestamp: '2026-12-24 04:52:25+09:00'
+  - convex/slope_trick/slope_trick_super.hpp
+  - seq/cycle_decomposition.hpp
+  timestamp: '2026-12-26 01:51:22+09:00'
   verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
-  - test/4_aoj/1508.test.cpp
   - test/3_yukicoder/1441.test.cpp
-  - test/1_mytest/splay_cm.test.cpp
-  - test/1_mytest/polygon_triangulation.test.cpp
   - test/1_mytest/splay_monoid.test.cpp
   - test/1_mytest/cf702_F_splay.test.cpp
-  - test/1_mytest/slope_super.test.cpp
+  - test/1_mytest/splay_cm.test.cpp
   - test/1_mytest/splay.test.cpp
+  - test/1_mytest/polygon_triangulation.test.cpp
   - test/1_mytest/splay_am.test.cpp
+  - test/1_mytest/slope_super.test.cpp
   - test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
-  - test/2_library_checker/data_structure/range_reverse_range_sum.test.cpp
+  - test/4_aoj/1508.test.cpp
   - test/2_library_checker/data_structure/dynamic_sequence_range_affine_range_sum_splay.test.cpp
+  - test/2_library_checker/data_structure/range_reverse_range_sum.test.cpp
 documentation_of: ds/splaytree/splaytree.hpp
 layout: document
 redirect_from:

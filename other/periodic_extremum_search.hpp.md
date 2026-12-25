@@ -20,10 +20,12 @@ data:
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
+    - https://github.com/maspypy/library/blob/main/other/periodic_extremum_search.hpp
     - https://info.atcoder.jp/entry/algorithm_lectures/extremum_search
-  bundledCode: "#line 1 \"other/periodic_extremum_search.hpp\"\n// https://info.atcoder.jp/entry/algorithm_lectures/extremum_search\n\
-    // N >= 1. f, comp \u306B\u6E21\u3059\u6DFB\u5B57\u306F [0,N). \u5358\u5CF0\u6027\
-    \u306F\u4E0D\u8981\u3002\n\n// return: {f(x), x}\ntemplate <typename T, bool MINIMIZE\
+  bundledCode: "#line 1 \"other/periodic_extremum_search.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/other/periodic_extremum_search.hpp\n\
+    // https://info.atcoder.jp/entry/algorithm_lectures/extremum_search\n// N >= 1.\
+    \ f, comp \u306B\u6E21\u3059\u6DFB\u5B57\u306F [0,N). \u5358\u5CF0\u6027\u306F\
+    \u4E0D\u8981\u3002\n\n// return: {f(x), x}\ntemplate <typename T, bool MINIMIZE\
     \ = true, typename F>\npair<T, int> periodic_extremum(ll N, F f) {\n  assert(N\
     \ >= 1);\n  ll a = 1, b = 1;\n  while (a < N) tie(a, b) = mp(b, a + b);\n  ll\
     \ l = N - a, m = N, r = N + b;\n  T fm = f(0);\n  while (r - l > 2) {\n    ll\
@@ -50,9 +52,10 @@ data:
     \      (lt(x, x + 1) == find_max ? a : b) = x;\n    }\n    return b == N ? 0 :\
     \ b;\n  };\n  int a = search(m, r, false), b = search(l, m, true);\n  if (rev)\
     \ swap(a, b);\n  return {a, b};\n}\n"
-  code: "// https://info.atcoder.jp/entry/algorithm_lectures/extremum_search\n// N\
-    \ >= 1. f, comp \u306B\u6E21\u3059\u6DFB\u5B57\u306F [0,N). \u5358\u5CF0\u6027\
-    \u306F\u4E0D\u8981\u3002\n\n// return: {f(x), x}\ntemplate <typename T, bool MINIMIZE\
+  code: "// Source: https://github.com/maspypy/library/blob/main/other/periodic_extremum_search.hpp\n\
+    // https://info.atcoder.jp/entry/algorithm_lectures/extremum_search\n// N >= 1.\
+    \ f, comp \u306B\u6E21\u3059\u6DFB\u5B57\u306F [0,N). \u5358\u5CF0\u6027\u306F\
+    \u4E0D\u8981\u3002\n\n// return: {f(x), x}\ntemplate <typename T, bool MINIMIZE\
     \ = true, typename F>\npair<T, int> periodic_extremum(ll N, F f) {\n  assert(N\
     \ >= 1);\n  ll a = 1, b = 1;\n  while (a < N) tie(a, b) = mp(b, a + b);\n  ll\
     \ l = N - a, m = N, r = N + b;\n  T fm = f(0);\n  while (r - l > 2) {\n    ll\
@@ -84,12 +87,12 @@ data:
   path: other/periodic_extremum_search.hpp
   requiredBy:
   - geo/convex_polygon.hpp
-  timestamp: '2026-12-25 13:39:53+09:00'
+  timestamp: '2026-12-26 01:51:22+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/convex_polygon_side.test.cpp
-  - test/1_mytest/max_dot.test.cpp
   - test/1_mytest/convex_polygon_visible_range.test.cpp
+  - test/1_mytest/max_dot.test.cpp
 documentation_of: other/periodic_extremum_search.hpp
 layout: document
 redirect_from:

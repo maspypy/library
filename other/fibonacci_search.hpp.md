@@ -25,27 +25,25 @@ data:
     template <typename T, bool MINIMIZE, typename F>\npair<T, ll> fibonacci_search(F\
     \ f, ll L, ll R) {\n  assert(L < R);\n  ll a = 1, b = 1;\n  while (a + b < R -\
     \ L + 1) tie(a, b) = mp(b, a + b);\n  ll l = L - 1, m = L - 1 + a, r = L - 1 +\
-    \ a + b;\n  // f(l)>=f(m)<=f(r)\n  auto get = [&](ll x) -> T {\n    if (R < x)\
-    \ return infty<T>;\n    return (MINIMIZE ? f(x) : -f(x));\n  };\n  T fm = f(m);\n\
-    \  while (1) {\n    ll x = l + r - m;\n    T fx = f(x);\n    if (fx < fm) {\n\
-    \      swap(m, x), swap(fm, fx);\n    }\n    (x < m ? l : r) = x;\n  }\n  return\
-    \ (MINIMIZE ? {fm, m} : {-fm, m});\n}\n"
+    \ a + b;\n  // f(l)>=f(m)<=f(r)\n  T fm = f(m);\n  while (1) {\n    ll x = l +\
+    \ r - m;\n    T fx = f(x);\n    bool change = (MINIMIZE ? fx < fm : fx > fm);\n\
+    \    if (change) swap(m, x), swap(fm, fx);\n    (x < m ? l : r) = x;\n  }\n  return\
+    \ (MINIMIZE ? pair<T, ll>{fm, m} : pair<T, ll>{-fm, m});\n}\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/other/fibonacci_search.hpp\n\
     \n// returns: {fx, x}\n// [L, R) \u3067\u306E\u6975\u5C0F\u5024\u3092\u3072\u3068\
     \u3064\u6C42\u3081\u308B\u3001\u5358\u5CF0\u306F\u4E0D\u8981\n// https://info.atcoder.jp/entry/algorithm_lectures/extremum_search\n\
     template <typename T, bool MINIMIZE, typename F>\npair<T, ll> fibonacci_search(F\
     \ f, ll L, ll R) {\n  assert(L < R);\n  ll a = 1, b = 1;\n  while (a + b < R -\
     \ L + 1) tie(a, b) = mp(b, a + b);\n  ll l = L - 1, m = L - 1 + a, r = L - 1 +\
-    \ a + b;\n  // f(l)>=f(m)<=f(r)\n  auto get = [&](ll x) -> T {\n    if (R < x)\
-    \ return infty<T>;\n    return (MINIMIZE ? f(x) : -f(x));\n  };\n  T fm = f(m);\n\
-    \  while (1) {\n    ll x = l + r - m;\n    T fx = f(x);\n    if (fx < fm) {\n\
-    \      swap(m, x), swap(fm, fx);\n    }\n    (x < m ? l : r) = x;\n  }\n  return\
-    \ (MINIMIZE ? {fm, m} : {-fm, m});\n}"
+    \ a + b;\n  // f(l)>=f(m)<=f(r)\n  T fm = f(m);\n  while (1) {\n    ll x = l +\
+    \ r - m;\n    T fx = f(x);\n    bool change = (MINIMIZE ? fx < fm : fx > fm);\n\
+    \    if (change) swap(m, x), swap(fm, fx);\n    (x < m ? l : r) = x;\n  }\n  return\
+    \ (MINIMIZE ? pair<T, ll>{fm, m} : pair<T, ll>{-fm, m});\n}"
   dependsOn: []
   isVerificationFile: false
   path: other/fibonacci_search.hpp
   requiredBy: []
-  timestamp: '2026-12-22 08:55:35+09:00'
+  timestamp: '2026-12-26 01:28:46+09:00'
   verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - test/3_yukicoder/2276.test.cpp

@@ -159,39 +159,39 @@ data:
   path: ds/sparse_table/sparse_table.hpp
   requiredBy:
   - ds/sparse_table/sparse_table_on_segtree.hpp
-  - ds/rmq/static_rmq.hpp
   - ds/static_range_product.hpp
-  - graph/compress_tree.hpp
+  - ds/rmq/static_rmq.hpp
   - graph/fast_lca.hpp
-  - string/many_string_compare.hpp
-  - string/basic_substring_structure.hpp
+  - graph/compress_tree.hpp
   - string/suffix_lcp_change.hpp
+  - string/suffix_tree.hpp
+  - string/many_string_compare.hpp
+  - string/longest_common_substring.hpp
+  - string/lex_max_suffix_for_all_prefix.hpp
+  - string/basic_substring_structure.hpp
   - string/substring_shortest_border.hpp
   - string/suffix_array.hpp
-  - string/lex_max_suffix_for_all_prefix.hpp
   - string/sort_substrings.hpp
-  - string/longest_common_substring.hpp
-  - string/suffix_tree.hpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/3_yukicoder/1036_4.test.cpp
-  - test/3_yukicoder/2361.test.cpp
   - test/3_yukicoder/1600_2.test.cpp
+  - test/3_yukicoder/1036_4.test.cpp
   - test/3_yukicoder/866.test.cpp
+  - test/3_yukicoder/2361.test.cpp
   - test/1_mytest/longest_common_substr.test.cpp
   - test/1_mytest/lex_minmax_suffix.test.cpp
   - test/1_mytest/suffix_lcp_change.test.cpp
   - test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
   - test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
   - test/2_library_checker/tree/lca_fast.test.cpp
-  - test/2_library_checker/data_structure/staticrmq.test.cpp
-  - test/2_library_checker/data_structure/staticrmq_sparse.test.cpp
   - test/2_library_checker/data_structure/staticrmq_x.test.cpp
+  - test/2_library_checker/data_structure/staticrmq_sparse.test.cpp
+  - test/2_library_checker/data_structure/staticrmq.test.cpp
   - test/2_library_checker/string/suffix_array.test.cpp
-  - test/2_library_checker/string/number_of_substrings.test.cpp
   - test/2_library_checker/string/suffix_array_vec.test.cpp
   - test/2_library_checker/string/longest_common_substring.test.cpp
+  - test/2_library_checker/string/number_of_substrings.test.cpp
 documentation_of: ds/sparse_table/sparse_table.hpp
 layout: document
 redirect_from:

@@ -169,51 +169,51 @@ data:
   isVerificationFile: false
   path: ds/csr.hpp
   requiredBy:
-  - flow/bipartite_matching.hpp
-  - nt/EGZ.hpp
   - ds/offline_query/offline_set_intersection.hpp
+  - nt/EGZ.hpp
+  - flow/bipartite_matching.hpp
   - graph/strongly_connected_component.hpp
-  - graph/bipartite_balanced_edge_coloring.hpp
-  - graph/bipartite_edge_coloring.hpp
-  - graph/bitset/transitive_reduction.hpp
   - graph/bitset/transitive_closure.hpp
-  - graph/shortest_path/goldberg_radzik.hpp
-  - graph/cactus.hpp
-  - graph/degree_sequence.hpp
-  - graph/reachability.hpp
-  - graph/maximum_antichain.hpp
-  - graph/twosat.hpp
-  - graph/incremental_scc.hpp
+  - graph/bitset/transitive_reduction.hpp
   - graph/find_odd_cycle.hpp
+  - graph/incremental_scc.hpp
+  - graph/bipartite_edge_coloring.hpp
+  - graph/cactus.hpp
+  - graph/twosat.hpp
+  - graph/degree_sequence.hpp
+  - graph/shortest_path/goldberg_radzik.hpp
+  - graph/bipartite_balanced_edge_coloring.hpp
   - graph/all_cycle_common_vertices.hpp
+  - graph/maximum_antichain.hpp
+  - graph/reachability.hpp
   - string/enumerate_occurrences.hpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/4_aoj/0275.test.cpp
-  - test/4_aoj/1566.test.cpp
-  - test/4_aoj/GRL_1_B_2.test.cpp
-  - test/4_aoj/2251_2.test.cpp
   - test/3_yukicoder/1170.test.cpp
   - test/3_yukicoder/1745.test.cpp
   - test/3_yukicoder/1744.test.cpp
   - test/3_yukicoder/1813.test.cpp
   - test/3_yukicoder/1479.test.cpp
   - test/3_yukicoder/1293.test.cpp
-  - test/1_mytest/find_odd_cycle.test.cpp
+  - test/1_mytest/scc_tournament.test.cpp
   - test/1_mytest/matching_ve.test.cpp
   - test/1_mytest/incremental_scc.test.cpp
-  - test/1_mytest/scc_tournament.test.cpp
-  - test/1_mytest/EGZ.test.cpp
-  - test/1_mytest/tutte.test.cpp
   - test/1_mytest/all_cycle_common_vertex.test.cpp
+  - test/1_mytest/find_odd_cycle.test.cpp
+  - test/1_mytest/tutte.test.cpp
+  - test/1_mytest/EGZ.test.cpp
   - test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
   - test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+  - test/4_aoj/GRL_1_B_2.test.cpp
+  - test/4_aoj/0275.test.cpp
+  - test/4_aoj/1566.test.cpp
+  - test/4_aoj/2251_2.test.cpp
   - test/2_library_checker/other/twosat.test.cpp
+  - test/2_library_checker/graph/incremental_scc.test.cpp
   - test/2_library_checker/graph/bipartitematching.test.cpp
   - test/2_library_checker/graph/scc.test.cpp
   - test/2_library_checker/graph/bipartite_edge_coloring.test.cpp
-  - test/2_library_checker/graph/incremental_scc.test.cpp
 documentation_of: ds/csr.hpp
 layout: document
 redirect_from:

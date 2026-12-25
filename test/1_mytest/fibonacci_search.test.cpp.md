@@ -145,33 +145,33 @@ data:
     template <typename T, bool MINIMIZE, typename F>\npair<T, ll> fibonacci_search(F\
     \ f, ll L, ll R) {\n  assert(L < R);\n  ll a = 1, b = 1;\n  while (a + b < R -\
     \ L + 1) tie(a, b) = mp(b, a + b);\n  ll l = L - 1, m = L - 1 + a, r = L - 1 +\
-    \ a + b;\n  // f(l)>=f(m)<=f(r)\n  auto get = [&](ll x) -> T {\n    if (R < x)\
-    \ return infty<T>;\n    return (MINIMIZE ? f(x) : -f(x));\n  };\n  T fm = f(m);\n\
-    \  while (1) {\n    ll x = l + r - m;\n    T fx = f(x);\n    if (fx < fm) {\n\
-    \      swap(m, x), swap(fm, fx);\n    }\n    (x < m ? l : r) = x;\n  }\n  return\
-    \ (MINIMIZE ? {fm, m} : {-fm, m});\n}\n#line 1 \"enumerate/product.hpp\"\n// Source:\
-    \ https://github.com/maspypy/library/blob/main/enumerate/product.hpp\n\n// [0,\
-    \ A0) x [0, A1) x ...\ntemplate <typename F>\nvoid enumerate_product(const vc<int>&\
-    \ A, F query) {\n  int N = len(A);\n  bool end = false;\n  auto dfs = [&](auto&\
-    \ dfs, vc<int>& p) -> void {\n    int n = len(p);\n    if (n == N) return query(p,\
-    \ end);\n    FOR(x, A[n]) {\n      p.eb(x);\n      dfs(dfs, p);\n      p.pop_back();\n\
-    \      if (end) return;\n    }\n  };\n  vc<int> p;\n  dfs(dfs, p);\n}\n#line 5\
-    \ \"test/1_mytest/fibonacci_search.test.cpp\"\n\nvoid test() {\n  // permutation\n\
-    \  FOR(N, 1, 10) {\n    vc<int> A(N);\n    iota(all(A), 0);\n    do {\n      auto\
-    \ f = [&](int i) -> int { return A[i]; };\n      auto [y, i] = fibonacci_search<int,\
-    \ true>(f, 0, N);\n      assert(0 <= i && i < N);\n      if (0 < i) assert(A[i]\
-    \ < A[i - 1]);\n      if (i + 1 < N) assert(A[i] < A[i + 1]);\n    } while (next_permutation(all(A)));\n\
-    \  }\n  // [0,1]\n  FOR(N, 1, 18) {\n    FOR(s, 1 << N) {\n      vc<int> A(N);\n\
-    \      FOR(i, N) A[i] = s >> i & 1;\n      auto f = [&](int i) -> int { return\
+    \ a + b;\n  // f(l)>=f(m)<=f(r)\n  T fm = f(m);\n  while (1) {\n    ll x = l +\
+    \ r - m;\n    T fx = f(x);\n    bool change = (MINIMIZE ? fx < fm : fx > fm);\n\
+    \    if (change) swap(m, x), swap(fm, fx);\n    (x < m ? l : r) = x;\n  }\n  return\
+    \ (MINIMIZE ? pair<T, ll>{fm, m} : pair<T, ll>{-fm, m});\n}\n#line 1 \"enumerate/product.hpp\"\
+    \n// Source: https://github.com/maspypy/library/blob/main/enumerate/product.hpp\n\
+    \n// [0, A0) x [0, A1) x ...\ntemplate <typename F>\nvoid enumerate_product(const\
+    \ vc<int>& A, F query) {\n  int N = len(A);\n  bool end = false;\n  auto dfs =\
+    \ [&](auto& dfs, vc<int>& p) -> void {\n    int n = len(p);\n    if (n == N) return\
+    \ query(p, end);\n    FOR(x, A[n]) {\n      p.eb(x);\n      dfs(dfs, p);\n   \
+    \   p.pop_back();\n      if (end) return;\n    }\n  };\n  vc<int> p;\n  dfs(dfs,\
+    \ p);\n}\n#line 5 \"test/1_mytest/fibonacci_search.test.cpp\"\n\nvoid test() {\n\
+    \  // permutation\n  FOR(N, 1, 10) {\n    vc<int> A(N);\n    iota(all(A), 0);\n\
+    \    do {\n      auto f = [&](int i) -> int { return A[i]; };\n      auto [y,\
+    \ i] = fibonacci_search<int, true>(f, 0, N);\n      assert(0 <= i && i < N);\n\
+    \      if (0 < i) assert(A[i] < A[i - 1]);\n      if (i + 1 < N) assert(A[i] <\
+    \ A[i + 1]);\n    } while (next_permutation(all(A)));\n  }\n  // [0,1]\n  FOR(N,\
+    \ 1, 18) {\n    FOR(s, 1 << N) {\n      vc<int> A(N);\n      FOR(i, N) A[i] =\
+    \ s >> i & 1;\n      auto f = [&](int i) -> int { return A[i]; };\n      auto\
+    \ [y, i] = fibonacci_search<int, true>(f, 0, N);\n      assert(0 <= i && i < N);\n\
+    \      if (0 < i) assert(A[i] <= A[i - 1]);\n      if (i + 1 < N) assert(A[i]\
+    \ <= A[i + 1]);\n    }\n  }\n  // [0,1,2]\n  FOR(N, 1, 13) {\n    enumerate_product(vc<int>(N,\
+    \ 3), [&](vc<int> A, bool) -> void {\n      auto f = [&](int i) -> int { return\
     \ A[i]; };\n      auto [y, i] = fibonacci_search<int, true>(f, 0, N);\n      assert(0\
     \ <= i && i < N);\n      if (0 < i) assert(A[i] <= A[i - 1]);\n      if (i + 1\
-    \ < N) assert(A[i] <= A[i + 1]);\n    }\n  }\n  // [0,1,2]\n  FOR(N, 1, 13) {\n\
-    \    enumerate_product(vc<int>(N, 3), [&](vc<int> A, bool) -> void {\n      auto\
-    \ f = [&](int i) -> int { return A[i]; };\n      auto [y, i] = fibonacci_search<int,\
-    \ true>(f, 0, N);\n      assert(0 <= i && i < N);\n      if (0 < i) assert(A[i]\
-    \ <= A[i - 1]);\n      if (i + 1 < N) assert(A[i] <= A[i + 1]);\n    });\n  }\n\
-    }\n\nvoid solve() {\n  int a, b;\n  cin >> a >> b;\n  cout << a + b << \"\\n\"\
-    ;\n}\n\nsigned main() {\n  test();\n  solve();\n  return 0;\n}\n"
+    \ < N) assert(A[i] <= A[i + 1]);\n    });\n  }\n}\n\nvoid solve() {\n  int a,\
+    \ b;\n  cin >> a >> b;\n  cout << a + b << \"\\n\";\n}\n\nsigned main() {\n  test();\n\
+    \  solve();\n  return 0;\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/aplusb\"\n#include \"my_template.hpp\"\
     \n#include \"other/fibonacci_search.hpp\"\n#include \"enumerate/product.hpp\"\n\
     \nvoid test() {\n  // permutation\n  FOR(N, 1, 10) {\n    vc<int> A(N);\n    iota(all(A),\
@@ -197,7 +197,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/fibonacci_search.test.cpp
   requiredBy: []
-  timestamp: '2026-12-25 19:46:44+09:00'
+  timestamp: '2026-12-26 01:28:46+09:00'
   verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: test/1_mytest/fibonacci_search.test.cpp

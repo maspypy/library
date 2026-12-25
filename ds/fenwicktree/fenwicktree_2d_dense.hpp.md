@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: alg/monoid/add.hpp
     title: alg/monoid/add.hpp
   _extendedRequiredBy: []
@@ -99,8 +99,8 @@ data:
   timestamp: '2026-11-24 17:55:07+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/4_aoj/2842.test.cpp
   - test/3_yukicoder/2003.test.cpp
+  - test/4_aoj/2842.test.cpp
 documentation_of: ds/fenwicktree/fenwicktree_2d_dense.hpp
 layout: document
 redirect_from:

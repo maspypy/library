@@ -108,7 +108,7 @@ data:
   isVerificationFile: false
   path: ds/weight_balanced_tree/wbt_acted_monoid.hpp
   requiredBy: []
-  timestamp: '2026-12-24 05:25:38+09:00'
+  timestamp: '2026-12-26 01:51:22+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: ds/weight_balanced_tree/wbt_acted_monoid.hpp

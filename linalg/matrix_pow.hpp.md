@@ -170,9 +170,9 @@ data:
   timestamp: '2026-11-23 02:04:21+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/3_yukicoder/1810.test.cpp
-  - test/3_yukicoder/1750.test.cpp
   - test/3_yukicoder/2810.test.cpp
+  - test/3_yukicoder/1750.test.cpp
+  - test/3_yukicoder/1810.test.cpp
   - test/2_library_checker/linear_algebra/pow_of_matrix.test.cpp
 documentation_of: linalg/matrix_pow.hpp
 layout: document
