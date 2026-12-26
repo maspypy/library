@@ -11,6 +11,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: convex/lattice_point_count.hpp
     title: convex/lattice_point_count.hpp
+  - icon: ':warning:'
+    path: convex/lattice_point_find.hpp
+    title: convex/lattice_point_find.hpp
   - icon: ':heavy_check_mark:'
     path: convex/lattice_point_sum_polynomial.hpp
     title: convex/lattice_point_sum_polynomial.hpp
@@ -299,6 +302,7 @@ data:
   isVerificationFile: false
   path: convex/line_min_function.hpp
   requiredBy:
+  - convex/lattice_point_find.hpp
   - convex/lattice_point_sum_polynomial_pq.hpp
   - convex/lattice_point_sum_polynomial.hpp
   - convex/lower_integer_hull.hpp

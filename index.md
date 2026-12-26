@@ -241,6 +241,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: convex/lattice_point_count.hpp
       title: convex/lattice_point_count.hpp
+    - icon: ':warning:'
+      path: convex/lattice_point_find.hpp
+      title: convex/lattice_point_find.hpp
     - icon: ':heavy_check_mark:'
       path: convex/lattice_point_sum_polynomial.hpp
       title: convex/lattice_point_sum_polynomial.hpp
