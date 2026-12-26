@@ -452,15 +452,13 @@ data:
     \ T>(S2, S1.A));\n  chmin(res, distance<REAL, T, T>(S2, S1.B));\n  return res;\n\
     }\n\ntemplate <typename REAL, typename T>\nREAL distance(Point<T> P, Line<T> L)\
     \ {\n  return abs(L.a * P.x + L.b * P.y + L.c) / sqrt(L.a * L.a + L.b * L.b);\n\
-    }\n\n// return: {a, b}. where dist=sqrt(a/b)\n// a,b:\u5EA7\u6A19\u306E 4 \u4E57\
-    \ntemplate <typename T>\npi distance_exact(Segment<T> S, Point<T> P) {\n  Point<T>\
-    \ A = S.A, B = S.B;\n  bool b1 = (B - A).dot(P - A) >= 0;\n  bool b2 = (A - B).dot(P\
-    \ - B) >= 0;\n  if (b1 && !b2) {\n    T d = (B - P).dot(B - P);\n    return {d,\
-    \ 1};\n  }\n  if (!b1 && b2) {\n    T d = (A - P).dot(A - P);\n    return {d,\
-    \ 1};\n  }\n  Line<T> L = S.to_line();\n  T a = L.eval(P);\n  if (a < 0) a = -a;\n\
-    \  T b = L.a * L.a + L.b * L.b;\n  return {a * a, b};\n}\n#line 1 \"geo/incircle.hpp\"\
-    \n// Source: https://github.com/maspypy/library/blob/main/geo/incircle.hpp\n#line\
-    \ 1 \"geo/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/geo/base.hpp\n\
+    }\n\n// return {a, b}: dist = sqrt(a / b)\n// a: O(\u5EA7\u6A19^4), b: O(\u5EA7\
+    \u6A19^2)\ntemplate <typename T>\npair<T, T> distance_exact(Segment<T> S, Point<T>\
+    \ P) {\n  Point<T> A = S.A, B = S.B;\n  Point<T> v = B - A, w = P - A;\n  T d\
+    \ = v.dot(w);\n  if (d <= 0) return {w.dot(w), 1};\n  T b = v.dot(v);\n  if (d\
+    \ >= b) {\n    w = P - B;\n    return {w.dot(w), 1};\n  }\n  T a = v.det(w);\n\
+    \  return {a * a, b};\n}\n#line 1 \"geo/incircle.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/geo/incircle.hpp\n\
+    #line 1 \"geo/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/geo/base.hpp\n\
     template <typename T>\nstruct Point {\n  T x, y;\n\n  Point() : x(0), y(0) {}\n\
     \n  template <typename A, typename B>\n  Point(A x, B y) : x(x), y(y) {}\n\n \
     \ template <typename A, typename B>\n  Point(pair<A, B> p) : x(p.fi), y(p.se)\
@@ -547,7 +545,7 @@ data:
   isVerificationFile: true
   path: test/4_aoj/CGL_7_B.test.cpp
   requiredBy: []
-  timestamp: '2026-12-25 19:46:44+09:00'
+  timestamp: '2026-12-26 22:14:25+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/4_aoj/CGL_7_B.test.cpp
