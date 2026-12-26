@@ -32,24 +32,19 @@ REAL distance(Point<T> P, Line<T> L) {
   return abs(L.a * P.x + L.b * P.y + L.c) / sqrt(L.a * L.a + L.b * L.b);
 }
 
-// return: {a, b}. where dist=sqrt(a/b)
-// a,b:座標の 4 乗
+// return {a, b}: dist = sqrt(a / b)
+// a: O(座標^4), b: O(座標^2)
 template <typename T>
-pi distance_exact(Segment<T> S, Point<T> P) {
+pair<T, T> distance_exact(Segment<T> S, Point<T> P) {
   Point<T> A = S.A, B = S.B;
-  bool b1 = (B - A).dot(P - A) >= 0;
-  bool b2 = (A - B).dot(P - B) >= 0;
-  if (b1 && !b2) {
-    T d = (B - P).dot(B - P);
-    return {d, 1};
+  Point<T> v = B - A, w = P - A;
+  T d = v.dot(w);
+  if (d <= 0) return {w.dot(w), 1};
+  T b = v.dot(v);
+  if (d >= b) {
+    w = P - B;
+    return {w.dot(w), 1};
   }
-  if (!b1 && b2) {
-    T d = (A - P).dot(A - P);
-    return {d, 1};
-  }
-  Line<T> L = S.to_line();
-  T a = L.eval(P);
-  if (a < 0) a = -a;
-  T b = L.a * L.a + L.b * L.b;
+  T a = v.det(w);
   return {a * a, b};
 }
