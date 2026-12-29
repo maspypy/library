@@ -13,7 +13,7 @@
 
 #if defined(__GNUC__)
 #pragma GCC optimize("Ofast,unroll-loops")
-#if !defined(MASPY_NON_AVX2)
+#if !defined(MASPY_NON_AVX2) && !defined(__MINGW32__)
 #pragma GCC target("avx2,popcnt")
 #endif
 #endif

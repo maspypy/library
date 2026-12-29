@@ -14,6 +14,8 @@ copy_temp_cpp() {
     xsel --clipboard --input < temp.cpp
   elif command -v pbcopy >/dev/null 2>&1; then
     pbcopy < temp.cpp
+  elif [ -t 1 ] && command -v base64 >/dev/null 2>&1; then
+    printf '\033]52;c;%s\007' "$(base64 < temp.cpp | tr -d '\r\n')"
   else
     echo "Warning: clipboard command not found; skipping copy." >&2
   fi
