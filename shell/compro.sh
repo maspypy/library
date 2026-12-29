@@ -26,3 +26,9 @@ if cpu_has_avx2_and_popcnt; then
 else
   source "$COMPRO_SHELL_DIR/compro_non_avx2.sh"
 fi
+
+# SageMath (optional)
+if [ -x "$HOME/miniforge3/envs/sage/bin/sage" ]; then
+  alias sage="$HOME/miniforge3/envs/sage/bin/sage"
+  alias sagepython="$HOME/miniforge3/envs/sage/bin/python"
+fi
