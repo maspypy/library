@@ -7,7 +7,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/ds/incremental_bridge_connectivity.hpp
     title: graph/ds/incremental_bridge_connectivity.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []

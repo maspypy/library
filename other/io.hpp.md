@@ -1905,7 +1905,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/GRL_3_A.test.cpp
     title: test/4_aoj/GRL_3_A.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/4_aoj/GRL_3_B.test.cpp
     title: test/4_aoj/GRL_3_B.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1941,7 +1941,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/NTL_1_D.test.cpp
     title: test/4_aoj/NTL_1_D.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/4_aoj/NTL_2_A.test.cpp
     title: test/4_aoj/NTL_2_A.test.cpp
   - icon: ':heavy_check_mark:'
@@ -1962,7 +1962,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
     title: test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
     title: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2025,7 +2025,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
     title: test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp
     title: test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2058,7 +2058,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/segtree_2d_dense_rectangles.test.cpp
     title: test/5_ai_generated_test/segtree_2d_dense_rectangles.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/slide_split_sum.test.cpp
     title: test/5_ai_generated_test/slide_split_sum.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2076,12 +2076,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
     title: test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
     title: test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/other/io.hpp
@@ -2347,7 +2347,7 @@ data:
   - other/mhc_template_directory/main.cpp
   - test/2_library_checker/convolution/convolution_huge.test___.cpp
   timestamp: '2026-10-15 19:54:56+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/1216.test.cpp
   - test/3_yukicoder/1170.test.cpp

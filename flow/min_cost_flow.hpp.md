@@ -33,7 +33,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/GRL_6_B.test.cpp
     title: test/4_aoj/GRL_6_B.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp
     title: test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp
   - icon: ':heavy_check_mark:'
@@ -42,9 +42,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/min_cost_flow_nonnegative_enumeration.test.cpp
     title: test/5_ai_generated_test/min_cost_flow_nonnegative_enumeration.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/flow/min_cost_flow.hpp
@@ -272,7 +272,7 @@ data:
   requiredBy:
   - flow/longest_shortest_path.hpp
   timestamp: '2026-11-27 16:59:39+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/1324.test.cpp
   - test/3_yukicoder/1341.test.cpp

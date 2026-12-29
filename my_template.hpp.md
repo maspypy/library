@@ -2535,7 +2535,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/GRL_3_A.test.cpp
     title: test/4_aoj/GRL_3_A.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/4_aoj/GRL_3_B.test.cpp
     title: test/4_aoj/GRL_3_B.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2574,7 +2574,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/NTL_1_D.test.cpp
     title: test/4_aoj/NTL_1_D.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/4_aoj/NTL_2_A.test.cpp
     title: test/4_aoj/NTL_2_A.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2610,7 +2610,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
     title: test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
     title: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2619,7 +2619,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/convex_floor_sum_rational_polynomials.test.cpp
     title: test/5_ai_generated_test/convex_floor_sum_rational_polynomials.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
     title: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2670,7 +2670,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
     title: test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/factor_known_large_products.test.cpp
     title: test/5_ai_generated_test/factor_known_large_products.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2736,7 +2736,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
     title: test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp
     title: test/5_ai_generated_test/min_cost_flow_dag_negative_slope.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2766,7 +2766,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
     title: test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
     title: test/5_ai_generated_test/pick_formula_ccw_lattice_points.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2775,7 +2775,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
     title: test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
     title: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2814,7 +2814,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/rollback_potentialized_permutation.test.cpp
     title: test/5_ai_generated_test/rollback_potentialized_permutation.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/rollback_unionfind.test.cpp
     title: test/5_ai_generated_test/rollback_unionfind.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2823,13 +2823,13 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/sigma_0_sum_dispatch_square_boundaries.test.cpp
     title: test/5_ai_generated_test/sigma_0_sum_dispatch_square_boundaries.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/slide_split_sum.test.cpp
     title: test/5_ai_generated_test/slide_split_sum.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/sliding_window_aggregation.test.cpp
     title: test/5_ai_generated_test/sliding_window_aggregation.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/sqrt_tree_rebuild_affine.test.cpp
     title: test/5_ai_generated_test/sqrt_tree_rebuild_affine.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2865,12 +2865,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/xor_disjoint_sparse_table_rebuild.test.cpp
     title: test/5_ai_generated_test/xor_disjoint_sparse_table_rebuild.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
     title: test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/my_template.hpp
@@ -3120,7 +3120,7 @@ data:
   - other/mhc_template_directory/main.cpp
   - test/2_library_checker/convolution/convolution_huge.test___.cpp
   timestamp: '2026-12-29 09:45:47+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/1216.test.cpp
   - test/3_yukicoder/1170.test.cpp
