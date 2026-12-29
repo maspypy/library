@@ -1,3 +1,4 @@
+// Source: https://github.com/maspypy/library/blob/main/convex/lattice_point_find.hpp
 #include "convex/line_min_function.hpp"
 
 // ax+by<=c という半平面たち
