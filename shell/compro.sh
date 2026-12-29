@@ -28,7 +28,7 @@ else
 fi
 
 # SageMath (optional)
-if [ -x "$HOME/miniforge3/envs/sage/bin/sage" ]; then
-  alias sage="$HOME/miniforge3/envs/sage/bin/sage"
-  alias sagepython="$HOME/miniforge3/envs/sage/bin/python"
+if [ -d "$HOME/miniforge3/envs/sage" ]; then
+  alias sage="$HOME/miniforge3/bin/conda run --no-capture-output -n sage sage"
+  alias sagepython="$HOME/miniforge3/bin/conda run --no-capture-output -n sage python"
 fi
