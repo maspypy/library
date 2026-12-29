@@ -27,7 +27,7 @@ data:
   - icon: ':x:'
     path: test/3_yukicoder/187.test.cpp
     title: test/3_yukicoder/187.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/1956.test.cpp
     title: test/3_yukicoder/1956.test.cpp
   - icon: ':x:'
@@ -41,7 +41,7 @@ data:
     title: test/5_ai_generated_test/crt_small_bruteforce.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/nt/crt.hpp
@@ -233,7 +233,7 @@ data:
   path: nt/crt.hpp
   requiredBy: []
   timestamp: '2026-12-15 21:09:18+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - test/3_yukicoder/590.test.cpp
   - test/3_yukicoder/1956.test.cpp

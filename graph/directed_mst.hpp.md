@@ -12,7 +12,7 @@ data:
     title: graph/base.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/2_library_checker/graph/directed_mst.test.cpp
     title: test/2_library_checker/graph/directed_mst.test.cpp
   - icon: ':x:'
@@ -20,7 +20,7 @@ data:
     title: test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/graph/directed_mst.hpp
@@ -226,7 +226,7 @@ data:
   path: graph/directed_mst.hpp
   requiredBy: []
   timestamp: '2026-11-16 12:41:54+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
   - test/2_library_checker/graph/directed_mst.test.cpp

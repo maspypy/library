@@ -12,7 +12,7 @@ data:
     title: graph/reverse_graph.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/2_library_checker/graph/domninator_tree.test.cpp
     title: test/2_library_checker/graph/domninator_tree.test.cpp
   - icon: ':x:'
@@ -20,7 +20,7 @@ data:
     title: test/5_ai_generated_test/dominator_tree_vertex_deletion.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
     - https://codeforces.com/contest/757/problem/F
@@ -180,7 +180,7 @@ data:
   path: graph/dominator_tree.hpp
   requiredBy: []
   timestamp: '2026-11-16 12:41:54+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - test/5_ai_generated_test/dominator_tree_vertex_deletion.test.cpp
   - test/2_library_checker/graph/domninator_tree.test.cpp

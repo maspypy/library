@@ -24,7 +24,7 @@ data:
   - icon: ':x:'
     path: test/3_yukicoder/2264.test.cpp
     title: test/3_yukicoder/2264.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/3_yukicoder/2578.test.cpp
     title: test/3_yukicoder/2578.test.cpp
   - icon: ':x:'
@@ -32,7 +32,7 @@ data:
     title: test/5_ai_generated_test/array_on_divisors_transform_directions.test.cpp
   _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/nt/array_on_divisors.hpp
@@ -256,7 +256,7 @@ data:
   path: nt/array_on_divisors.hpp
   requiredBy: []
   timestamp: '2026-12-15 21:09:18+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - test/3_yukicoder/2578.test.cpp
   - test/3_yukicoder/2264.test.cpp
