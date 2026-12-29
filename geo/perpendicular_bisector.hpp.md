@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: geo/base.hpp
     title: geo/base.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
     title: test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/geo/perpendicular_bisector.hpp
@@ -87,7 +87,7 @@ data:
   path: geo/perpendicular_bisector.hpp
   requiredBy: []
   timestamp: '2026-10-27 15:41:25+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - test/5_ai_generated_test/perpendicular_bisector_exact_equidistance.test.cpp
 documentation_of: geo/perpendicular_bisector.hpp

@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: convex/cht_monotone.hpp
     title: convex/cht_monotone.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: test/5_ai_generated_test/static_segment_cht_sparse_dense_ranges.test.cpp
     title: test/5_ai_generated_test/static_segment_cht_sparse_dense_ranges.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/convex/static_segment_cht.hpp
@@ -114,7 +114,7 @@ data:
   path: convex/static_segment_cht.hpp
   requiredBy: []
   timestamp: '2026-12-18 12:27:11+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - test/5_ai_generated_test/static_segment_cht_sparse_dense_ranges.test.cpp
 documentation_of: convex/static_segment_cht.hpp
