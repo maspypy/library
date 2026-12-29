@@ -35,22 +35,22 @@ data:
     path: poly/ntt.hpp
     title: poly/ntt.hpp
   _extendedRequiredBy:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: poly/composed_product.hpp
     title: poly/composed_product.hpp
   - icon: ':warning:'
     path: poly/composed_sum.hpp
     title: poly/composed_sum.hpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
     title: test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
     title: test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/poly/sum_of_power_of_roots.hpp
@@ -94,7 +94,7 @@ data:
   - poly/composed_product.hpp
   - poly/composed_sum.hpp
   timestamp: '2026-12-17 22:26:31+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
   - test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp

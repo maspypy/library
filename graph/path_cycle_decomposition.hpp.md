@@ -21,12 +21,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/count_indep_set.test.cpp
     title: test/1_mytest/count_indep_set.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
     title: test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/graph/path_cycle_decomposition.hpp
@@ -174,7 +174,7 @@ data:
   - graph/count/count_clique.hpp
   - graph/count/count_independent_set.hpp
   timestamp: '2026-11-24 17:55:07+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/count_indep_set.test.cpp
   - test/1_mytest/count_clique.test.cpp

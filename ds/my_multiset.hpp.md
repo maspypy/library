@@ -1,9 +1,12 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
-    path: ds/segtree/dynamic_segtree_sparse.hpp
-    title: ds/segtree/dynamic_segtree_sparse.hpp
+  - icon: ':heavy_check_mark:'
+    path: alg/monoid/add.hpp
+    title: alg/monoid/add.hpp
+  - icon: ':heavy_check_mark:'
+    path: ds/fenwicktree/fenwicktree.hpp
+    title: ds/fenwicktree/fenwicktree.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false
@@ -13,134 +16,268 @@ data:
     links:
     - https://github.com/maspypy/library/blob/main/ds/my_multiset.hpp
   bundledCode: "#line 1 \"ds/my_multiset.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/my_multiset.hpp\n\
-    #line 1 \"ds/segtree/dynamic_segtree_sparse.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/segtree/dynamic_segtree_sparse.hpp\n\
-    \n// \u5E38\u306B\u307B\u3068\u3093\u3069\u306E\u8981\u7D20\u304C id \u3067\u3042\
-    \u308B\u3053\u3068\u304C\u4FDD\u8A3C\u3055\u308C\u308B\u3088\u3046\u306A\u52D5\
-    \u7684\u30BB\u30B0\u6728\n// \u79D8\u6C38\u7D9A\u306A\u3089\u3070\u8FFD\u52A0\
-    \ N \u56DE\u306E\u3068\u304D\u30CE\u30FC\u30C9\u6570 N \u4EE5\u4E0B\u304C\u4FDD\
-    \u8A3C\u3055\u308C\u308B\ntemplate <typename Monoid, bool PERSISTENT>\nstruct\
-    \ Dynamic_SegTree_Sparse {\n  using np = int;\n  using MX = Monoid;\n  using X\
-    \ = typename MX::value_type;\n\n  struct Node {\n    int ch[2];\n    ll idx;\n\
-    \    X prod, x;\n  };\n  const ll L0, R0;\n  static constexpr int NIL = 0;\n \
-    \ vc<Node> node;\n  vc<int> FREE;\n\n  Dynamic_SegTree_Sparse(ll L0, ll R0) :\
-    \ L0(L0), R0(R0) { reset(); }\n  void reserve(int n) { node.reserve(n + 1); }\n\
-    \  void reset() {\n    node.clear(), FREE.clear();\n    node.eb(Node{{NIL, NIL},\
-    \ 0, MX::id(), MX::id()});  // NIL\n  }\n\n  // \u6728 dp \u306E\u30DE\u30FC\u30B8\
-    \u306E\u3068\u304D\u306A\u3069\u306B\u4F7F\u7528\u3059\u308B\u3068 MLE \u56DE\u907F\
-    \u3067\u304D\u308B\u3053\u3068\u304C\u3042\u308B\n  // https://codeforces.com/problemset/problem/671/D\n\
-    \  void free_subtree(int c) {\n    assert(c != NIL);\n    auto dfs = [&](auto\
-    \ &dfs, int c) -> void {\n      if (c == NIL) return;\n      dfs(dfs, node[c].ch[0]),\
-    \ dfs(dfs, node[c].ch[1]);\n      FREE.eb(c);\n    };\n    dfs(dfs, c);\n  }\n\
-    \n  inline int new_root() { return NIL; }\n\n  inline int new_node(ll idx, const\
-    \ X x) {\n    if (!FREE.empty()) {\n      int id = POP(FREE);\n      node[id].ch[0]\
-    \ = node[id].ch[1] = NIL;\n      node[id].idx = idx, node[id].x = x, node[id].prod\
-    \ = x;\n      return id;\n    }\n    node.eb(Node{{NIL, NIL}, idx, x, x});\n \
-    \   return int(node.size()) - 1;\n  }\n  inline Node operator[](int i) const {\
-    \ return node[i]; }\n\n  X prod(int root, ll l, ll r) {\n    assert(L0 <= l &&\
-    \ l <= r && r <= R0);\n    if (root == NIL || l == r) return MX::id();\n    X\
-    \ x = MX::id();\n    prod_rec(root, L0, R0, l, r, x);\n    return x;\n  }\n\n\
-    \  X prod_all(int root) { return (root == NIL ? MX::id() : node[root].prod); }\n\
-    \n  int set(int root, ll i, const X &x) {\n    assert(L0 <= i && i < R0);\n  \
-    \  return set_rec(root, L0, R0, i, x);\n  }\n\n  int multiply(int root, ll i,\
-    \ const X &x) {\n    assert(L0 <= i && i < R0);\n    return multiply_rec(root,\
-    \ L0, R0, i, x);\n  }\n\n  template <typename F>\n  ll max_right(int root, F check,\
-    \ ll L) {\n    assert(L0 <= L && L <= R0 && check(MX::id()));\n    X x = MX::id();\n\
-    \    return max_right_rec(root, check, L0, R0, L, x);\n  }\n\n  template <typename\
-    \ F>\n  ll min_left(int root, F check, ll R) {\n    assert(L0 <= R && R <= R0\
-    \ && check(MX::id()));\n    X x = MX::id();\n    return min_left_rec(root, check,\
-    \ L0, R0, R, x);\n  }\n\n  vc<pair<ll, X>> get_all(int root) {\n    vc<pair<ll,\
-    \ X>> res;\n    auto dfs = [&](auto &dfs, int c) -> void {\n      if (c == NIL)\
-    \ return;\n      dfs(dfs, node[c].ch[0]);\n      res.eb(node[c].idx, node[c].x);\n\
-    \      dfs(dfs, node[c].ch[1]);\n    };\n    dfs(dfs, root);\n    return res;\n\
-    \  }\n\n  X get(int root, ll idx) {\n    auto dfs = [&](auto &dfs, int c) -> X\
-    \ {\n      if (c == NIL) return MX::id();\n      if (idx == node[c].idx) return\
-    \ node[c].x;\n      return dfs(dfs, node[c].ch[idx > node[c].idx]);\n    };\n\
-    \    return dfs(dfs, root);\n  }\n\n private:\n  inline void update(int c) {\n\
-    \    node[c].prod = node[c].x;\n    node[c].prod = MX::op(node[node[c].ch[0]].prod,\
-    \ node[c].prod);\n    node[c].prod = MX::op(node[c].prod, node[node[c].ch[1]].prod);\n\
-    \  }\n\n  inline int clone(int c) {\n    if constexpr (!PERSISTENT)\n      return\
-    \ c;\n    else {\n      if (c == NIL) return c;\n      node.eb(node[c]);\n   \
-    \   return int(node.size()) - 1;\n    }\n  }\n\n  int set_rec(int c, ll l, ll\
-    \ r, ll i, X x) {\n    if (c == NIL) return new_node(i, x);\n    c = clone(c);\n\
-    \    if (node[c].idx == i) {\n      node[c].x = x;\n      update(c);\n      return\
-    \ c;\n    }\n    ll m = l + (r - l) / 2;\n    if (i < m) {\n      if (node[c].idx\
-    \ < i) swap(node[c].idx, i), swap(node[c].x, x);\n      node[c].ch[0] = set_rec(node[c].ch[0],\
-    \ l, m, i, x);\n    }\n    if (m <= i) {\n      if (i < node[c].idx) swap(node[c].idx,\
-    \ i), swap(node[c].x, x);\n      node[c].ch[1] = set_rec(node[c].ch[1], m, r,\
-    \ i, x);\n    }\n    update(c);\n    return c;\n  }\n\n  int multiply_rec(int\
-    \ c, ll l, ll r, ll i, X x) {\n    if (c == NIL) return new_node(i, x);\n    c\
-    \ = clone(c);\n    if (node[c].idx == i) {\n      node[c].x = MX::op(node[c].x,\
-    \ x);\n      update(c);\n      return c;\n    }\n    ll m = l + (r - l) / 2;\n\
-    \    if (i < m) {\n      if (node[c].idx < i) swap(node[c].idx, i), swap(node[c].x,\
-    \ x);\n      node[c].ch[0] = multiply_rec(node[c].ch[0], l, m, i, x);\n    }\n\
-    \    if (m <= i) {\n      if (i < node[c].idx) swap(node[c].idx, i), swap(node[c].x,\
-    \ x);\n      node[c].ch[1] = multiply_rec(node[c].ch[1], m, r, i, x);\n    }\n\
-    \    update(c);\n    return c;\n  }\n\n  void prod_rec(int c, ll l, ll r, ll ql,\
-    \ ll qr, X &x) {\n    if (c == NIL || qr <= l || r <= ql) return;\n    if (ql\
-    \ <= l && r <= qr) {\n      x = MX::op(x, node[c].prod);\n      return;\n    }\n\
-    \    ll m = l + (r - l) / 2;\n    if (ql < m) prod_rec(node[c].ch[0], l, m, ql,\
-    \ qr, x);\n    if (ql <= node[c].idx && node[c].idx < qr) x = MX::op(x, node[c].x);\n\
-    \    if (m < qr) prod_rec(node[c].ch[1], m, r, ql, qr, x);\n  }\n\n  template\
-    \ <typename F>\n  ll max_right_rec(int c, const F &check, ll l, ll r, ll ql, X\
-    \ &x) {\n    if (c == NIL || r <= ql) return R0;\n    if (ql <= l) {\n      X\
-    \ y = MX::op(x, node[c].prod);\n      if (check(y)) {\n        x = y;\n      \
-    \  return R0;\n      }\n    }\n    ll m = l + (r - l) / 2;\n    ll k = max_right_rec(node[c].ch[0],\
-    \ check, l, m, ql, x);\n    if (k != R0) return k;\n    if (ql <= node[c].idx)\
-    \ {\n      x = MX::op(x, node[c].x);\n      if (!check(x)) return node[c].idx;\n\
-    \    }\n    return max_right_rec(node[c].ch[1], check, m, r, ql, x);\n  }\n\n\
-    \  template <typename F>\n  ll min_left_rec(int c, const F &check, ll l, ll r,\
-    \ ll qr, X &x) {\n    if (c == NIL || qr <= l) return L0;\n    if (r <= qr &&\
-    \ check(MX::op(node[c].prod, x))) {\n      x = MX::op(node[c].prod, x);\n    \
-    \  return L0;\n    }\n    if (r <= qr) {\n      X y = MX::op(node[c].prod, x);\n\
-    \      if (check(y)) {\n        x = y;\n        return L0;\n      }\n    }\n \
-    \   ll m = l + (r - l) / 2;\n    ll k = min_left_rec(node[c].ch[1], check, m,\
-    \ r, qr, x);\n    if (k != L0) return k;\n    if (node[c].idx < qr) {\n      x\
-    \ = MX::op(node[c].x, x);\n      if (!check(x)) return node[c].idx + 1;\n    }\n\
-    \    return min_left_rec(node[c].ch[0], check, l, m, qr, x);\n  }\n};\n#line 3\
-    \ \"ds/my_multiset.hpp\"\n\n// key,cnt \u306F long long, sum \u306F i128\nstruct\
-    \ My_Multiset {\n  using np = int;\n  struct Mono {\n    using value_type = pair<ll,\
-    \ i128>;  // cnt, sum\n    using X = value_type;\n    static X op(X x, X y) {\
-    \ return {x.fi + y.fi, x.se + y.se}; }\n    static constexpr X id() { return {0,\
-    \ 0}; }\n    static constexpr bool commute = 1;\n  };\n  Dynamic_SegTree_Sparse<Mono,\
-    \ false> seg;\n\n  My_Multiset() : seg(-infty<ll>, infty<ll>) {}\n\n  void reset()\
-    \ { seg.reset(); }\n  int new_root() { return seg.new_root(); }\n  int add(int\
-    \ c, ll k, ll cnt = 1) {\n    return seg.multiply(c, k, {cnt, i128(k) * cnt});\n\
-    \  }\n\n  pair<ll, i128> get_range(int c, ll L, ll R) { return seg.prod(c, L,\
-    \ R); }\n  pair<ll, i128> get_all(int c) { return seg.prod_all(c); }\n\n  // (k-th\
-    \ val or infty), sum\n  pair<ll, i128> prefix_kth(int c, ll k) {\n    auto [cnt,\
-    \ sm] = seg.prod_all(c);\n    assert(k <= cnt);\n    if (k == cnt) return {infty<ll>,\
-    \ sm};\n    ll key =\n        seg.max_right(c, [&](auto e) -> bool { return e.fi\
-    \ <= k; }, -infty<ll>);\n    tie(cnt, sm) = seg.prod(c, -infty<ll>, key);\n  \
-    \  return {key, sm + i128(key) * (k - cnt)};\n  }\n\n  // (k-th val or -infty),\
-    \ sum\n  pair<ll, i128> suffix_kth(int c, ll k) {\n    auto [cnt, sm] = seg.prod_all(c);\n\
-    \    assert(k <= cnt);\n    if (k == cnt) return {-infty<ll>, sm};\n    auto [a,\
-    \ b] = prefix_kth(c, cnt - 1 - k);\n    return {a, sm - b - a};\n  }\n};\n"
+    #line 1 \"ds/fenwicktree/fenwicktree.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/ds/fenwicktree/fenwicktree.hpp\n\
+    #line 1 \"alg/monoid/add.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/alg/monoid/add.hpp\n\
+    \ntemplate <typename E>\nstruct Monoid_Add {\n  using X = E;\n  using value_type\
+    \ = X;\n  static constexpr X op(const X &x, const X &y) noexcept { return x +\
+    \ y; }\n  static constexpr X inverse(const X &x) noexcept { return -x; }\n  static\
+    \ constexpr X power(const X &x, ll n) noexcept { return X(n) * x; }\n  static\
+    \ constexpr X id() { return X(0); }\n  static constexpr bool commute = true;\n\
+    };\n#line 3 \"ds/fenwicktree/fenwicktree.hpp\"\n\ntemplate <typename Monoid>\n\
+    struct FenwickTree {\n  using G = Monoid;\n  using MX = Monoid;\n  using E = typename\
+    \ G::value_type;\n  static_assert(G::commute);\n  int n;\n  vector<E> dat;\n \
+    \ E total;\n\n  FenwickTree() {}\n  FenwickTree(int n) { build(n); }\n  template\
+    \ <typename F>\n  FenwickTree(int n, F f) {\n    build(n, f);\n  }\n  FenwickTree(const\
+    \ vc<E>& v) { build(v); }\n\n  void build(int m) {\n    n = m;\n    dat.assign(m,\
+    \ G::id());\n    total = G::id();\n  }\n  void build(const vc<E>& v) {\n    build(len(v),\
+    \ [&](int i) -> E { return v[i]; });\n  }\n  template <typename F>\n  void build(int\
+    \ m, F f) {\n    n = m;\n    dat.clear();\n    dat.reserve(n);\n    total = G::id();\n\
+    \    FOR(i, n) { dat.eb(f(i)); }\n    for (int i = 1; i <= n; ++i) {\n      int\
+    \ j = i + (i & -i);\n      if (j <= n) dat[j - 1] = G::op(dat[i - 1], dat[j -\
+    \ 1]);\n    }\n    total = prefix_sum(m);\n  }\n\n  E prod_all() const { return\
+    \ total; }\n  E sum_all() const { return total; }\n  E sum(int k) const { return\
+    \ prefix_sum(k); }\n  E prod(int k) const { return prefix_prod(k); }\n  E prefix_sum(int\
+    \ k) const { return prefix_prod(k); }\n  E prefix_prod(int k) const {\n    chmin(k,\
+    \ n);\n    E ret = G::id();\n    for (; k > 0; k -= k & -k) ret = G::op(ret, dat[k\
+    \ - 1]);\n    return ret;\n  }\n  E sum(int L, int R) const { return prod(L, R);\
+    \ }\n  E prod(int L, int R) const {\n    chmax(L, 0), chmin(R, n);\n    if (L\
+    \ == 0) return prefix_prod(R);\n    assert(0 <= L && L <= R && R <= n);\n    E\
+    \ pos = G::id(), neg = G::id();\n    while (L < R) {\n      pos = G::op(pos, dat[R\
+    \ - 1]), R -= R & -R;\n    }\n    while (R < L) {\n      neg = G::op(neg, dat[L\
+    \ - 1]), L -= L & -L;\n    }\n    return G::op(pos, G::inverse(neg));\n  }\n\n\
+    \  vc<E> get_all() const {\n    vc<E> res(n);\n    FOR(i, n) res[i] = prod(i,\
+    \ i + 1);\n    return res;\n  }\n\n  void add(int k, E x) { multiply(k, x); }\n\
+    \  void multiply(int k, E x) {\n    assert(0 <= k && k < n);\n    total = G::op(total,\
+    \ x);\n    for (++k; k <= n; k += k & -k) dat[k - 1] = G::op(dat[k - 1], x);\n\
+    \  }\n  void set(int k, E x) { add(k, G::op(G::inverse(prod(k, k + 1)), x)); }\n\
+    \n  template <class F>\n  int max_right(const F check, int L = 0) const {\n  \
+    \  assert(check(G::id()));\n    E s = G::id();\n    int i = L;\n    // 2^k \u9032\
+    \u3080\u3068\u30C0\u30E1\n    int k = [&]() {\n      while (1) {\n        if (i\
+    \ % 2 == 1) {\n          s = G::op(s, G::inverse(dat[i - 1])), i -= 1;\n     \
+    \   }\n        if (i == 0) {\n          return topbit(n) + 1;\n        }\n   \
+    \     int k = lowbit(i) - 1;\n        if (i + (1 << k) > n) return k;\n      \
+    \  E t = G::op(s, dat[i + (1 << k) - 1]);\n        if (!check(t)) {\n        \
+    \  return k;\n        }\n        s = G::op(s, G::inverse(dat[i - 1])), i -= i\
+    \ & -i;\n      }\n    }();\n    while (k) {\n      --k;\n      if (i + (1 << k)\
+    \ - 1 < len(dat)) {\n        E t = G::op(s, dat[i + (1 << k) - 1]);\n        if\
+    \ (i + (1 << k) <= L || check(t)) {\n          i += (1 << k), s = t;\n       \
+    \ }\n      }\n    }\n    return i;\n  }\n\n  // check(i, x)\n  template <class\
+    \ F>\n  int max_right_with_index(const F check, int L = 0) const {\n    assert(check(L,\
+    \ G::id()));\n    E s = G::id();\n    int i = L;\n    // 2^k \u9032\u3080\u3068\
+    \u30C0\u30E1\n    int k = [&]() {\n      while (1) {\n        if (i % 2 == 1)\
+    \ {\n          s = G::op(s, G::inverse(dat[i - 1])), i -= 1;\n        }\n    \
+    \    if (i == 0) {\n          return topbit(n) + 1;\n        }\n        int k\
+    \ = lowbit(i) - 1;\n        if (i + (1 << k) > n) return k;\n        E t = G::op(s,\
+    \ dat[i + (1 << k) - 1]);\n        if (!check(i + (1 << k), t)) {\n          return\
+    \ k;\n        }\n        s = G::op(s, G::inverse(dat[i - 1])), i -= i & -i;\n\
+    \      }\n    }();\n    while (k) {\n      --k;\n      if (i + (1 << k) - 1 <\
+    \ len(dat)) {\n        E t = G::op(s, dat[i + (1 << k) - 1]);\n        if (i +\
+    \ (1 << k) <= L || check(i + (1 << k), t)) {\n          i += (1 << k), s = t;\n\
+    \        }\n      }\n    }\n    return i;\n  }\n\n  template <class F>\n  int\
+    \ min_left(const F check, int R) const {\n    assert(check(G::id()));\n    E s\
+    \ = G::id();\n    int i = R;\n    // false \u306B\u306A\u308B\u3068\u3053\u308D\
+    \u307E\u3067\u623B\u308B\n    int k = 0;\n    while (i > 0 && check(s)) {\n  \
+    \    s = G::op(s, dat[i - 1]);\n      k = lowbit(i);\n      i -= i & -i;\n   \
+    \ }\n    if (check(s)) {\n      assert(i == 0);\n      return 0;\n    }\n    //\
+    \ 2^k \u9032\u3080\u3068 ok \u306B\u306A\u308B\n    // false \u3092\u7DAD\u6301\
+    \u3057\u3066\u9032\u3080\n    while (k) {\n      --k;\n      E t = G::op(s, G::inverse(dat[i\
+    \ + (1 << k) - 1]));\n      if (!check(t)) {\n        i += (1 << k), s = t;\n\
+    \      }\n    }\n    return i + 1;\n  }\n\n  int kth(E k, int L = 0) const {\n\
+    \    return max_right([&k](E x) -> bool { return x <= k; }, L);\n  }\n};\n#line\
+    \ 3 \"ds/my_multiset.hpp\"\n\n// 2026.12.29 ai-generated\n// D: distinct keys,\
+    \ M: buckets. Update O(B+log M), split/merge O(B+M).\n// rank, kth O(log(D+1)),\
+    \ sum O(B+log M).\ntemplate <typename T = ll, typename SUM = ll, int B = 256>\n\
+    struct My_Multiset {\n  using value_type = T;\n  using sum_type = SUM;\n\n private:\n\
+    \  static_assert(B >= 8);\n  struct Bucket {\n    vc<T> x;\n    vc<ll> p;  //\
+    \ Inclusive prefix counts. Empty if all counts are 1.\n    SUM sum = 0;\n    int\
+    \ distinct_size() const { return int(x.size()); }\n    ll before(int j) const\
+    \ { return p.empty() ? j : (j ? p[j - 1] : 0); }\n    ll size() const { return\
+    \ before(distinct_size()); }\n    int at(ll k) const {\n      return p.empty()\
+    \ ? int(k)\n                       : int(upper_bound(p.begin(), p.end(), k) -\
+    \ p.begin());\n    }\n    SUM first(int j) const {\n      SUM r = 0;\n      if\
+    \ (p.empty()) {\n        FOR(i, j) r += SUM(x[i]);\n      } else {\n        FOR(i,\
+    \ j) r += SUM(x[i]) * (p[i] - before(i));\n      }\n      return r;\n    }\n \
+    \   void append(T v, ll c) {\n      ll n = size();\n      if (p.empty() && c !=\
+    \ 1) {\n        for (int i = 1; i <= distinct_size(); ++i) p.eb(i);\n      }\n\
+    \      x.eb(v);\n      if (!p.empty() || c != 1) p.eb(n + c);\n      sum += SUM(v)\
+    \ * c;\n    }\n    void change(int j, T v, ll old, ll d) {\n      sum += SUM(v)\
+    \ * d;\n      if (p.empty() && old + d <= 1) {\n        if (old)\n          x.erase(x.begin()\
+    \ + j);\n        else\n          x.insert(x.begin() + j, v);\n        return;\n\
+    \      }\n      if (p.empty())\n        for (int i = 1; i <= distinct_size();\
+    \ ++i) p.eb(i);\n      if (!old) {\n        ll t = before(j);\n        x.insert(x.begin()\
+    \ + j, v);\n        p.insert(p.begin() + j, t);\n      }\n      elif (old + d\
+    \ == 0) {\n        x.erase(x.begin() + j);\n        p.erase(p.begin() + j);\n\
+    \      }\n      for (int i = j; i < distinct_size(); ++i) p[i] += d;\n      if\
+    \ (size() == distinct_size()) p.clear();\n    }\n  };\n  vc<Bucket> a;\n  vc<T>\
+    \ hi;\n  FenwickTree<Monoid_Add<ll>> bit_cnt;\n  FenwickTree<Monoid_Add<SUM>>\
+    \ bit_sum;\n  int m() const { return int(a.size()); }\n  void rebuild() {\n  \
+    \  int n = m();\n    hi.resize(n);\n    FOR(i, n) hi[i] = a[i].x.back();\n   \
+    \ bit_cnt.build(n, [&](int i) -> ll { return a[i].size(); });\n    bit_sum.build(n,\
+    \ [&](int i) -> SUM { return a[i].sum; });\n  }\n  static int lower(const vc<T>&\
+    \ v, T x) {\n    int len = int(v.size());\n    if (!len) return 0;\n    int l\
+    \ = 0;\n    while (len > 1) {\n      int h = len / 2;\n      l += (v[l + h - 1]\
+    \ < x ? h : 0);\n      len -= h;\n    }\n    return l + (v[l] < x);\n  }\n  //\
+    \ Convert k to a rank within the selected bucket.\n  int locate(ll& k) const {\n\
+    \    ll cnt = 0;\n    int i = bit_cnt.max_right([&](ll c) -> bool {\n      if\
+    \ (c <= k) cnt = c;\n      return c <= k;\n    });\n    k -= cnt;\n    return\
+    \ i;\n  }\n  // Change multiplicity by d. The resulting multiplicity must be nonnegative.\n\
+    \  void modify(T v, ll d) {\n    if (!d) return;\n    if (!m()) {\n      assert(d\
+    \ > 0);\n      a.eb();\n      a[0].append(v, d);\n      rebuild();\n      return;\n\
+    \    }\n    int i = min(lower(hi, v), m() - 1);\n    Bucket& b = a[i];\n    int\
+    \ j = lower(b.x, v);\n    ll old =\n        (j < b.distinct_size() && b.x[j] ==\
+    \ v ? b.before(j + 1) - b.before(j)\n                                        \
+    \      : 0);\n    assert(d >= -old);\n    b.change(j, v, old, d);\n    if (b.distinct_size()\
+    \ > B) {\n      Bucket tail;\n      for (int t = B / 2; t < b.distinct_size();\
+    \ ++t)\n        tail.append(b.x[t], b.before(t + 1) - b.before(t));\n      b.x.resize(B\
+    \ / 2);\n      b.sum -= tail.sum;\n      if (!b.p.empty()) b.p.resize(B / 2);\n\
+    \      if (b.size() == b.distinct_size()) b.p.clear();\n      a.insert(a.begin()\
+    \ + i + 1, move(tail));\n      rebuild();\n    } else if (b.x.empty()) {\n   \
+    \   a.erase(a.begin() + i);\n      rebuild();\n    } else {\n      if (b.distinct_size()\
+    \ < B / 4 && m() > 1) {\n        int l = i ? i - 1 : 0;\n        Bucket &u = a[l],\
+    \ &w = a[l + 1];\n        if (u.distinct_size() + w.distinct_size() <= 3 * B /\
+    \ 4) {\n          for (int t = 0; t < w.distinct_size(); ++t)\n            u.append(w.x[t],\
+    \ w.before(t + 1) - w.before(t));\n          a.erase(a.begin() + l + 1);\n   \
+    \       rebuild();\n          return;\n        }\n      }\n      hi[i] = b.x.back();\n\
+    \      bit_cnt.add(i, d);\n      bit_sum.add(i, SUM(v) * d);\n    }\n  }\n\n public:\n\
+    \  // \u7A7A\u96C6\u5408\u3092\u4F5C\u308B\n  My_Multiset() { rebuild(); }\n\n\
+    \  // A \u3092\u591A\u91CD\u96C6\u5408\u3068\u3057\u3066\u69CB\u7BC9\u3059\u308B\
+    \n  My_Multiset(vc<T> A) {\n    if (!is_sorted(all(A))) sort(all(A));\n    for\
+    \ (int l = 0, r = 0; l < len(A); l = r) {\n      r = l + 1;\n      while (r <\
+    \ len(A) && A[l] == A[r]) ++r;\n      if (a.empty() || a.back().distinct_size()\
+    \ >= B / 2) a.eb();\n      a.back().append(A[l], r - l);\n    }\n    rebuild();\n\
+    \  }\n\n  // x \u3092 c \u500B\u8FFD\u52A0\u3059\u308B\n  void insert(T x, ll\
+    \ c = 1) {\n    assert(0 <= c && c <= numeric_limits<ll>::max() - size());\n \
+    \   modify(x, c);\n  }\n\n  // x \u3092 c \u500B\u524A\u9664\u3059\u308B (0 <=\
+    \ c <= \u73FE\u5728\u306E\u500B\u6570)\n  void erase(T x, ll c = 1) {\n    assert(0\
+    \ <= c);\n    modify(x, -c);\n  }\n\n  // \u5168\u8981\u7D20\u3092\u524A\u9664\
+    \u3059\u308B\n  void clear() {\n    a.clear();\n    rebuild();\n  }\n\n  // \u8981\
+    \u7D20\u6570 (\u91CD\u8907\u3092\u542B\u3080)\n  ll size() const { return bit_cnt.sum_all();\
+    \ }\n\n  // \u7A7A\u3067\u3042\u308B\u304B\n  bool empty() const { return size()\
+    \ == 0; }\n\n  // x \u672A\u6E80\u306E\u8981\u7D20\u6570\n  ll count_prefix(T\
+    \ x) const {\n    int i = lower(hi, x);\n    if (i == m()) return size();\n  \
+    \  return bit_cnt.sum(i) + a[i].before(lower(a[i].x, x));\n  }\n\n  // \u5024\u57DF\
+    \ [lo, hi) \u306E\u8981\u7D20\u6570\n  ll count_range(T lo, T hi) const {\n  \
+    \  assert(lo <= hi);\n    return count_prefix(hi) - count_prefix(lo);\n  }\n\n\
+    \  // x \u672A\u6E80\u306E\u8981\u7D20\u306E\u7DCF\u548C\n  SUM sum_prefix(T x)\
+    \ const {\n    int i = lower(hi, x);\n    if (i == m()) return bit_sum.sum_all();\n\
+    \    return bit_sum.sum(i) + a[i].first(lower(a[i].x, x));\n  }\n\n  // \u5024\
+    \u57DF [lo, hi) \u306E\u8981\u7D20\u306E\u7DCF\u548C\n  SUM sum_range(T lo, T\
+    \ hi) const {\n    assert(lo <= hi);\n    return sum_prefix(hi) - sum_prefix(lo);\n\
+    \  }\n\n  // \u6607\u9806 k \u756A\u76EE\u306E\u8981\u7D20 (0-indexed)\n  T kth(ll\
+    \ k) const {\n    assert(0 <= k && k < size());\n    int i = locate(k);\n    return\
+    \ a[i].x[a[i].at(k)];\n  }\n\n  // \u6607\u9806\u3067\u6DFB\u5B57\u533A\u9593\
+    \ [l, r) \u306E\u8981\u7D20\u306E\u7DCF\u548C\n  SUM sum_index(ll l, ll r) const\
+    \ {\n    assert(0 <= l && l <= r && r <= size());\n    if (l == r) return 0;\n\
+    \    return sum_first(r) - sum_first(l);\n  }\n\n  // \u5C0F\u3055\u3044\u65B9\
+    \u304B\u3089 k \u500B\u306E\u8981\u7D20\u306E\u7DCF\u548C\n  SUM sum_first(ll\
+    \ k) const {\n    assert(0 <= k && k <= size());\n    if (k == 0) return 0;\n\
+    \    if (k == size()) return bit_sum.sum_all();\n    int i = locate(k);\n    auto&\
+    \ b = a[i];\n    int j = b.at(k);\n    return bit_sum.sum(i) + b.first(j) + SUM(b.x[j])\
+    \ * (k - b.before(j));\n  }\n\n  // \u5927\u304D\u3044\u65B9\u304B\u3089 k \u500B\
+    \u306E\u8981\u7D20\u306E\u7DCF\u548C\n  SUM sum_last(ll k) const {\n    assert(0\
+    \ <= k && k <= size());\n    if (k == 0) return 0;\n    return bit_sum.sum_all()\
+    \ - sum_first(size() - k);\n  }\n};\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/ds/my_multiset.hpp\n\
-    #include \"ds/segtree/dynamic_segtree_sparse.hpp\"\n\n// key,cnt \u306F long long,\
-    \ sum \u306F i128\nstruct My_Multiset {\n  using np = int;\n  struct Mono {\n\
-    \    using value_type = pair<ll, i128>;  // cnt, sum\n    using X = value_type;\n\
-    \    static X op(X x, X y) { return {x.fi + y.fi, x.se + y.se}; }\n    static\
-    \ constexpr X id() { return {0, 0}; }\n    static constexpr bool commute = 1;\n\
-    \  };\n  Dynamic_SegTree_Sparse<Mono, false> seg;\n\n  My_Multiset() : seg(-infty<ll>,\
-    \ infty<ll>) {}\n\n  void reset() { seg.reset(); }\n  int new_root() { return\
-    \ seg.new_root(); }\n  int add(int c, ll k, ll cnt = 1) {\n    return seg.multiply(c,\
-    \ k, {cnt, i128(k) * cnt});\n  }\n\n  pair<ll, i128> get_range(int c, ll L, ll\
-    \ R) { return seg.prod(c, L, R); }\n  pair<ll, i128> get_all(int c) { return seg.prod_all(c);\
-    \ }\n\n  // (k-th val or infty), sum\n  pair<ll, i128> prefix_kth(int c, ll k)\
-    \ {\n    auto [cnt, sm] = seg.prod_all(c);\n    assert(k <= cnt);\n    if (k ==\
-    \ cnt) return {infty<ll>, sm};\n    ll key =\n        seg.max_right(c, [&](auto\
-    \ e) -> bool { return e.fi <= k; }, -infty<ll>);\n    tie(cnt, sm) = seg.prod(c,\
-    \ -infty<ll>, key);\n    return {key, sm + i128(key) * (k - cnt)};\n  }\n\n  //\
-    \ (k-th val or -infty), sum\n  pair<ll, i128> suffix_kth(int c, ll k) {\n    auto\
-    \ [cnt, sm] = seg.prod_all(c);\n    assert(k <= cnt);\n    if (k == cnt) return\
-    \ {-infty<ll>, sm};\n    auto [a, b] = prefix_kth(c, cnt - 1 - k);\n    return\
-    \ {a, sm - b - a};\n  }\n};"
+    #include \"ds/fenwicktree/fenwicktree.hpp\"\n\n// 2026.12.29 ai-generated\n//\
+    \ D: distinct keys, M: buckets. Update O(B+log M), split/merge O(B+M).\n// rank,\
+    \ kth O(log(D+1)), sum O(B+log M).\ntemplate <typename T = ll, typename SUM =\
+    \ ll, int B = 256>\nstruct My_Multiset {\n  using value_type = T;\n  using sum_type\
+    \ = SUM;\n\n private:\n  static_assert(B >= 8);\n  struct Bucket {\n    vc<T>\
+    \ x;\n    vc<ll> p;  // Inclusive prefix counts. Empty if all counts are 1.\n\
+    \    SUM sum = 0;\n    int distinct_size() const { return int(x.size()); }\n \
+    \   ll before(int j) const { return p.empty() ? j : (j ? p[j - 1] : 0); }\n  \
+    \  ll size() const { return before(distinct_size()); }\n    int at(ll k) const\
+    \ {\n      return p.empty() ? int(k)\n                       : int(upper_bound(p.begin(),\
+    \ p.end(), k) - p.begin());\n    }\n    SUM first(int j) const {\n      SUM r\
+    \ = 0;\n      if (p.empty()) {\n        FOR(i, j) r += SUM(x[i]);\n      } else\
+    \ {\n        FOR(i, j) r += SUM(x[i]) * (p[i] - before(i));\n      }\n      return\
+    \ r;\n    }\n    void append(T v, ll c) {\n      ll n = size();\n      if (p.empty()\
+    \ && c != 1) {\n        for (int i = 1; i <= distinct_size(); ++i) p.eb(i);\n\
+    \      }\n      x.eb(v);\n      if (!p.empty() || c != 1) p.eb(n + c);\n     \
+    \ sum += SUM(v) * c;\n    }\n    void change(int j, T v, ll old, ll d) {\n   \
+    \   sum += SUM(v) * d;\n      if (p.empty() && old + d <= 1) {\n        if (old)\n\
+    \          x.erase(x.begin() + j);\n        else\n          x.insert(x.begin()\
+    \ + j, v);\n        return;\n      }\n      if (p.empty())\n        for (int i\
+    \ = 1; i <= distinct_size(); ++i) p.eb(i);\n      if (!old) {\n        ll t =\
+    \ before(j);\n        x.insert(x.begin() + j, v);\n        p.insert(p.begin()\
+    \ + j, t);\n      }\n      elif (old + d == 0) {\n        x.erase(x.begin() +\
+    \ j);\n        p.erase(p.begin() + j);\n      }\n      for (int i = j; i < distinct_size();\
+    \ ++i) p[i] += d;\n      if (size() == distinct_size()) p.clear();\n    }\n  };\n\
+    \  vc<Bucket> a;\n  vc<T> hi;\n  FenwickTree<Monoid_Add<ll>> bit_cnt;\n  FenwickTree<Monoid_Add<SUM>>\
+    \ bit_sum;\n  int m() const { return int(a.size()); }\n  void rebuild() {\n  \
+    \  int n = m();\n    hi.resize(n);\n    FOR(i, n) hi[i] = a[i].x.back();\n   \
+    \ bit_cnt.build(n, [&](int i) -> ll { return a[i].size(); });\n    bit_sum.build(n,\
+    \ [&](int i) -> SUM { return a[i].sum; });\n  }\n  static int lower(const vc<T>&\
+    \ v, T x) {\n    int len = int(v.size());\n    if (!len) return 0;\n    int l\
+    \ = 0;\n    while (len > 1) {\n      int h = len / 2;\n      l += (v[l + h - 1]\
+    \ < x ? h : 0);\n      len -= h;\n    }\n    return l + (v[l] < x);\n  }\n  //\
+    \ Convert k to a rank within the selected bucket.\n  int locate(ll& k) const {\n\
+    \    ll cnt = 0;\n    int i = bit_cnt.max_right([&](ll c) -> bool {\n      if\
+    \ (c <= k) cnt = c;\n      return c <= k;\n    });\n    k -= cnt;\n    return\
+    \ i;\n  }\n  // Change multiplicity by d. The resulting multiplicity must be nonnegative.\n\
+    \  void modify(T v, ll d) {\n    if (!d) return;\n    if (!m()) {\n      assert(d\
+    \ > 0);\n      a.eb();\n      a[0].append(v, d);\n      rebuild();\n      return;\n\
+    \    }\n    int i = min(lower(hi, v), m() - 1);\n    Bucket& b = a[i];\n    int\
+    \ j = lower(b.x, v);\n    ll old =\n        (j < b.distinct_size() && b.x[j] ==\
+    \ v ? b.before(j + 1) - b.before(j)\n                                        \
+    \      : 0);\n    assert(d >= -old);\n    b.change(j, v, old, d);\n    if (b.distinct_size()\
+    \ > B) {\n      Bucket tail;\n      for (int t = B / 2; t < b.distinct_size();\
+    \ ++t)\n        tail.append(b.x[t], b.before(t + 1) - b.before(t));\n      b.x.resize(B\
+    \ / 2);\n      b.sum -= tail.sum;\n      if (!b.p.empty()) b.p.resize(B / 2);\n\
+    \      if (b.size() == b.distinct_size()) b.p.clear();\n      a.insert(a.begin()\
+    \ + i + 1, move(tail));\n      rebuild();\n    } else if (b.x.empty()) {\n   \
+    \   a.erase(a.begin() + i);\n      rebuild();\n    } else {\n      if (b.distinct_size()\
+    \ < B / 4 && m() > 1) {\n        int l = i ? i - 1 : 0;\n        Bucket &u = a[l],\
+    \ &w = a[l + 1];\n        if (u.distinct_size() + w.distinct_size() <= 3 * B /\
+    \ 4) {\n          for (int t = 0; t < w.distinct_size(); ++t)\n            u.append(w.x[t],\
+    \ w.before(t + 1) - w.before(t));\n          a.erase(a.begin() + l + 1);\n   \
+    \       rebuild();\n          return;\n        }\n      }\n      hi[i] = b.x.back();\n\
+    \      bit_cnt.add(i, d);\n      bit_sum.add(i, SUM(v) * d);\n    }\n  }\n\n public:\n\
+    \  // \u7A7A\u96C6\u5408\u3092\u4F5C\u308B\n  My_Multiset() { rebuild(); }\n\n\
+    \  // A \u3092\u591A\u91CD\u96C6\u5408\u3068\u3057\u3066\u69CB\u7BC9\u3059\u308B\
+    \n  My_Multiset(vc<T> A) {\n    if (!is_sorted(all(A))) sort(all(A));\n    for\
+    \ (int l = 0, r = 0; l < len(A); l = r) {\n      r = l + 1;\n      while (r <\
+    \ len(A) && A[l] == A[r]) ++r;\n      if (a.empty() || a.back().distinct_size()\
+    \ >= B / 2) a.eb();\n      a.back().append(A[l], r - l);\n    }\n    rebuild();\n\
+    \  }\n\n  // x \u3092 c \u500B\u8FFD\u52A0\u3059\u308B\n  void insert(T x, ll\
+    \ c = 1) {\n    assert(0 <= c && c <= numeric_limits<ll>::max() - size());\n \
+    \   modify(x, c);\n  }\n\n  // x \u3092 c \u500B\u524A\u9664\u3059\u308B (0 <=\
+    \ c <= \u73FE\u5728\u306E\u500B\u6570)\n  void erase(T x, ll c = 1) {\n    assert(0\
+    \ <= c);\n    modify(x, -c);\n  }\n\n  // \u5168\u8981\u7D20\u3092\u524A\u9664\
+    \u3059\u308B\n  void clear() {\n    a.clear();\n    rebuild();\n  }\n\n  // \u8981\
+    \u7D20\u6570 (\u91CD\u8907\u3092\u542B\u3080)\n  ll size() const { return bit_cnt.sum_all();\
+    \ }\n\n  // \u7A7A\u3067\u3042\u308B\u304B\n  bool empty() const { return size()\
+    \ == 0; }\n\n  // x \u672A\u6E80\u306E\u8981\u7D20\u6570\n  ll count_prefix(T\
+    \ x) const {\n    int i = lower(hi, x);\n    if (i == m()) return size();\n  \
+    \  return bit_cnt.sum(i) + a[i].before(lower(a[i].x, x));\n  }\n\n  // \u5024\u57DF\
+    \ [lo, hi) \u306E\u8981\u7D20\u6570\n  ll count_range(T lo, T hi) const {\n  \
+    \  assert(lo <= hi);\n    return count_prefix(hi) - count_prefix(lo);\n  }\n\n\
+    \  // x \u672A\u6E80\u306E\u8981\u7D20\u306E\u7DCF\u548C\n  SUM sum_prefix(T x)\
+    \ const {\n    int i = lower(hi, x);\n    if (i == m()) return bit_sum.sum_all();\n\
+    \    return bit_sum.sum(i) + a[i].first(lower(a[i].x, x));\n  }\n\n  // \u5024\
+    \u57DF [lo, hi) \u306E\u8981\u7D20\u306E\u7DCF\u548C\n  SUM sum_range(T lo, T\
+    \ hi) const {\n    assert(lo <= hi);\n    return sum_prefix(hi) - sum_prefix(lo);\n\
+    \  }\n\n  // \u6607\u9806 k \u756A\u76EE\u306E\u8981\u7D20 (0-indexed)\n  T kth(ll\
+    \ k) const {\n    assert(0 <= k && k < size());\n    int i = locate(k);\n    return\
+    \ a[i].x[a[i].at(k)];\n  }\n\n  // \u6607\u9806\u3067\u6DFB\u5B57\u533A\u9593\
+    \ [l, r) \u306E\u8981\u7D20\u306E\u7DCF\u548C\n  SUM sum_index(ll l, ll r) const\
+    \ {\n    assert(0 <= l && l <= r && r <= size());\n    if (l == r) return 0;\n\
+    \    return sum_first(r) - sum_first(l);\n  }\n\n  // \u5C0F\u3055\u3044\u65B9\
+    \u304B\u3089 k \u500B\u306E\u8981\u7D20\u306E\u7DCF\u548C\n  SUM sum_first(ll\
+    \ k) const {\n    assert(0 <= k && k <= size());\n    if (k == 0) return 0;\n\
+    \    if (k == size()) return bit_sum.sum_all();\n    int i = locate(k);\n    auto&\
+    \ b = a[i];\n    int j = b.at(k);\n    return bit_sum.sum(i) + b.first(j) + SUM(b.x[j])\
+    \ * (k - b.before(j));\n  }\n\n  // \u5927\u304D\u3044\u65B9\u304B\u3089 k \u500B\
+    \u306E\u8981\u7D20\u306E\u7DCF\u548C\n  SUM sum_last(ll k) const {\n    assert(0\
+    \ <= k && k <= size());\n    if (k == 0) return 0;\n    return bit_sum.sum_all()\
+    \ - sum_first(size() - k);\n  }\n};"
   dependsOn:
-  - ds/segtree/dynamic_segtree_sparse.hpp
+  - ds/fenwicktree/fenwicktree.hpp
+  - alg/monoid/add.hpp
   isVerificationFile: false
   path: ds/my_multiset.hpp
   requiredBy: []
-  timestamp: '2026-12-04 17:25:12+09:00'
+  timestamp: '2026-12-29 11:32:22+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: ds/my_multiset.hpp

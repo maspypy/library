@@ -16,8 +16,10 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 1 \"convex/line_min_function.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/convex/line_min_function.hpp\n\
+    links:
+    - https://github.com/maspypy/library/blob/main/convex/lattice_point_find.hpp
+  bundledCode: "#line 1 \"convex/lattice_point_find.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/convex/lattice_point_find.hpp\n\
+    #line 1 \"convex/line_min_function.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/convex/line_min_function.hpp\n\
     \n#line 1 \"geo/convex_hull.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/geo/convex_hull.hpp\n\
     \n#line 1 \"geo/base.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/geo/base.hpp\n\
     template <typename T>\nstruct Point {\n  T x, y;\n\n  Point() : x(0), y(0) {}\n\
@@ -183,7 +185,7 @@ data:
     \ = 0;\n  while (i < len(A) && j < len(B)) {\n    auto& [l1, r1, a1, b1, c1] =\
     \ A[i];\n    auto& [l2, r2, a2, b2, c2] = B[j];\n    T l = max(l1, l2), r = min(r1,\
     \ r2);\n    if (l < r) f(l, r, a1, b1, c1, a2, b2, c2);\n    (r1 < r2 ? i : j)++;\n\
-    \  }\n}\n#line 2 \"convex/lattice_point_find.hpp\"\n\n// ax+by<=c \u3068\u3044\
+    \  }\n}\n#line 3 \"convex/lattice_point_find.hpp\"\n\n// ax+by<=c \u3068\u3044\
     \u3046\u534A\u5E73\u9762\u305F\u3061\n// \u683C\u5B50\u70B9\u3092\u3072\u3068\u3064\
     \u8FD4\u3059\u3002\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u3084\u6709\u754C\
     \u3067\u306A\u3044\u5834\u5408\u306F {false, {0, 0}}\n// \u7B54\u306E\u5EA7\u6A19\
@@ -220,12 +222,13 @@ data:
     \ == -infty<ll> || r == infty<ll> - 1) {\n      bad = 1;\n      return;\n    }\n\
     \    ANS = dfs(dfs, l, r, a1, b1, c1, a2, b2, c2);\n  };\n\n  merge_58(LOWER,\
     \ UPPER, wk);\n  if (bad) return {false, {0, 0}};\n  return ANS;\n}\n"
-  code: "#include \"convex/line_min_function.hpp\"\n\n// ax+by<=c \u3068\u3044\u3046\
-    \u534A\u5E73\u9762\u305F\u3061\n// \u683C\u5B50\u70B9\u3092\u3072\u3068\u3064\u8FD4\
-    \u3059\u3002\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u3084\u6709\u754C\u3067\
-    \u306A\u3044\u5834\u5408\u306F {false, {0, 0}}\n// \u7B54\u306E\u5EA7\u6A19\u306F\
-    \ ll \u306B\u53CE\u307E\u308B\u3068\u3059\u308B\n// O(NlogN + NlogA), A \u306F\
-    \u4FC2\u6570\u306E\u7D76\u5BFE\u5024\u306E\u6700\u5927\u5024\npair<bool, pi> lattice_point_find(vc<tuple<ll,\
+  code: "// Source: https://github.com/maspypy/library/blob/main/convex/lattice_point_find.hpp\n\
+    #include \"convex/line_min_function.hpp\"\n\n// ax+by<=c \u3068\u3044\u3046\u534A\
+    \u5E73\u9762\u305F\u3061\n// \u683C\u5B50\u70B9\u3092\u3072\u3068\u3064\u8FD4\u3059\
+    \u3002\u5B58\u5728\u3057\u306A\u3044\u5834\u5408\u3084\u6709\u754C\u3067\u306A\
+    \u3044\u5834\u5408\u306F {false, {0, 0}}\n// \u7B54\u306E\u5EA7\u6A19\u306F ll\
+    \ \u306B\u53CE\u307E\u308B\u3068\u3059\u308B\n// O(NlogN + NlogA), A \u306F\u4FC2\
+    \u6570\u306E\u7D76\u5BFE\u5024\u306E\u6700\u5927\u5024\npair<bool, pi> lattice_point_find(vc<tuple<ll,\
     \ ll, ll>> LINE) {\n  ll L = -infty<ll>, R = infty<ll>;\n  vc<tuple<ll, ll, ll>>\
     \ LINE1, LINE2;\n  for (auto& [a, b, c] : LINE) {\n    if (b == 0) {\n      assert(a\
     \ != 0);\n      if (a > 0) {\n        chmin(R, floor<ll>(c, a) + 1);\n      }\n\
@@ -264,7 +267,7 @@ data:
   isVerificationFile: false
   path: convex/lattice_point_find.hpp
   requiredBy: []
-  timestamp: '2026-12-26 11:05:40+09:00'
+  timestamp: '2026-12-29 11:32:22+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: convex/lattice_point_find.hpp

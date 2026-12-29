@@ -6,12 +6,12 @@ data:
     title: nt/prime_table.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
     title: test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/nt/factor_interval.hpp
@@ -51,7 +51,7 @@ data:
   path: nt/factor_interval.hpp
   requiredBy: []
   timestamp: '2026-10-24 09:51:44+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/5_ai_generated_test/factor_interval_callback_multiplicity.test.cpp
 documentation_of: nt/factor_interval.hpp
