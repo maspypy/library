@@ -7,7 +7,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/base.hpp
     title: graph/base.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/minimum_cost_cycle_undirected_simple_witness.cpp
+    title: test/6_pending_ai_test/minimum_cost_cycle_undirected_simple_witness.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/1320.test.cpp
@@ -220,7 +223,8 @@ data:
   - ds/hashmap.hpp
   isVerificationFile: false
   path: graph/minimum_cost_cycle.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/minimum_cost_cycle_undirected_simple_witness.cpp
   timestamp: '2026-11-16 12:41:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

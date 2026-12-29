@@ -37,7 +37,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: poly/ntt.hpp
     title: poly/ntt.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/coef_of_rational_fps_2d_general_denominator.cpp
+    title: test/6_pending_ai_test/coef_of_rational_fps_2d_general_denominator.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -138,7 +141,8 @@ data:
   - linalg/transpose.hpp
   isVerificationFile: false
   path: poly/coef_of_rational_fps_2d.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/coef_of_rational_fps_2d_general_denominator.cpp
   timestamp: '2026-12-17 22:26:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

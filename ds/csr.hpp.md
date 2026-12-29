@@ -11,7 +11,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/all_cycle_common_vertices.hpp
     title: graph/all_cycle_common_vertices.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: graph/bipartite_balanced_edge_coloring.hpp
     title: graph/bipartite_balanced_edge_coloring.hpp
   - icon: ':heavy_check_mark:'
@@ -56,6 +56,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: string/enumerate_occurrences.hpp
     title: string/enumerate_occurrences.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/transitive_reduction_permuted_dag.cpp
+    title: test/6_pending_ai_test/transitive_reduction_permuted_dag.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/EGZ.test.cpp
@@ -124,11 +127,29 @@ data:
     path: test/4_aoj/GRL_1_B_2.test.cpp
     title: test/4_aoj/GRL_1_B_2.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
+    title: test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_matching_dm_allowed_edges.test.cpp
+    title: test/5_ai_generated_test/bipartite_matching_dm_allowed_edges.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_matching_edge_cover_witness.test.cpp
+    title: test/5_ai_generated_test/bipartite_matching_edge_cover_witness.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
     title: test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/egz_signed_values_composite_reconstruction.test.cpp
+    title: test/5_ai_generated_test/egz_signed_values_composite_reconstruction.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
     title: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/goldberg_radzik_initial_distances.test.cpp
+    title: test/5_ai_generated_test/goldberg_radzik_initial_distances.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_to_range_graph_negative_cycle_propagation.test.cpp
+    title: test/5_ai_generated_test/range_to_range_graph_negative_cycle_propagation.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -172,6 +193,7 @@ data:
   - ds/offline_query/offline_set_intersection.hpp
   - nt/EGZ.hpp
   - flow/bipartite_matching.hpp
+  - test/6_pending_ai_test/transitive_reduction_permuted_dag.cpp
   - graph/strongly_connected_component.hpp
   - graph/bitset/transitive_closure.hpp
   - graph/bitset/transitive_reduction.hpp
@@ -204,6 +226,12 @@ data:
   - test/1_mytest/tutte.test.cpp
   - test/1_mytest/EGZ.test.cpp
   - test/5_ai_generated_test/degree_sequence_simple_graph_realization.test.cpp
+  - test/5_ai_generated_test/bipartite_matching_dm_allowed_edges.test.cpp
+  - test/5_ai_generated_test/range_to_range_graph_negative_cycle_propagation.test.cpp
+  - test/5_ai_generated_test/bipartite_matching_edge_cover_witness.test.cpp
+  - test/5_ai_generated_test/goldberg_radzik_initial_distances.test.cpp
+  - test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
+  - test/5_ai_generated_test/egz_signed_values_composite_reconstruction.test.cpp
   - test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
   - test/4_aoj/GRL_1_B_2.test.cpp
   - test/4_aoj/0275.test.cpp

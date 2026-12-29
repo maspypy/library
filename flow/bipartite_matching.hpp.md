@@ -20,7 +20,7 @@ data:
     path: graph/strongly_connected_component.hpp
     title: graph/strongly_connected_component.hpp
   _extendedRequiredBy:
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: graph/bipartite_balanced_edge_coloring.hpp
     title: graph/bipartite_balanced_edge_coloring.hpp
   - icon: ':heavy_check_mark:'
@@ -57,6 +57,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/2251_2.test.cpp
     title: test/4_aoj/2251_2.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
+    title: test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_matching_dm_allowed_edges.test.cpp
+    title: test/5_ai_generated_test/bipartite_matching_dm_allowed_edges.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_matching_edge_cover_witness.test.cpp
+    title: test/5_ai_generated_test/bipartite_matching_edge_cover_witness.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -588,6 +597,9 @@ data:
   - test/3_yukicoder/1479.test.cpp
   - test/1_mytest/matching_ve.test.cpp
   - test/1_mytest/tutte.test.cpp
+  - test/5_ai_generated_test/bipartite_matching_dm_allowed_edges.test.cpp
+  - test/5_ai_generated_test/bipartite_matching_edge_cover_witness.test.cpp
+  - test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
   - test/4_aoj/1566.test.cpp
   - test/4_aoj/2251_2.test.cpp
   - test/2_library_checker/graph/bipartitematching.test.cpp

@@ -78,6 +78,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
     title: test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/splaytree_meld_shift_duplicate_keys.test.cpp
+    title: test/5_ai_generated_test/splaytree_meld_shift_duplicate_keys.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -483,6 +486,7 @@ data:
   - test/1_mytest/splay_am.test.cpp
   - test/1_mytest/slope_super.test.cpp
   - test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
+  - test/5_ai_generated_test/splaytree_meld_shift_duplicate_keys.test.cpp
   - test/4_aoj/1508.test.cpp
   - test/2_library_checker/data_structure/dynamic_sequence_range_affine_range_sum_splay.test.cpp
   - test/2_library_checker/data_structure/range_reverse_range_sum.test.cpp

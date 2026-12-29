@@ -102,6 +102,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/ALDS1_14_C.test.cpp
     title: test/4_aoj/ALDS1_14_C.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/modular_subset_sum_reachability_restore.test.cpp
+    title: test/5_ai_generated_test/modular_subset_sum_reachability_restore.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -201,6 +204,7 @@ data:
   - test/1_mytest/tdpc_grid_dp.test.cpp
   - test/1_mytest/matching.test.cpp
   - test/1_mytest/tutte.test.cpp
+  - test/5_ai_generated_test/modular_subset_sum_reachability_restore.test.cpp
   - test/4_aoj/ALDS1_14_C.test.cpp
   - test/2_library_checker/graph/general_matching.test.cpp
   - test/2_library_checker/graph/classify_tree.test.cpp

@@ -93,6 +93,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/2747.test.cpp
     title: test/3_yukicoder/2747.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
+    title: test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -175,6 +178,7 @@ data:
   - test/1_mytest/tree_walk_gf.test.cpp
   - test/1_mytest/poly_root_finding.test.cpp
   - test/1_mytest/multipoint_prefix.test.cpp
+  - test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
   - test/2_library_checker/linear_algebra/adjugate_matrix.test.cpp
   - test/2_library_checker/linear_algebra/pow_of_matrix_frobenius.test.cpp
   - test/2_library_checker/polynomial/product_of_polynomial_sequence.test.cpp

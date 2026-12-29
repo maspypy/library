@@ -50,6 +50,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: string/suffix_tree.hpp
     title: string/suffix_tree.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/incremental_rectangle_union_reset_and_reuse.cpp
+    title: test/6_pending_ai_test/incremental_rectangle_union_reset_and_reuse.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/range_add_make_increasing_overlapping_right_boundary.cpp
+    title: test/6_pending_ai_test/range_add_make_increasing_overlapping_right_boundary.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/all_cycle_common_vertex.test.cpp
@@ -94,11 +100,20 @@ data:
     path: test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
     title: test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
+    title: test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/intervals_fast.test.cpp
     title: test/5_ai_generated_test/intervals_fast.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/intervals_map.test.cpp
     title: test/5_ai_generated_test/intervals_map.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/lex_min_toposort_inverse_permutation.test.cpp
+    title: test/5_ai_generated_test/lex_min_toposort_inverse_permutation.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
+    title: test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -231,6 +246,8 @@ data:
   - other/cuboid_union_volume.hpp
   - bigint/redundant_binary_number.hpp
   - geo/delaunay_triangulation_of_convex_polygon.hpp
+  - test/6_pending_ai_test/range_add_make_increasing_overlapping_right_boundary.cpp
+  - test/6_pending_ai_test/incremental_rectangle_union_reset_and_reuse.cpp
   - graph/ds/incremental_centroid.hpp
   - graph/compress_tree.hpp
   - graph/toposort.hpp
@@ -248,6 +265,9 @@ data:
   - test/1_mytest/sortable_array.test.cpp
   - test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
   - test/5_ai_generated_test/intervals_fast.test.cpp
+  - test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
+  - test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
+  - test/5_ai_generated_test/lex_min_toposort_inverse_permutation.test.cpp
   - test/5_ai_generated_test/intervals_map.test.cpp
   - test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
   - test/4_aoj/2636.test.cpp

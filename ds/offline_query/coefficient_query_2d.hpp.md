@@ -24,6 +24,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/1490.test.cpp
     title: test/3_yukicoder/1490.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
+    title: test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -253,6 +256,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/1490.test.cpp
+  - test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
   - test/2_library_checker/data_structure/rectangle_sum_cf2d.test.cpp
   - test/2_library_checker/data_structure/static_rectangle_add_rectangle_sum.test.cpp
 documentation_of: ds/offline_query/coefficient_query_2d.hpp

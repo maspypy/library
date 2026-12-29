@@ -11,6 +11,9 @@ data:
   - icon: ':warning:'
     path: string/aho_corasick_for_general_trie.hpp
     title: string/aho_corasick_for_general_trie.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/aho_corasick_for_general_trie_suffix_links.cpp
+    title: test/6_pending_ai_test/aho_corasick_for_general_trie_suffix_links.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/data_structure/persistent_queue.test.cpp
@@ -18,6 +21,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/data_structure/persistent_unionfind.test.cpp
     title: test/2_library_checker/data_structure/persistent_unionfind.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/dynamic_array_sparse_indices_and_branch_isolation.test.cpp
+    title: test/5_ai_generated_test/dynamic_array_sparse_indices_and_branch_isolation.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -100,10 +106,12 @@ data:
   path: ds/dynamic_array.hpp
   requiredBy:
   - ds/unionfind/dynamic_unionfind.hpp
+  - test/6_pending_ai_test/aho_corasick_for_general_trie_suffix_links.cpp
   - string/aho_corasick_for_general_trie.hpp
   timestamp: '2026-12-26 01:51:22+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/dynamic_array_sparse_indices_and_branch_isolation.test.cpp
   - test/2_library_checker/data_structure/persistent_unionfind.test.cpp
   - test/2_library_checker/data_structure/persistent_queue.test.cpp
 documentation_of: ds/dynamic_array.hpp

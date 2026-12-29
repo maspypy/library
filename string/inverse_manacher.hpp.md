@@ -8,10 +8,13 @@ data:
     path: other/mex.hpp
     title: other/mex.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/inverse_manacher_lexicographic_feasibility.test.cpp
+    title: test/5_ai_generated_test/inverse_manacher_lexicographic_feasibility.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/string/inverse_manacher.hpp
@@ -74,8 +77,9 @@ data:
   path: string/inverse_manacher.hpp
   requiredBy: []
   timestamp: '2026-10-27 15:41:25+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/inverse_manacher_lexicographic_feasibility.test.cpp
 documentation_of: string/inverse_manacher.hpp
 layout: document
 redirect_from:

@@ -94,6 +94,12 @@ data:
     path: test/3_yukicoder/502_2.test.cpp
     title: test/3_yukicoder/502_2.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/from_log_differentiation_unequal_degrees.test.cpp
+    title: test/5_ai_generated_test/from_log_differentiation_unequal_degrees.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
+    title: test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
     title: test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
   _isVerificationFailed: false
@@ -143,6 +149,8 @@ data:
   - test/1_mytest/composition_log_1_minus_x.test.cpp
   - test/1_mytest/all_inverse.test.cpp
   - test/1_mytest/chirp_z.test.cpp
+  - test/5_ai_generated_test/from_log_differentiation_unequal_degrees.test.cpp
+  - test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
   - test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
   - test/2_library_checker/polynomial/multipoint_evaluation_on_geom.test.cpp
   - test/2_library_checker/polynomial/polynomial_interpolation_on_geom.test.cpp

@@ -60,6 +60,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/2166.test.cpp
     title: test/3_yukicoder/2166.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/from_log_differentiation_unequal_degrees.test.cpp
+    title: test/5_ai_generated_test/from_log_differentiation_unequal_degrees.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -130,6 +133,7 @@ data:
   verifiedWith:
   - test/3_yukicoder/1080_2.test.cpp
   - test/3_yukicoder/2166.test.cpp
+  - test/5_ai_generated_test/from_log_differentiation_unequal_degrees.test.cpp
 documentation_of: poly/from_log_differentiation.hpp
 layout: document
 redirect_from:

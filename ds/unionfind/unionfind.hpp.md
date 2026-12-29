@@ -29,7 +29,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/manhattan_mst.hpp
     title: geo/manhattan_mst.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: graph/bipartite_balanced_edge_coloring.hpp
     title: graph/bipartite_balanced_edge_coloring.hpp
   - icon: ':heavy_check_mark:'
@@ -101,9 +101,21 @@ data:
   - icon: ':heavy_check_mark:'
     path: random/random_graph.hpp
     title: random/random_graph.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: string/inverse_manacher.hpp
     title: string/inverse_manacher.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
+    title: test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/interval_graph_unionfind_wide_endpoint_components.cpp
+    title: test/6_pending_ai_test/interval_graph_unionfind_wide_endpoint_components.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/inverse_z_algorithm_feasibility_lexicographic.cpp
+    title: test/6_pending_ai_test/inverse_z_algorithm_feasibility_lexicographic.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/restore_euler_tour_rejects_missing_vertex.cpp
+    title: test/6_pending_ai_test/restore_euler_tour_rejects_missing_vertex.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/ancestor_closed_set_knapsack.test.cpp
@@ -295,14 +307,32 @@ data:
     path: test/4_aoj/GRL_2_A.test.cpp
     title: test/4_aoj/GRL_2_A.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
+    title: test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_matching_dm_allowed_edges.test.cpp
+    title: test/5_ai_generated_test/bipartite_matching_dm_allowed_edges.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_matching_edge_cover_witness.test.cpp
+    title: test/5_ai_generated_test/bipartite_matching_edge_cover_witness.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
     title: test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/dag_path_cover_overlapping_paths.test.cpp
+    title: test/5_ai_generated_test/dag_path_cover_overlapping_paths.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
     title: test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
+    title: test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/incremental_bridge_connectivity_prefixes.test.cpp
     title: test/5_ai_generated_test/incremental_bridge_connectivity_prefixes.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/inverse_manacher_lexicographic_feasibility.test.cpp
+    title: test/5_ai_generated_test/inverse_manacher_lexicographic_feasibility.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/range_parallel_unionfind_callbacks_and_components.test.cpp
     title: test/5_ai_generated_test/range_parallel_unionfind_callbacks_and_components.test.cpp
@@ -354,6 +384,10 @@ data:
   - flow/bipartite_matching.hpp
   - flow/rank_maximal_bipartite_matching.hpp
   - geo/manhattan_mst.hpp
+  - test/6_pending_ai_test/interval_graph_unionfind_wide_endpoint_components.cpp
+  - test/6_pending_ai_test/restore_euler_tour_rejects_missing_vertex.cpp
+  - test/6_pending_ai_test/inverse_z_algorithm_feasibility_lexicographic.cpp
+  - test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
   - graph/ds/grid_decremental_connectivity.hpp
   - graph/unicyclic_graph.hpp
   - graph/bipartite_vertex_coloring.hpp
@@ -429,6 +463,12 @@ data:
   - test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
   - test/5_ai_generated_test/suffix_min.test.cpp
   - test/5_ai_generated_test/range_parallel_unionfind_callbacks_and_components.test.cpp
+  - test/5_ai_generated_test/bipartite_matching_dm_allowed_edges.test.cpp
+  - test/5_ai_generated_test/inverse_manacher_lexicographic_feasibility.test.cpp
+  - test/5_ai_generated_test/bipartite_matching_edge_cover_witness.test.cpp
+  - test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
+  - test/5_ai_generated_test/dag_path_cover_overlapping_paths.test.cpp
+  - test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
   - test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
   - test/5_ai_generated_test/incremental_bridge_connectivity_prefixes.test.cpp
   - test/4_aoj/GRL_2_A.test.cpp

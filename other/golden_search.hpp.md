@@ -2,10 +2,13 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/golden_search_evaluation_budget_and_result.test.cpp
+    title: test/5_ai_generated_test/golden_search_evaluation_budget_and_result.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/other/golden_search.hpp
@@ -35,8 +38,9 @@ data:
   path: other/golden_search.hpp
   requiredBy: []
   timestamp: '2026-12-25 19:34:23+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/golden_search_evaluation_budget_and_result.test.cpp
 documentation_of: other/golden_search.hpp
 layout: document
 redirect_from:

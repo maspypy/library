@@ -47,7 +47,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/all_cycle_common_vertices.hpp
     title: graph/all_cycle_common_vertices.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: graph/bipartite_balanced_edge_coloring.hpp
     title: graph/bipartite_balanced_edge_coloring.hpp
   - icon: ':heavy_check_mark:'
@@ -245,7 +245,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/maximum_matching_of_line_graph.hpp
     title: graph/maximum_matching_of_line_graph.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: graph/maximum_weighted_antichain.hpp
     title: graph/maximum_weighted_antichain.hpp
   - icon: ':heavy_check_mark:'
@@ -302,7 +302,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/shortest_path/nonzero_group_product_shortest_path.hpp
     title: graph/shortest_path/nonzero_group_product_shortest_path.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: graph/shortest_path/top2_dijkstra.hpp
     title: graph/shortest_path/top2_dijkstra.hpp
   - icon: ':heavy_check_mark:'
@@ -341,7 +341,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/tree_dp/rerooting_dp.hpp
     title: graph/tree_dp/rerooting_dp.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: graph/tree_dp/subtree_depth_sum.hpp
     title: graph/tree_dp/subtree_depth_sum.hpp
   - icon: ':warning:'
@@ -383,7 +383,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: string/enumerate_occurrences.hpp
     title: string/enumerate_occurrences.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: string/generalized_suffix_automaton.hpp
     title: string/generalized_suffix_automaton.hpp
   - icon: ':heavy_check_mark:'
@@ -392,6 +392,33 @@ data:
   - icon: ':heavy_check_mark:'
     path: string/suffix_tree.hpp
     title: string/suffix_tree.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/aho_corasick_for_general_trie_suffix_links.cpp
+    title: test/6_pending_ai_test/aho_corasick_for_general_trie_suffix_links.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/count_matching_on_tree_size_coefficients.cpp
+    title: test/6_pending_ai_test/count_matching_on_tree_size_coefficients.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/find_path_through_specified_gf2_context.cpp
+    title: test/6_pending_ai_test/find_path_through_specified_gf2_context.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
+    title: test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
+    title: test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/maxflow_zero_capacity_self_loop_invariance.cpp
+    title: test/6_pending_ai_test/maxflow_zero_capacity_self_loop_invariance.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/minimum_cost_cycle_undirected_simple_witness.cpp
+    title: test/6_pending_ai_test/minimum_cost_cycle_undirected_simple_witness.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/remove_one_vertex_connectivity_rebuild.cpp
+    title: test/6_pending_ai_test/remove_one_vertex_connectivity_rebuild.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/transitive_reduction_permuted_dag.cpp
+    title: test/6_pending_ai_test/transitive_reduction_permuted_dag.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/all_cycle_common_vertex.test.cpp
@@ -895,11 +922,23 @@ data:
     path: test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
     title: test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
+    title: test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_matching_dm_allowed_edges.test.cpp
+    title: test/5_ai_generated_test/bipartite_matching_dm_allowed_edges.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_matching_edge_cover_witness.test.cpp
+    title: test/5_ai_generated_test/bipartite_matching_edge_cover_witness.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
     title: test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
     title: test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/dag_path_cover_overlapping_paths.test.cpp
+    title: test/5_ai_generated_test/dag_path_cover_overlapping_paths.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
     title: test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
@@ -916,8 +955,26 @@ data:
     path: test/5_ai_generated_test/find_nontransitive_triple_induced_path.test.cpp
     title: test/5_ai_generated_test/find_nontransitive_triple_induced_path.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
+    title: test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/generalized_suffix_automaton_endpos_next.test.cpp
+    title: test/5_ai_generated_test/generalized_suffix_automaton_endpos_next.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/goldberg_radzik_initial_distances.test.cpp
+    title: test/5_ai_generated_test/goldberg_radzik_initial_distances.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/gomory_hu_all_pairs_cuts.test.cpp
     title: test/5_ai_generated_test/gomory_hu_all_pairs_cuts.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
+    title: test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
+    title: test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/lex_min_toposort_inverse_permutation.test.cpp
+    title: test/5_ai_generated_test/lex_min_toposort_inverse_permutation.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/maxflow_capacity_change_cut.test.cpp
     title: test/5_ai_generated_test/maxflow_capacity_change_cut.test.cpp
@@ -925,14 +982,38 @@ data:
     path: test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
     title: test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/maximum_independent_set_weighted_signed_loops.test.cpp
+    title: test/5_ai_generated_test/maximum_independent_set_weighted_signed_loops.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/maximum_weighted_antichain_value_and_witness.test.cpp
+    title: test/5_ai_generated_test/maximum_weighted_antichain_value_and_witness.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
     title: test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
     title: test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_to_range_graph_interval_shortest_paths.test.cpp
+    title: test/5_ai_generated_test/range_to_range_graph_interval_shortest_paths.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_to_range_graph_negative_cycle_propagation.test.cpp
+    title: test/5_ai_generated_test/range_to_range_graph_negative_cycle_propagation.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/steiner_tree_vertex_edge_weight_witness.test.cpp
+    title: test/5_ai_generated_test/steiner_tree_vertex_edge_weight_witness.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/subtree_depth_sum_weighted_reroot.test.cpp
+    title: test/5_ai_generated_test/subtree_depth_sum_weighted_reroot.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/suffix_automaton_occ_next.test.cpp
     title: test/5_ai_generated_test/suffix_automaton_occ_next.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
+    title: test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/top2_dijkstra_distinct_sources_and_ties.test.cpp
+    title: test/5_ai_generated_test/top2_dijkstra_distinct_sources_and_ties.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -1143,6 +1224,15 @@ data:
   - flow/gomory_hu_tree.hpp
   - geo/polygon_triangulation.hpp
   - geo/manhattan_mst.hpp
+  - test/6_pending_ai_test/remove_one_vertex_connectivity_rebuild.cpp
+  - test/6_pending_ai_test/find_path_through_specified_gf2_context.cpp
+  - test/6_pending_ai_test/aho_corasick_for_general_trie_suffix_links.cpp
+  - test/6_pending_ai_test/maxflow_zero_capacity_self_loop_invariance.cpp
+  - test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
+  - test/6_pending_ai_test/count_matching_on_tree_size_coefficients.cpp
+  - test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
+  - test/6_pending_ai_test/transitive_reduction_permuted_dag.cpp
+  - test/6_pending_ai_test/minimum_cost_cycle_undirected_simple_witness.cpp
   - graph/tree_all_distances.hpp
   - graph/fast_lca.hpp
   - graph/ds/static_tree_monoid.hpp
@@ -1354,18 +1444,36 @@ data:
   - test/1_mytest/count_clique.test.cpp
   - test/5_ai_generated_test/prufer_code_smallest_leaf.test.cpp
   - test/5_ai_generated_test/maxflow_capacity_change_cut.test.cpp
+  - test/5_ai_generated_test/top2_dijkstra_distinct_sources_and_ties.test.cpp
   - test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
   - test/5_ai_generated_test/gomory_hu_all_pairs_cuts.test.cpp
+  - test/5_ai_generated_test/generalized_suffix_automaton_endpos_next.test.cpp
   - test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
   - test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
   - test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
+  - test/5_ai_generated_test/bipartite_matching_dm_allowed_edges.test.cpp
   - test/5_ai_generated_test/find_nontransitive_triple_induced_path.test.cpp
+  - test/5_ai_generated_test/range_to_range_graph_interval_shortest_paths.test.cpp
+  - test/5_ai_generated_test/steiner_tree_vertex_edge_weight_witness.test.cpp
+  - test/5_ai_generated_test/range_to_range_graph_negative_cycle_propagation.test.cpp
+  - test/5_ai_generated_test/maximum_independent_set_weighted_signed_loops.test.cpp
   - test/5_ai_generated_test/suffix_automaton_occ_next.test.cpp
   - test/5_ai_generated_test/complement_graph_bfs_oracle.test.cpp
   - test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
+  - test/5_ai_generated_test/bipartite_matching_edge_cover_witness.test.cpp
+  - test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
+  - test/5_ai_generated_test/goldberg_radzik_initial_distances.test.cpp
+  - test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
   - test/5_ai_generated_test/dominator_tree_vertex_deletion.test.cpp
+  - test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
+  - test/5_ai_generated_test/dag_path_cover_overlapping_paths.test.cpp
+  - test/5_ai_generated_test/subtree_depth_sum_weighted_reroot.test.cpp
+  - test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
+  - test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
   - test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
+  - test/5_ai_generated_test/lex_min_toposort_inverse_permutation.test.cpp
   - test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+  - test/5_ai_generated_test/maximum_weighted_antichain_value_and_witness.test.cpp
   - test/4_aoj/GRL_1_B_2.test.cpp
   - test/4_aoj/GRL_6_A.test.cpp
   - test/4_aoj/2636.test.cpp

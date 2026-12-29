@@ -47,7 +47,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: ds/randomized_bst/rbst_monoid.hpp
     title: ds/randomized_bst/rbst_monoid.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: ds/segtree/dynamic_dual_segtree.hpp
     title: ds/segtree/dynamic_dual_segtree.hpp
   - icon: ':heavy_check_mark:'
@@ -86,7 +86,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: ds/unionfind/dynamic_unionfind.hpp
     title: ds/unionfind/dynamic_unionfind.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: ds/weight_balanced_leafy_tree/wblt.hpp
     title: ds/weight_balanced_leafy_tree/wblt.hpp
   - icon: ':warning:'
@@ -110,6 +110,15 @@ data:
   - icon: ':warning:'
     path: string/aho_corasick_for_general_trie.hpp
     title: string/aho_corasick_for_general_trie.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/aho_corasick_for_general_trie_suffix_links.cpp
+    title: test/6_pending_ai_test/aho_corasick_for_general_trie_suffix_links.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/wbt_acted_monoid_persistent_wide_size.cpp
+    title: test/6_pending_ai_test/wbt_acted_monoid_persistent_wide_size.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/wbt_monoid_split_max_right_balance.cpp
+    title: test/6_pending_ai_test/wbt_monoid_split_max_right_balance.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/ARC30D.test.cpp
@@ -277,6 +286,12 @@ data:
     path: test/5_ai_generated_test/binary_trie_persistent_xor.test.cpp
     title: test/5_ai_generated_test/binary_trie_persistent_xor.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/dynamic_array_sparse_indices_and_branch_isolation.test.cpp
+    title: test/5_ai_generated_test/dynamic_array_sparse_indices_and_branch_isolation.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/dynamic_dual_segtree_persistent_copy_interval.test.cpp
+    title: test/5_ai_generated_test/dynamic_dual_segtree_persistent_copy_interval.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
     title: test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
   - icon: ':heavy_check_mark:'
@@ -286,8 +301,20 @@ data:
     path: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
     title: test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
+    title: test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
     title: test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/splaytree_meld_shift_duplicate_keys.test.cpp
+    title: test/5_ai_generated_test/splaytree_meld_shift_duplicate_keys.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/wblt_mutable_noncommutative_pool_reuse.test.cpp
+    title: test/5_ai_generated_test/wblt_mutable_noncommutative_pool_reuse.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/wblt_persistent_affine_branch_queries.test.cpp
+    title: test/5_ai_generated_test/wblt_persistent_affine_branch_queries.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -401,6 +428,9 @@ data:
   - ds/splaytree/splaytree_commutative_monoid.hpp
   - ds/weight_balanced_leafy_tree/wblt.hpp
   - geo/polygon_triangulation.hpp
+  - test/6_pending_ai_test/wbt_monoid_split_max_right_balance.cpp
+  - test/6_pending_ai_test/wbt_acted_monoid_persistent_wide_size.cpp
+  - test/6_pending_ai_test/aho_corasick_for_general_trie_suffix_links.cpp
   - graph/shortest_path/K_shortest_walk.hpp
   - convex/slope_trick/slope_trick_super.hpp
   - convex/dynamic_lichao.hpp
@@ -445,9 +475,15 @@ data:
   - test/1_mytest/slope_super.test.cpp
   - test/5_ai_generated_test/binary_trie_persistent_xor.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
+  - test/5_ai_generated_test/wblt_mutable_noncommutative_pool_reuse.test.cpp
+  - test/5_ai_generated_test/dynamic_array_sparse_indices_and_branch_isolation.test.cpp
   - test/5_ai_generated_test/binary_trie_compressed_full_width.test.cpp
+  - test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
   - test/5_ai_generated_test/piecewise_constant_sliding_extrema.test.cpp
+  - test/5_ai_generated_test/splaytree_meld_shift_duplicate_keys.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
+  - test/5_ai_generated_test/dynamic_dual_segtree_persistent_copy_interval.test.cpp
+  - test/5_ai_generated_test/wblt_persistent_affine_branch_queries.test.cpp
   - test/5_ai_generated_test/binary_trie_compressed_split.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
   - test/4_aoj/1508.test.cpp

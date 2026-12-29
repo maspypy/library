@@ -2,10 +2,13 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/asymmetric_unlabeled_tree_complete_stop.test.cpp
+    title: test/5_ai_generated_test/asymmetric_unlabeled_tree_complete_stop.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/enumerate/asymmetric_unlabeled_tree.hpp
@@ -82,8 +85,9 @@ data:
   path: enumerate/asymmetric_unlabeled_tree.hpp
   requiredBy: []
   timestamp: '2026-11-16 16:23:07+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/asymmetric_unlabeled_tree_complete_stop.test.cpp
 documentation_of: enumerate/asymmetric_unlabeled_tree.hpp
 layout: document
 redirect_from:

@@ -12,6 +12,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/2895.test.cpp
     title: test/3_yukicoder/2895.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/nimber_quadratic_complete_roots.test.cpp
+    title: test/5_ai_generated_test/nimber_quadratic_complete_roots.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -74,6 +77,7 @@ data:
   verifiedWith:
   - test/3_yukicoder/2895.test.cpp
   - test/1_mytest/nimber.test.cpp
+  - test/5_ai_generated_test/nimber_quadratic_complete_roots.test.cpp
 documentation_of: linalg/xor/basis.hpp
 layout: document
 redirect_from:

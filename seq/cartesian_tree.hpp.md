@@ -27,6 +27,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
     title: test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
+    title: test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -99,6 +102,7 @@ data:
   - test/3_yukicoder/2574.test.cpp
   - test/3_yukicoder/2361.test.cpp
   - test/5_ai_generated_test/cartesian_tree_max_ties_ranges.test.cpp
+  - test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
   - test/4_aoj/DPL_3_B.test.cpp
   - test/4_aoj/DPL_3_C.test.cpp
   - test/2_library_checker/tree/cartesian_tree.test.cpp

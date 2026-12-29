@@ -33,6 +33,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
     title: test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/wblt_persistent_affine_branch_queries.test.cpp
+    title: test/5_ai_generated_test/wblt_persistent_affine_branch_queries.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -77,6 +80,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/2342.test.cpp
+  - test/5_ai_generated_test/wblt_persistent_affine_branch_queries.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
   - test/2_library_checker/data_structure/persistent_range_affine_range_sum.test.cpp
   - test/2_library_checker/data_structure/dynamic_sequence_range_affine_range_sum_splay.test.cpp

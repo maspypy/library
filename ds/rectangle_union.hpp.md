@@ -13,7 +13,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: ds/segtree/lazy_segtree.hpp
     title: ds/segtree/lazy_segtree.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/rectangle_union_coordinate_difference_width.cpp
+    title: test/6_pending_ai_test/rectangle_union_coordinate_difference_width.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/data_structure/area_of_union_of_rectangles.test.cpp
@@ -158,7 +161,8 @@ data:
   - alg/monoid/add.hpp
   isVerificationFile: false
   path: ds/rectangle_union.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/rectangle_union_coordinate_difference_width.cpp
   timestamp: '2026-10-26 22:30:55+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

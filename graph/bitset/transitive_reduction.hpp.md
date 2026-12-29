@@ -19,7 +19,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/strongly_connected_component.hpp
     title: graph/strongly_connected_component.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/transitive_reduction_permuted_dag.cpp
+    title: test/6_pending_ai_test/transitive_reduction_permuted_dag.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -359,7 +362,8 @@ data:
   - ds/csr.hpp
   isVerificationFile: false
   path: graph/bitset/transitive_reduction.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/transitive_reduction_permuted_dag.cpp
   timestamp: '2026-11-29 04:16:05+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

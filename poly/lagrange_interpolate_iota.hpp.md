@@ -72,6 +72,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/502_2.test.cpp
     title: test/3_yukicoder/502_2.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/from_log_differentiation_unequal_degrees.test.cpp
+    title: test/5_ai_generated_test/from_log_differentiation_unequal_degrees.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -156,6 +159,7 @@ data:
   - test/3_yukicoder/2166.test.cpp
   - test/3_yukicoder/2747.test.cpp
   - test/1_mytest/factorial_998.test.cpp
+  - test/5_ai_generated_test/from_log_differentiation_unequal_degrees.test.cpp
   - test/2_library_checker/enumerative_combinatorics/factorial.test.cpp
   - test/2_library_checker/other/sum_of_exp_times_poly.test.cpp
   - test/2_library_checker/polynomial/shift_of_sampling_points_of_polynomial.test.cpp

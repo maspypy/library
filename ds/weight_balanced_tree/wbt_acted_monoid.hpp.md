@@ -7,7 +7,10 @@ data:
   - icon: ':warning:'
     path: ds/weight_balanced_tree/wbt_base.hpp
     title: ds/weight_balanced_tree/wbt_base.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/wbt_acted_monoid_persistent_wide_size.cpp
+    title: test/6_pending_ai_test/wbt_acted_monoid_persistent_wide_size.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -107,7 +110,8 @@ data:
   - ds/weight_balanced_tree/wbt_base.hpp
   isVerificationFile: false
   path: ds/weight_balanced_tree/wbt_acted_monoid.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/wbt_acted_monoid_persistent_wide_size.cpp
   timestamp: '2026-12-26 01:51:22+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

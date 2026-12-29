@@ -99,6 +99,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
     title: test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/static_monoid_products_noncommutative.test.cpp
+    title: test/5_ai_generated_test/static_monoid_products_noncommutative.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/wblt_persistent_affine_branch_queries.test.cpp
+    title: test/5_ai_generated_test/wblt_persistent_affine_branch_queries.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -143,7 +149,9 @@ data:
   - test/1_mytest/rbst_monoid_2.test.cpp
   - test/1_mytest/prefix_max_segtree.test.cpp
   - test/1_mytest/splay.test.cpp
+  - test/5_ai_generated_test/wblt_persistent_affine_branch_queries.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
+  - test/5_ai_generated_test/static_monoid_products_noncommutative.test.cpp
   - test/2_library_checker/tree/vertex_set_path_composite_monoid.test.cpp
   - test/2_library_checker/tree/dynamic_tree_vertex_set_path_composite.test.cpp
   - test/2_library_checker/data_structure/persistent_range_affine_range_sum.test.cpp

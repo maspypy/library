@@ -7,7 +7,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: ds/unionfind/unionfind.hpp
     title: ds/unionfind/unionfind.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/restore_euler_tour_rejects_missing_vertex.cpp
+    title: test/6_pending_ai_test/restore_euler_tour_rejects_missing_vertex.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -180,7 +183,8 @@ data:
   - ds/unionfind/unionfind.hpp
   isVerificationFile: false
   path: graph/restore_euler_tour.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/restore_euler_tour_rejects_missing_vertex.cpp
   timestamp: '2026-12-15 21:09:18+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

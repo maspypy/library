@@ -59,7 +59,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: seq/reeds_sloane.hpp
     title: seq/reeds_sloane.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: seq/sidon_sequence.hpp
     title: seq/sidon_sequence.hpp
   _extendedVerifiedWith:
@@ -195,6 +195,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/3229.test.cpp
     title: test/3_yukicoder/3229.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/gaussian_integers_ext_gcd_bezout.test.cpp
+    title: test/5_ai_generated_test/gaussian_integers_ext_gcd_bezout.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
+    title: test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/sidon_sequence_query_exact_pair_sum.test.cpp
+    title: test/5_ai_generated_test/sidon_sequence_query_exact_pair_sum.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -311,6 +320,9 @@ data:
   - test/1_mytest/31bit_modint.test.cpp
   - test/1_mytest/O1_inv.test.cpp
   - test/1_mytest/count_bipartite.test.cpp
+  - test/5_ai_generated_test/gaussian_integers_ext_gcd_bezout.test.cpp
+  - test/5_ai_generated_test/sidon_sequence_query_exact_pair_sum.test.cpp
+  - test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
   - test/2_library_checker/enumerative_combinatorics/binomial_coefficient.test.cpp
   - test/2_library_checker/number_theory/sqrt_mod.test.cpp
   - test/2_library_checker/number_theory/gaussian_integers.test.cpp

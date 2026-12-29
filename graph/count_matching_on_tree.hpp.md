@@ -37,7 +37,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: poly/ntt.hpp
     title: poly/ntt.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/count_matching_on_tree_size_coefficients.cpp
+    title: test/6_pending_ai_test/count_matching_on_tree_size_coefficients.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -102,7 +105,8 @@ data:
   - poly/ntt.hpp
   isVerificationFile: false
   path: graph/count_matching_on_tree.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/count_matching_on_tree_size_coefficients.cpp
   timestamp: '2026-12-17 22:26:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

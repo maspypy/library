@@ -21,6 +21,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/2251_1.test.cpp
     title: test/4_aoj/2251_1.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/lex_min_toposort_inverse_permutation.test.cpp
+    title: test/5_ai_generated_test/lex_min_toposort_inverse_permutation.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -239,6 +242,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/all_cycle_common_vertex.test.cpp
+  - test/5_ai_generated_test/lex_min_toposort_inverse_permutation.test.cpp
   - test/4_aoj/2251_1.test.cpp
 documentation_of: graph/toposort.hpp
 layout: document

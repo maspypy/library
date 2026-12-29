@@ -6,6 +6,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/2907_2.test.cpp
     title: test/3_yukicoder/2907_2.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/rank_for_all_column_subset_span.test.cpp
+    title: test/5_ai_generated_test/rank_for_all_column_subset_span.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -80,6 +83,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/2907_2.test.cpp
+  - test/5_ai_generated_test/rank_for_all_column_subset_span.test.cpp
 documentation_of: linalg/rank_for_all_column_subset.hpp
 layout: document
 redirect_from:

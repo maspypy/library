@@ -24,6 +24,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/graph/K_shortest_walk.test.cpp
     title: test/2_library_checker/graph/K_shortest_walk.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
+    title: test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -414,6 +417,7 @@ data:
   timestamp: '2026-12-26 01:51:22+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
   - test/2_library_checker/graph/K_shortest_walk.test.cpp
 documentation_of: graph/shortest_path/K_shortest_walk.hpp
 layout: document

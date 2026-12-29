@@ -1,7 +1,10 @@
 ---
 data:
   _extendedDependsOn: []
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/pell_equation_signed_rhs_bounded_minimum.cpp
+    title: test/6_pending_ai_test/pell_equation_signed_rhs_bounded_minimum.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -48,7 +51,8 @@ data:
   dependsOn: []
   isVerificationFile: false
   path: nt/pell_equation.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/pell_equation_signed_rhs_bounded_minimum.cpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

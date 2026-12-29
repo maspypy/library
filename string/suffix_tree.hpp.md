@@ -39,6 +39,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/2361.test.cpp
     title: test/3_yukicoder/2361.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
+    title: test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -742,6 +745,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/2361.test.cpp
+  - test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
 documentation_of: string/suffix_tree.hpp
 layout: document
 redirect_from:

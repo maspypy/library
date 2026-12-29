@@ -12,6 +12,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/cf702_F_splay.test.cpp
     title: test/1_mytest/cf702_F_splay.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/splaytree_meld_shift_duplicate_keys.test.cpp
+    title: test/5_ai_generated_test/splaytree_meld_shift_duplicate_keys.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -280,6 +283,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/cf702_F_splay.test.cpp
+  - test/5_ai_generated_test/splaytree_meld_shift_duplicate_keys.test.cpp
 documentation_of: ds/splaytree/splaytree_acted_set.hpp
 layout: document
 redirect_from:

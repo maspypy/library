@@ -5,7 +5,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: string/enumerate_occurrences.hpp
     title: string/enumerate_occurrences.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: string/generalized_suffix_automaton.hpp
     title: string/generalized_suffix_automaton.hpp
   _extendedVerifiedWith:
@@ -15,6 +15,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
     title: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/generalized_suffix_automaton_endpos_next.test.cpp
+    title: test/5_ai_generated_test/generalized_suffix_automaton_endpos_next.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/trie_suffix_multiplicity_and_fallback.test.cpp
     title: test/5_ai_generated_test/trie_suffix_multiplicity_and_fallback.test.cpp
@@ -82,6 +85,7 @@ data:
   verifiedWith:
   - test/3_yukicoder/1269.test.cpp
   - test/5_ai_generated_test/trie_suffix_multiplicity_and_fallback.test.cpp
+  - test/5_ai_generated_test/generalized_suffix_automaton_endpos_next.test.cpp
   - test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
 documentation_of: string/trie.hpp
 layout: document

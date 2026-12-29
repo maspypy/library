@@ -5,10 +5,13 @@ data:
     path: ds/node_pool.hpp
     title: ds/node_pool.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/dynamic_dual_segtree_persistent_copy_interval.test.cpp
+    title: test/5_ai_generated_test/dynamic_dual_segtree_persistent_copy_interval.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/ds/segtree/dynamic_dual_segtree.hpp
@@ -161,8 +164,9 @@ data:
   path: ds/segtree/dynamic_dual_segtree.hpp
   requiredBy: []
   timestamp: '2026-12-26 01:51:22+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/dynamic_dual_segtree_persistent_copy_interval.test.cpp
 documentation_of: ds/segtree/dynamic_dual_segtree.hpp
 layout: document
 redirect_from:

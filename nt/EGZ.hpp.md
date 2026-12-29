@@ -12,6 +12,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/EGZ.test.cpp
     title: test/1_mytest/EGZ.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/egz_signed_values_composite_reconstruction.test.cpp
+    title: test/5_ai_generated_test/egz_signed_values_composite_reconstruction.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -113,6 +116,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/EGZ.test.cpp
+  - test/5_ai_generated_test/egz_signed_values_composite_reconstruction.test.cpp
 documentation_of: nt/EGZ.hpp
 layout: document
 redirect_from:

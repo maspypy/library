@@ -15,6 +15,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/CGL_7_B.test.cpp
     title: test/4_aoj/CGL_7_B.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/distance_exact_wide_translation.test.cpp
+    title: test/5_ai_generated_test/distance_exact_wide_translation.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -174,6 +177,7 @@ data:
   timestamp: '2026-12-26 22:14:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/distance_exact_wide_translation.test.cpp
   - test/4_aoj/CGL_2_D.test.cpp
   - test/4_aoj/CGL_7_B.test.cpp
 documentation_of: geo/distance.hpp

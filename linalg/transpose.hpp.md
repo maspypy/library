@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: linalg/diagonalize_triangular_matrix.hpp
     title: linalg/diagonalize_triangular_matrix.hpp
   - icon: ':warning:'
@@ -11,6 +11,9 @@ data:
   - icon: ':warning:'
     path: poly/coef_of_rational_fps_2d.hpp
     title: poly/coef_of_rational_fps_2d.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/coef_of_rational_fps_2d_general_denominator.cpp
+    title: test/6_pending_ai_test/coef_of_rational_fps_2d_general_denominator.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/equal_4square_sum_grid.test.cpp
@@ -21,6 +24,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/2907.test.cpp
     title: test/3_yukicoder/2907.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/diagonalize_triangular_matrix_eigenbasis.test.cpp
+    title: test/5_ai_generated_test/diagonalize_triangular_matrix_eigenbasis.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -44,12 +50,14 @@ data:
   - other/sliding_puzzle_solver.hpp
   - poly/coef_of_rational_fps_2d.hpp
   - linalg/diagonalize_triangular_matrix.hpp
+  - test/6_pending_ai_test/coef_of_rational_fps_2d_general_denominator.cpp
   timestamp: '2026-10-26 22:59:32+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/2907.test.cpp
   - test/3_yukicoder/2108.test.cpp
   - test/1_mytest/equal_4square_sum_grid.test.cpp
+  - test/5_ai_generated_test/diagonalize_triangular_matrix_eigenbasis.test.cpp
 documentation_of: linalg/transpose.hpp
 layout: document
 redirect_from:

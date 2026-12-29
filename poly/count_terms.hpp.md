@@ -215,6 +215,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: seq/sum_of_powers.hpp
     title: seq/sum_of_powers.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/coef_of_rational_fps_2d_general_denominator.cpp
+    title: test/6_pending_ai_test/coef_of_rational_fps_2d_general_denominator.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
+    title: test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/bell.test.cpp
@@ -598,11 +604,20 @@ data:
     path: test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
     title: test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/fps_div_nonunit_constant_and_truncation.test.cpp
+    title: test/5_ai_generated_test/fps_div_nonunit_constant_and_truncation.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
     title: test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/fps_inv_dispatch_boundaries.test.cpp
     title: test/5_ai_generated_test/fps_inv_dispatch_boundaries.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
+    title: test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/poly_divmod_sparse_dense_nonmonic.test.cpp
+    title: test/5_ai_generated_test/poly_divmod_sparse_dense_nonmonic.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
     title: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
@@ -667,6 +682,8 @@ data:
   - linalg/blackbox/det.hpp
   - linalg/blackbox/vandermonde.hpp
   - linalg/blackbox/min_poly.hpp
+  - test/6_pending_ai_test/coef_of_rational_fps_2d_general_denominator.cpp
+  - test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
   - graph/chromatic.hpp
   - graph/count/count_labeled_strong_tournament.hpp
   - graph/count/count_labeled_bridgeless.hpp
@@ -782,8 +799,11 @@ data:
   - test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
   - test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
   - test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+  - test/5_ai_generated_test/poly_divmod_sparse_dense_nonmonic.test.cpp
   - test/5_ai_generated_test/fps_inv_dispatch_boundaries.test.cpp
+  - test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
   - test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
+  - test/5_ai_generated_test/fps_div_nonunit_constant_and_truncation.test.cpp
   - test/2_library_checker/enumerative_combinatorics/stirling_number_of_the_second_kind.test.cpp
   - test/2_library_checker/enumerative_combinatorics/partition.test.cpp
   - test/2_library_checker/enumerative_combinatorics/sharp_p_subset_sum.test.cpp

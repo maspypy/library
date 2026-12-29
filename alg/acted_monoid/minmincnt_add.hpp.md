@@ -14,6 +14,9 @@ data:
   - icon: ':warning:'
     path: graph/count/count_connected_intervals.hpp
     title: graph/count/count_connected_intervals.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/rectangle_union_coordinate_difference_width.cpp
+    title: test/6_pending_ai_test/rectangle_union_coordinate_difference_width.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/data_structure/area_of_union_of_rectangles.test.cpp
@@ -61,6 +64,7 @@ data:
   path: alg/acted_monoid/minmincnt_add.hpp
   requiredBy:
   - ds/rectangle_union.hpp
+  - test/6_pending_ai_test/rectangle_union_coordinate_difference_width.cpp
   - graph/count/count_connected_intervals.hpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC

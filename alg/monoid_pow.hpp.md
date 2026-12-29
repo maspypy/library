@@ -26,6 +26,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: mod/floor_sum_of_linear_polynomial_pq.hpp
     title: mod/floor_sum_of_linear_polynomial_pq.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
+    title: test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/floor_sum_of_polynomial.test.cpp
@@ -60,6 +63,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/2362.test.cpp
     title: test/3_yukicoder/2362.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
+    title: test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -107,6 +113,7 @@ data:
   - mod/floor_sum_of_linear_polynomial_pq.hpp
   - mod/floor_monoid_product.hpp
   - mod/floor_sum_of_linear_polynomial.hpp
+  - test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
   - graph/functional_graph.hpp
   - convex/lattice_point_sum_polynomial_pq.hpp
   - convex/lattice_point_sum_polynomial.hpp
@@ -122,6 +129,7 @@ data:
   - test/1_mytest/range_assign.test.cpp
   - test/1_mytest/floor_sum_of_polynomial_pq.test.cpp
   - test/1_mytest/floor_sum_of_polynomial.test.cpp
+  - test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
   - test/2_library_checker/number_theory/sum_of_floor_of_linear_2.test.cpp
   - test/2_library_checker/data_structure/range_set_range_composite.test.cpp
 documentation_of: alg/monoid_pow.hpp

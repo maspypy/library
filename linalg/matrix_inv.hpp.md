@@ -8,7 +8,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: linalg/det_A_plus_xB.hpp
     title: linalg/det_A_plus_xB.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: linalg/diagonalize_triangular_matrix.hpp
     title: linalg/diagonalize_triangular_matrix.hpp
   - icon: ':heavy_check_mark:'
@@ -36,6 +36,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/1907.test.cpp
     title: test/3_yukicoder/1907.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
+    title: test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/diagonalize_triangular_matrix_eigenbasis.test.cpp
+    title: test/5_ai_generated_test/diagonalize_triangular_matrix_eigenbasis.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -77,6 +83,8 @@ data:
   - test/3_yukicoder/1907.test.cpp
   - test/3_yukicoder/1303.test.cpp
   - test/3_yukicoder/1774.test.cpp
+  - test/5_ai_generated_test/diagonalize_triangular_matrix_eigenbasis.test.cpp
+  - test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
   - test/2_library_checker/linear_algebra/adjugate_matrix.test.cpp
   - test/2_library_checker/linear_algebra/pow_of_matrix_frobenius.test.cpp
   - test/2_library_checker/linear_algebra/inverse_matrix.test.cpp

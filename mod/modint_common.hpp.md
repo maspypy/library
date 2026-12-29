@@ -437,6 +437,15 @@ data:
   - icon: ':warning:'
     path: test/2_library_checker/convolution/convolution_huge.test___.cpp
     title: test/2_library_checker/convolution/convolution_huge.test___.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/coef_of_rational_fps_2d_general_denominator.cpp
+    title: test/6_pending_ai_test/coef_of_rational_fps_2d_general_denominator.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/count_matching_on_tree_size_coefficients.cpp
+    title: test/6_pending_ai_test/count_matching_on_tree_size_coefficients.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
+    title: test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/31bit_modint.test.cpp
@@ -1435,11 +1444,23 @@ data:
     path: test/4_aoj/NTL_2_C.test.cpp
     title: test/4_aoj/NTL_2_C.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
+    title: test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
+    title: test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
     title: test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/diagonalize_triangular_matrix_eigenbasis.test.cpp
+    title: test/5_ai_generated_test/diagonalize_triangular_matrix_eigenbasis.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
     title: test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/fps_div_nonunit_constant_and_truncation.test.cpp
+    title: test/5_ai_generated_test/fps_div_nonunit_constant_and_truncation.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
     title: test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
@@ -1447,11 +1468,17 @@ data:
     path: test/5_ai_generated_test/fps_inv_dispatch_boundaries.test.cpp
     title: test/5_ai_generated_test/fps_inv_dispatch_boundaries.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/from_log_differentiation_unequal_degrees.test.cpp
+    title: test/5_ai_generated_test/from_log_differentiation_unequal_degrees.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/matrix_mul_rectangular_boundaries.test.cpp
     title: test/5_ai_generated_test/matrix_mul_rectangular_boundaries.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
     title: test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
+    title: test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
     title: test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
@@ -1459,11 +1486,26 @@ data:
     path: test/5_ai_generated_test/online_convolution_ntt_alternate_primes.test.cpp
     title: test/5_ai_generated_test/online_convolution_ntt_alternate_primes.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/poly_divmod_sparse_dense_nonmonic.test.cpp
+    title: test/5_ai_generated_test/poly_divmod_sparse_dense_nonmonic.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
     title: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/prefix_sum_of_binom_signed_interval_clipping.test.cpp
+    title: test/5_ai_generated_test/prefix_sum_of_binom_signed_interval_clipping.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
     title: test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/rank_for_all_column_subset_span.test.cpp
+    title: test/5_ai_generated_test/rank_for_all_column_subset_span.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/simd_ntt_convolution_boundary_coefficients.test.cpp
+    title: test/5_ai_generated_test/simd_ntt_convolution_boundary_coefficients.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/static_monoid_products_noncommutative.test.cpp
+    title: test/5_ai_generated_test/static_monoid_products_noncommutative.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
     title: test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
@@ -1657,6 +1699,9 @@ data:
   - linalg/det_A_plus_xB.hpp
   - linalg/ecottea_matrix_dp.hpp
   - linalg/matrix_pow.hpp
+  - test/6_pending_ai_test/coef_of_rational_fps_2d_general_denominator.cpp
+  - test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
+  - test/6_pending_ai_test/count_matching_on_tree_size_coefficients.cpp
   - test/2_library_checker/convolution/convolution_huge.test___.cpp
   - graph/tree_all_distances.hpp
   - graph/count_matching_on_tree.hpp
@@ -1918,14 +1963,25 @@ data:
   - test/5_ai_generated_test/composed_product_pairwise_factors.test.cpp
   - test/5_ai_generated_test/sum_of_power_of_roots_truncation.test.cpp
   - test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
+  - test/5_ai_generated_test/diagonalize_triangular_matrix_eigenbasis.test.cpp
+  - test/5_ai_generated_test/rank_for_all_column_subset_span.test.cpp
+  - test/5_ai_generated_test/simd_ntt_convolution_boundary_coefficients.test.cpp
+  - test/5_ai_generated_test/poly_divmod_sparse_dense_nonmonic.test.cpp
+  - test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
+  - test/5_ai_generated_test/prefix_sum_of_binom_signed_interval_clipping.test.cpp
   - test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
   - test/5_ai_generated_test/fps_inv_dispatch_boundaries.test.cpp
   - test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
   - test/5_ai_generated_test/online_convolution_ntt_alternate_primes.test.cpp
+  - test/5_ai_generated_test/from_log_differentiation_unequal_degrees.test.cpp
   - test/5_ai_generated_test/online_convolution_garner_moduli.test.cpp
+  - test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
+  - test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
   - test/5_ai_generated_test/q_analogue_root_of_unity.test.cpp
   - test/5_ai_generated_test/fps_exp_binomial_thresholds.test.cpp
   - test/5_ai_generated_test/matrix_mul_rectangular_boundaries.test.cpp
+  - test/5_ai_generated_test/fps_div_nonunit_constant_and_truncation.test.cpp
+  - test/5_ai_generated_test/static_monoid_products_noncommutative.test.cpp
   - test/4_aoj/NTL_2_B.test.cpp
   - test/4_aoj/DPL_5_C.test.cpp
   - test/4_aoj/NTL_2_A.test.cpp

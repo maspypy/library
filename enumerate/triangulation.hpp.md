@@ -2,10 +2,13 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/enumerate_triangulation_witness_and_early_stop.test.cpp
+    title: test/5_ai_generated_test/enumerate_triangulation_witness_and_early_stop.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/enumerate/triangulation.hpp
@@ -38,8 +41,9 @@ data:
   path: enumerate/triangulation.hpp
   requiredBy: []
   timestamp: '2026-12-26 01:51:22+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/enumerate_triangulation_witness_and_early_stop.test.cpp
 documentation_of: enumerate/triangulation.hpp
 layout: document
 redirect_from:

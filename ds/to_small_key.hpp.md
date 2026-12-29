@@ -14,6 +14,9 @@ data:
   - icon: ':warning:'
     path: string/aho_corasick_for_general_trie.hpp
     title: string/aho_corasick_for_general_trie.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/aho_corasick_for_general_trie_suffix_links.cpp
+    title: test/6_pending_ai_test/aho_corasick_for_general_trie_suffix_links.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/data_structure/static_range_freq.test.cpp
@@ -79,6 +82,7 @@ data:
   requiredBy:
   - ds/offline_query/offline_set_intersection.hpp
   - ds/static_range_frequency.hpp
+  - test/6_pending_ai_test/aho_corasick_for_general_trie_suffix_links.cpp
   - string/aho_corasick_for_general_trie.hpp
   timestamp: '2026-11-16 12:41:54+09:00'
   verificationStatus: LIBRARY_ALL_AC

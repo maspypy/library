@@ -23,6 +23,18 @@ data:
   - icon: ':warning:'
     path: convex/lower_integer_hull.hpp
     title: convex/lower_integer_hull.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/lattice_point_count_parallel_strip_floor_sum.cpp
+    title: test/6_pending_ai_test/lattice_point_count_parallel_strip_floor_sum.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/lattice_point_count_wide_intersection_clipping.cpp
+    title: test/6_pending_ai_test/lattice_point_count_wide_intersection_clipping.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/lattice_point_find_bounded_singleton_wide.cpp
+    title: test/6_pending_ai_test/lattice_point_find_bounded_singleton_wide.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/lattice_point_find_feasibility_witness.cpp
+    title: test/6_pending_ai_test/lattice_point_find_feasibility_witness.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/count_lattice_point_in_convex_polygon.test.cpp
@@ -33,6 +45,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/lattice_point_sum_polynomial_pq.test.cpp
     title: test/1_mytest/lattice_point_sum_polynomial_pq.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/convex_polygon_integer_translation_containment.test.cpp
+    title: test/5_ai_generated_test/convex_polygon_integer_translation_containment.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -302,6 +317,10 @@ data:
   isVerificationFile: false
   path: convex/line_min_function.hpp
   requiredBy:
+  - test/6_pending_ai_test/lattice_point_count_wide_intersection_clipping.cpp
+  - test/6_pending_ai_test/lattice_point_find_feasibility_witness.cpp
+  - test/6_pending_ai_test/lattice_point_count_parallel_strip_floor_sum.cpp
+  - test/6_pending_ai_test/lattice_point_find_bounded_singleton_wide.cpp
   - convex/lattice_point_find.hpp
   - convex/lattice_point_sum_polynomial_pq.hpp
   - convex/lattice_point_sum_polynomial.hpp
@@ -313,6 +332,7 @@ data:
   - test/1_mytest/lattice_point_sum_polynomial_pq.test.cpp
   - test/1_mytest/lattice_point_sum_polynomial.test.cpp
   - test/1_mytest/count_lattice_point_in_convex_polygon.test.cpp
+  - test/5_ai_generated_test/convex_polygon_integer_translation_containment.test.cpp
 documentation_of: convex/line_min_function.hpp
 layout: document
 redirect_from:

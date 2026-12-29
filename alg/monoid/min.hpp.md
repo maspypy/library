@@ -199,6 +199,9 @@ data:
     path: test/4_aoj/GRL_2_A.test.cpp
     title: test/4_aoj/GRL_2_A.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_closest_pair_wide_coordinates.test.cpp
+    title: test/5_ai_generated_test/range_closest_pair_wide_coordinates.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/range_extremum_indices.test.cpp
     title: test/5_ai_generated_test/range_extremum_indices.test.cpp
   - icon: ':heavy_check_mark:'
@@ -210,6 +213,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
     title: test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
+    title: test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -281,7 +287,9 @@ data:
   - test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
   - test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
   - test/5_ai_generated_test/range_mex_change_callbacks.test.cpp
+  - test/5_ai_generated_test/range_closest_pair_wide_coordinates.test.cpp
   - test/5_ai_generated_test/range_extremum_indices.test.cpp
+  - test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
   - test/4_aoj/1508.test.cpp
   - test/4_aoj/GRL_2_A.test.cpp
   - test/4_aoj/DSL_2_H.test.cpp

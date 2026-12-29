@@ -2,10 +2,16 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/integer_programming_default_signed_components.test.cpp
+    title: test/5_ai_generated_test/integer_programming_default_signed_components.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/integer_programming_wide_signed_bounds.test.cpp
+    title: test/5_ai_generated_test/integer_programming_wide_signed_bounds.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/linalg/integer_programming.hpp
@@ -777,8 +783,10 @@ data:
   path: linalg/integer_programming.hpp
   requiredBy: []
   timestamp: '2026-12-21 13:10:00+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/integer_programming_wide_signed_bounds.test.cpp
+  - test/5_ai_generated_test/integer_programming_default_signed_components.test.cpp
 documentation_of: linalg/integer_programming.hpp
 layout: document
 redirect_from:

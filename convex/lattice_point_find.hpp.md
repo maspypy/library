@@ -10,7 +10,13 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/convex_hull.hpp
     title: geo/convex_hull.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/lattice_point_find_bounded_singleton_wide.cpp
+    title: test/6_pending_ai_test/lattice_point_find_bounded_singleton_wide.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/lattice_point_find_feasibility_witness.cpp
+    title: test/6_pending_ai_test/lattice_point_find_feasibility_witness.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -266,7 +272,9 @@ data:
   - geo/base.hpp
   isVerificationFile: false
   path: convex/lattice_point_find.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/lattice_point_find_feasibility_witness.cpp
+  - test/6_pending_ai_test/lattice_point_find_bounded_singleton_wide.cpp
   timestamp: '2026-12-29 11:32:22+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

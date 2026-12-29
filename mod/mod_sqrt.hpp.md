@@ -20,7 +20,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: poly/fps_sqrt.hpp
     title: poly/fps_sqrt.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: seq/sidon_sequence.hpp
     title: seq/sidon_sequence.hpp
   _extendedVerifiedWith:
@@ -36,6 +36,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/polynomial/sqrt_of_fps_sparse.test.cpp
     title: test/2_library_checker/polynomial/sqrt_of_fps_sparse.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/sidon_sequence_query_exact_pair_sum.test.cpp
+    title: test/5_ai_generated_test/sidon_sequence_query_exact_pair_sum.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -159,6 +162,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/count_bipartite.test.cpp
+  - test/5_ai_generated_test/sidon_sequence_query_exact_pair_sum.test.cpp
   - test/2_library_checker/number_theory/sqrt_mod.test.cpp
   - test/2_library_checker/polynomial/sqrt_of_fps_sparse.test.cpp
   - test/2_library_checker/polynomial/sqrt_of_fps.test.cpp

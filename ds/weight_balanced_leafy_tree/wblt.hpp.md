@@ -5,10 +5,16 @@ data:
     path: ds/node_pool.hpp
     title: ds/node_pool.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/wblt_mutable_noncommutative_pool_reuse.test.cpp
+    title: test/5_ai_generated_test/wblt_mutable_noncommutative_pool_reuse.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/wblt_persistent_affine_branch_queries.test.cpp
+    title: test/5_ai_generated_test/wblt_persistent_affine_branch_queries.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/ds/weight_balanced_leafy_tree/wblt.hpp
@@ -183,8 +189,10 @@ data:
   path: ds/weight_balanced_leafy_tree/wblt.hpp
   requiredBy: []
   timestamp: '2026-12-26 01:51:22+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/wblt_mutable_noncommutative_pool_reuse.test.cpp
+  - test/5_ai_generated_test/wblt_persistent_affine_branch_queries.test.cpp
 documentation_of: ds/weight_balanced_leafy_tree/wblt.hpp
 layout: document
 redirect_from:

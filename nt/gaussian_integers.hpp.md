@@ -51,6 +51,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/1593.test.cpp
     title: test/3_yukicoder/1593.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/gaussian_integers_ext_gcd_bezout.test.cpp
+    title: test/5_ai_generated_test/gaussian_integers_ext_gcd_bezout.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -310,6 +313,7 @@ data:
   - test/1_mytest/four_square.test.cpp
   - test/1_mytest/three_square.test.cpp
   - test/1_mytest/three_triangular.test.cpp
+  - test/5_ai_generated_test/gaussian_integers_ext_gcd_bezout.test.cpp
   - test/2_library_checker/number_theory/gaussian_integers.test.cpp
   - test/2_library_checker/number_theory/two_square.test.cpp
 documentation_of: nt/gaussian_integers.hpp

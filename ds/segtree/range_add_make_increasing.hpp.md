@@ -10,7 +10,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: ds/segtree/dual_segtree.hpp
     title: ds/segtree/dual_segtree.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/range_add_make_increasing_overlapping_right_boundary.cpp
+    title: test/6_pending_ai_test/range_add_make_increasing_overlapping_right_boundary.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -180,7 +183,8 @@ data:
   - ds/fastset.hpp
   isVerificationFile: false
   path: ds/segtree/range_add_make_increasing.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/range_add_make_increasing_overlapping_right_boundary.cpp
   timestamp: '2026-11-16 16:23:07+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

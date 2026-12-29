@@ -16,7 +16,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/base.hpp
     title: graph/base.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/aho_corasick_for_general_trie_suffix_links.cpp
+    title: test/6_pending_ai_test/aho_corasick_for_general_trie_suffix_links.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -247,7 +250,8 @@ data:
   - graph/base.hpp
   isVerificationFile: false
   path: string/aho_corasick_for_general_trie.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/aho_corasick_for_general_trie_suffix_links.cpp
   timestamp: '2026-12-26 01:51:22+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

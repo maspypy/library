@@ -20,6 +20,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: string/prefix_substring_LCS.hpp
     title: string/prefix_substring_LCS.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/prefix_substring_lcs_rebuild.cpp
+    title: test/6_pending_ai_test/prefix_substring_lcs_rebuild.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/wavelet_matrix_max_right_many_accumulated_prefix.cpp
+    title: test/6_pending_ai_test/wavelet_matrix_max_right_many_accumulated_prefix.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/data_structure/point_add_rectangle_sum_wm_abel.test.cpp
@@ -415,6 +421,8 @@ data:
   path: ds/wavelet_matrix/wavelet_matrix.hpp
   requiredBy:
   - ds/wavelet_matrix/wavelet_matrix_2d_range.hpp
+  - test/6_pending_ai_test/wavelet_matrix_max_right_many_accumulated_prefix.cpp
+  - test/6_pending_ai_test/prefix_substring_lcs_rebuild.cpp
   - graph/ds/tree_wavelet_matrix.hpp
   - string/prefix_substring_LCS.hpp
   timestamp: '2026-10-15 19:54:56+09:00'

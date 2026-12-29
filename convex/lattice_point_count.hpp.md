@@ -13,11 +13,20 @@ data:
   - icon: ':heavy_check_mark:'
     path: mod/floor_sum_of_linear.hpp
     title: mod/floor_sum_of_linear.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/lattice_point_count_parallel_strip_floor_sum.cpp
+    title: test/6_pending_ai_test/lattice_point_count_parallel_strip_floor_sum.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/lattice_point_count_wide_intersection_clipping.cpp
+    title: test/6_pending_ai_test/lattice_point_count_wide_intersection_clipping.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/count_lattice_point_in_convex_polygon.test.cpp
     title: test/1_mytest/count_lattice_point_in_convex_polygon.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/convex_polygon_integer_translation_containment.test.cpp
+    title: test/5_ai_generated_test/convex_polygon_integer_translation_containment.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -257,11 +266,14 @@ data:
   - mod/floor_sum_of_linear.hpp
   isVerificationFile: false
   path: convex/lattice_point_count.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/lattice_point_count_wide_intersection_clipping.cpp
+  - test/6_pending_ai_test/lattice_point_count_parallel_strip_floor_sum.cpp
   timestamp: '2026-10-27 15:41:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/count_lattice_point_in_convex_polygon.test.cpp
+  - test/5_ai_generated_test/convex_polygon_integer_translation_containment.test.cpp
 documentation_of: convex/lattice_point_count.hpp
 layout: document
 redirect_from:

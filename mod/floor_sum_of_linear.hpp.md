@@ -14,6 +14,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: nt/range_rational_count.hpp
     title: nt/range_rational_count.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/lattice_point_count_parallel_strip_floor_sum.cpp
+    title: test/6_pending_ai_test/lattice_point_count_parallel_strip_floor_sum.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/lattice_point_count_wide_intersection_clipping.cpp
+    title: test/6_pending_ai_test/lattice_point_count_wide_intersection_clipping.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/count_lattice_point_in_convex_polygon.test.cpp
@@ -45,6 +51,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/2440.test.cpp
     title: test/3_yukicoder/2440.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/convex_polygon_integer_translation_containment.test.cpp
+    title: test/5_ai_generated_test/convex_polygon_integer_translation_containment.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
     title: test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
@@ -83,6 +92,8 @@ data:
   - mod/mod_sum_of_linear.hpp
   - mod/range_freq_of_linear.hpp
   - nt/range_rational_count.hpp
+  - test/6_pending_ai_test/lattice_point_count_wide_intersection_clipping.cpp
+  - test/6_pending_ai_test/lattice_point_count_parallel_strip_floor_sum.cpp
   - convex/lattice_point_count.hpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
@@ -95,6 +106,7 @@ data:
   - test/1_mytest/mod_sum_of_linear.test.cpp
   - test/1_mytest/count_lattice_point_in_convex_polygon.test.cpp
   - test/1_mytest/range_freq_of_linear.test.cpp
+  - test/5_ai_generated_test/convex_polygon_integer_translation_containment.test.cpp
   - test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
   - test/2_library_checker/number_theory/sum_of_floor_of_linear.test.cpp
   - test/2_library_checker/number_theory/min_of_mod_of_linear_2.test.cpp

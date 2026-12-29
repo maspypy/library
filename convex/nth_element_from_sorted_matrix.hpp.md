@@ -6,6 +6,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/nth_element_from_sorted_matrix.test.cpp
     title: test/1_mytest/nth_element_from_sorted_matrix.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/nth_element_from_sorted_matrix_ties_and_order.test.cpp
+    title: test/5_ai_generated_test/nth_element_from_sorted_matrix_ties_and_order.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -60,6 +63,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/nth_element_from_sorted_matrix.test.cpp
+  - test/5_ai_generated_test/nth_element_from_sorted_matrix_ties_and_order.test.cpp
 documentation_of: convex/nth_element_from_sorted_matrix.hpp
 layout: document
 redirect_from:

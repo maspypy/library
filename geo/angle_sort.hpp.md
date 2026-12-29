@@ -20,7 +20,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/polygon_triangulation.hpp
     title: geo/polygon_triangulation.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: geo/rotating_swaps.hpp
     title: geo/rotating_swaps.hpp
   - icon: ':heavy_check_mark:'
@@ -54,6 +54,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/minkowski_sum_parallel_edges.test.cpp
     title: test/5_ai_generated_test/minkowski_sum_parallel_edges.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/rotating_swaps_duplicate_points_projection_order.test.cpp
+    title: test/5_ai_generated_test/rotating_swaps_duplicate_points_projection_order.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -169,6 +172,7 @@ data:
   - test/1_mytest/qoj5443.test.cpp
   - test/1_mytest/polygon_triangulation.test.cpp
   - test/5_ai_generated_test/minkowski_sum_parallel_edges.test.cpp
+  - test/5_ai_generated_test/rotating_swaps_duplicate_points_projection_order.test.cpp
   - test/2_library_checker/geometry/count_points_in_triangles.test.cpp
   - test/2_library_checker/geometry/sort_points_by_argument_pair.test.cpp
   - test/2_library_checker/geometry/sort_points_by_argument.test.cpp

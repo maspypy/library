@@ -4,7 +4,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: ds/segtree/segtree.hpp
     title: ds/segtree/segtree.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/range_add_range_minidx_empty_merge_boundary.cpp
+    title: test/6_pending_ai_test/range_add_range_minidx_empty_merge_boundary.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -140,7 +143,8 @@ data:
   - ds/segtree/segtree.hpp
   isVerificationFile: false
   path: ds/rmq/range_add_range_minidx.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/range_add_range_minidx_empty_merge_boundary.cpp
   timestamp: '2026-12-13 15:43:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

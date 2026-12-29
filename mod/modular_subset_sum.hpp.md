@@ -12,6 +12,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/4_1.test.cpp
     title: test/3_yukicoder/4_1.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/modular_subset_sum_reachability_restore.test.cpp
+    title: test/5_ai_generated_test/modular_subset_sum_reachability_restore.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -178,6 +181,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/4_1.test.cpp
+  - test/5_ai_generated_test/modular_subset_sum_reachability_restore.test.cpp
 documentation_of: mod/modular_subset_sum.hpp
 layout: document
 redirect_from:

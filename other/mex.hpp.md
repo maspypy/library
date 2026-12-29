@@ -8,13 +8,19 @@ data:
   - icon: ':heavy_check_mark:'
     path: game/solve_partizan_game.hpp
     title: game/solve_partizan_game.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: string/inverse_manacher.hpp
     title: string/inverse_manacher.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/inverse_z_algorithm_feasibility_lexicographic.cpp
+    title: test/6_pending_ai_test/inverse_z_algorithm_feasibility_lexicographic.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/partizan.test.cpp
     title: test/1_mytest/partizan.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/inverse_manacher_lexicographic_feasibility.test.cpp
+    title: test/5_ai_generated_test/inverse_manacher_lexicographic_feasibility.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -35,11 +41,13 @@ data:
   requiredBy:
   - game/number_and_star.hpp
   - game/solve_partizan_game.hpp
+  - test/6_pending_ai_test/inverse_z_algorithm_feasibility_lexicographic.cpp
   - string/inverse_manacher.hpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/partizan.test.cpp
+  - test/5_ai_generated_test/inverse_manacher_lexicographic_feasibility.test.cpp
 documentation_of: other/mex.hpp
 layout: document
 redirect_from:

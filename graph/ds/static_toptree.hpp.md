@@ -29,6 +29,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/tree_walk_generating_function.hpp
     title: graph/tree_walk_generating_function.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/count_matching_on_tree_size_coefficients.cpp
+    title: test/6_pending_ai_test/count_matching_on_tree_size_coefficients.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/tree_walk_gf.test.cpp
@@ -389,6 +392,7 @@ data:
   isVerificationFile: false
   path: graph/ds/static_toptree.hpp
   requiredBy:
+  - test/6_pending_ai_test/count_matching_on_tree_size_coefficients.cpp
   - graph/ds/distance_sum.hpp
   - graph/ds/dynamic_rerooting_tree_dp.hpp
   - graph/ds/dynamic_tree_dp.hpp

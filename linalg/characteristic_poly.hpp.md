@@ -21,6 +21,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/1907.test.cpp
     title: test/3_yukicoder/1907.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
+    title: test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -86,6 +89,7 @@ data:
   verifiedWith:
   - test/3_yukicoder/1907.test.cpp
   - test/3_yukicoder/1303.test.cpp
+  - test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
   - test/2_library_checker/linear_algebra/adjugate_matrix.test.cpp
   - test/2_library_checker/linear_algebra/charactereistic_poly.test.cpp
 documentation_of: linalg/characteristic_poly.hpp

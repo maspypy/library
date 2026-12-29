@@ -120,6 +120,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
     title: test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
+    title: test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -199,6 +202,7 @@ data:
   - test/1_mytest/multipoint_prefix.test.cpp
   - test/1_mytest/typical_dc.test.cpp
   - test/5_ai_generated_test/middle_product_garner_boundaries.test.cpp
+  - test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
   - test/2_library_checker/polynomial/slice_rational.test.cpp
   - test/2_library_checker/polynomial/multipoint_evaluation_on_geom.test.cpp
   - test/2_library_checker/polynomial/polynomial_interpolation_on_geom.test.cpp

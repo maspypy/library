@@ -8,6 +8,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/manhattan_nns.hpp
     title: geo/manhattan_nns.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
+    title: test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/manhattan_nns.test.cpp
@@ -49,6 +52,7 @@ data:
   requiredBy:
   - geo/manhattan_nns.hpp
   - alg/acted_monoid/minidx_add.hpp
+  - test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

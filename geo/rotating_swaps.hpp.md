@@ -8,10 +8,13 @@ data:
     path: geo/base.hpp
     title: geo/base.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/rotating_swaps_duplicate_points_projection_order.test.cpp
+    title: test/5_ai_generated_test/rotating_swaps_duplicate_points_projection_order.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://atcoder.jp/contests/pakencamp-2025-day2/tasks/pakencamp_2025_day2_f
@@ -171,8 +174,9 @@ data:
   path: geo/rotating_swaps.hpp
   requiredBy: []
   timestamp: '2026-10-27 15:41:25+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/rotating_swaps_duplicate_points_projection_order.test.cpp
 documentation_of: geo/rotating_swaps.hpp
 layout: document
 redirect_from:

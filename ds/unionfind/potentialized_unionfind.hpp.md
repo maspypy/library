@@ -21,6 +21,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
     title: test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/potentialized_unionfind_unequal_size_and_redundant_merge.test.cpp
+    title: test/5_ai_generated_test/potentialized_unionfind_unequal_size_and_redundant_merge.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -75,6 +78,7 @@ data:
   - test/3_yukicoder/2294.test.cpp
   - test/3_yukicoder/1502.test.cpp
   - test/5_ai_generated_test/potentialized_unionfind_compression.test.cpp
+  - test/5_ai_generated_test/potentialized_unionfind_unequal_size_and_redundant_merge.test.cpp
   - test/4_aoj/DSL_1_B.test.cpp
   - test/2_library_checker/unionfind_with_potential.test.cpp
   - test/2_library_checker/data_structure/unionfind_with_potential_group.test.cpp

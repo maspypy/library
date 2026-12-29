@@ -173,7 +173,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: seq/reeds_sloane.hpp
     title: seq/reeds_sloane.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: seq/sidon_sequence.hpp
     title: seq/sidon_sequence.hpp
   - icon: ':warning:'
@@ -191,6 +191,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: string/wildcard_pattern_matching.hpp
     title: string/wildcard_pattern_matching.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/find_path_through_specified_gf2_context.cpp
+    title: test/6_pending_ai_test/find_path_through_specified_gf2_context.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/31bit_modint.test.cpp
@@ -961,6 +964,9 @@ data:
     path: test/4_aoj/NTL_1_D.test.cpp
     title: test/4_aoj/NTL_1_D.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
+    title: test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/array_on_divisors_transform_directions.test.cpp
     title: test/5_ai_generated_test/array_on_divisors_transform_directions.test.cpp
   - icon: ':heavy_check_mark:'
@@ -972,6 +978,18 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
     title: test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/gaussian_integers_ext_gcd_bezout.test.cpp
+    title: test/5_ai_generated_test/gaussian_integers_ext_gcd_bezout.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/modular_subset_sum_reachability_restore.test.cpp
+    title: test/5_ai_generated_test/modular_subset_sum_reachability_restore.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
+    title: test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/sidon_sequence_query_exact_pair_sum.test.cpp
+    title: test/5_ai_generated_test/sidon_sequence_query_exact_pair_sum.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -1043,6 +1061,7 @@ data:
   - geo/minimum_enclosing_circle.hpp
   - geo/closest_pair.hpp
   - alg/monoid/rolling_hash.hpp
+  - test/6_pending_ai_test/find_path_through_specified_gf2_context.cpp
   - graph/ds/rolling_hash_on_tree.hpp
   - graph/maximum_matching_size.hpp
   - graph/chromatic.hpp
@@ -1268,8 +1287,13 @@ data:
   - test/1_mytest/monotone_minima.test.cpp
   - test/1_mytest/maxidx_add.test.cpp
   - test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
+  - test/5_ai_generated_test/modular_subset_sum_reachability_restore.test.cpp
+  - test/5_ai_generated_test/gaussian_integers_ext_gcd_bezout.test.cpp
   - test/5_ai_generated_test/factor_known_large_products.test.cpp
   - test/5_ai_generated_test/crt_small_bruteforce.test.cpp
+  - test/5_ai_generated_test/sidon_sequence_query_exact_pair_sum.test.cpp
+  - test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
+  - test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
   - test/5_ai_generated_test/array_on_divisors_transform_directions.test.cpp
   - test/4_aoj/ITP1_D_D.test.cpp
   - test/4_aoj/CGL_5_A.test.cpp

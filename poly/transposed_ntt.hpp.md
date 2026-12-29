@@ -117,6 +117,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/3621.test.cpp
     title: test/3_yukicoder/3621.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
+    title: test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -267,6 +270,7 @@ data:
   - test/1_mytest/slice_rational_fps.test.cpp
   - test/1_mytest/compositional_inverset.test.cpp
   - test/1_mytest/chirp_z.test.cpp
+  - test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
   - test/2_library_checker/polynomial/composition_dmint.test.cpp
   - test/2_library_checker/polynomial/slice_rational.test.cpp
   - test/2_library_checker/polynomial/multipoint_evaluation_on_geom.test.cpp

@@ -2062,6 +2062,9 @@ data:
     path: test/5_ai_generated_test/slide_split_sum.test.cpp
     title: test/5_ai_generated_test/slide_split_sum.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/stable_roommates_complete_preferences.test.cpp
+    title: test/5_ai_generated_test/stable_roommates_complete_preferences.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/static_range_product_group_noncommutative.test.cpp
     title: test/5_ai_generated_test/static_range_product_group_noncommutative.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2663,6 +2666,7 @@ data:
   - test/5_ai_generated_test/bellman_ford_negative_cycle_oracle.test.cpp
   - test/5_ai_generated_test/rollback_lazy_segtree_snapshot.test.cpp
   - test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
+  - test/5_ai_generated_test/stable_roommates_complete_preferences.test.cpp
   - test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
   - test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
   - test/5_ai_generated_test/range_mex_change_callbacks.test.cpp

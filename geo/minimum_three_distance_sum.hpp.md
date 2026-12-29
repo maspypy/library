@@ -8,10 +8,13 @@ data:
     path: geo/cross_point.hpp
     title: geo/cross_point.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/minimum_three_distance_sum_fermat.test.cpp
+    title: test/5_ai_generated_test/minimum_three_distance_sum_fermat.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://codeforces.com/problemset/problem/1662/K
@@ -154,8 +157,9 @@ data:
   path: geo/minimum_three_distance_sum.hpp
   requiredBy: []
   timestamp: '2026-11-18 16:40:02+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/minimum_three_distance_sum_fermat.test.cpp
 documentation_of: geo/minimum_three_distance_sum.hpp
 layout: document
 redirect_from:

@@ -18,6 +18,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/GRL_1_B_2.test.cpp
     title: test/4_aoj/GRL_1_B_2.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/goldberg_radzik_initial_distances.test.cpp
+    title: test/5_ai_generated_test/goldberg_radzik_initial_distances.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_to_range_graph_negative_cycle_propagation.test.cpp
+    title: test/5_ai_generated_test/range_to_range_graph_negative_cycle_propagation.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -273,6 +279,8 @@ data:
   timestamp: '2026-12-18 12:27:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/range_to_range_graph_negative_cycle_propagation.test.cpp
+  - test/5_ai_generated_test/goldberg_radzik_initial_distances.test.cpp
   - test/4_aoj/GRL_1_B_2.test.cpp
 documentation_of: graph/shortest_path/goldberg_radzik.hpp
 layout: document

@@ -63,6 +63,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/DPL_2_A.test.cpp
     title: test/4_aoj/DPL_2_A.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/steiner_tree_vertex_edge_weight_witness.test.cpp
+    title: test/5_ai_generated_test/steiner_tree_vertex_edge_weight_witness.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -118,6 +121,7 @@ data:
   - test/3_yukicoder/2507.test.cpp
   - test/1_mytest/subset_sum.test.cpp
   - test/1_mytest/enum_partitions.test.cpp
+  - test/5_ai_generated_test/steiner_tree_vertex_edge_weight_witness.test.cpp
   - test/4_aoj/DPL_2_A.test.cpp
   - test/2_library_checker/linear_algebra/hafnian_of_matrix.test.cpp
 documentation_of: enumerate/bits.hpp

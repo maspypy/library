@@ -21,6 +21,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/465.test.cpp
     title: test/3_yukicoder/465.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/palindromic_tree_bounded_suffix_length.test.cpp
+    title: test/5_ai_generated_test/palindromic_tree_bounded_suffix_length.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -119,6 +122,7 @@ data:
   - test/3_yukicoder/465.test.cpp
   - test/3_yukicoder/2606.test.cpp
   - test/1_mytest/palindrome_decomposition_dp.test.cpp
+  - test/5_ai_generated_test/palindromic_tree_bounded_suffix_length.test.cpp
   - test/2_library_checker/string/eertree.test.cpp
 documentation_of: string/palindromic_tree.hpp
 layout: document

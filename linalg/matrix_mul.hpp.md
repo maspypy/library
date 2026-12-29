@@ -91,6 +91,12 @@ data:
     path: test/3_yukicoder/502_2.test.cpp
     title: test/3_yukicoder/502_2.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
+    title: test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/from_log_differentiation_unequal_degrees.test.cpp
+    title: test/5_ai_generated_test/from_log_differentiation_unequal_degrees.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/matrix_mul_rectangular_boundaries.test.cpp
     title: test/5_ai_generated_test/matrix_mul_rectangular_boundaries.test.cpp
   _isVerificationFailed: false
@@ -269,6 +275,8 @@ data:
   - test/1_mytest/blackbox_solve_linear.test.cpp
   - test/1_mytest/factorial_998.test.cpp
   - test/1_mytest/min_poly.test.cpp
+  - test/5_ai_generated_test/from_log_differentiation_unequal_degrees.test.cpp
+  - test/5_ai_generated_test/adjugate_matrix_singular_small_characteristic.test.cpp
   - test/5_ai_generated_test/matrix_mul_rectangular_boundaries.test.cpp
   - test/2_library_checker/enumerative_combinatorics/factorial.test.cpp
   - test/2_library_checker/data_structure/unionfind_with_potential_group.test.cpp

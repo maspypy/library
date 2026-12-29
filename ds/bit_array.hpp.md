@@ -53,6 +53,9 @@ data:
   - icon: ':warning:'
     path: poly/mod_2/power_projection.hpp
     title: poly/mod_2/power_projection.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/transitive_reduction_permuted_dag.cpp
+    title: test/6_pending_ai_test/transitive_reduction_permuted_dag.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/mybitset.test.cpp
@@ -442,6 +445,7 @@ data:
   - linalg/bitset/matrix_pow.hpp
   - nt/find_coprime_pair.hpp
   - flow/bipartite_matching_dense.hpp
+  - test/6_pending_ai_test/transitive_reduction_permuted_dag.cpp
   - graph/bitset/transitive_closure.hpp
   - graph/bitset/bfs_bitset.hpp
   - graph/bitset/transitive_reduction.hpp

@@ -11,7 +11,7 @@ data:
     path: graph/tree.hpp
     title: graph/tree.hpp
   _extendedRequiredBy:
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: graph/tree_dp/subtree_depth_sum.hpp
     title: graph/tree_dp/subtree_depth_sum.hpp
   - icon: ':warning:'
@@ -48,6 +48,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/2360.test.cpp
     title: test/3_yukicoder/2360.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/subtree_depth_sum_weighted_reroot.test.cpp
+    title: test/5_ai_generated_test/subtree_depth_sum_weighted_reroot.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -350,6 +353,7 @@ data:
   - test/3_yukicoder/1976.test.cpp
   - test/3_yukicoder/1494.test.cpp
   - test/1_mytest/enumerate_unlabeled_tree.test.cpp
+  - test/5_ai_generated_test/subtree_depth_sum_weighted_reroot.test.cpp
   - test/2_library_checker/tree/rerooting_dp.test.cpp
   - test/2_library_checker/graph/classify_tree.test.cpp
 documentation_of: graph/tree_dp/rerooting_dp.hpp

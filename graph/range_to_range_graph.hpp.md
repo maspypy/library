@@ -15,6 +15,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/1868.test.cpp
     title: test/3_yukicoder/1868.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_to_range_graph_interval_shortest_paths.test.cpp
+    title: test/5_ai_generated_test/range_to_range_graph_interval_shortest_paths.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_to_range_graph_negative_cycle_propagation.test.cpp
+    title: test/5_ai_generated_test/range_to_range_graph_negative_cycle_propagation.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -264,6 +270,8 @@ data:
   verifiedWith:
   - test/3_yukicoder/1170.test.cpp
   - test/3_yukicoder/1868.test.cpp
+  - test/5_ai_generated_test/range_to_range_graph_interval_shortest_paths.test.cpp
+  - test/5_ai_generated_test/range_to_range_graph_negative_cycle_propagation.test.cpp
 documentation_of: graph/range_to_range_graph.hpp
 layout: document
 redirect_from:

@@ -8,6 +8,9 @@ data:
   - icon: ':warning:'
     path: other/cuboid_union_volume.hpp
     title: other/cuboid_union_volume.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/incremental_rectangle_union_reset_and_reuse.cpp
+    title: test/6_pending_ai_test/incremental_rectangle_union_reset_and_reuse.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -133,6 +136,7 @@ data:
   path: ds/incremental_rectangle_union.hpp
   requiredBy:
   - other/cuboid_union_volume.hpp
+  - test/6_pending_ai_test/incremental_rectangle_union_reset_and_reuse.cpp
   timestamp: '2026-11-16 16:23:07+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

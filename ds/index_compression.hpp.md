@@ -121,11 +121,17 @@ data:
     path: test/4_aoj/ALDS1_5.test.cpp
     title: test/4_aoj/ALDS1_5.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
+    title: test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
     title: test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
     title: test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
+    title: test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -251,6 +257,8 @@ data:
   - test/1_mytest/suffix_lcp_change.test.cpp
   - test/5_ai_generated_test/suffix_array_lcp_ranges.test.cpp
   - test/5_ai_generated_test/substring_shortest_border_threshold_neighbors.test.cpp
+  - test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
+  - test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
   - test/4_aoj/ALDS1_2_A.test.cpp
   - test/4_aoj/ALDS1_5.test.cpp
   - test/2_library_checker/data_structure/rectangle_sum_cf2d.test.cpp

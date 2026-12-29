@@ -18,6 +18,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/184.test.cpp
     title: test/3_yukicoder/184.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/xor_transpose_full_width_and_keep.test.cpp
+    title: test/5_ai_generated_test/xor_transpose_full_width_and_keep.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -64,6 +67,7 @@ data:
   verifiedWith:
   - test/3_yukicoder/184.test.cpp
   - test/1_mytest/xor_transpose.test.cpp
+  - test/5_ai_generated_test/xor_transpose_full_width_and_keep.test.cpp
   - test/2_library_checker/linear_algebra/vector_space_intersection.test.cpp
 documentation_of: linalg/xor/transpose.hpp
 layout: document

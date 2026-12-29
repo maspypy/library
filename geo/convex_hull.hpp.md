@@ -32,6 +32,21 @@ data:
   - icon: ':heavy_check_mark:'
     path: random/random_polygon.hpp
     title: random/random_polygon.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/furthest_pair_coordinate_type.cpp
+    title: test/6_pending_ai_test/furthest_pair_coordinate_type.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/lattice_point_count_parallel_strip_floor_sum.cpp
+    title: test/6_pending_ai_test/lattice_point_count_parallel_strip_floor_sum.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/lattice_point_count_wide_intersection_clipping.cpp
+    title: test/6_pending_ai_test/lattice_point_count_wide_intersection_clipping.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/lattice_point_find_bounded_singleton_wide.cpp
+    title: test/6_pending_ai_test/lattice_point_find_bounded_singleton_wide.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/lattice_point_find_feasibility_witness.cpp
+    title: test/6_pending_ai_test/lattice_point_find_feasibility_witness.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/convex_polygon_side.test.cpp
@@ -63,6 +78,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
     title: test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/convex_polygon_integer_translation_containment.test.cpp
+    title: test/5_ai_generated_test/convex_polygon_integer_translation_containment.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -176,6 +194,11 @@ data:
   requiredBy:
   - random/random_polygon.hpp
   - geo/furthest_pair.hpp
+  - test/6_pending_ai_test/lattice_point_count_wide_intersection_clipping.cpp
+  - test/6_pending_ai_test/lattice_point_find_feasibility_witness.cpp
+  - test/6_pending_ai_test/lattice_point_count_parallel_strip_floor_sum.cpp
+  - test/6_pending_ai_test/furthest_pair_coordinate_type.cpp
+  - test/6_pending_ai_test/lattice_point_find_bounded_singleton_wide.cpp
   - convex/lattice_point_find.hpp
   - convex/fenchel.hpp
   - convex/lattice_point_sum_polynomial_pq.hpp
@@ -193,6 +216,7 @@ data:
   - test/1_mytest/count_lattice_point_in_convex_polygon.test.cpp
   - test/1_mytest/max_dot.test.cpp
   - test/1_mytest/polygon_triangulation.test.cpp
+  - test/5_ai_generated_test/convex_polygon_integer_translation_containment.test.cpp
   - test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
   - test/2_library_checker/geometry/static_convex_hull.test.cpp
   - test/2_library_checker/geometry/furthest_pair.test.cpp

@@ -12,6 +12,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/2627.test.cpp
     title: test/3_yukicoder/2627.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/fibonacci_search_callback_domain.test.cpp
+    title: test/5_ai_generated_test/fibonacci_search_callback_domain.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -49,6 +52,7 @@ data:
   - test/3_yukicoder/2276.test.cpp
   - test/3_yukicoder/2627.test.cpp
   - test/1_mytest/fibonacci_search.test.cpp
+  - test/5_ai_generated_test/fibonacci_search_callback_domain.test.cpp
 documentation_of: other/fibonacci_search.hpp
 layout: document
 redirect_from:

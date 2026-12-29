@@ -26,10 +26,13 @@ data:
     path: random/base.hpp
     title: random/base.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/sidon_sequence_query_exact_pair_sum.test.cpp
+    title: test/5_ai_generated_test/sidon_sequence_query_exact_pair_sum.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/seq/sidon_sequence.hpp
@@ -331,8 +334,9 @@ data:
   path: seq/sidon_sequence.hpp
   requiredBy: []
   timestamp: '2026-12-15 21:09:18+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/sidon_sequence_query_exact_pair_sum.test.cpp
 documentation_of: seq/sidon_sequence.hpp
 layout: document
 redirect_from:

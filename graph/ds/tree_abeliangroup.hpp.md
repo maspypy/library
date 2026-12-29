@@ -33,6 +33,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/2636.test.cpp
     title: test/4_aoj/2636.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
+    title: test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -409,6 +412,7 @@ data:
   verifiedWith:
   - test/3_yukicoder/1326.test.cpp
   - test/3_yukicoder/1641.test.cpp
+  - test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
   - test/4_aoj/2636.test.cpp
   - test/2_library_checker/tree/vertex_add_path_sum_abelgroup.test.cpp
 documentation_of: graph/ds/tree_abeliangroup.hpp

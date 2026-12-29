@@ -5,6 +5,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/find_path_through_specified.hpp
     title: graph/find_path_through_specified.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/find_path_through_specified_gf2_context.cpp
+    title: test/6_pending_ai_test/find_path_through_specified_gf2_context.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/1775.test.cpp
@@ -12,6 +15,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/1776.test.cpp
     title: test/3_yukicoder/1776.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/gf2_full_width_inverse.test.cpp
+    title: test/5_ai_generated_test/gf2_full_width_inverse.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -109,12 +115,14 @@ data:
   isVerificationFile: false
   path: nt/GF2.hpp
   requiredBy:
+  - test/6_pending_ai_test/find_path_through_specified_gf2_context.cpp
   - graph/find_path_through_specified.hpp
   timestamp: '2026-12-26 01:51:22+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/1775.test.cpp
   - test/3_yukicoder/1776.test.cpp
+  - test/5_ai_generated_test/gf2_full_width_inverse.test.cpp
 documentation_of: nt/GF2.hpp
 layout: document
 redirect_from:

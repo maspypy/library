@@ -6,6 +6,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/data_structure/staticrmq_dc.test.cpp
     title: test/2_library_checker/data_structure/staticrmq_dc.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/static_monoid_products_noncommutative.test.cpp
+    title: test/5_ai_generated_test/static_monoid_products_noncommutative.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -57,6 +60,7 @@ data:
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/static_monoid_products_noncommutative.test.cpp
   - test/2_library_checker/data_structure/staticrmq_dc.test.cpp
 documentation_of: ds/offline_query/static_monoid_products.hpp
 layout: document

@@ -8,10 +8,13 @@ data:
     path: linalg/transpose.hpp
     title: linalg/transpose.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/diagonalize_triangular_matrix_eigenbasis.test.cpp
+    title: test/5_ai_generated_test/diagonalize_triangular_matrix_eigenbasis.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://codeforces.com/contest/1540/problem/E
@@ -66,8 +69,9 @@ data:
   path: linalg/diagonalize_triangular_matrix.hpp
   requiredBy: []
   timestamp: '2026-10-26 22:59:32+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/diagonalize_triangular_matrix_eigenbasis.test.cpp
 documentation_of: linalg/diagonalize_triangular_matrix.hpp
 layout: document
 redirect_from:

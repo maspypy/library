@@ -68,6 +68,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: seq/interpolate_linear_rec.hpp
     title: seq/interpolate_linear_rec.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
+    title: test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/bell.test.cpp
@@ -171,6 +174,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/579.test.cpp
     title: test/3_yukicoder/579.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/poly_divmod_sparse_dense_nonmonic.test.cpp
+    title: test/5_ai_generated_test/poly_divmod_sparse_dense_nonmonic.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -222,6 +228,7 @@ data:
   - poly/poly_mod_pow.hpp
   - linalg/blackbox/det.hpp
   - linalg/blackbox/min_poly.hpp
+  - test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
   - graph/count/count_spanning_tree.hpp
   - graph/count/BEST.hpp
   - seq/find_linear_rec.hpp
@@ -252,6 +259,7 @@ data:
   - test/1_mytest/poly_root_finding.test.cpp
   - test/1_mytest/min_poly.test.cpp
   - test/1_mytest/slice_rational_fps.test.cpp
+  - test/5_ai_generated_test/poly_divmod_sparse_dense_nonmonic.test.cpp
   - test/2_library_checker/other/find_linear_recurrence.test.cpp
   - test/2_library_checker/other/kth_term_of_linearly_recurrent_sequence.test.cpp
   - test/2_library_checker/linear_algebra/sparse_matrix_det.test.cpp

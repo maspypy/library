@@ -17,6 +17,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/minimum_spanning_tree.hpp
     title: graph/minimum_spanning_tree.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/range_add_make_increasing_overlapping_right_boundary.cpp
+    title: test/6_pending_ai_test/range_add_make_increasing_overlapping_right_boundary.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/range_closest_pair.test.cpp
@@ -42,6 +45,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/GRL_2_A.test.cpp
     title: test/4_aoj/GRL_2_A.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_closest_pair_wide_coordinates.test.cpp
+    title: test/5_ai_generated_test/range_closest_pair_wide_coordinates.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -103,6 +109,7 @@ data:
   - ds/segtree/range_add_make_decreasing.hpp
   - ds/segtree/range_add_make_increasing.hpp
   - geo/range_closest_pair_query.hpp
+  - test/6_pending_ai_test/range_add_make_increasing_overlapping_right_boundary.cpp
   - graph/ds/dual_tree_monoid.hpp
   - graph/minimum_spanning_tree.hpp
   timestamp: '2026-10-15 19:54:56+09:00'
@@ -112,6 +119,7 @@ data:
   - test/3_yukicoder/2498.test.cpp
   - test/3_yukicoder/1524.test.cpp
   - test/1_mytest/range_closest_pair.test.cpp
+  - test/5_ai_generated_test/range_closest_pair_wide_coordinates.test.cpp
   - test/4_aoj/GRL_2_A.test.cpp
   - test/4_aoj/DSL_2_D.test.cpp
   - test/2_library_checker/tree/mst.test.cpp

@@ -39,6 +39,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/dominator_tree_vertex_deletion.test.cpp
     title: test/5_ai_generated_test/dominator_tree_vertex_deletion.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
+    title: test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -173,6 +176,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/1601.test.cpp
+  - test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
   - test/5_ai_generated_test/dominator_tree_vertex_deletion.test.cpp
   - test/4_aoj/0275.test.cpp
   - test/2_library_checker/graph/K_shortest_walk.test.cpp

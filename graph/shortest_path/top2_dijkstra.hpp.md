@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: alg/monoid/min2.hpp
     title: alg/monoid/min2.hpp
   - icon: ':heavy_check_mark:'
@@ -11,10 +11,13 @@ data:
     path: graph/base.hpp
     title: graph/base.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/top2_dijkstra_distinct_sources_and_ties.test.cpp
+    title: test/5_ai_generated_test/top2_dijkstra_distinct_sources_and_ties.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/graph/shortest_path/top2_dijkstra.hpp
@@ -169,8 +172,9 @@ data:
   path: graph/shortest_path/top2_dijkstra.hpp
   requiredBy: []
   timestamp: '2026-12-07 01:23:10+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/top2_dijkstra_distinct_sources_and_ties.test.cpp
 documentation_of: graph/shortest_path/top2_dijkstra.hpp
 layout: document
 redirect_from:

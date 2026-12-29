@@ -26,10 +26,13 @@ data:
     path: graph/strongly_connected_component.hpp
     title: graph/strongly_connected_component.hpp
   _extendedRequiredBy: []
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
+    title: test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://codeforces.com/contest/212/problem/A
@@ -702,8 +705,9 @@ data:
   path: graph/bipartite_balanced_edge_coloring.hpp
   requiredBy: []
   timestamp: '2026-11-29 04:16:05+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
 documentation_of: graph/bipartite_balanced_edge_coloring.hpp
 layout: document
 redirect_from:

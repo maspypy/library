@@ -23,9 +23,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/dag_path_cover.hpp
     title: graph/dag_path_cover.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: graph/maximum_weighted_antichain.hpp
     title: graph/maximum_weighted_antichain.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/maxflow_zero_capacity_self_loop_invariance.cpp
+    title: test/6_pending_ai_test/maxflow_zero_capacity_self_loop_invariance.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/1541.test.cpp
@@ -46,6 +49,9 @@ data:
     path: test/4_aoj/GRL_6_A.test.cpp
     title: test/4_aoj/GRL_6_A.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/dag_path_cover_overlapping_paths.test.cpp
+    title: test/5_ai_generated_test/dag_path_cover_overlapping_paths.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/gomory_hu_all_pairs_cuts.test.cpp
     title: test/5_ai_generated_test/gomory_hu_all_pairs_cuts.test.cpp
   - icon: ':heavy_check_mark:'
@@ -54,6 +60,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
     title: test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/maximum_weighted_antichain_value_and_witness.test.cpp
+    title: test/5_ai_generated_test/maximum_weighted_antichain_value_and_witness.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -365,6 +374,7 @@ data:
   - flow/k_ary_optimization.hpp
   - flow/binary_optimization.hpp
   - flow/gomory_hu_tree.hpp
+  - test/6_pending_ai_test/maxflow_zero_capacity_self_loop_invariance.cpp
   - graph/dag_path_cover.hpp
   - graph/maximum_weighted_antichain.hpp
   timestamp: '2026-11-27 16:47:06+09:00'
@@ -376,6 +386,8 @@ data:
   - test/5_ai_generated_test/maxflow_capacity_change_cut.test.cpp
   - test/5_ai_generated_test/gomory_hu_all_pairs_cuts.test.cpp
   - test/5_ai_generated_test/maxflow_mincut_oracle.test.cpp
+  - test/5_ai_generated_test/dag_path_cover_overlapping_paths.test.cpp
+  - test/5_ai_generated_test/maximum_weighted_antichain_value_and_witness.test.cpp
   - test/4_aoj/GRL_6_A.test.cpp
   - test/4_aoj/2835.test.cpp
   - test/4_aoj/2251_1.test.cpp

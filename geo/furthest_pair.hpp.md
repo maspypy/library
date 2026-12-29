@@ -7,7 +7,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/convex_hull.hpp
     title: geo/convex_hull.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/furthest_pair_coordinate_type.cpp
+    title: test/6_pending_ai_test/furthest_pair_coordinate_type.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/geometry/furthest_pair.test.cpp
@@ -186,7 +189,8 @@ data:
   - geo/convex_hull.hpp
   isVerificationFile: false
   path: geo/furthest_pair.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/furthest_pair_coordinate_type.cpp
   timestamp: '2026-10-27 15:41:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

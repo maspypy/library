@@ -146,6 +146,24 @@ data:
   - icon: ':warning:'
     path: setfunc/boolean_range_add_point_get.hpp
     title: setfunc/boolean_range_add_point_get.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/fenwick_max_right_callback_domain.cpp
+    title: test/6_pending_ai_test/fenwick_max_right_callback_domain.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
+    title: test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/range_add_make_increasing_overlapping_right_boundary.cpp
+    title: test/6_pending_ai_test/range_add_make_increasing_overlapping_right_boundary.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/rectangle_union_coordinate_difference_width.cpp
+    title: test/6_pending_ai_test/rectangle_union_coordinate_difference_width.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/wavelet_matrix_max_right_many_accumulated_prefix.cpp
+    title: test/6_pending_ai_test/wavelet_matrix_max_right_many_accumulated_prefix.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/wbt_acted_monoid_persistent_wide_size.cpp
+    title: test/6_pending_ai_test/wbt_acted_monoid_persistent_wide_size.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/ARC30D.test.cpp
@@ -508,6 +526,9 @@ data:
     path: test/4_aoj/GRL_5_E.test.cpp
     title: test/4_aoj/GRL_5_E.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
+    title: test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/doubling_noncommutative.test.cpp
     title: test/5_ai_generated_test/doubling_noncommutative.test.cpp
   - icon: ':heavy_check_mark:'
@@ -523,6 +544,12 @@ data:
     path: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
     title: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
+    title: test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
+    title: test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
     title: test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
   - icon: ':heavy_check_mark:'
@@ -535,11 +562,17 @@ data:
     path: test/5_ai_generated_test/segtree_2d_dense_rectangles.test.cpp
     title: test/5_ai_generated_test/segtree_2d_dense_rectangles.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/splaytree_meld_shift_duplicate_keys.test.cpp
+    title: test/5_ai_generated_test/splaytree_meld_shift_duplicate_keys.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/static_range_product_group_noncommutative.test.cpp
     title: test/5_ai_generated_test/static_range_product_group_noncommutative.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
     title: test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/wblt_persistent_affine_branch_queries.test.cpp
+    title: test/5_ai_generated_test/wblt_persistent_affine_branch_queries.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -603,6 +636,12 @@ data:
   - alg/acted_monoid/sum_assign.hpp
   - alg/acted_monoid/maxidx_add.hpp
   - alg/acted_monoid/cntsum_add.hpp
+  - test/6_pending_ai_test/wbt_acted_monoid_persistent_wide_size.cpp
+  - test/6_pending_ai_test/wavelet_matrix_max_right_many_accumulated_prefix.cpp
+  - test/6_pending_ai_test/rectangle_union_coordinate_difference_width.cpp
+  - test/6_pending_ai_test/range_add_make_increasing_overlapping_right_boundary.cpp
+  - test/6_pending_ai_test/fenwick_max_right_callback_domain.cpp
+  - test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
   - graph/ds/tree_abeliangroup.hpp
   - graph/ds/range_edge_connected_component_query.hpp
   - graph/ds/incremental_centroid.hpp
@@ -682,11 +721,16 @@ data:
   - test/5_ai_generated_test/wavelet_matrix_weighted_queries.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_persistent_copy_add.test.cpp
   - test/5_ai_generated_test/rollback_lazy_segtree_snapshot.test.cpp
+  - test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
+  - test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
   - test/5_ai_generated_test/doubling_noncommutative.test.cpp
   - test/5_ai_generated_test/point_set_range_sum_sqrt.test.cpp
   - test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
+  - test/5_ai_generated_test/splaytree_meld_shift_duplicate_keys.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_self_copy_nonidentity.test.cpp
   - test/5_ai_generated_test/range_add_range_sum_groups.test.cpp
+  - test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
+  - test/5_ai_generated_test/wblt_persistent_affine_branch_queries.test.cpp
   - test/5_ai_generated_test/static_range_product_group_noncommutative.test.cpp
   - test/5_ai_generated_test/dynamic_lazy_segtree_sparse_affine_boundary_search.test.cpp
   - test/4_aoj/DSL_4_A.test.cpp

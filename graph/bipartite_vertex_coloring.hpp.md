@@ -20,7 +20,7 @@ data:
   - icon: ':warning:'
     path: game/graph_path_game.hpp
     title: game/graph_path_game.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: graph/bipartite_balanced_edge_coloring.hpp
     title: graph/bipartite_balanced_edge_coloring.hpp
   - icon: ':heavy_check_mark:'
@@ -66,6 +66,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/2251_2.test.cpp
     title: test/4_aoj/2251_2.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
+    title: test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_matching_dm_allowed_edges.test.cpp
+    title: test/5_ai_generated_test/bipartite_matching_dm_allowed_edges.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/bipartite_matching_edge_cover_witness.test.cpp
+    title: test/5_ai_generated_test/bipartite_matching_edge_cover_witness.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
     title: test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
@@ -241,6 +250,9 @@ data:
   - test/1_mytest/matching_ve.test.cpp
   - test/1_mytest/find_odd_cycle.test.cpp
   - test/1_mytest/tutte.test.cpp
+  - test/5_ai_generated_test/bipartite_matching_dm_allowed_edges.test.cpp
+  - test/5_ai_generated_test/bipartite_matching_edge_cover_witness.test.cpp
+  - test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
   - test/5_ai_generated_test/bipartite_vertex_coloring_weight_parity.test.cpp
   - test/4_aoj/1566.test.cpp
   - test/4_aoj/2251_2.test.cpp

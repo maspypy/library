@@ -38,6 +38,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: poly/find_roots_of_polynomial.hpp
     title: poly/find_roots_of_polynomial.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
+    title: test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/poly_root_finding.test.cpp
@@ -86,6 +89,7 @@ data:
   path: poly/poly_mod_pow.hpp
   requiredBy:
   - poly/find_roots_of_polynomial.hpp
+  - test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
   timestamp: '2026-12-17 22:26:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

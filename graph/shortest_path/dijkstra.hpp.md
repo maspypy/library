@@ -39,6 +39,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/2251_2.test.cpp
     title: test/4_aoj/2251_2.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
+    title: test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -212,6 +215,7 @@ data:
   verifiedWith:
   - test/3_yukicoder/1602.test.cpp
   - test/3_yukicoder/1601.test.cpp
+  - test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
   - test/4_aoj/0275.test.cpp
   - test/4_aoj/2251_1.test.cpp
   - test/4_aoj/2251_2.test.cpp

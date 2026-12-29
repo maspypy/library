@@ -1,7 +1,10 @@
 ---
 data:
   _extendedDependsOn: []
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/cht_xy_adjacent_rational_directions.cpp
+    title: test/6_pending_ai_test/cht_xy_adjacent_rational_directions.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/data_structure/line_add_get_min.test.cpp
@@ -12,6 +15,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/2012.test.cpp
     title: test/3_yukicoder/2012.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/cht_integer_intersections_and_equal_slopes.test.cpp
+    title: test/5_ai_generated_test/cht_integer_intersections_and_equal_slopes.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -115,12 +121,14 @@ data:
   dependsOn: []
   isVerificationFile: false
   path: convex/cht.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/cht_xy_adjacent_rational_directions.cpp
   timestamp: '2026-11-16 12:41:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/1297.test.cpp
   - test/3_yukicoder/2012.test.cpp
+  - test/5_ai_generated_test/cht_integer_intersections_and_equal_slopes.test.cpp
   - test/2_library_checker/data_structure/line_add_get_min.test.cpp
 documentation_of: convex/cht.hpp
 layout: document

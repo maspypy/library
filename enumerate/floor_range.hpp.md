@@ -31,6 +31,9 @@ data:
     path: test/3_yukicoder/4954.test.cpp
     title: test/3_yukicoder/4954.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/floor_range_order_zero_and_early_stop.test.cpp
+    title: test/5_ai_generated_test/floor_range_order_zero_and_early_stop.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
     title: test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
   _isVerificationFailed: false
@@ -80,6 +83,7 @@ data:
   - test/3_yukicoder/4954.test.cpp
   - test/3_yukicoder/1276.test.cpp
   - test/1_mytest/floor_ceil_ranges.test.cpp
+  - test/5_ai_generated_test/floor_range_order_zero_and_early_stop.test.cpp
   - test/5_ai_generated_test/range_rational_count_boundaries.test.cpp
   - test/2_library_checker/number_theory/enumerate_quotients.test.cpp
 documentation_of: enumerate/floor_range.hpp

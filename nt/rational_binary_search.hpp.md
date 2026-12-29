@@ -6,6 +6,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/number_theory/rational_approximation.test.cpp
     title: test/2_library_checker/number_theory/rational_approximation.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/rational_binary_search_asymmetric_bounds.test.cpp
+    title: test/5_ai_generated_test/rational_binary_search_asymmetric_bounds.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -45,6 +48,7 @@ data:
   timestamp: '2026-12-18 12:27:11+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/rational_binary_search_asymmetric_bounds.test.cpp
   - test/2_library_checker/number_theory/rational_approximation.test.cpp
 documentation_of: nt/rational_binary_search.hpp
 layout: document

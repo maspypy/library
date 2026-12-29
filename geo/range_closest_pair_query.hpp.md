@@ -15,6 +15,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/range_closest_pair.test.cpp
     title: test/1_mytest/range_closest_pair.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/range_closest_pair_wide_coordinates.test.cpp
+    title: test/5_ai_generated_test/range_closest_pair_wide_coordinates.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -218,6 +221,7 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/range_closest_pair.test.cpp
+  - test/5_ai_generated_test/range_closest_pair_wide_coordinates.test.cpp
 documentation_of: geo/range_closest_pair_query.hpp
 layout: document
 redirect_from:

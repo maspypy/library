@@ -13,7 +13,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: nt/nimber/nimber_impl.hpp
     title: nt/nimber/nimber_impl.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/nimber_log_small_field_minimum_exponent.cpp
+    title: test/6_pending_ai_test/nimber_log_small_field_minimum_exponent.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/nimber_log.test.cpp
@@ -219,7 +222,8 @@ data:
   - mod/crt3.hpp
   isVerificationFile: false
   path: nt/nimber/nimber_log.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/nimber_log_small_field_minimum_exponent.cpp
   timestamp: '2026-11-16 12:41:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

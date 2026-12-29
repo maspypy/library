@@ -8,6 +8,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/convex_polygon_maximum_incircle.hpp
     title: geo/convex_polygon_maximum_incircle.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/convex_polygon_edge_voronoi_triangle_cells.cpp
+    title: test/6_pending_ai_test/convex_polygon_edge_voronoi_triangle_cells.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/convex_polygon_maximum_incircle_near_parallel_triangle.cpp
+    title: test/6_pending_ai_test/convex_polygon_maximum_incircle_near_parallel_triangle.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/convex_polygon_maximum_incircle_clipping.test.cpp
@@ -212,6 +218,8 @@ data:
   path: geo/convex_polygon_edge_voronoi.hpp
   requiredBy:
   - geo/convex_polygon_maximum_incircle.hpp
+  - test/6_pending_ai_test/convex_polygon_edge_voronoi_triangle_cells.cpp
+  - test/6_pending_ai_test/convex_polygon_maximum_incircle_near_parallel_triangle.cpp
   timestamp: '2026-10-27 15:41:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

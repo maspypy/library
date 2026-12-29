@@ -1,7 +1,10 @@
 ---
 data:
   _extendedDependsOn: []
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/dual_segtree_2d_dense_get_all_after_updates.cpp
+    title: test/6_pending_ai_test/dual_segtree_2d_dense_get_all_after_updates.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -66,7 +69,8 @@ data:
   dependsOn: []
   isVerificationFile: false
   path: ds/segtree/dual_segtree_2d_dense.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/dual_segtree_2d_dense_get_all_after_updates.cpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

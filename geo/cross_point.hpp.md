@@ -8,7 +8,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/distance.hpp
     title: geo/distance.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: geo/minimum_three_distance_sum.hpp
     title: geo/minimum_three_distance_sum.hpp
   - icon: ':warning:'
@@ -33,6 +33,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/4_aoj/CGL_7_B.test.cpp
     title: test/4_aoj/CGL_7_B.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/distance_exact_wide_translation.test.cpp
+    title: test/5_ai_generated_test/distance_exact_wide_translation.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/minimum_three_distance_sum_fermat.test.cpp
+    title: test/5_ai_generated_test/minimum_three_distance_sum_fermat.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -208,6 +214,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/polygon_triangulation.test.cpp
+  - test/5_ai_generated_test/minimum_three_distance_sum_fermat.test.cpp
+  - test/5_ai_generated_test/distance_exact_wide_translation.test.cpp
   - test/4_aoj/CGL_2_D.test.cpp
   - test/4_aoj/CGL_2_C.test.cpp
   - test/4_aoj/CGL_2_B.test.cpp

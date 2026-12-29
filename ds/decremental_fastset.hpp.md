@@ -8,6 +8,9 @@ data:
   - icon: ':warning:'
     path: graph/restore_euler_tour.hpp
     title: graph/restore_euler_tour.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/restore_euler_tour_rejects_missing_vertex.cpp
+    title: test/6_pending_ai_test/restore_euler_tour_rejects_missing_vertex.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/decremental_fastset.test.cpp
@@ -92,6 +95,7 @@ data:
   isVerificationFile: false
   path: ds/decremental_fastset.hpp
   requiredBy:
+  - test/6_pending_ai_test/restore_euler_tour_rejects_missing_vertex.cpp
   - graph/restore_euler_tour.hpp
   timestamp: '2026-11-16 13:02:54+09:00'
   verificationStatus: LIBRARY_ALL_AC

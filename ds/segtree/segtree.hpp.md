@@ -35,6 +35,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/optimal_product_on_tree.hpp
     title: graph/optimal_product_on_tree.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
+    title: test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/range_add_range_minidx_empty_merge_boundary.cpp
+    title: test/6_pending_ai_test/range_add_range_minidx_empty_merge_boundary.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/wavelet_matrix_max_right_many_accumulated_prefix.cpp
+    title: test/6_pending_ai_test/wavelet_matrix_max_right_many_accumulated_prefix.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/manhattan_nns.test.cpp
@@ -271,6 +280,9 @@ data:
   - ds/rmq/range_add_range_maxidx.hpp
   - flow/dynamic_mcf_on_line.hpp
   - geo/manhattan_nns.hpp
+  - test/6_pending_ai_test/wavelet_matrix_max_right_many_accumulated_prefix.cpp
+  - test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
+  - test/6_pending_ai_test/range_add_range_minidx_empty_merge_boundary.cpp
   - graph/ds/tree_monoid.hpp
   - graph/optimal_product_on_tree.hpp
   - graph/minimum_spanning_tree.hpp

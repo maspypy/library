@@ -53,6 +53,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: seq/inversion.hpp
     title: seq/inversion.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/fenwick_max_right_callback_domain.cpp
+    title: test/6_pending_ai_test/fenwick_max_right_callback_domain.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/count_points_in_triangles.test.cpp
@@ -184,8 +187,14 @@ data:
     path: test/4_aoj/DSL_2_G.test.cpp
     title: test/4_aoj/DSL_2_G.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
+    title: test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
     title: test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
+    title: test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/range_add_range_sum_groups.test.cpp
     title: test/5_ai_generated_test/range_add_range_sum_groups.test.cpp
@@ -341,6 +350,7 @@ data:
   - other/sliding_puzzle_solver.hpp
   - random/random_polygon.hpp
   - geo/count_points_in_triangles.hpp
+  - test/6_pending_ai_test/fenwick_max_right_callback_domain.cpp
   - graph/ds/tree_abeliangroup.hpp
   - graph/ds/range_edge_connected_component_query.hpp
   - graph/ds/incremental_centroid.hpp
@@ -368,6 +378,8 @@ data:
   - test/1_mytest/count_points_in_triangles.test.cpp
   - test/1_mytest/polygon_triangulation.test.cpp
   - test/1_mytest/rect_add_pt_sum.test.cpp
+  - test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
+  - test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
   - test/5_ai_generated_test/fenwick01_kth_suffix_word_boundaries.test.cpp
   - test/5_ai_generated_test/range_add_range_sum_groups.test.cpp
   - test/4_aoj/2636.test.cpp

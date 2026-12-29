@@ -17,6 +17,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: seq/common_interval_decomposition.hpp
     title: seq/common_interval_decomposition.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/rectangle_union_coordinate_difference_width.cpp
+    title: test/6_pending_ai_test/rectangle_union_coordinate_difference_width.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/fenwick_raq.test.cpp
@@ -265,6 +268,7 @@ data:
   requiredBy:
   - ds/rectangle_union.hpp
   - flow/dynamic_mcf_on_line.hpp
+  - test/6_pending_ai_test/rectangle_union_coordinate_difference_width.cpp
   - graph/ds/lazy_tree_monoid.hpp
   - graph/count/count_connected_intervals.hpp
   - seq/common_interval_decomposition.hpp

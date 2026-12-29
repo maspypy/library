@@ -71,7 +71,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/tree_dp/rerooting_dp.hpp
     title: graph/tree_dp/rerooting_dp.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: graph/tree_dp/subtree_depth_sum.hpp
     title: graph/tree_dp/subtree_depth_sum.hpp
   - icon: ':warning:'
@@ -95,12 +95,21 @@ data:
   - icon: ':heavy_check_mark:'
     path: string/enumerate_occurrences.hpp
     title: string/enumerate_occurrences.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: string/generalized_suffix_automaton.hpp
     title: string/generalized_suffix_automaton.hpp
   - icon: ':heavy_check_mark:'
     path: string/suffix_automaton.hpp
     title: string/suffix_automaton.hpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/count_matching_on_tree_size_coefficients.cpp
+    title: test/6_pending_ai_test/count_matching_on_tree_size_coefficients.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
+    title: test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
+    title: test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/ancestor_closed_set_knapsack.test.cpp
@@ -279,6 +288,18 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
     title: test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
+    title: test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/generalized_suffix_automaton_endpos_next.test.cpp
+    title: test/5_ai_generated_test/generalized_suffix_automaton_endpos_next.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
+    title: test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/subtree_depth_sum_weighted_reroot.test.cpp
+    title: test/5_ai_generated_test/subtree_depth_sum_weighted_reroot.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/suffix_automaton_occ_next.test.cpp
     title: test/5_ai_generated_test/suffix_automaton_occ_next.test.cpp
@@ -650,6 +671,9 @@ data:
   requiredBy:
   - knapsack/independent_set_knapsack.hpp
   - knapsack/ancestor_closed_set_knapsack.hpp
+  - test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
+  - test/6_pending_ai_test/count_matching_on_tree_size_coefficients.cpp
+  - test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
   - graph/fast_lca.hpp
   - graph/ds/static_tree_monoid.hpp
   - graph/ds/static_toptree.hpp
@@ -721,8 +745,12 @@ data:
   - test/1_mytest/tree_walk_gf.test.cpp
   - test/1_mytest/ancestor_closed_set_knapsack.test.cpp
   - test/1_mytest/connected_set_knapsack.test.cpp
+  - test/5_ai_generated_test/generalized_suffix_automaton_endpos_next.test.cpp
   - test/5_ai_generated_test/suffix_automaton_occ_next.test.cpp
   - test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
+  - test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
+  - test/5_ai_generated_test/subtree_depth_sum_weighted_reroot.test.cpp
+  - test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
   - test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
   - test/4_aoj/2636.test.cpp
   - test/4_aoj/GRL_2_A.test.cpp

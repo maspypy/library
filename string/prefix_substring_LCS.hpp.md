@@ -13,7 +13,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: ds/wavelet_matrix/wavelet_matrix.hpp
     title: ds/wavelet_matrix/wavelet_matrix.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: test/6_pending_ai_test/prefix_substring_lcs_rebuild.cpp
+    title: test/6_pending_ai_test/prefix_substring_lcs_rebuild.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/2_library_checker/string/prefix_substring_lcs.test.cpp
@@ -235,7 +238,8 @@ data:
   - alg/monoid/dummy.hpp
   isVerificationFile: false
   path: string/prefix_substring_LCS.hpp
-  requiredBy: []
+  requiredBy:
+  - test/6_pending_ai_test/prefix_substring_lcs_rebuild.cpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
