@@ -191,8 +191,8 @@ data:
   timestamp: '2026-12-26 01:51:22+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/wblt_mutable_noncommutative_pool_reuse.test.cpp
   - test/5_ai_generated_test/wblt_persistent_affine_branch_queries.test.cpp
+  - test/5_ai_generated_test/wblt_mutable_noncommutative_pool_reuse.test.cpp
 documentation_of: ds/weight_balanced_leafy_tree/wblt.hpp
 layout: document
 redirect_from:

@@ -7,7 +7,7 @@ data:
   - icon: ':warning:'
     path: graph/blackbox/interval_graph_unionfind.hpp
     title: graph/blackbox/interval_graph_unionfind.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []

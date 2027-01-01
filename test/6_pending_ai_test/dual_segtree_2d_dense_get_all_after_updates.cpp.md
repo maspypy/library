@@ -4,7 +4,7 @@ data:
   - icon: ':warning:'
     path: ds/segtree/dual_segtree_2d_dense.hpp
     title: ds/segtree/dual_segtree_2d_dense.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []

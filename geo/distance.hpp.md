@@ -177,9 +177,9 @@ data:
   timestamp: '2026-12-26 22:14:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/distance_exact_wide_translation.test.cpp
   - test/4_aoj/CGL_2_D.test.cpp
   - test/4_aoj/CGL_7_B.test.cpp
+  - test/5_ai_generated_test/distance_exact_wide_translation.test.cpp
 documentation_of: geo/distance.hpp
 layout: document
 redirect_from:

@@ -16,7 +16,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: mod/power_table.hpp
     title: mod/power_table.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
   - icon: ':heavy_check_mark:'
@@ -64,7 +64,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: poly/transposed_ntt.hpp
     title: poly/transposed_ntt.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: random/base.hpp
     title: random/base.hpp
   _extendedRequiredBy: []
@@ -129,7 +129,7 @@ data:
   isVerificationFile: true
   path: test/1_mytest/composition_ex_minus_1.test.cpp
   requiredBy: []
-  timestamp: '2026-12-29 09:45:47+09:00'
+  timestamp: '2027-01-01 10:24:50+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: test/1_mytest/composition_ex_minus_1.test.cpp

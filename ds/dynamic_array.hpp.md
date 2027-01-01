@@ -105,15 +105,15 @@ data:
   isVerificationFile: false
   path: ds/dynamic_array.hpp
   requiredBy:
-  - ds/unionfind/dynamic_unionfind.hpp
   - test/6_pending_ai_test/aho_corasick_for_general_trie_suffix_links.cpp
   - string/aho_corasick_for_general_trie.hpp
+  - ds/unionfind/dynamic_unionfind.hpp
   timestamp: '2026-12-26 01:51:22+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/dynamic_array_sparse_indices_and_branch_isolation.test.cpp
   - test/2_library_checker/data_structure/persistent_unionfind.test.cpp
   - test/2_library_checker/data_structure/persistent_queue.test.cpp
+  - test/5_ai_generated_test/dynamic_array_sparse_indices_and_branch_isolation.test.cpp
 documentation_of: ds/dynamic_array.hpp
 layout: document
 redirect_from:

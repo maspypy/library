@@ -67,7 +67,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: poly/transposed_ntt.hpp
     title: poly/transposed_ntt.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: random/base.hpp
     title: random/base.hpp
   _extendedRequiredBy: []
@@ -157,8 +157,8 @@ data:
   timestamp: '2026-12-17 22:26:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
   - test/2_library_checker/convolution/multivariate_convolution_cyclic.test.cpp
+  - test/5_ai_generated_test/multivar_convolution_cyclic_2d_rectangular.test.cpp
 documentation_of: poly/multivar_convolution_cyclic.hpp
 layout: document
 redirect_from:

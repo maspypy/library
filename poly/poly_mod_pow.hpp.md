@@ -88,8 +88,8 @@ data:
   isVerificationFile: false
   path: poly/poly_mod_pow.hpp
   requiredBy:
-  - poly/find_roots_of_polynomial.hpp
   - test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
+  - poly/find_roots_of_polynomial.hpp
   timestamp: '2026-12-17 22:26:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

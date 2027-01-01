@@ -7,7 +7,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/convex_polygon_edge_voronoi.hpp
     title: geo/convex_polygon_edge_voronoi.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []

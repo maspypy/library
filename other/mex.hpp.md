@@ -39,8 +39,8 @@ data:
   isVerificationFile: false
   path: other/mex.hpp
   requiredBy:
-  - game/number_and_star.hpp
   - game/solve_partizan_game.hpp
+  - game/number_and_star.hpp
   - test/6_pending_ai_test/inverse_z_algorithm_feasibility_lexicographic.cpp
   - string/inverse_manacher.hpp
   timestamp: '2026-10-15 19:54:56+09:00'

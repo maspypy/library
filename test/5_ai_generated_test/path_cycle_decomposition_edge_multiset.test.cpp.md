@@ -10,7 +10,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: graph/path_cycle_decomposition.hpp
     title: graph/path_cycle_decomposition.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []

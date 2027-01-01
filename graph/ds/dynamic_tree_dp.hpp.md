@@ -346,8 +346,8 @@ data:
   timestamp: '2026-11-16 13:02:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
   - test/2_library_checker/tree/point_set_tree_path_composite_sum_fixed_root.test.cpp
+  - test/5_ai_generated_test/dynamic_tree_dp_fixed_root_affine_updates.test.cpp
 documentation_of: graph/ds/dynamic_tree_dp.hpp
 layout: document
 redirect_from:

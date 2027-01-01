@@ -484,8 +484,8 @@ data:
   timestamp: '2026-11-16 16:23:07+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
   - test/4_aoj/2636.test.cpp
+  - test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
 documentation_of: graph/ds/incremental_centroid.hpp
 layout: document
 redirect_from:

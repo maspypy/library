@@ -16,7 +16,7 @@ data:
   - icon: ':warning:'
     path: ds/weight_balanced_tree/wbt_base.hpp
     title: ds/weight_balanced_tree/wbt_base.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []

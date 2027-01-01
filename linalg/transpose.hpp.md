@@ -47,17 +47,17 @@ data:
   isVerificationFile: false
   path: linalg/transpose.hpp
   requiredBy:
+  - test/6_pending_ai_test/coef_of_rational_fps_2d_general_denominator.cpp
   - other/sliding_puzzle_solver.hpp
   - poly/coef_of_rational_fps_2d.hpp
   - linalg/diagonalize_triangular_matrix.hpp
-  - test/6_pending_ai_test/coef_of_rational_fps_2d_general_denominator.cpp
   timestamp: '2026-10-26 22:59:32+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/3_yukicoder/2907.test.cpp
-  - test/3_yukicoder/2108.test.cpp
   - test/1_mytest/equal_4square_sum_grid.test.cpp
   - test/5_ai_generated_test/diagonalize_triangular_matrix_eigenbasis.test.cpp
+  - test/3_yukicoder/2907.test.cpp
+  - test/3_yukicoder/2108.test.cpp
 documentation_of: linalg/transpose.hpp
 layout: document
 redirect_from:

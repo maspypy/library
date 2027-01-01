@@ -51,8 +51,8 @@ data:
   timestamp: '2026-12-17 22:26:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/3_yukicoder/2801.test.cpp
   - test/1_mytest/online_square.test.cpp
+  - test/3_yukicoder/2801.test.cpp
 documentation_of: poly/online/online_square.hpp
 layout: document
 redirect_from:

@@ -742,8 +742,8 @@ data:
   timestamp: '2026-11-29 04:16:05+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
   - test/2_library_checker/graph/bipartite_edge_coloring.test.cpp
+  - test/5_ai_generated_test/bipartite_balanced_edge_coloring_incidence_counts.test.cpp
 documentation_of: graph/bipartite_edge_coloring.hpp
 layout: document
 redirect_from:

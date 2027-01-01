@@ -4,7 +4,7 @@ data:
   - icon: ':warning:'
     path: convex/cht_monotone_F.hpp
     title: convex/cht_monotone_F.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []

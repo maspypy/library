@@ -4,7 +4,7 @@ data:
   - icon: ':warning:'
     path: flow/cyclic_b_flow.hpp
     title: flow/cyclic_b_flow.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []

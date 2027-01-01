@@ -177,8 +177,8 @@ data:
   timestamp: '2026-11-16 12:41:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/maximum_independent_set_weighted_signed_loops.test.cpp
   - test/2_library_checker/graph/maximum_independent_set2.test.cpp
+  - test/5_ai_generated_test/maximum_independent_set_weighted_signed_loops.test.cpp
 documentation_of: graph/maximum_independent_set_weighted.hpp
 layout: document
 redirect_from:

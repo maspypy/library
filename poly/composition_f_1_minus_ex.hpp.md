@@ -105,7 +105,7 @@ data:
   isVerificationFile: false
   path: poly/composition_f_1_minus_ex.hpp
   requiredBy: []
-  timestamp: '2026-12-17 22:26:31+09:00'
+  timestamp: '2027-01-01 10:24:50+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/composition_1_minus_ex.test.cpp

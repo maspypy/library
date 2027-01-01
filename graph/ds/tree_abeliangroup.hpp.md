@@ -410,11 +410,11 @@ data:
   timestamp: '2026-11-16 13:02:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/3_yukicoder/1326.test.cpp
-  - test/3_yukicoder/1641.test.cpp
-  - test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
   - test/4_aoj/2636.test.cpp
   - test/2_library_checker/tree/vertex_add_path_sum_abelgroup.test.cpp
+  - test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
+  - test/3_yukicoder/1326.test.cpp
+  - test/3_yukicoder/1641.test.cpp
 documentation_of: graph/ds/tree_abeliangroup.hpp
 layout: document
 redirect_from:

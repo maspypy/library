@@ -47,6 +47,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: poly/composition_f_ex_minus_1.hpp
     title: poly/composition_f_ex_minus_1.hpp
+  - icon: ':warning:'
+    path: poly/composition_sparse_f.hpp
+    title: poly/composition_sparse_f.hpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/composition_1_minus_ex.test.cpp
@@ -81,7 +84,7 @@ data:
     \ than include guards\n"
   code: "// Source: https://github.com/maspypy/library/blob/main/poly/sum_of_exp_bx.hpp\n\
     #include \"poly/sum_of_rationals.hpp\"\n#include \"poly/fps_inv.hpp\"\n\n// sum\
-    \ a e^{bx} \u3092 [0,NN \u6B21\u307E\u3067\u3002O(Mlog^2M + NlogN)\ntemplate <typename\
+    \ a e^{bx} \u3092 [0,N] \u6B21\u307E\u3067\u3002O(Mlog^2M + NlogN)\ntemplate <typename\
     \ mint>\nvc<mint> sum_of_exp_bx(int N, vc<mint> A, vc<mint> B) {\n  auto [f, g]\
     \ = sum_of_rationals_1<mint>(B, A);\n  g.resize(N + 1);\n  f = convolution(f,\
     \ fps_inv(g));\n  f.resize(N + 1);\n  FOR(n, N + 1) f[n] *= fact_inv<mint>(n);\n\
@@ -102,15 +105,16 @@ data:
   isVerificationFile: false
   path: poly/sum_of_exp_bx.hpp
   requiredBy:
-  - poly/composition_f_ex.hpp
+  - poly/composition_sparse_f.hpp
   - poly/composition_f_1_minus_ex.hpp
   - poly/composition_f_ex_minus_1.hpp
-  timestamp: '2026-12-17 22:26:31+09:00'
+  - poly/composition_f_ex.hpp
+  timestamp: '2027-01-01 10:24:50+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/3_yukicoder/1875.test.cpp
-  - test/1_mytest/composition_1_minus_ex.test.cpp
   - test/1_mytest/composition_ex_minus_1.test.cpp
+  - test/1_mytest/composition_1_minus_ex.test.cpp
+  - test/3_yukicoder/1875.test.cpp
 documentation_of: poly/sum_of_exp_bx.hpp
 layout: document
 redirect_from:

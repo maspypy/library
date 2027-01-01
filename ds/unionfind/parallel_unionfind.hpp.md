@@ -86,8 +86,8 @@ data:
   timestamp: '2026-10-22 01:32:06+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/range_parallel_unionfind_callbacks_and_components.test.cpp
   - test/2_library_checker/data_structure/range_parallel_uf.test.cpp
+  - test/5_ai_generated_test/range_parallel_unionfind_callbacks_and_components.test.cpp
 documentation_of: ds/unionfind/parallel_unionfind.hpp
 layout: document
 redirect_from:
