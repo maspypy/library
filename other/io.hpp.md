@@ -43,6 +43,9 @@ data:
     path: test/1_mytest/monotone_minima.test.cpp
     title: test/1_mytest/monotone_minima.test.cpp
   - icon: ':heavy_check_mark:'
+    path: test/1_mytest/nth_element_from_sorted_lists.test.cpp
+    title: test/1_mytest/nth_element_from_sorted_lists.test.cpp
+  - icon: ':heavy_check_mark:'
     path: test/1_mytest/palindrome_decomposition_dp.test.cpp
     title: test/1_mytest/palindrome_decomposition_dp.test.cpp
   - icon: ':heavy_check_mark:'
@@ -2424,6 +2427,7 @@ data:
   - test/1_mytest/monge_shortest_path.test.cpp
   - test/1_mytest/count_labeled_strong.test.cpp
   - test/1_mytest/smawk.test.cpp
+  - test/1_mytest/nth_element_from_sorted_lists.test.cpp
   - test/1_mytest/palindrome_decomposition_dp.test.cpp
   - test/1_mytest/primesum_mod4.test.cpp
   - test/1_mytest/check_monge.test.cpp

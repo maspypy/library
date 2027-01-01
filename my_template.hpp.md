@@ -558,7 +558,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/nimber_log.test.cpp
     title: test/1_mytest/nimber_log.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: test/1_mytest/nth_element_from_sorted_lists.test.cpp
     title: test/1_mytest/nth_element_from_sorted_lists.test.cpp
   - icon: ':heavy_check_mark:'
@@ -3177,9 +3177,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
     title: test/5_ai_generated_test/z_algorithm_return_shape.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':question:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/my_template.hpp
@@ -3468,7 +3468,7 @@ data:
   - other/mhc_template_directory/main.cpp
   - other/mhc_template_directory/para2.cpp
   timestamp: '2026-12-29 09:45:47+09:00'
-  verificationStatus: LIBRARY_SOME_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/4_aoj/ITP1_11_C.test.cpp
   - test/4_aoj/ITP2_3_B.test.cpp

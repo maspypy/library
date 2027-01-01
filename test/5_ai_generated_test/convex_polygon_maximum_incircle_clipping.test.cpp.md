@@ -10,7 +10,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/convex_polygon_maximum_incircle.hpp
     title: geo/convex_polygon_maximum_incircle.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []

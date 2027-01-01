@@ -7,7 +7,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: ds/weight_balanced_leafy_tree/wblt.hpp
     title: ds/weight_balanced_leafy_tree/wblt.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []

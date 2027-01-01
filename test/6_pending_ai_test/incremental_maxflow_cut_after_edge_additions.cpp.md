@@ -4,7 +4,7 @@ data:
   - icon: ':warning:'
     path: flow/incremental_maxflow.hpp
     title: flow/incremental_maxflow.hpp
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: my_template.hpp
     title: my_template.hpp
   _extendedRequiredBy: []
