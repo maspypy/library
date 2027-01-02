@@ -267,8 +267,8 @@ data:
   isVerificationFile: false
   path: convex/lattice_point_count.hpp
   requiredBy:
-  - test/6_pending_ai_test/lattice_point_count_parallel_strip_floor_sum.cpp
   - test/6_pending_ai_test/lattice_point_count_wide_intersection_clipping.cpp
+  - test/6_pending_ai_test/lattice_point_count_parallel_strip_floor_sum.cpp
   timestamp: '2026-10-27 15:41:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

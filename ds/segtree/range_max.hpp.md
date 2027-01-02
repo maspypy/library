@@ -239,8 +239,8 @@ data:
   timestamp: '2026-11-30 13:11:39+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/fundamental_cut_initial_activation.test.cpp
   - test/5_ai_generated_test/range_extremum_indices.test.cpp
+  - test/5_ai_generated_test/fundamental_cut_initial_activation.test.cpp
 documentation_of: ds/segtree/range_max.hpp
 layout: document
 redirect_from:

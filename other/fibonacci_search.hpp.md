@@ -49,10 +49,10 @@ data:
   timestamp: '2026-12-26 02:36:49+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/1_mytest/fibonacci_search.test.cpp
-  - test/5_ai_generated_test/fibonacci_search_callback_domain.test.cpp
   - test/3_yukicoder/2276.test.cpp
   - test/3_yukicoder/2627.test.cpp
+  - test/1_mytest/fibonacci_search.test.cpp
+  - test/5_ai_generated_test/fibonacci_search_callback_domain.test.cpp
 documentation_of: other/fibonacci_search.hpp
 layout: document
 redirect_from:

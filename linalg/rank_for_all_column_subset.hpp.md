@@ -82,8 +82,8 @@ data:
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/rank_for_all_column_subset_span.test.cpp
   - test/3_yukicoder/2907_2.test.cpp
+  - test/5_ai_generated_test/rank_for_all_column_subset_span.test.cpp
 documentation_of: linalg/rank_for_all_column_subset.hpp
 layout: document
 redirect_from:

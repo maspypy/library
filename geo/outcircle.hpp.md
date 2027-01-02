@@ -134,8 +134,8 @@ data:
   isVerificationFile: false
   path: geo/outcircle.hpp
   requiredBy:
-  - geo/minimum_enclosing_circle.hpp
   - geo/delaunay_triangulation_of_convex_polygon.hpp
+  - geo/minimum_enclosing_circle.hpp
   timestamp: '2026-10-27 15:41:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

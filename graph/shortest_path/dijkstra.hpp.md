@@ -208,19 +208,19 @@ data:
   path: graph/shortest_path/dijkstra.hpp
   requiredBy:
   - flow/longest_shortest_path.hpp
-  - graph/shortest_path/K_shortest_walk.hpp
   - graph/shortest_path/nonzero_group_product_shortest_path.hpp
+  - graph/shortest_path/K_shortest_walk.hpp
   timestamp: '2026-11-24 17:55:07+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/4_aoj/2251_1.test.cpp
-  - test/4_aoj/2251_2.test.cpp
   - test/4_aoj/0275.test.cpp
+  - test/4_aoj/2251_2.test.cpp
+  - test/4_aoj/2251_1.test.cpp
+  - test/3_yukicoder/1601.test.cpp
+  - test/3_yukicoder/1602.test.cpp
+  - test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
   - test/2_library_checker/graph/K_shortest_walk.test.cpp
   - test/2_library_checker/graph/shortest_path.test.cpp
-  - test/5_ai_generated_test/k_shortest_walk_zero_cycles_and_parallel_edges.test.cpp
-  - test/3_yukicoder/1602.test.cpp
-  - test/3_yukicoder/1601.test.cpp
 documentation_of: graph/shortest_path/dijkstra.hpp
 layout: document
 redirect_from:

@@ -170,8 +170,8 @@ data:
   timestamp: '2026-12-17 22:26:31+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/1_mytest/count_indep_set.test.cpp
   - test/1_mytest/count_clique.test.cpp
+  - test/1_mytest/count_indep_set.test.cpp
 documentation_of: graph/count/count_independent_set.hpp
 layout: document
 redirect_from:

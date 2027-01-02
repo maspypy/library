@@ -58,8 +58,8 @@ data:
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/2_library_checker/tree/dynamic_tree_vertex_set_path_composite.test.cpp
   - test/5_ai_generated_test/link_cut_tree_ordered_prefix.test.cpp
+  - test/2_library_checker/tree/dynamic_tree_vertex_set_path_composite.test.cpp
 documentation_of: graph/ds/lct_node_monoid.hpp
 layout: document
 redirect_from:

@@ -83,11 +83,11 @@ data:
   isVerificationFile: false
   path: ds/weight_balanced_tree/wbt_base.hpp
   requiredBy:
-  - test/6_pending_ai_test/wbt_monoid_split_max_right_balance.cpp
-  - test/6_pending_ai_test/wbt_acted_monoid_persistent_wide_size.cpp
+  - ds/weight_balanced_tree/wbt_monoid.hpp
   - ds/weight_balanced_tree/wbt_basic.hpp
   - ds/weight_balanced_tree/wbt_acted_monoid.hpp
-  - ds/weight_balanced_tree/wbt_monoid.hpp
+  - test/6_pending_ai_test/wbt_monoid_split_max_right_balance.cpp
+  - test/6_pending_ai_test/wbt_acted_monoid_persistent_wide_size.cpp
   timestamp: '2026-12-24 04:52:25+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

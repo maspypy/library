@@ -100,11 +100,11 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/convex_polygon_side.test.cpp
-  - test/1_mytest/convex_polygon_visible_range.test.cpp
   - test/1_mytest/max_dot.test.cpp
+  - test/1_mytest/convex_polygon_visible_range.test.cpp
   - test/5_ai_generated_test/convex_polygon_integer_translation_containment.test.cpp
-  - test/5_ai_generated_test/convex_polygon_boundary_cross_line_records.test.cpp
   - test/5_ai_generated_test/convex_polygon_visible_range_edges.test.cpp
+  - test/5_ai_generated_test/convex_polygon_boundary_cross_line_records.test.cpp
 documentation_of: other/periodic_extremum_search.hpp
 layout: document
 redirect_from:
