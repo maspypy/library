@@ -19,10 +19,8 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    links:
-    - https://github.com/maspypy/library/blob/main/graph/count/count_cycle.hpp
-  bundledCode: "#line 1 \"graph/count/count_cycle.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/graph/count/count_cycle.hpp\n\
-    #line 1 \"enumerate/bits.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/enumerate/bits.hpp\n\
+    links: []
+  bundledCode: "#line 1 \"enumerate/bits.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/enumerate/bits.hpp\n\
     template <typename BS, typename F>\nvoid enumerate_bits_bitset(BS& b, int L, int\
     \ R, F&& f) {\n  if (L >= len(b)) return;\n  bool end = false;\n  int p = (b[L]\
     \ ? L : b._Find_next(L));\n  while (p < R) {\n    f(p, end);\n    if (end) break;\n\
@@ -136,43 +134,38 @@ data:
     \ e : edges) vc_deg[e.frm]++, vc_deg[e.to]++;\n  }\n\n  void calc_deg_inout()\
     \ const {\n    assert(vc_indeg.empty());\n    vc_indeg.resize(N);\n    vc_outdeg.resize(N);\n\
     \    for (auto&& e : edges) {\n      vc_indeg[e.to]++, vc_outdeg[e.frm]++;\n \
-    \   }\n  }\n};\n#line 4 \"graph/count/count_cycle.hpp\"\n\n// \u9802\u70B9\u96C6\
-    \u5408\u3054\u3068\u306B\u30B5\u30A4\u30AF\u30EB\u3092\u6570\u3048\u308B. N^22^N.\n\
-    // \u5165\u529B\uFF1Ae.cost \u306B\u91CD\u8907\u5EA6\u3092\u6301\u305F\u305B\u308B\
-    \n// \u7121\u5411\u6709\u5411\u4E21\u5BFE\u5FDC\ntemplate <typename T, typename\
-    \ GT>\nvc<T> count_cycle(GT& G) {\n  const int N = G.N;\n  assert(N <= 32);\n\
-    \  vv(T, A, N, N);\n  FOR(v, N) {\n    for (auto& e : G[v]) A[v][e.to] += e.cost;\n\
-    \  }\n\n  vc<T> cyc(1 << N);\n  for (int v = 0; v < N; ++v) {\n    vc<T> dp(v\
-    \ << v);\n    for (int w = 0; w < v; ++w) {\n      dp[(v << w) + w] = A[v][w];\n\
-    \    }\n    for (u32 s = 0; s < (u32(1) << v); ++s) {\n      enumerate_all_bit(s,\
-    \ [&](int a, bool) -> void {\n        enumerate_all_bit(full_mask(v) & (~s), [&](int\
-    \ b, bool) -> void {\n          dp[v * (s | 1 << b) + b] += dp[v * s + a] * A[a][b];\n\
-    \        });\n        cyc[s | 1 << v] += dp[v * s + a] * A[a][v];\n      });\n\
-    \    }\n  }\n  if constexpr (!GT::is_directed) {\n    for (auto& x : cyc) x /=\
-    \ T(2);\n  }\n\n  // length 1, 2\n  FOR(s, 1 << N) {\n    if (popcnt(s) == 1)\
-    \ {\n      int v = lowbit(s);\n      cyc[s] = A[v][v];\n    }\n    elif (popcnt(s)\
-    \ == 2) {\n      int a = lowbit(s), b = topbit(s);\n      if constexpr (!GT::is_directed)\
-    \ {\n        cyc[s] = A[a][b] * (A[a][b] - 1) / T(2);\n      } else {\n      \
-    \  cyc[s] = A[a][b] * A[b][a];\n      }\n    }\n  }\n  return cyc;\n}\n"
-  code: "// Source: https://github.com/maspypy/library/blob/main/graph/count/count_cycle.hpp\n\
-    #include \"enumerate/bits.hpp\"\n#include \"graph/base.hpp\"\n\n// \u9802\u70B9\
-    \u96C6\u5408\u3054\u3068\u306B\u30B5\u30A4\u30AF\u30EB\u3092\u6570\u3048\u308B\
-    . N^22^N.\n// \u5165\u529B\uFF1Ae.cost \u306B\u91CD\u8907\u5EA6\u3092\u6301\u305F\
+    \   }\n  }\n};\n#line 3 \"graph/count/count_cycle.hpp\"\n\n// \u9802\u70B9\u96C6\
+    \u5408\u3054\u3068\u306B\u30B5\u30A4\u30AF\u30EB\u3092\u6570\u3048\u308B. O(N^2\
+    \ 2^N).\n// \u5165\u529B\uFF1Ae.cost \u306B\u91CD\u8907\u5EA6\u3092\u6301\u305F\
     \u305B\u308B\n// \u7121\u5411\u6709\u5411\u4E21\u5BFE\u5FDC\ntemplate <typename\
     \ T, typename GT>\nvc<T> count_cycle(GT& G) {\n  const int N = G.N;\n  assert(N\
     \ <= 32);\n  vv(T, A, N, N);\n  FOR(v, N) {\n    for (auto& e : G[v]) A[v][e.to]\
-    \ += e.cost;\n  }\n\n  vc<T> cyc(1 << N);\n  for (int v = 0; v < N; ++v) {\n \
-    \   vc<T> dp(v << v);\n    for (int w = 0; w < v; ++w) {\n      dp[(v << w) +\
-    \ w] = A[v][w];\n    }\n    for (u32 s = 0; s < (u32(1) << v); ++s) {\n      enumerate_all_bit(s,\
+    \ += e.cost;\n  }\n\n  vc<T> cyc(1 << N);\n  FOR(v, N) cyc[1 << v] = A[v][v];\n\
+    \  if constexpr (!GT::is_directed) {\n    FOR(a, N) FOR(b, a + 1, N) { cyc[(1\
+    \ << a) | (1 << b)] = -A[a][b]; }\n  }\n\n  for (int v = 0; v < N; ++v) {\n  \
+    \  vc<T> dp(v << v);\n    for (int w = 0; w < v; ++w) {\n      dp[(v << w) + w]\
+    \ = A[v][w];\n    }\n    for (u32 s = 0; s < (u32(1) << v); ++s) {\n      enumerate_all_bit(s,\
     \ [&](int a, bool) -> void {\n        enumerate_all_bit(full_mask(v) & (~s), [&](int\
     \ b, bool) -> void {\n          dp[v * (s | 1 << b) + b] += dp[v * s + a] * A[a][b];\n\
     \        });\n        cyc[s | 1 << v] += dp[v * s + a] * A[a][v];\n      });\n\
-    \    }\n  }\n  if constexpr (!GT::is_directed) {\n    for (auto& x : cyc) x /=\
-    \ T(2);\n  }\n\n  // length 1, 2\n  FOR(s, 1 << N) {\n    if (popcnt(s) == 1)\
-    \ {\n      int v = lowbit(s);\n      cyc[s] = A[v][v];\n    }\n    elif (popcnt(s)\
-    \ == 2) {\n      int a = lowbit(s), b = topbit(s);\n      if constexpr (!GT::is_directed)\
-    \ {\n        cyc[s] = A[a][b] * (A[a][b] - 1) / T(2);\n      } else {\n      \
-    \  cyc[s] = A[a][b] * A[b][a];\n      }\n    }\n  }\n  return cyc;\n}\n"
+    \    }\n  }\n\n  if constexpr (!GT::is_directed) {\n    for (auto& x : cyc) x\
+    \ /= T(2);\n  }\n  return cyc;\n}\n"
+  code: "#include \"enumerate/bits.hpp\"\n#include \"graph/base.hpp\"\n\n// \u9802\
+    \u70B9\u96C6\u5408\u3054\u3068\u306B\u30B5\u30A4\u30AF\u30EB\u3092\u6570\u3048\
+    \u308B. O(N^2 2^N).\n// \u5165\u529B\uFF1Ae.cost \u306B\u91CD\u8907\u5EA6\u3092\
+    \u6301\u305F\u305B\u308B\n// \u7121\u5411\u6709\u5411\u4E21\u5BFE\u5FDC\ntemplate\
+    \ <typename T, typename GT>\nvc<T> count_cycle(GT& G) {\n  const int N = G.N;\n\
+    \  assert(N <= 32);\n  vv(T, A, N, N);\n  FOR(v, N) {\n    for (auto& e : G[v])\
+    \ A[v][e.to] += e.cost;\n  }\n\n  vc<T> cyc(1 << N);\n  FOR(v, N) cyc[1 << v]\
+    \ = A[v][v];\n  if constexpr (!GT::is_directed) {\n    FOR(a, N) FOR(b, a + 1,\
+    \ N) { cyc[(1 << a) | (1 << b)] = -A[a][b]; }\n  }\n\n  for (int v = 0; v < N;\
+    \ ++v) {\n    vc<T> dp(v << v);\n    for (int w = 0; w < v; ++w) {\n      dp[(v\
+    \ << w) + w] = A[v][w];\n    }\n    for (u32 s = 0; s < (u32(1) << v); ++s) {\n\
+    \      enumerate_all_bit(s, [&](int a, bool) -> void {\n        enumerate_all_bit(full_mask(v)\
+    \ & (~s), [&](int b, bool) -> void {\n          dp[v * (s | 1 << b) + b] += dp[v\
+    \ * s + a] * A[a][b];\n        });\n        cyc[s | 1 << v] += dp[v * s + a] *\
+    \ A[a][v];\n      });\n    }\n  }\n\n  if constexpr (!GT::is_directed) {\n   \
+    \ for (auto& x : cyc) x /= T(2);\n  }\n  return cyc;\n}"
   dependsOn:
   - enumerate/bits.hpp
   - graph/base.hpp
@@ -180,7 +173,7 @@ data:
   isVerificationFile: false
   path: graph/count/count_cycle.hpp
   requiredBy: []
-  timestamp: '2027-01-01 10:24:50+09:00'
+  timestamp: '2027-01-02 12:27:16+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/3_yukicoder/2507.test.cpp
