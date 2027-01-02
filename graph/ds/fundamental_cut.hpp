@@ -1,5 +1,8 @@
 // Source: https://github.com/maspypy/library/blob/main/graph/ds/fundamental_cut.hpp
 
+#include "ds/segtree/range_min.hpp"
+#include "ds/segtree/range_max.hpp"
+
 // 木および, 2 点組 M 個を与える.
 // set_on, set_off: M 個の組のオンオフができる.
 // query(v): v, par[v] で分離される組の番号のひとつを出力
