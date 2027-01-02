@@ -30,7 +30,7 @@ struct Mo_on_Tree {
 
     vc<int> FRM(2 * N), TO(2 * N), idx(2 * N);
     vc<int> cnt(N);
-    deque<int> path = {0};
+    deque<int> path = {tree.V[0]};
     FOR(v, N) {
       int a = tree.ELID(v), b = tree.ERID(v);
       FRM[a] = tree.parent[v], TO[a] = v;

@@ -11,8 +11,8 @@ struct Fundamental_Cut {
   int N, M;
   vc<int> A, B, on;
   vc<int> IA, IB, rk_A, rk_B, FA, FB;
-  SegTree<Monoid_Max_Idx<int>> seg_AB;
-  SegTree<Monoid_Min_Idx<int>> seg_BA;
+  Range_Max<int> seg_AB;
+  Range_Min<int> seg_BA;
 
   // f(i) = a, b, bool(on,off)
   template <typename F>
@@ -25,13 +25,13 @@ struct Fundamental_Cut {
     }
     IA = argsort(A), IB = argsort(B);
     rk_A = argsort(IA), rk_B = argsort(IB);
-    seg_AB.build(M, [&](int i) -> pair<int, int> {
-      if (!on[i]) return {-infty<int>, -1};
-      return {B[IA[i]], IA[i]};
+    seg_AB.build(M, [&](int i) -> int {
+      int j = IA[i];
+      return on[j] ? B[j] : -1;
     });
-    seg_BA.build(M, [&](int i) -> pair<int, int> {
-      if (!on[i]) return {infty<int>, -1};
-      return {A[IB[i]], IB[i]};
+    seg_BA.build(M, [&](int i) -> int {
+      int j = IB[i];
+      return on[j] ? A[j] : N;
     });
     FA.resize(N + 1), FB.resize(N + 1);
     for (auto x : A) FA[1 + x]++;
@@ -42,22 +42,23 @@ struct Fundamental_Cut {
   void set_on(int i) {
     if (on[i]) return;
     on[i] = 1;
-    seg_AB.set(rk_A[i], {B[i], i}), seg_BA.set(rk_B[i], {A[i], i});
+    seg_AB.set(rk_A[i], B[i]);
+    seg_BA.set(rk_B[i], A[i]);
   }
 
   void set_off(int i) {
     if (!on[i]) return;
     on[i] = 0;
-    seg_AB.set(rk_A[i], {-infty<int>, -1}),
-        seg_BA.set(rk_B[i], {infty<int>, -1});
+    seg_AB.set(rk_A[i], -1);
+    seg_BA.set(rk_B[i], N);
   }
 
   int query(int v) {
     int L = tree.LID[v], R = tree.RID[v];
-    int i = seg_AB.prod(FA[L], FA[R]).se;
-    if (i != -1 && R <= B[i]) return i;
-    i = seg_BA.prod(FB[L], FB[R]).se;
-    if (i != -1 && A[i] < L) return i;
+    auto [b, i] = seg_AB.max_idx(FA[L], FA[R]);
+    if (R <= b) return IA[i];
+    auto [a, j] = seg_BA.min_idx(FB[L], FB[R]);
+    if (a < L) return IB[j];
     return -1;
   }
 };

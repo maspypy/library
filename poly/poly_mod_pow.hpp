@@ -5,7 +5,7 @@
 template <typename mint>
 vc<mint> poly_mod_pow(vc<mint> f, ll n, vc<mint>& g) {
   if (n == 0) return {1};
-  if (n == 1) return f;
+  if (n == 1) return poly_divmod(f, g).se;
   vc<mint> F = poly_mod_pow(f, n / 2, g);
   F = convolution<mint>(F, F);
   F = poly_divmod(F, g).se;

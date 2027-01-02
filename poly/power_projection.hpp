@@ -21,7 +21,7 @@ vc<mint> power_projection_0_ntt(vc<mint> wt, vc<mint> f, int m) {
     // bit reverse order
     vc<int> btr(n);
     int log = topbit(n);
-    FOR(i, n) { btr[i] = (btr[i >> 1] >> 1) + ((i & 1) << (log - 1)); }
+    FOR(i, 1, n) { btr[i] = (btr[i >> 1] >> 1) + ((i & 1) << (log - 1)); }
     int t = mint::ntt_info().fi;
     mint r = mint::ntt_info().se;
     mint dw = r.inverse().pow((1 << t) / (2 * n));

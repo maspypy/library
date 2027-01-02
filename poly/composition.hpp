@@ -46,6 +46,7 @@ template <typename mint>
 vc<mint> composition_0_ntt(vc<mint> f, vc<mint> g) {
   assert(len(f) == len(g));
   if (f.empty()) return {};
+  if (len(f) == 1) return f;
 
   int n0 = len(f);
   int n = 1;
@@ -236,6 +237,7 @@ template <typename mint>
 vc<mint> composition(vc<mint> f, vc<mint> g) {
   assert(len(f) == len(g));
   if (f.empty()) return {};
+  if (len(f) == 1) return f;
   // [x^0]g=0 に帰着しておく
   if (g[0] != mint(0)) {
     f = poly_taylor_shift<mint>(f, g[0]);
