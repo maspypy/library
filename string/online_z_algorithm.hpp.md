@@ -54,8 +54,8 @@ data:
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/2_library_checker/string/online_z.test.cpp
   - test/5_ai_generated_test/online_z_prefix_queries_notifications.test.cpp
+  - test/2_library_checker/string/online_z.test.cpp
 documentation_of: string/online_z_algorithm.hpp
 layout: document
 redirect_from:

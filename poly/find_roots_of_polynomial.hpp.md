@@ -105,7 +105,7 @@ data:
   isVerificationFile: false
   path: poly/find_roots_of_polynomial.hpp
   requiredBy: []
-  timestamp: '2026-12-17 22:26:31+09:00'
+  timestamp: '2027-01-02 12:50:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/poly_root_finding.test.cpp

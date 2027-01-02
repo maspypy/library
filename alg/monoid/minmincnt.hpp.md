@@ -45,10 +45,10 @@ data:
   isVerificationFile: false
   path: alg/monoid/minmincnt.hpp
   requiredBy:
-  - test/6_pending_ai_test/rectangle_union_coordinate_difference_width.cpp
   - alg/acted_monoid/minmincnt_add.hpp
-  - graph/count/count_connected_intervals.hpp
   - ds/rectangle_union.hpp
+  - test/6_pending_ai_test/rectangle_union_coordinate_difference_width.cpp
+  - graph/count/count_connected_intervals.hpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

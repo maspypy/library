@@ -110,8 +110,8 @@ data:
   timestamp: '2026-11-24 17:55:07+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/2_library_checker/data_structure/staticrmq_sqrt_tree.test.cpp
   - test/5_ai_generated_test/sqrt_tree_rebuild_affine.test.cpp
+  - test/2_library_checker/data_structure/staticrmq_sqrt_tree.test.cpp
 documentation_of: ds/sqrt_tree.hpp
 layout: document
 redirect_from:

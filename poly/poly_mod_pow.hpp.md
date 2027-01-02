@@ -70,9 +70,10 @@ data:
   code: "// Source: https://github.com/maspypy/library/blob/main/poly/poly_mod_pow.hpp\n\
     #include \"poly/poly_divmod.hpp\"\n\n// f^n mod g\ntemplate <typename mint>\n\
     vc<mint> poly_mod_pow(vc<mint> f, ll n, vc<mint>& g) {\n  if (n == 0) return {1};\n\
-    \  if (n == 1) return f;\n  vc<mint> F = poly_mod_pow(f, n / 2, g);\n  F = convolution<mint>(F,\
-    \ F);\n  F = poly_divmod(F, g).se;\n  if (n & 1) {\n    F = convolution<mint>(F,\
-    \ f);\n    F = poly_divmod(F, g).se;\n  }\n  return F;\n}\n"
+    \  if (n == 1) return poly_divmod(f, g).se;\n  vc<mint> F = poly_mod_pow(f, n\
+    \ / 2, g);\n  F = convolution<mint>(F, F);\n  F = poly_divmod(F, g).se;\n  if\
+    \ (n & 1) {\n    F = convolution<mint>(F, f);\n    F = poly_divmod(F, g).se;\n\
+    \  }\n  return F;\n}\n"
   dependsOn:
   - poly/poly_divmod.hpp
   - poly/fps_inv.hpp
@@ -90,7 +91,7 @@ data:
   requiredBy:
   - test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
   - poly/find_roots_of_polynomial.hpp
-  timestamp: '2026-12-17 22:26:31+09:00'
+  timestamp: '2027-01-02 12:50:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/poly_root_finding.test.cpp

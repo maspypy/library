@@ -115,7 +115,7 @@ data:
   isVerificationFile: false
   path: poly/2d/compositional_inverse_2d.hpp
   requiredBy: []
-  timestamp: '2026-12-17 22:26:31+09:00'
+  timestamp: '2027-01-02 12:50:00+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: poly/2d/compositional_inverse_2d.hpp

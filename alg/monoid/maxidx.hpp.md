@@ -39,13 +39,13 @@ data:
   isVerificationFile: false
   path: alg/monoid/maxidx.hpp
   requiredBy:
-  - test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
   - alg/acted_monoid/maxidx_add.hpp
+  - test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/1_mytest/maxidx_add.test.cpp
   - test/3_yukicoder/529.test.cpp
+  - test/1_mytest/maxidx_add.test.cpp
 documentation_of: alg/monoid/maxidx.hpp
 layout: document
 redirect_from:

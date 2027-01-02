@@ -228,8 +228,8 @@ data:
   timestamp: '2026-11-16 12:41:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/2_library_checker/graph/directed_mst.test.cpp
   - test/5_ai_generated_test/directed_mst_bruteforce.test.cpp
+  - test/2_library_checker/graph/directed_mst.test.cpp
 documentation_of: graph/directed_mst.hpp
 layout: document
 redirect_from:

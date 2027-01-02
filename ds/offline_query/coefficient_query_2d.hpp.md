@@ -255,10 +255,10 @@ data:
   timestamp: '2026-11-06 18:54:57+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/3_yukicoder/1490.test.cpp
+  - test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
   - test/2_library_checker/data_structure/static_rectangle_add_rectangle_sum.test.cpp
   - test/2_library_checker/data_structure/rectangle_sum_cf2d.test.cpp
-  - test/5_ai_generated_test/coefficient_query_2d_temporal_laurent.test.cpp
-  - test/3_yukicoder/1490.test.cpp
 documentation_of: ds/offline_query/coefficient_query_2d.hpp
 layout: document
 redirect_from:

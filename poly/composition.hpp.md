@@ -116,15 +116,15 @@ data:
     \ pow2[i]);\n    f.resize(n);\n    FOR(d, n) ANS[d] += f[d];\n  }\n  return ANS;\n\
     }\n\n// f(g(x)), O(Nlog^2N)\ntemplate <typename mint>\nvc<mint> composition_0_ntt(vc<mint>\
     \ f, vc<mint> g) {\n  assert(len(f) == len(g));\n  if (f.empty()) return {};\n\
-    \n  int n0 = len(f);\n  int n = 1;\n  while (n < len(f)) n *= 2;\n  f.resize(n),\
-    \ g.resize(n);\n\n  vc<mint> W(n);\n  {\n    // bit reverse order\n    vc<int>\
-    \ btr(n);\n    int log = topbit(n);\n    FOR(i, n) { btr[i] = (btr[i >> 1] >>\
-    \ 1) + ((i & 1) << (log - 1)); }\n    int t = mint::ntt_info().fi;\n    mint r\
-    \ = mint::ntt_info().se;\n    mint dw = r.inverse().pow((1 << t) / (2 * n));\n\
-    \    mint w = 1;\n    for (auto& i : btr) {\n      W[i] = w, w *= dw;\n    }\n\
-    \  }\n\n  auto rec = [&](auto& rec, int n, int k, vc<mint>& Q) -> vc<mint> {\n\
-    \    if (n == 1) {\n      reverse(all(f));\n      transposed_ntt(f, 1);\n    \
-    \  mint c = mint(1) / mint(k);\n      for (auto& x : f) x *= c;\n      vc<mint>\
+    \  if (len(f) == 1) return f;\n\n  int n0 = len(f);\n  int n = 1;\n  while (n\
+    \ < len(f)) n *= 2;\n  f.resize(n), g.resize(n);\n\n  vc<mint> W(n);\n  {\n  \
+    \  // bit reverse order\n    vc<int> btr(n);\n    int log = topbit(n);\n    FOR(i,\
+    \ n) { btr[i] = (btr[i >> 1] >> 1) + ((i & 1) << (log - 1)); }\n    int t = mint::ntt_info().fi;\n\
+    \    mint r = mint::ntt_info().se;\n    mint dw = r.inverse().pow((1 << t) / (2\
+    \ * n));\n    mint w = 1;\n    for (auto& i : btr) {\n      W[i] = w, w *= dw;\n\
+    \    }\n  }\n\n  auto rec = [&](auto& rec, int n, int k, vc<mint>& Q) -> vc<mint>\
+    \ {\n    if (n == 1) {\n      reverse(all(f));\n      transposed_ntt(f, 1);\n\
+    \      mint c = mint(1) / mint(k);\n      for (auto& x : f) x *= c;\n      vc<mint>\
     \ p(4 * k);\n      FOR(i, k) p[2 * i] = f[i];\n      return p;\n    }\n    auto\
     \ doubling_y = [&](vc<mint>& A, int l, int r, bool t) -> void {\n      mint z\
     \ = W[k / 2].inverse();\n      vc<mint> f(k);\n      if (!t) {\n        FOR(i,\
@@ -191,10 +191,11 @@ data:
     \  vc<mint> p = rec(rec, n, k, Q);\n\n  vc<mint> output(n);\n  FOR(i, n) output[i]\
     \ = p[i];\n  reverse(all(output));\n  output.resize(out_len);\n  return output;\n\
     }\n\ntemplate <typename mint>\nvc<mint> composition(vc<mint> f, vc<mint> g) {\n\
-    \  assert(len(f) == len(g));\n  if (f.empty()) return {};\n  // [x^0]g=0 \u306B\
-    \u5E30\u7740\u3057\u3066\u304A\u304F\n  if (g[0] != mint(0)) {\n    f = poly_taylor_shift<mint>(f,\
-    \ g[0]);\n    g[0] = 0;\n  }\n  if (mint::can_ntt()) {\n    return composition_0_ntt(f,\
-    \ g);\n  }\n  return composition_0_garner(f, g);\n}\n"
+    \  assert(len(f) == len(g));\n  if (f.empty()) return {};\n  if (len(f) == 1)\
+    \ return f;\n  // [x^0]g=0 \u306B\u5E30\u7740\u3057\u3066\u304A\u304F\n  if (g[0]\
+    \ != mint(0)) {\n    f = poly_taylor_shift<mint>(f, g[0]);\n    g[0] = 0;\n  }\n\
+    \  if (mint::can_ntt()) {\n    return composition_0_ntt(f, g);\n  }\n  return\
+    \ composition_0_garner(f, g);\n}\n"
   dependsOn:
   - poly/convolution.hpp
   - mod/modint.hpp
@@ -211,23 +212,23 @@ data:
   isVerificationFile: false
   path: poly/composition.hpp
   requiredBy:
-  - poly/composition_sparse_f.hpp
-  - poly/schroder.hpp
   - graph/count/count_labeled_bridgeless.hpp
   - graph/count/count_labeled_biconnected.hpp
-  timestamp: '2026-12-17 22:26:31+09:00'
+  - poly/schroder.hpp
+  - poly/composition_sparse_f.hpp
+  timestamp: '2027-01-02 12:50:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/3_yukicoder/3621.test.cpp
+  - test/3_yukicoder/3619.test.cpp
+  - test/1_mytest/composition_log_1_minus_x.test.cpp
   - test/1_mytest/count_labeled_bridgeless.test.cpp
   - test/1_mytest/composition_ex_minus_1.test.cpp
   - test/1_mytest/composition_1_minus_ex.test.cpp
   - test/1_mytest/count_labeled_biconnected.test.cpp
-  - test/1_mytest/composition_log_1_minus_x.test.cpp
   - test/1_mytest/compositional_inverset.test.cpp
   - test/2_library_checker/polynomial/composition_of_fps.test.cpp
   - test/2_library_checker/polynomial/composition_dmint.test.cpp
-  - test/3_yukicoder/3621.test.cpp
-  - test/3_yukicoder/3619.test.cpp
 documentation_of: poly/composition.hpp
 layout: document
 redirect_from:

@@ -214,8 +214,8 @@ data:
   timestamp: '2026-11-17 02:53:18+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/steiner_tree_vertex_edge_weight_witness.test.cpp
   - test/3_yukicoder/114.test.cpp
+  - test/5_ai_generated_test/steiner_tree_vertex_edge_weight_witness.test.cpp
 documentation_of: graph/steiner_tree.hpp
 layout: document
 redirect_from:

@@ -163,20 +163,20 @@ data:
   isVerificationFile: false
   path: poly/compositional_inverse.hpp
   requiredBy:
-  - poly/2d/compositional_inverse_2d.hpp
-  - poly/schroder.hpp
   - graph/count/count_labeled_bridgeless.hpp
   - graph/count/count_labeled_biconnected.hpp
-  timestamp: '2026-12-17 22:26:31+09:00'
+  - poly/2d/compositional_inverse_2d.hpp
+  - poly/schroder.hpp
+  timestamp: '2027-01-02 12:50:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/3_yukicoder/3621.test.cpp
+  - test/3_yukicoder/3619.test.cpp
   - test/1_mytest/count_labeled_bridgeless.test.cpp
   - test/1_mytest/count_labeled_biconnected.test.cpp
   - test/1_mytest/compositional_inverset.test.cpp
-  - test/2_library_checker/polynomial/compositional_inverse_dmint.test.cpp
   - test/2_library_checker/polynomial/compositional_inverse.test.cpp
-  - test/3_yukicoder/3621.test.cpp
-  - test/3_yukicoder/3619.test.cpp
+  - test/2_library_checker/polynomial/compositional_inverse_dmint.test.cpp
 documentation_of: poly/compositional_inverse.hpp
 layout: document
 redirect_from:

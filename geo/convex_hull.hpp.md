@@ -192,34 +192,34 @@ data:
   isVerificationFile: false
   path: geo/convex_hull.hpp
   requiredBy:
-  - geo/furthest_pair.hpp
-  - test/6_pending_ai_test/lattice_point_find_bounded_singleton_wide.cpp
-  - test/6_pending_ai_test/lattice_point_count_parallel_strip_floor_sum.cpp
-  - test/6_pending_ai_test/furthest_pair_coordinate_type.cpp
-  - test/6_pending_ai_test/lattice_point_find_feasibility_witness.cpp
-  - test/6_pending_ai_test/lattice_point_count_wide_intersection_clipping.cpp
+  - random/random_polygon.hpp
+  - convex/lower_integer_hull.hpp
+  - convex/fenchel.hpp
+  - convex/lattice_point_sum_polynomial.hpp
+  - convex/lattice_point_count.hpp
   - convex/lattice_point_find.hpp
   - convex/lattice_point_sum_polynomial_pq.hpp
   - convex/line_min_function.hpp
-  - convex/fenchel.hpp
-  - convex/lattice_point_count.hpp
-  - convex/lower_integer_hull.hpp
-  - convex/lattice_point_sum_polynomial.hpp
-  - random/random_polygon.hpp
+  - test/6_pending_ai_test/lattice_point_find_feasibility_witness.cpp
+  - test/6_pending_ai_test/lattice_point_find_bounded_singleton_wide.cpp
+  - test/6_pending_ai_test/lattice_point_count_wide_intersection_clipping.cpp
+  - test/6_pending_ai_test/lattice_point_count_parallel_strip_floor_sum.cpp
+  - test/6_pending_ai_test/furthest_pair_coordinate_type.cpp
+  - geo/furthest_pair.hpp
   timestamp: '2026-10-27 15:41:25+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/polygon_triangulation.test.cpp
+  - test/1_mytest/lattice_point_sum_polynomial.test.cpp
+  - test/1_mytest/count_lattice_point_in_convex_polygon.test.cpp
   - test/1_mytest/convex_polygon_side.test.cpp
   - test/1_mytest/lattice_point_sum_polynomial_pq.test.cpp
-  - test/1_mytest/lattice_point_sum_polynomial.test.cpp
-  - test/1_mytest/convex_polygon_visible_range.test.cpp
-  - test/1_mytest/count_lattice_point_in_convex_polygon.test.cpp
   - test/1_mytest/max_dot.test.cpp
-  - test/2_library_checker/geometry/static_convex_hull.test.cpp
-  - test/2_library_checker/geometry/furthest_pair.test.cpp
-  - test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
+  - test/1_mytest/convex_polygon_visible_range.test.cpp
   - test/5_ai_generated_test/convex_polygon_integer_translation_containment.test.cpp
+  - test/5_ai_generated_test/convex_hull_supporting_lines.test.cpp
+  - test/2_library_checker/geometry/furthest_pair.test.cpp
+  - test/2_library_checker/geometry/static_convex_hull.test.cpp
 documentation_of: geo/convex_hull.hpp
 layout: document
 redirect_from:

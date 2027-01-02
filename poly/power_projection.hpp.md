@@ -93,8 +93,8 @@ data:
     \ len(f)) n *= 2;\n\n  for (auto& x : f) x = -x;\n  f.resize(n), wt.resize(n);\n\
     \  reverse(all(wt));\n  vc<mint>&P = wt, &Q = f;\n  P.resize(4 * n), Q.resize(4\
     \ * n);\n\n  vc<mint> W(n);\n  {\n    // bit reverse order\n    vc<int> btr(n);\n\
-    \    int log = topbit(n);\n    FOR(i, n) { btr[i] = (btr[i >> 1] >> 1) + ((i &\
-    \ 1) << (log - 1)); }\n    int t = mint::ntt_info().fi;\n    mint r = mint::ntt_info().se;\n\
+    \    int log = topbit(n);\n    FOR(i, 1, n) { btr[i] = (btr[i >> 1] >> 1) + ((i\
+    \ & 1) << (log - 1)); }\n    int t = mint::ntt_info().fi;\n    mint r = mint::ntt_info().se;\n\
     \    mint dw = r.inverse().pow((1 << t) / (2 * n));\n    mint w = 1;\n    for\
     \ (auto& i : btr) {\n      W[i] = w, w *= dw;\n    }\n  }\n\n  int k = 1;\n  while\
     \ (n > 1) {\n    /*\n    FFT step\n    04.. -> 048c\n    15.. -> 159d\n    ....\
@@ -187,22 +187,22 @@ data:
   isVerificationFile: false
   path: poly/power_projection.hpp
   requiredBy:
-  - poly/2d/compositional_inverse_2d.hpp
-  - poly/schroder.hpp
-  - poly/compositional_inverse.hpp
   - graph/count/count_labeled_bridgeless.hpp
   - graph/count/count_labeled_biconnected.hpp
-  timestamp: '2026-12-17 22:26:31+09:00'
+  - poly/2d/compositional_inverse_2d.hpp
+  - poly/compositional_inverse.hpp
+  - poly/schroder.hpp
+  timestamp: '2027-01-02 12:50:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/3_yukicoder/3621.test.cpp
+  - test/3_yukicoder/3619.test.cpp
   - test/1_mytest/count_labeled_bridgeless.test.cpp
   - test/1_mytest/power_projection.test.cpp
   - test/1_mytest/count_labeled_biconnected.test.cpp
   - test/1_mytest/compositional_inverset.test.cpp
-  - test/2_library_checker/polynomial/compositional_inverse_dmint.test.cpp
   - test/2_library_checker/polynomial/compositional_inverse.test.cpp
-  - test/3_yukicoder/3621.test.cpp
-  - test/3_yukicoder/3619.test.cpp
+  - test/2_library_checker/polynomial/compositional_inverse_dmint.test.cpp
 documentation_of: poly/power_projection.hpp
 layout: document
 redirect_from:

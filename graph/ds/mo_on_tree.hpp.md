@@ -289,7 +289,7 @@ data:
     \ F6>\n  void calc_vertex(\n      F1 init_root_path, F2 add_l, F3 add_r, F4 rm_l,\
     \ F5 rm_r, F6 query) {\n    const int N = tree.N;\n    auto I = Mo::get_mo_order(LR);\n\
     \n    vc<int> FRM(2 * N), TO(2 * N), idx(2 * N);\n    vc<int> cnt(N);\n    deque<int>\
-    \ path = {0};\n    FOR(v, N) {\n      int a = tree.ELID(v), b = tree.ERID(v);\n\
+    \ path = {tree.V[0]};\n    FOR(v, N) {\n      int a = tree.ELID(v), b = tree.ERID(v);\n\
     \      FRM[a] = tree.parent[v], TO[a] = v;\n      FRM[b] = v, TO[b] = tree.parent[v];\n\
     \      idx[a] = idx[b] = v;\n    }\n\n    auto flip_left = [&](int i) -> void\
     \ {\n      const int a = FRM[i], b = TO[i], c = idx[i];\n      if (cnt[c] == 0)\
@@ -343,7 +343,7 @@ data:
     \ F6>\n  void calc_vertex(\n      F1 init_root_path, F2 add_l, F3 add_r, F4 rm_l,\
     \ F5 rm_r, F6 query) {\n    const int N = tree.N;\n    auto I = Mo::get_mo_order(LR);\n\
     \n    vc<int> FRM(2 * N), TO(2 * N), idx(2 * N);\n    vc<int> cnt(N);\n    deque<int>\
-    \ path = {0};\n    FOR(v, N) {\n      int a = tree.ELID(v), b = tree.ERID(v);\n\
+    \ path = {tree.V[0]};\n    FOR(v, N) {\n      int a = tree.ELID(v), b = tree.ERID(v);\n\
     \      FRM[a] = tree.parent[v], TO[a] = v;\n      FRM[b] = v, TO[b] = tree.parent[v];\n\
     \      idx[a] = idx[b] = v;\n    }\n\n    auto flip_left = [&](int i) -> void\
     \ {\n      const int a = FRM[i], b = TO[i], c = idx[i];\n      if (cnt[c] == 0)\
@@ -391,7 +391,7 @@ data:
   isVerificationFile: false
   path: graph/ds/mo_on_tree.hpp
   requiredBy: []
-  timestamp: '2026-11-16 13:02:54+09:00'
+  timestamp: '2027-01-02 12:50:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/mo_on_tree.test.cpp

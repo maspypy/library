@@ -117,7 +117,7 @@ data:
   isVerificationFile: false
   path: poly/composition_sparse_f.hpp
   requiredBy: []
-  timestamp: '2027-01-01 11:19:46+09:00'
+  timestamp: '2027-01-02 12:50:00+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: poly/composition_sparse_f.hpp

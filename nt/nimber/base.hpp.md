@@ -132,19 +132,19 @@ data:
   isVerificationFile: false
   path: nt/nimber/base.hpp
   requiredBy:
-  - test/6_pending_ai_test/nimber_log_small_field_minimum_exponent.cpp
   - nt/nimber/nimber_log.hpp
   - nt/nimber/solve_quadratic.hpp
+  - test/6_pending_ai_test/nimber_log_small_field_minimum_exponent.cpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/3_yukicoder/2907_2.test.cpp
+  - test/3_yukicoder/2907.test.cpp
   - test/1_mytest/nimber.test.cpp
   - test/1_mytest/nimber_log.test.cpp
-  - test/2_library_checker/number_theory/nim_product.test.cpp
-  - test/5_ai_generated_test/rank_for_all_column_subset_span.test.cpp
   - test/5_ai_generated_test/nimber_quadratic_complete_roots.test.cpp
-  - test/3_yukicoder/2907.test.cpp
-  - test/3_yukicoder/2907_2.test.cpp
+  - test/5_ai_generated_test/rank_for_all_column_subset_span.test.cpp
+  - test/2_library_checker/number_theory/nim_product.test.cpp
 documentation_of: nt/nimber/base.hpp
 layout: document
 redirect_from:

@@ -454,26 +454,24 @@ data:
     \u304D\u308B.\n// query(v): v, par[v] \u3067\u5206\u96E2\u3055\u308C\u308B\u7D44\
     \u306E\u756A\u53F7\u306E\u3072\u3068\u3064\u3092\u51FA\u529B\n// https://codeforces.com/contest/1889/problem/E\n\
     template <typename TREE>\nstruct Fundamental_Cut {\n  TREE& tree;\n\n  int N,\
-    \ M;\n  vc<int> A, B, on;\n  vc<int> IA, IB, rk_A, rk_B, FA, FB;\n  SegTree<Monoid_Max_Idx<int>>\
-    \ seg_AB;\n  SegTree<Monoid_Min_Idx<int>> seg_BA;\n\n  // f(i) = a, b, bool(on,off)\n\
-    \  template <typename F>\n  Fundamental_Cut(TREE& tree, int M, F f) : tree(tree),\
-    \ N(tree.N), M(M) {\n    FOR(i, M) {\n      auto [a, b, t] = f(i);\n      a =\
-    \ tree.LID[a], b = tree.LID[b];\n      if (a > b) swap(a, b);\n      A.eb(a),\
-    \ B.eb(b), on.eb(t);\n    }\n    IA = argsort(A), IB = argsort(B);\n    rk_A =\
-    \ argsort(IA), rk_B = argsort(IB);\n    seg_AB.build(M, [&](int i) -> pair<int,\
-    \ int> {\n      if (!on[i]) return {-infty<int>, -1};\n      return {B[IA[i]],\
-    \ IA[i]};\n    });\n    seg_BA.build(M, [&](int i) -> pair<int, int> {\n     \
-    \ if (!on[i]) return {infty<int>, -1};\n      return {A[IB[i]], IB[i]};\n    });\n\
-    \    FA.resize(N + 1), FB.resize(N + 1);\n    for (auto x : A) FA[1 + x]++;\n\
-    \    for (auto x : B) FB[1 + x]++;\n    FOR(i, N) FA[i + 1] += FA[i], FB[i + 1]\
-    \ += FB[i];\n  }\n\n  void set_on(int i) {\n    if (on[i]) return;\n    on[i]\
-    \ = 1;\n    seg_AB.set(rk_A[i], {B[i], i}), seg_BA.set(rk_B[i], {A[i], i});\n\
-    \  }\n\n  void set_off(int i) {\n    if (!on[i]) return;\n    on[i] = 0;\n   \
-    \ seg_AB.set(rk_A[i], {-infty<int>, -1}),\n        seg_BA.set(rk_B[i], {infty<int>,\
-    \ -1});\n  }\n\n  int query(int v) {\n    int L = tree.LID[v], R = tree.RID[v];\n\
-    \    int i = seg_AB.prod(FA[L], FA[R]).se;\n    if (i != -1 && R <= B[i]) return\
-    \ i;\n    i = seg_BA.prod(FB[L], FB[R]).se;\n    if (i != -1 && A[i] < L) return\
-    \ i;\n    return -1;\n  }\n};\n#line 7 \"test/6_pending_ai_test/fundamental_cut_initial_activation.cpp\"\
+    \ M;\n  vc<int> A, B, on;\n  vc<int> IA, IB, rk_A, rk_B, FA, FB;\n  Range_Max<int>\
+    \ seg_AB;\n  Range_Min<int> seg_BA;\n\n  // f(i) = a, b, bool(on,off)\n  template\
+    \ <typename F>\n  Fundamental_Cut(TREE& tree, int M, F f) : tree(tree), N(tree.N),\
+    \ M(M) {\n    FOR(i, M) {\n      auto [a, b, t] = f(i);\n      a = tree.LID[a],\
+    \ b = tree.LID[b];\n      if (a > b) swap(a, b);\n      A.eb(a), B.eb(b), on.eb(t);\n\
+    \    }\n    IA = argsort(A), IB = argsort(B);\n    rk_A = argsort(IA), rk_B =\
+    \ argsort(IB);\n    seg_AB.build(M, [&](int i) -> int {\n      int j = IA[i];\n\
+    \      return on[j] ? B[j] : -1;\n    });\n    seg_BA.build(M, [&](int i) -> int\
+    \ {\n      int j = IB[i];\n      return on[j] ? A[j] : N;\n    });\n    FA.resize(N\
+    \ + 1), FB.resize(N + 1);\n    for (auto x : A) FA[1 + x]++;\n    for (auto x\
+    \ : B) FB[1 + x]++;\n    FOR(i, N) FA[i + 1] += FA[i], FB[i + 1] += FB[i];\n \
+    \ }\n\n  void set_on(int i) {\n    if (on[i]) return;\n    on[i] = 1;\n    seg_AB.set(rk_A[i],\
+    \ B[i]);\n    seg_BA.set(rk_B[i], A[i]);\n  }\n\n  void set_off(int i) {\n   \
+    \ if (!on[i]) return;\n    on[i] = 0;\n    seg_AB.set(rk_A[i], -1);\n    seg_BA.set(rk_B[i],\
+    \ N);\n  }\n\n  int query(int v) {\n    int L = tree.LID[v], R = tree.RID[v];\n\
+    \    auto [b, i] = seg_AB.max_idx(FA[L], FA[R]);\n    if (R <= b) return IA[i];\n\
+    \    auto [a, j] = seg_BA.min_idx(FB[L], FB[R]);\n    if (a < L) return IB[j];\n\
+    \    return -1;\n  }\n};\n#line 7 \"test/6_pending_ai_test/fundamental_cut_initial_activation.cpp\"\
     \n\n// TST-0196: \u521D\u671F on/off \u3092\u5143\u306E\u7D44ID\u3067\u6271\u3046\
     \u3053\u3068\u3001\u304A\u3088\u3073\n// \u521D\u671F\u5316\u76F4\u5F8C\u3068\u5207\
     \u66FF\u5F8C\u306B\u5B9F\u969B\u306B\u5207\u65AD\u8FBA\u3092\u307E\u305F\u3050\
@@ -600,7 +598,7 @@ data:
   isVerificationFile: false
   path: test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
   requiredBy: []
-  timestamp: '2026-12-29 15:58:13+09:00'
+  timestamp: '2027-01-02 12:50:00+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: test/6_pending_ai_test/fundamental_cut_initial_activation.cpp

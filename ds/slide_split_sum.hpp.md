@@ -88,8 +88,8 @@ data:
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/slide_split_sum.test.cpp
   - test/3_yukicoder/2654.test.cpp
+  - test/5_ai_generated_test/slide_split_sum.test.cpp
 documentation_of: ds/slide_split_sum.hpp
 layout: document
 redirect_from:

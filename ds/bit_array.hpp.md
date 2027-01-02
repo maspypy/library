@@ -431,43 +431,43 @@ data:
   isVerificationFile: false
   path: ds/bit_array.hpp
   requiredBy:
-  - test/6_pending_ai_test/transitive_reduction_permuted_dag.cpp
-  - knapsack/subset_sum.hpp
   - flow/bipartite_matching_dense.hpp
-  - poly/convolution_mod_2.hpp
-  - poly/mod_2/convolution.hpp
-  - poly/mod_2/power_projection.hpp
-  - poly/mod_2/fps_inv.hpp
-  - graph/bitset/transitive_reduction.hpp
-  - graph/bitset/bfs_bitset.hpp
-  - graph/bitset/transitive_closure.hpp
-  - linalg/bitset/solve_linear.hpp
+  - nt/find_coprime_pair.hpp
+  - ds/sum_over_bit_positions.hpp
+  - knapsack/subset_sum.hpp
   - linalg/bitset/det.hpp
+  - linalg/bitset/solve_linear.hpp
   - linalg/bitset/matrix_mul_mod_2.hpp
   - linalg/bitset/matrix_pow.hpp
   - linalg/bitset/mat_inv.hpp
   - linalg/bitset/matrix_mul_and_or.hpp
-  - ds/sum_over_bit_positions.hpp
-  - nt/find_coprime_pair.hpp
+  - test/6_pending_ai_test/transitive_reduction_permuted_dag.cpp
+  - graph/bitset/bfs_bitset.hpp
+  - graph/bitset/transitive_reduction.hpp
+  - graph/bitset/transitive_closure.hpp
+  - poly/convolution_mod_2.hpp
+  - poly/mod_2/power_projection.hpp
+  - poly/mod_2/fps_inv.hpp
+  - poly/mod_2/convolution.hpp
   timestamp: '2026-11-16 12:41:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/1_mytest/mybitset.test.cpp
-  - test/1_mytest/subset_sum.test.cpp
-  - test/1_mytest/sum_over_bit_positions.test.cpp
-  - test/2_library_checker/linear_algebra/matrix_product_mod2.test.cpp
-  - test/2_library_checker/linear_algebra/inverse_matrix_mod_2.test.cpp
-  - test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
+  - test/3_yukicoder/1340.test.cpp
+  - test/3_yukicoder/1400.test.cpp
+  - test/3_yukicoder/421.test.cpp
   - test/3_yukicoder/2626_2.test.cpp
+  - test/3_yukicoder/4_2.test.cpp
   - test/3_yukicoder/142.test.cpp
   - test/3_yukicoder/2490.test.cpp
-  - test/3_yukicoder/1340.test.cpp
-  - test/3_yukicoder/421_2.test.cpp
   - test/3_yukicoder/1421.test.cpp
-  - test/3_yukicoder/1400.test.cpp
-  - test/3_yukicoder/4_2.test.cpp
-  - test/3_yukicoder/421.test.cpp
   - test/3_yukicoder/3229.test.cpp
+  - test/3_yukicoder/421_2.test.cpp
+  - test/1_mytest/sum_over_bit_positions.test.cpp
+  - test/1_mytest/subset_sum.test.cpp
+  - test/1_mytest/mybitset.test.cpp
+  - test/5_ai_generated_test/find_coprime_pair_remove_and_self.test.cpp
+  - test/2_library_checker/linear_algebra/inverse_matrix_mod_2.test.cpp
+  - test/2_library_checker/linear_algebra/matrix_product_mod2.test.cpp
 documentation_of: ds/bit_array.hpp
 layout: document
 redirect_from:

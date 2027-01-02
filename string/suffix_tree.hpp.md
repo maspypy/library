@@ -744,8 +744,8 @@ data:
   timestamp: '2026-12-04 23:05:58+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
   - test/3_yukicoder/2361.test.cpp
+  - test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
 documentation_of: string/suffix_tree.hpp
 layout: document
 redirect_from:
