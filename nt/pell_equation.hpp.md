@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn: []
-  _extendedRequiredBy:
-  - icon: ':warning:'
-    path: test/6_pending_ai_test/pell_equation_signed_rhs_bounded_minimum.cpp
-    title: test/6_pending_ai_test/pell_equation_signed_rhs_bounded_minimum.cpp
-  _extendedVerifiedWith: []
+  _extendedRequiredBy: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/pell_equation_signed_rhs_bounded_minimum.test.cpp
+    title: test/5_ai_generated_test/pell_equation_signed_rhs_bounded_minimum.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://github.com/maspypy/library/blob/main/nt/pell_equation.hpp
@@ -59,11 +59,11 @@ data:
   dependsOn: []
   isVerificationFile: false
   path: nt/pell_equation.hpp
-  requiredBy:
-  - test/6_pending_ai_test/pell_equation_signed_rhs_bounded_minimum.cpp
+  requiredBy: []
   timestamp: '2027-01-02 12:50:00+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - test/5_ai_generated_test/pell_equation_signed_rhs_bounded_minimum.test.cpp
 documentation_of: nt/pell_equation.hpp
 layout: document
 redirect_from:

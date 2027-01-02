@@ -108,30 +108,30 @@ data:
   isVerificationFile: false
   path: alg/monoid_pow.hpp
   requiredBy:
-  - mod/floor_monoid_product.hpp
+  - test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
   - mod/floor_sum_of_linear_polynomial_pq.hpp
   - mod/floor_sum_of_linear_polynomial.hpp
-  - ds/segtree/greedy_subtract_segtree.hpp
-  - ds/segtree/range_assignment_segtree.hpp
-  - convex/lattice_point_sum_polynomial.hpp
+  - mod/floor_monoid_product.hpp
   - convex/lattice_point_sum_polynomial_pq.hpp
-  - test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
+  - convex/lattice_point_sum_polynomial.hpp
   - graph/functional_graph.hpp
+  - ds/segtree/range_assignment_segtree.hpp
+  - ds/segtree/greedy_subtract_segtree.hpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/3_yukicoder/1211.test.cpp
-  - test/3_yukicoder/2362.test.cpp
-  - test/3_yukicoder/2122.test.cpp
-  - test/3_yukicoder/1242.test.cpp
-  - test/1_mytest/lattice_point_sum_polynomial.test.cpp
   - test/1_mytest/floor_sum_of_polynomial.test.cpp
-  - test/1_mytest/range_assign.test.cpp
   - test/1_mytest/lattice_point_sum_polynomial_pq.test.cpp
+  - test/1_mytest/lattice_point_sum_polynomial.test.cpp
+  - test/1_mytest/range_assign.test.cpp
   - test/1_mytest/floor_sum_of_polynomial_pq.test.cpp
-  - test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
   - test/2_library_checker/number_theory/sum_of_floor_of_linear_2.test.cpp
   - test/2_library_checker/data_structure/range_set_range_composite.test.cpp
+  - test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
+  - test/3_yukicoder/1211.test.cpp
+  - test/3_yukicoder/2122.test.cpp
+  - test/3_yukicoder/2362.test.cpp
+  - test/3_yukicoder/1242.test.cpp
 documentation_of: alg/monoid_pow.hpp
 layout: document
 redirect_from:

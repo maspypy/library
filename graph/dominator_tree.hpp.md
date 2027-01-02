@@ -182,8 +182,8 @@ data:
   timestamp: '2026-11-16 12:41:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/dominator_tree_vertex_deletion.test.cpp
   - test/2_library_checker/graph/domninator_tree.test.cpp
+  - test/5_ai_generated_test/dominator_tree_vertex_deletion.test.cpp
 documentation_of: graph/dominator_tree.hpp
 layout: document
 redirect_from:

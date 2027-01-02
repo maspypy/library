@@ -7,8 +7,14 @@ data:
   - icon: ':heavy_check_mark:'
     path: ds/segtree/range_min.hpp
     title: ds/segtree/range_min.hpp
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: graph/ds/fundamental_cut.hpp
+    title: graph/ds/fundamental_cut.hpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/fundamental_cut_initial_activation.test.cpp
+    title: test/5_ai_generated_test/fundamental_cut_initial_activation.test.cpp
   - icon: ':heavy_check_mark:'
     path: test/5_ai_generated_test/range_extremum_indices.test.cpp
     title: test/5_ai_generated_test/range_extremum_indices.test.cpp
@@ -228,10 +234,12 @@ data:
   - alg/monoid/min.hpp
   isVerificationFile: false
   path: ds/segtree/range_max.hpp
-  requiredBy: []
+  requiredBy:
+  - graph/ds/fundamental_cut.hpp
   timestamp: '2026-11-30 13:11:39+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/fundamental_cut_initial_activation.test.cpp
   - test/5_ai_generated_test/range_extremum_indices.test.cpp
 documentation_of: ds/segtree/range_max.hpp
 layout: document

@@ -4,15 +4,16 @@ data:
   - icon: ':heavy_check_mark:'
     path: my_template.hpp
     title: my_template.hpp
-  - icon: ':warning:'
+  - icon: ':heavy_check_mark:'
     path: nt/pell_equation.hpp
     title: nt/pell_equation.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
+    '*NOT_SPECIAL_COMMENTS*': ''
     links: []
   bundledCode: "#line 1 \"my_template.hpp\"\n// Source: https://github.com/maspypy/library/blob/main/my_template.hpp\n\
     #if defined(USE_PCH)\n#include <my_template_compiled.hpp>\n\n#if defined(__GNUC__)\n\
@@ -153,7 +154,7 @@ data:
     \ return {a, b};\n    }\n    auto check_2 = [&](T x, T y) -> bool { return f(x,\
     \ y) > 0; };\n    dfs(dfs, check_2, c, d, a, b);\n    if (f(c, d) == T(1)) {\n\
     \      if (RHS_EQUAL_ONE) return {c, d};\n      return {0, 0};\n    }\n    if\
-    \ (!within_limit(a + c)) break;\n  }\n  return {0, 0};\n}\n#line 3 \"test/6_pending_ai_test/pell_equation_signed_rhs_bounded_minimum.cpp\"\
+    \ (!within_limit(a + c)) break;\n  }\n  return {0, 0};\n}\n#line 3 \"test/5_ai_generated_test/pell_equation_signed_rhs_bounded_minimum.test.cpp\"\
     \n\nll cases = 0;\n\n// Search x in increasing order. Squareness is decided by\
     \ an integer\n// table, independently of continued fractions or Stern-Brocot steps.\n\
     pair<ll,ll> brute(ll D, bool positive, int lim) {\n  vc<int> root(lim*lim+2, -1);\n\
@@ -202,16 +203,16 @@ data:
   dependsOn:
   - my_template.hpp
   - nt/pell_equation.hpp
-  isVerificationFile: false
-  path: test/6_pending_ai_test/pell_equation_signed_rhs_bounded_minimum.cpp
+  isVerificationFile: true
+  path: test/5_ai_generated_test/pell_equation_signed_rhs_bounded_minimum.test.cpp
   requiredBy: []
-  timestamp: '2027-01-02 12:50:00+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
+  timestamp: '2027-01-02 13:15:12+09:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
-documentation_of: test/6_pending_ai_test/pell_equation_signed_rhs_bounded_minimum.cpp
+documentation_of: test/5_ai_generated_test/pell_equation_signed_rhs_bounded_minimum.test.cpp
 layout: document
 redirect_from:
-- /library/test/6_pending_ai_test/pell_equation_signed_rhs_bounded_minimum.cpp
-- /library/test/6_pending_ai_test/pell_equation_signed_rhs_bounded_minimum.cpp.html
-title: test/6_pending_ai_test/pell_equation_signed_rhs_bounded_minimum.cpp
+- /verify/test/5_ai_generated_test/pell_equation_signed_rhs_bounded_minimum.test.cpp
+- /verify/test/5_ai_generated_test/pell_equation_signed_rhs_bounded_minimum.test.cpp.html
+title: test/5_ai_generated_test/pell_equation_signed_rhs_bounded_minimum.test.cpp
 ---

@@ -236,46 +236,46 @@ data:
   isVerificationFile: false
   path: ds/fastset.hpp
   requiredBy:
-  - ds/intervals.hpp
-  - ds/sortable_array.hpp
-  - ds/incremental_rectangle_union.hpp
-  - ds/segtree/sortable_segtree.hpp
-  - ds/segtree/range_add_make_decreasing.hpp
-  - ds/segtree/range_add_make_increasing.hpp
-  - ds/segtree/range_assignment_segtree.hpp
+  - geo/delaunay_triangulation_of_convex_polygon.hpp
   - bigint/redundant_binary_number.hpp
-  - test/6_pending_ai_test/incremental_rectangle_union_reset_and_reuse.cpp
   - test/6_pending_ai_test/range_add_make_increasing_overlapping_right_boundary.cpp
+  - test/6_pending_ai_test/incremental_rectangle_union_reset_and_reuse.cpp
   - other/cuboid_union_volume.hpp
-  - graph/ds/incremental_centroid.hpp
   - graph/compress_tree.hpp
-  - graph/toposort.hpp
   - graph/all_cycle_common_vertices.hpp
+  - graph/toposort.hpp
+  - graph/ds/incremental_centroid.hpp
   - string/enumerate_occurrences.hpp
   - string/suffix_tree.hpp
-  - geo/delaunay_triangulation_of_convex_polygon.hpp
+  - ds/incremental_rectangle_union.hpp
+  - ds/intervals.hpp
+  - ds/sortable_array.hpp
+  - ds/segtree/range_add_make_decreasing.hpp
+  - ds/segtree/sortable_segtree.hpp
+  - ds/segtree/range_add_make_increasing.hpp
+  - ds/segtree/range_assignment_segtree.hpp
   timestamp: '2026-11-16 16:23:07+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/4_aoj/2636.test.cpp
   - test/4_aoj/2251_1.test.cpp
-  - test/3_yukicoder/2361.test.cpp
-  - test/3_yukicoder/2809.test.cpp
   - test/1_mytest/decremental_fastset.test.cpp
   - test/1_mytest/range_assign.test.cpp
   - test/1_mytest/sortable_array.test.cpp
   - test/1_mytest/all_cycle_common_vertex.test.cpp
-  - test/5_ai_generated_test/intervals_fast.test.cpp
-  - test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
-  - test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
-  - test/5_ai_generated_test/lex_min_toposort_inverse_permutation.test.cpp
-  - test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
-  - test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
-  - test/5_ai_generated_test/intervals_map.test.cpp
   - test/2_library_checker/data_structure/sort_segtree_1.test.cpp
   - test/2_library_checker/data_structure/range_set_range_composite.test.cpp
   - test/2_library_checker/data_structure/sort_segtree.test.cpp
   - test/2_library_checker/data_structure/predecessor_problem.test.cpp
+  - test/5_ai_generated_test/enumerate_occurrences_sorted_positions.test.cpp
+  - test/5_ai_generated_test/incremental_centroid_repeated_weights.test.cpp
+  - test/5_ai_generated_test/intervals_map.test.cpp
+  - test/5_ai_generated_test/intervals_fast.test.cpp
+  - test/5_ai_generated_test/fastset_bulk_erase_rebuild.test.cpp
+  - test/5_ai_generated_test/lex_min_toposort_inverse_permutation.test.cpp
+  - test/5_ai_generated_test/suffix_tree_terminal_positions_and_next.test.cpp
+  - test/3_yukicoder/2809.test.cpp
+  - test/3_yukicoder/2361.test.cpp
 documentation_of: ds/fastset.hpp
 layout: document
 redirect_from:

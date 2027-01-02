@@ -38,13 +38,13 @@ data:
   - icon: ':heavy_check_mark:'
     path: poly/find_roots_of_polynomial.hpp
     title: poly/find_roots_of_polynomial.hpp
-  - icon: ':warning:'
-    path: test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
-    title: test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/poly_root_finding.test.cpp
     title: test/1_mytest/poly_root_finding.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/poly_mod_pow_unreduced_base_exponent_one.test.cpp
+    title: test/5_ai_generated_test/poly_mod_pow_unreduced_base_exponent_one.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -89,12 +89,12 @@ data:
   isVerificationFile: false
   path: poly/poly_mod_pow.hpp
   requiredBy:
-  - test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
   - poly/find_roots_of_polynomial.hpp
   timestamp: '2027-01-02 12:50:00+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/1_mytest/poly_root_finding.test.cpp
+  - test/5_ai_generated_test/poly_mod_pow_unreduced_base_exponent_one.test.cpp
 documentation_of: poly/poly_mod_pow.hpp
 layout: document
 redirect_from:

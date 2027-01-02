@@ -44,8 +44,9 @@ data:
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: cpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
+    '*NOT_SPECIAL_COMMENTS*': ''
     links: []
   bundledCode: "Traceback (most recent call last):\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/onlinejudge_verify/documentation/build.py\"\
     , line 71, in _render_source_code_stat\n    bundled_code = language.bundle(stat.path,\
@@ -111,16 +112,16 @@ data:
   - poly/convolution_naive.hpp
   - poly/convolution_karatsuba.hpp
   - poly/ntt.hpp
-  isVerificationFile: false
-  path: test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
+  isVerificationFile: true
+  path: test/5_ai_generated_test/poly_mod_pow_unreduced_base_exponent_one.test.cpp
   requiredBy: []
-  timestamp: '2027-01-02 12:50:00+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
+  timestamp: '2027-01-02 13:15:12+09:00'
+  verificationStatus: TEST_ACCEPTED
   verifiedWith: []
-documentation_of: test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
+documentation_of: test/5_ai_generated_test/poly_mod_pow_unreduced_base_exponent_one.test.cpp
 layout: document
 redirect_from:
-- /library/test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
-- /library/test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp.html
-title: test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
+- /verify/test/5_ai_generated_test/poly_mod_pow_unreduced_base_exponent_one.test.cpp
+- /verify/test/5_ai_generated_test/poly_mod_pow_unreduced_base_exponent_one.test.cpp.html
+title: test/5_ai_generated_test/poly_mod_pow_unreduced_base_exponent_one.test.cpp
 ---

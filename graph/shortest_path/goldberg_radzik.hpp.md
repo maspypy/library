@@ -280,8 +280,8 @@ data:
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - test/4_aoj/GRL_1_B_2.test.cpp
-  - test/5_ai_generated_test/goldberg_radzik_initial_distances.test.cpp
   - test/5_ai_generated_test/range_to_range_graph_negative_cycle_propagation.test.cpp
+  - test/5_ai_generated_test/goldberg_radzik_initial_distances.test.cpp
 documentation_of: graph/shortest_path/goldberg_radzik.hpp
 layout: document
 redirect_from:

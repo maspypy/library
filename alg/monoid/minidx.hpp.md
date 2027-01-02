@@ -8,9 +8,6 @@ data:
   - icon: ':heavy_check_mark:'
     path: geo/manhattan_nns.hpp
     title: geo/manhattan_nns.hpp
-  - icon: ':warning:'
-    path: test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
-    title: test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: test/1_mytest/manhattan_nns.test.cpp
@@ -24,6 +21,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: test/3_yukicoder/2897.test.cpp
     title: test/3_yukicoder/2897.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: test/5_ai_generated_test/fundamental_cut_initial_activation.test.cpp
+    title: test/5_ai_generated_test/fundamental_cut_initial_activation.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -50,16 +50,16 @@ data:
   isVerificationFile: false
   path: alg/monoid/minidx.hpp
   requiredBy:
-  - alg/acted_monoid/minidx_add.hpp
-  - test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
   - geo/manhattan_nns.hpp
+  - alg/acted_monoid/minidx_add.hpp
   timestamp: '2026-10-15 19:54:56+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/3_yukicoder/2897.test.cpp
-  - test/3_yukicoder/2361.test.cpp
   - test/1_mytest/manhattan_nns.test.cpp
   - test/1_mytest/minidx_add.test.cpp
+  - test/5_ai_generated_test/fundamental_cut_initial_activation.test.cpp
+  - test/3_yukicoder/2361.test.cpp
+  - test/3_yukicoder/2897.test.cpp
 documentation_of: alg/monoid/minidx.hpp
 layout: document
 redirect_from:

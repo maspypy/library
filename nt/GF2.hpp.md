@@ -120,9 +120,9 @@ data:
   timestamp: '2026-12-26 01:51:22+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - test/5_ai_generated_test/gf2_full_width_inverse.test.cpp
   - test/3_yukicoder/1775.test.cpp
   - test/3_yukicoder/1776.test.cpp
-  - test/5_ai_generated_test/gf2_full_width_inverse.test.cpp
 documentation_of: nt/GF2.hpp
 layout: document
 redirect_from:

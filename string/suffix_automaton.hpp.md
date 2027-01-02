@@ -110,8 +110,8 @@ data:
   timestamp: '2026-11-16 13:02:54+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - test/5_ai_generated_test/suffix_automaton_occ_next.test.cpp
   - test/2_library_checker/string/number_of_substrings2.test.cpp
+  - test/5_ai_generated_test/suffix_automaton_occ_next.test.cpp
 documentation_of: string/suffix_automaton.hpp
 layout: document
 redirect_from:

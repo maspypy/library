@@ -1398,7 +1398,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: graph/ds/dynamic_tree_dp.hpp
       title: graph/ds/dynamic_tree_dp.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: graph/ds/fundamental_cut.hpp
       title: graph/ds/fundamental_cut.hpp
     - icon: ':warning:'
@@ -1907,7 +1907,7 @@ data:
     - icon: ':heavy_check_mark:'
       path: nt/multiplicative_sum.hpp
       title: nt/multiplicative_sum.hpp
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: nt/pell_equation.hpp
       title: nt/pell_equation.hpp
     - icon: ':heavy_check_mark:'
@@ -2836,9 +2836,6 @@ data:
       path: test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
       title: test/6_pending_ai_test/functional_graph_max_jump_partial_cycle.cpp
     - icon: ':warning:'
-      path: test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
-      title: test/6_pending_ai_test/fundamental_cut_initial_activation.cpp
-    - icon: ':warning:'
       path: test/6_pending_ai_test/furthest_pair_coordinate_type.cpp
       title: test/6_pending_ai_test/furthest_pair_coordinate_type.cpp
     - icon: ':warning:'
@@ -2877,12 +2874,6 @@ data:
     - icon: ':warning:'
       path: test/6_pending_ai_test/nimber_log_small_field_minimum_exponent.cpp
       title: test/6_pending_ai_test/nimber_log_small_field_minimum_exponent.cpp
-    - icon: ':warning:'
-      path: test/6_pending_ai_test/pell_equation_signed_rhs_bounded_minimum.cpp
-      title: test/6_pending_ai_test/pell_equation_signed_rhs_bounded_minimum.cpp
-    - icon: ':warning:'
-      path: test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
-      title: test/6_pending_ai_test/poly_mod_pow_unreduced_base_exponent_one.cpp
     - icon: ':warning:'
       path: test/6_pending_ai_test/prefix_substring_lcs_rebuild.cpp
       title: test/6_pending_ai_test/prefix_substring_lcs_rebuild.cpp
@@ -5695,6 +5686,9 @@ data:
       path: test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
       title: test/5_ai_generated_test/functional_graph_jump_noncommutative_cycle.test.cpp
     - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/fundamental_cut_initial_activation.test.cpp
+      title: test/5_ai_generated_test/fundamental_cut_initial_activation.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/gaussian_integers_ext_gcd_bezout.test.cpp
       title: test/5_ai_generated_test/gaussian_integers_ext_gcd_bezout.test.cpp
     - icon: ':heavy_check_mark:'
@@ -5830,6 +5824,9 @@ data:
       path: test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
       title: test/5_ai_generated_test/path_cycle_decomposition_edge_multiset.test.cpp
     - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/pell_equation_signed_rhs_bounded_minimum.test.cpp
+      title: test/5_ai_generated_test/pell_equation_signed_rhs_bounded_minimum.test.cpp
+    - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/periods_partial_and_divisor.test.cpp
       title: test/5_ai_generated_test/periods_partial_and_divisor.test.cpp
     - icon: ':heavy_check_mark:'
@@ -5847,6 +5844,9 @@ data:
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/poly_divmod_sparse_dense_nonmonic.test.cpp
       title: test/5_ai_generated_test/poly_divmod_sparse_dense_nonmonic.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: test/5_ai_generated_test/poly_mod_pow_unreduced_base_exponent_one.test.cpp
+      title: test/5_ai_generated_test/poly_mod_pow_unreduced_base_exponent_one.test.cpp
     - icon: ':heavy_check_mark:'
       path: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
       title: test/5_ai_generated_test/polynomial_prefix_sum_endpoints_cache.test.cpp
