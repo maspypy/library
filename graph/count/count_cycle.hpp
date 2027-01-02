@@ -1,8 +1,7 @@
-// Source: https://github.com/maspypy/library/blob/main/graph/count/count_cycle.hpp
 #include "enumerate/bits.hpp"
 #include "graph/base.hpp"
 
-// 頂点集合ごとにサイクルを数える. N^22^N.
+// 頂点集合ごとにサイクルを数える. O(N^2 2^N).
 // 入力：e.cost に重複度を持たせる
 // 無向有向両対応
 template <typename T, typename GT>
@@ -15,6 +14,11 @@ vc<T> count_cycle(GT& G) {
   }
 
   vc<T> cyc(1 << N);
+  FOR(v, N) cyc[1 << v] = A[v][v];
+  if constexpr (!GT::is_directed) {
+    FOR(a, N) FOR(b, a + 1, N) { cyc[(1 << a) | (1 << b)] = -A[a][b]; }
+  }
+
   for (int v = 0; v < N; ++v) {
     vc<T> dp(v << v);
     for (int w = 0; w < v; ++w) {
@@ -29,24 +33,9 @@ vc<T> count_cycle(GT& G) {
       });
     }
   }
+
   if constexpr (!GT::is_directed) {
     for (auto& x : cyc) x /= T(2);
-  }
-
-  // length 1, 2
-  FOR(s, 1 << N) {
-    if (popcnt(s) == 1) {
-      int v = lowbit(s);
-      cyc[s] = A[v][v];
-    }
-    elif (popcnt(s) == 2) {
-      int a = lowbit(s), b = topbit(s);
-      if constexpr (!GT::is_directed) {
-        cyc[s] = A[a][b] * (A[a][b] - 1) / T(2);
-      } else {
-        cyc[s] = A[a][b] * A[b][a];
-      }
-    }
   }
   return cyc;
 }
